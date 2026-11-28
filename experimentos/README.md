@@ -145,3 +145,23 @@ Quando a execução de referência tem `modelo-narx.json`, o NARX entra nas tabe
 [figuras_relatorio_2.py](figuras_relatorio_2.py) recarrega os modelos gravados do E003 e do E004 e produz as duas figuras de comparação do relatório 2 em `relatorio-2/figuras/`. Não treina nem escolhe nada.
 
 [diagnostico_e004.py](diagnostico_e004.py) é um diagnóstico **posterior ao teste**: amplia a grade de ARX e NARX nos dados do E003/E004 e separa as fontes de erro do NARX com ruído (coeficientes enviesados contra condição inicial ruidosa). Serve para interpretar os resultados e não substitui as execuções registradas. Saída em `resultados/diagnostico-e004-v1/`.
+
+## Custo computacional (E010)
+
+[custo_e010.py](custo_e010.py) reúne os tempos que H2 usa, em dois comandos. Nenhum treina nada, e nenhum abre `teste-final/`; as verificações estão em [test_custo_e010.py](test_custo_e010.py).
+
+**`registros`** lê as pastas de saída de um cenário (tradicionais, Mamba-3 e GRU) e grava `custo-registros.json` e `custo-registros.md` numa pasta nova (recusa pasta existente). Usa só `execucao.json`, `selecao-validacao.json` e os `treino.json` das redes. Por família, relata o tempo de relógio do procedimento completo de escolha, o tempo somado das tarefas (tradicionais: `segundos_somados`; redes: `segundos_gpu_somados`), o número de candidatos ou treinos, o paralelismo, o dispositivo e, para as redes, os tempos da etapa 1 e das etapas 1 e 2 (o relógio por etapa é estimado pelos carimbos `concluido_em`, só em execução sem retomada). Calcula as razões rede/tradicional contra o conjunto dos tradicionais e contra cada família, marcando a família do melhor tradicional (da seleção congelada, se passada em `--selecao`, ou da seleção dos tradicionais), e diz se a razão chega a 100. A leitura do pré-registro é a do **relógio**; o tempo somado vai ao lado, porque os tradicionais rodam em vários processos e as redes em até 3 treinos ao mesmo tempo. O comando não decide H2, que também exige o RMSE do teste.
+
+```bash
+.venv/Scripts/python.exe experimentos/custo_e010.py registros \
+    --tradicionais resultados/e005-tradicionais-v1 --mamba3 resultados/e005-mamba3-v1 --gru resultados/e005-gru-v1 \
+    --selecao resultados/e005-selecao-v1/selecao.json --saida resultados/e010-registros-e005-v1
+```
+
+**`medir`** é a medição dedicada, para rodar com a GPU livre (o relatório grava a carga da CPU e da GPU antes e depois). Reajusta, na CPU, o candidato escolhido de cada família tradicional (mediana de `--repeticoes-ajuste`; no FROLS inclui o caminho de termos, e no NARX-SE soma o FROLS de partida e o refinamento) e mede a simulação de 50 passos de todas as origens de validação em um só lote (mediana de `--repeticoes-simulacao`, depois de `--aquecimentos` chamadas descartadas): tradicionais na CPU, redes nos dispositivos de `--dispositivos` (`cpu`, `cuda` ou `cpu,cuda`), a partir do primeiro `modelo.pt` da entrada de família. Só lê `dados-desenvolvimento.npz`. Grava `custo-medicoes.json` e `custo-medicoes.md`, com versões, dispositivo e threads. Exporte `OMP_NUM_THREADS` antes de rodar e use `--threads` para o PyTorch.
+
+```bash
+OMP_NUM_THREADS=2 .venv/Scripts/python.exe experimentos/custo_e010.py medir --dados resultados/e005-dados-v1 \
+    --tradicionais resultados/e005-tradicionais-v1 --mamba3 resultados/e005-mamba3-v1 --gru resultados/e005-gru-v1 \
+    --dispositivos cpu,cuda --saida resultados/e010-medicoes-e005-v1
+```

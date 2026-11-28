@@ -1,13 +1,13 @@
 ---
 tipo: protocolo
 status: executado-nas-referencias
-atualizado: 2026-10-12
+atualizado: 2026-11-28
 tags: [tcc, experimento, protocolo]
 ---
 
 # Protocolo comum
 
-Este protocolo foi usado para as referências do E001. A adaptação do Mamba-3 ainda precisa implementar e verificar as mesmas condições de avaliação.
+Este protocolo foi usado para as referências do E001 e vale para os ensaios E001 a E004. Desde 21/11/2026 existe o **protocolo v2**, para E005 em diante (veja a última seção).
 
 ## Planta e sinais
 
@@ -58,3 +58,13 @@ Guardar configuração, sementes, identidades das trajetórias, versões, códig
 
 Veja [[E001 - Referencias lineares]], [[E002 - Mamba-3]] e [[Registro de experimento]].
 
+
+## Protocolo v2 (E005 em diante, desde 21/11/2026)
+
+O protocolo acima **continua valendo para o E001 ao E004** e não foi alterado. Para os ensaios da A3 ([[E005 - Duffing v2]], [[E006 - Duffing com ruido v2]], [[E007 - Silverbox]], [[E008 - Saturacao e atrito]], [[E009 - Varreduras]]) vale o protocolo v2, fixado antes de qualquer execução em `planejamento/pre-registro-a3.md` (commit `7370a66`, na raiz do repositório, com as Emendas 1 e 2) e implementado em `experimentos/protocolo_v2.py`. Em resumo:
+
+- **Dados:** 20 trajetórias de treino, 5 de validação e 20 de **teste final**, reservado e lido uma única vez, só depois de as escolhas estarem congeladas e em commit. O Silverbox tem divisão própria.
+- **Contrato igual para todas as famílias:** na origem, 256 medições e 256 entradas passadas, mais as 50 entradas futuras; saída de 50 passos por simulação livre. Mesmas origens (de `t = 256`, a cada 16 amostras).
+- **Escolha:** RMSE da trajetória de 50 passos na validação; grades fixadas antes; tradicionais fortes (ARX, NARX completo, FROLS, NARX por erro de simulação) com estado inicial `medido` ou `janela`; GRU e Mamba-3 com cinco sementes.
+- **Incerteza:** bootstrap por trajetória; H3 com intervalos de 98,33 % (três cenários confirmatórios).
+- **Resultados antigos não são sobrescritos.** O E001 ao E004 ficam como estão; veja [[Decisoes e propostas]] para as decisões e emendas.

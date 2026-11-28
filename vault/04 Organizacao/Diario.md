@@ -1,7 +1,7 @@
 ---
 tipo: diario
 status: atualizado
-atualizado: 2026-10-12
+atualizado: 2026-11-28
 tags: [tcc, acompanhamento]
 ---
 
@@ -55,3 +55,35 @@ Revisão metodológica, feita pelo assistente e por um revisor independente. Nã
 
 Para próximas entradas, registrar data, o que mudou, resultado verificável e próximo passo. Conversas com orientador devem ter uma nota própria baseada em [[Reuniao]].
 
+
+## 21/11/2026 - plano da A3 e Ondas 0, 1 e 2
+
+Com apoio do assistente. Fontes: `planejamento/plano-a3-2026-11-21.md`, os registros `planejamento/registro-*-2026-11-21.md` e o histórico do Git (ramo `a3-ensaios`). O repositório não tinha commits desde 26/10; o plano foi escrito para comprimir três semanas de atraso em nove dias de experimentos. Vinicius aprovou o arranjo paralelo (várias sessões do assistente, arquivos disjuntos). Nada foi combinado com o grupo nem com o orientador.
+
+**Observado:**
+- **Onda 0 (ambiente, portão G0):** `.venv` no Windows com Python 3.13 e PyTorch 2.14.1+cu132; testes passam; o E001 reproduz dentro da precisão numérica (não bit a bit); a rede treina em CUDA com erro de validação na faixa do E002. Ressalvas registradas: rodar com `PYTHONUTF8=1`, hashes com CRLF, `check_against_reference` falha no PC. Registro: `planejamento/registro-ambiente-pc-2026-11-21.md`. Commit `4c2c88c`.
+- **E011 (kernels oficiais):** comparação concluída em cerca de 30 min no WSL2, com diferença de 0,19 % a 0,38 % na saída. Veja [[E011 - Kernels oficiais]].
+- **Onda 1 (protocolo v2 e pré-registro, portão G1):** `protocolo_v2.py` e `avaliar_teste_final.py` com 26 testes; pré-registro com cenários, sementes, grades, critérios e a regra de uso único do teste. **Vinicius aprovou o pré-registro com as cinco recomendações** (commit `7370a66`). Levantamento do Silverbox (só leitura). Veja [[Decisoes e propostas]].
+- **Emenda 1** (antes de qualquer dado de cenário; commit `17b585d`): conferência do carregador do Silverbox sem ler números de teste, dados do Silverbox fora do Git, ruído por cenário do E008. Acompanham a planta com saturação e atrito, a excitação por multisseno, 16 testes e as configurações do E008 e do E009.
+- **Onda 2 (modelos):** tradicionais fortes (ARX, NARX completo, FROLS, NARX por erro de simulação, estado inicial `medido` ou `janela`), GRU e Mamba-3 no mesmo laço de treino, carregador e cenário do Silverbox (download autorizado por Vinicius; índices oficiais conferem), congelamento da seleção e leitura do teste final. Medidas de tempo em dados temporários, semente 4242, fora do pré-registro. Revisão independente do código: sem vazamento de dados nem desalinhamento temporal; os achados de conformidade foram corrigidos.
+- **Emenda 2** (escrita depois das medidas de tempo, antes de qualquer dado de cenário simulado): orçamento dos tradicionais e das redes, teto de tempo por treino de 90 e 120 min, segmentação e camada A do Silverbox, regras do NARX por erro de simulação e conformidade do código.
+- **Fim do dia:** o código da Onda 2 e a Emenda 2 ficaram prontos, **mas sem commit**.
+
+**Ficou para depois:** os ensaios. Pelo plano, o G2 era em 22/11 e os ensaios de 23/11 em diante.
+
+## 28/11/2026 - portão G2, dados dos cenários e início da fila
+
+Com apoio do assistente. Desde 21/11 nada tinha rodado: a semana de 23 a 27/11 passou sem execução e os dois pontos de corte do pré-registro (25/11 e 27/11) venceram.
+
+**Observado:**
+- **18h:** suíte completa com 162 testes OK (1 pulado, o de treino longo). Ensaio curto de ponta a ponta pela linha de comando, em dados temporários com a semente 4242 (fora do pré-registro): OK.
+- **18h10:** commit local `fbc1d9a` "Portão G2: modelos v2, Silverbox, congelamento e Emenda 2" (sem push). Logo depois, os dados do E005 e do E006 foram gerados **uma única vez**, em `resultados/e005-dados-v1` e `resultados/e006-dados-v1` (semente 20261121). Pelos horários dos arquivos, o commit (18h10m29s) veio antes dos dados (18h10m37s), de modo que a Emenda 2 já estava em commit. O cenário do E007 já estava montado em `dados-externos/silverbox/e007`, fora do Git.
+- **18h11:** fila da GPU iniciada (`experimentos/fila_execucoes.py`, registros em `resultados/fila-a3-v1/`). Uma tarefa por vez, com até 3 treinos ao mesmo tempo: E006 GRU, E006 Mamba-3, E005 GRU, E005 Mamba-3, E007 GRU, E007 Mamba-3. Tradicionais na CPU ao mesmo tempo, para E006, E005 e E007.
+- **Estimativa (não é resultado):** cerca de 5 h por cenário, a partir das medidas da Emenda 2; fim do E007 por volta da manhã de domingo 29/11.
+- **Regras de corte:** pela letra da seção 11, o [[E009 - Varreduras]] e o [[E008 - Saturacao e atrito]] estão cortados, e o experimento encerra no fim de domingo 29/11. O E011 já estava concluído.
+- **Nenhum teste final foi lido.** Ele só é lido depois de todas as seleções congeladas e em commit (portão G4).
+- **Em andamento, com apoio do assistente:** revisão independente do código de leitura do teste; rascunho do relatório 3 (`relatorio-3/`, só método, sem números); scripts de custo ([[E010 - Custo computacional]]) e de figuras; proposta de Emenda 3 (`planejamento/proposta-emenda-3-2026-11-28.md`); roteiro-rascunho da [[Apresentacao A3]].
+
+**Decisão pendente de Vinicius:** escrever ou não a Emenda 3 para rodar o E008a e o E008b no domingo, quando a GPU ficar livre. Veja [[Decisoes e propostas]].
+
+**Próximo passo:** acompanhar a fila, congelar as seleções e, só depois do commit, ler o teste uma vez por cenário. Notas dos ensaios: [[E005 - Duffing v2]], [[E006 - Duffing com ruido v2]], [[E007 - Silverbox]]. Estado: [[Estado atual]]; tarefas: [[Tarefas]].

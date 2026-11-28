@@ -1,0 +1,99 @@
+{
+  "formato": "tcc-ssm/tradicional-v2/v1",
+  "familia": "frols",
+  "name": "FROLS 12 termos (dic. 10,3)",
+  "output_lags": 10,
+  "input_lags": 6,
+  "terms": [
+    [
+      0,
+      16,
+      16
+    ],
+    [
+      1,
+      16,
+      16
+    ],
+    [
+      2,
+      16,
+      16
+    ],
+    [
+      3,
+      16,
+      16
+    ],
+    [
+      10,
+      16,
+      16
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      11,
+      16,
+      16
+    ],
+    [
+      2,
+      9,
+      9
+    ],
+    [
+      0,
+      9,
+      15
+    ],
+    [
+      0,
+      0,
+      15
+    ],
+    [
+      0,
+      0,
+      10
+    ],
+    [
+      9,
+      9,
+      9
+    ]
+  ],
+  "coefficients": [
+    1.9669797525790937,
+    -0.9724602081344864,
+    -0.005759914722882201,
+    0.0013165032732557382,
+    0.001241348178554635,
+    -0.04916069260679054,
+    0.0012366538362721478,
+    -0.0005025702924707683,
+    8.928994656238638e-05,
+    -3.786716319409471e-05,
+    -2.4335927118871048e-05,
+    8.640871181768352e-05
+  ],
+  "parameters": 12,
+  "variable_order": "y[t], ..., y[t-ny+1]; u[t], ..., u[t-nu+1]; constante (índice ny+nu)",
+  "equation": "y[t+1] = soma_j coefficients[j] * prod_i z[terms[j][i]]",
+  "structure": {
+    "dictionary_order": 10,
+    "dictionary_degree": 3,
+    "n_terms": 12
+  },
+  "diagnostics": {
+    "rank": 12,
+    "columns": 12,
+    "condition_number_scaled": 12950.872034353113,
+    "rank_deficient": false,
+    "fitting_samples": 40780,
+    "err_sum": 0.9999999997107927
+  }
+}

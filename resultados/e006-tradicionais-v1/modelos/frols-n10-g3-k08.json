@@ -1,0 +1,75 @@
+{
+  "formato": "tcc-ssm/tradicional-v2/v1",
+  "familia": "frols",
+  "name": "FROLS 8 termos (dic. 10,3)",
+  "output_lags": 10,
+  "input_lags": 4,
+  "terms": [
+    [
+      0,
+      14,
+      14
+    ],
+    [
+      7,
+      14,
+      14
+    ],
+    [
+      1,
+      14,
+      14
+    ],
+    [
+      13,
+      14,
+      14
+    ],
+    [
+      0,
+      1,
+      6
+    ],
+    [
+      2,
+      14,
+      14
+    ],
+    [
+      9,
+      14,
+      14
+    ],
+    [
+      3,
+      14,
+      14
+    ]
+  ],
+  "coefficients": [
+    0.44663703721072395,
+    -0.12595601319552505,
+    0.3634341633850459,
+    0.02052542124767131,
+    -0.4736452324809989,
+    0.24049257388469453,
+    -0.16703533105055493,
+    0.14680180877353458
+  ],
+  "parameters": 8,
+  "variable_order": "y[t], ..., y[t-ny+1]; u[t], ..., u[t-nu+1]; constante (índice ny+nu)",
+  "equation": "y[t+1] = soma_j coefficients[j] * prod_i z[terms[j][i]]",
+  "structure": {
+    "dictionary_order": 10,
+    "dictionary_degree": 3,
+    "n_terms": 8
+  },
+  "diagnostics": {
+    "rank": 8,
+    "columns": 8,
+    "condition_number_scaled": 33.933375208829496,
+    "rank_deficient": false,
+    "fitting_samples": 40780,
+    "err_sum": 0.9917776423291736
+  }
+}

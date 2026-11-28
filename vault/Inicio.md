@@ -1,7 +1,7 @@
 ---
 tipo: indice
 status: atualizado
-atualizado: 2026-10-26
+atualizado: 2026-11-28
 tags: [tcc, inicio]
 ---
 
@@ -9,7 +9,10 @@ tags: [tcc, inicio]
 
 Investigamos modelos de espaço de estados estruturados para **identificar sistemas dinâmicos a partir de dados** e, depois, avaliar seu uso em controle preditivo.
 
-> [!info] Estado atual
+> [!info] Estado atual (28/11/2026)
+> Estamos na reta final da A3 (entrega em 07/12, apresentação em 08/12, **confirmar no Moodle**). O pré-registro dos novos ensaios foi aprovado por Vinicius em 21/11; em 28/11 os dados de E005 e E006 foram gerados e a fila da GPU começou. **Nenhum resultado novo existe e nenhum teste final foi lido.** O E008 e o E009 estão cortados pela letra do pré-registro; a Emenda 3 é decisão pendente de Vinicius. Veja [[Estado atual]], [[Cronograma]] e [[Decisoes e propostas]].
+>
+> Histórico até 26/10:
 > Temos uma base experimental executada: sistema massa–mola–amortecedor, referências persistência e ARX, dados independentes e gráficos. Em 17/10, uma rede com Mamba-3 foi treinada e avaliada no mesmo protocolo ([[E002 - Mamba-3]]). Em 26/10, a tese passou a ser **identificação por SSMs comparada a métodos tradicionais** ([[Decisao 2026-10 - Tese identificacao vs tradicionais]]), e foram executados [[E003 - Duffing]] e [[E004 - Duffing com ruido]]. O MPC deixou de ser objetivo. Depois da revisão de 26/10, a vantagem da rede sobre o NARX com ruído ficou em aberto (artefato de grade).
 
 ## Rota de leitura para o grupo
@@ -19,6 +22,8 @@ Investigamos modelos de espaço de estados estruturados para **identificar siste
 3. [[E001 - Referencias lineares]] e [[E002 - Mamba-3]] — experimentos, resultados e interpretação.
 4. [[Previsao e simulacao]] — a distinção que orienta nossa avaliação.
 5. [[Tarefas]] e [[Cronograma]] — o próximo trabalho e os prazos.
+6. [[E005 - Duffing v2]] a [[E011 - Kernels oficiais]] — os ensaios da A3, no protocolo v2 (ainda sem resultados, exceto o E011).
+7. [[Apresentacao A3]] — rascunho do roteiro de 08/12.
 
 ## Navegação
 
@@ -28,7 +33,11 @@ Investigamos modelos de espaço de estados estruturados para **identificar siste
 | [[Estado atual]] | [[SSMs e Mamba]] | [[E001 - Referencias lineares]] | [[Decisoes e propostas]] |
 | [[Cronograma]] | [[Previsao e simulacao]] | [[E002 - Mamba-3]] | [[Diario]] |
 |  |  | [[E003 - Duffing]] e [[E004 - Duffing com ruido]] |  |
-|  | [[Leituras]] | [[Infraestrutura]] | [[Relatorio 2]] e [[Apresentacao 2]] |
+|  |  | [[E005 - Duffing v2]] e [[E006 - Duffing com ruido v2]] |  |
+|  |  | [[E007 - Silverbox]] e [[E008 - Saturacao e atrito]] |  |
+|  |  | [[E009 - Varreduras]] e [[E010 - Custo computacional]] |  |
+|  |  | [[E011 - Kernels oficiais]] |  |
+|  | [[Leituras]] | [[Infraestrutura]] | [[Relatorio 2]], [[Apresentacao 2]] e [[Apresentacao A3]] |
 
 ## Resultados em uma figura
 

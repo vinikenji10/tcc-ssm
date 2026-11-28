@@ -1,0 +1,77 @@
+{
+  "formato": "tcc-ssm/tradicional-v2/v1",
+  "familia": "arx",
+  "name": "ARX(4,8)",
+  "output_lags": 4,
+  "input_lags": 8,
+  "terms": [
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      4
+    ],
+    [
+      5
+    ],
+    [
+      6
+    ],
+    [
+      7
+    ],
+    [
+      8
+    ],
+    [
+      9
+    ],
+    [
+      10
+    ],
+    [
+      11
+    ],
+    [
+      12
+    ]
+  ],
+  "coefficients": [
+    3.8501875756591546,
+    -5.641637580498667,
+    3.7279836728953883,
+    -0.937754083843699,
+    0.001239833057196414,
+    -0.0011128214061035214,
+    -0.0011421130035812388,
+    0.0011797882276927765,
+    2.764811725029641e-06,
+    3.171638781036477e-06,
+    2.9553211316027813e-06,
+    -7.683177539547634e-06,
+    8.473046758808581e-07
+  ],
+  "parameters": 13,
+  "variable_order": "y[t], ..., y[t-ny+1]; u[t], ..., u[t-nu+1]; constante (índice ny+nu)",
+  "equation": "y[t+1] = soma_j coefficients[j] * prod_i z[terms[j][i]]",
+  "structure": {
+    "output_order": 4,
+    "input_order": 8
+  },
+  "diagnostics": {
+    "rank": 13,
+    "columns": 13,
+    "condition_number": 35943.64496935325,
+    "fitting_samples": 40820,
+    "rank_deficient": false
+  }
+}

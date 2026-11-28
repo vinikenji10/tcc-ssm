@@ -1,0 +1,225 @@
+{
+  "formato": "tcc-ssm/tradicional-v2/v1",
+  "familia": "narx_se",
+  "name": "NARX-SE 15 termos (dic. 6,4)",
+  "output_lags": 6,
+  "input_lags": 4,
+  "terms": [
+    [
+      0,
+      10,
+      10,
+      10
+    ],
+    [
+      1,
+      10,
+      10,
+      10
+    ],
+    [
+      2,
+      10,
+      10,
+      10
+    ],
+    [
+      3,
+      10,
+      10,
+      10
+    ],
+    [
+      6,
+      10,
+      10,
+      10
+    ],
+    [
+      0,
+      0,
+      0,
+      10
+    ],
+    [
+      7,
+      10,
+      10,
+      10
+    ],
+    [
+      5,
+      5,
+      5,
+      10
+    ],
+    [
+      0,
+      0,
+      1,
+      10
+    ],
+    [
+      0,
+      1,
+      2,
+      10
+    ],
+    [
+      1,
+      4,
+      4,
+      10
+    ],
+    [
+      0,
+      2,
+      2,
+      10
+    ],
+    [
+      0,
+      0,
+      6,
+      10
+    ],
+    [
+      0,
+      0,
+      8,
+      10
+    ],
+    [
+      0,
+      4,
+      9,
+      10
+    ]
+  ],
+  "coefficients": [
+    1.970764898267302,
+    -0.9809984162891906,
+    0.00024270650875090862,
+    0.00010384895629089888,
+    0.0012414740575513179,
+    -0.10475715841365028,
+    0.0012302327215665304,
+    -0.00012770107645166033,
+    0.09683739130465996,
+    -0.06660070630575371,
+    0.0009008417823530881,
+    0.02432144025054317,
+    -1.7208962340610983e-05,
+    3.364430266582219e-05,
+    -1.7215128386120613e-05
+  ],
+  "parameters": 15,
+  "variable_order": "y[t], ..., y[t-ny+1]; u[t], ..., u[t-nu+1]; constante (índice ny+nu)",
+  "equation": "y[t+1] = soma_j coefficients[j] * prod_i z[terms[j][i]]",
+  "structure": {
+    "dictionary_order": 6,
+    "dictionary_degree": 4,
+    "n_terms": 15,
+    "start_model": "FROLS 15 termos (dic. 6,4)"
+  },
+  "diagnostics": {
+    "start": "FROLS 15 termos (dic. 6,4)",
+    "rollouts_treino": 2180,
+    "rollouts_no_custo": 2180,
+    "rollouts_excluidos_nao_finitos_na_partida": 0,
+    "indices_excluidos": [],
+    "custo_inicial": 1.1181730427161796e-05,
+    "custo_final": 4.700346124361538e-06,
+    "iteracoes": 11,
+    "tentativas": 11,
+    "passos_aceitos": 11,
+    "passos_nao_finitos": 0,
+    "parada": "tolerancia",
+    "mantido_ponto_de_partida": false,
+    "residuos": 109000,
+    "historico": [
+      {
+        "tentativa": 0,
+        "custo": 1.1181730427161796e-05,
+        "aceito": true
+      },
+      {
+        "tentativa": 1,
+        "passo": 1,
+        "custo": 6.980582296810539e-06,
+        "aceito": true,
+        "reducao_relativa": 0.375715383027492
+      },
+      {
+        "tentativa": 2,
+        "passo": 2,
+        "custo": 6.94140186009171e-06,
+        "aceito": true,
+        "reducao_relativa": 0.005612774844976946
+      },
+      {
+        "tentativa": 3,
+        "passo": 3,
+        "custo": 6.937725640384739e-06,
+        "aceito": true,
+        "reducao_relativa": 0.0005296076759518253
+      },
+      {
+        "tentativa": 4,
+        "passo": 4,
+        "custo": 6.909495480313641e-06,
+        "aceito": true,
+        "reducao_relativa": 0.004069079916733636
+      },
+      {
+        "tentativa": 5,
+        "passo": 5,
+        "custo": 6.654816191595502e-06,
+        "aceito": true,
+        "reducao_relativa": 0.0368593176511607
+      },
+      {
+        "tentativa": 6,
+        "passo": 6,
+        "custo": 5.4440664884958926e-06,
+        "aceito": true,
+        "reducao_relativa": 0.1819358594199324
+      },
+      {
+        "tentativa": 7,
+        "passo": 7,
+        "custo": 4.7276204036149144e-06,
+        "aceito": true,
+        "reducao_relativa": 0.13160127386300907
+      },
+      {
+        "tentativa": 8,
+        "passo": 8,
+        "custo": 4.702550793433012e-06,
+        "aceito": true,
+        "reducao_relativa": 0.005302796764886908
+      },
+      {
+        "tentativa": 9,
+        "passo": 9,
+        "custo": 4.70035476052462e-06,
+        "aceito": true,
+        "reducao_relativa": 0.00046698759989120445
+      },
+      {
+        "tentativa": 10,
+        "passo": 10,
+        "custo": 4.700346124720102e-06,
+        "aceito": true,
+        "reducao_relativa": 1.8372665379299444e-06
+      },
+      {
+        "tentativa": 11,
+        "passo": 11,
+        "custo": 4.700346124361538e-06,
+        "aceito": true,
+        "reducao_relativa": 7.62846572681172e-11
+      }
+    ]
+  }
+}

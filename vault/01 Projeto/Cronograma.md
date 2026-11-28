@@ -1,7 +1,7 @@
 ---
 tipo: planejamento
 status: proposto
-atualizado: 2026-10-12
+atualizado: 2026-11-28
 tags: [tcc, cronograma]
 ---
 
@@ -38,9 +38,9 @@ A média é $(A_1+A_2+2A_3)/4$. Cada avaliação combina a nota da banca e a do 
 
 Se a rede não produzir previsões até 20/10, fechar a fase com o que foi efetivamente realizado e um diagnóstico do bloqueio. Não ampliar o experimento nessa semana.
 
-## Novembro e dezembro
+## Novembro e dezembro (versão de 12/10 e 26/10, superada)
 
-> [!info] Revisão em 26/10
+> [!info] Revisão em 26/10 (superada em 21/11 pelo plano da A3, abaixo)
 > Com a nova tese, o cronograma de novembro está no relatório 2, seção 5: referências tradicionais mais fortes (NARX por erro de simulação, FROLS, NARMAX), não linearidade não polinomial, varredura de ruído e de dados, benchmark Silverbox e custo computacional. A tabela abaixo é a versão de 12/10.
 
 | Período | Resultado a perseguir |
@@ -53,3 +53,29 @@ Se a rede não produzir previsões até 20/10, fechar a fase com o que foi efeti
 
 Veja [[Tarefas]], [[Relatorio 2]] e [[Apresentacao 2]].
 
+
+## Calendário da A3 (plano de 21/11/2026) e situação em 28/11
+
+Fonte: `planejamento/plano-a3-2026-11-21.md`, seção 6, e `planejamento/pre-registro-a3.md`, seção 11. O plano é **proposta preparada com apoio do assistente**; Vinicius aprovou o arranjo e o pré-registro em 21/11, mas nada foi combinado com o grupo nem com o orientador. A coluna da direita é a situação **observada** em sábado 28/11/2026, no fim da tarde.
+
+> [!warning] Atraso de uma semana
+> Entre 21/11 e 28/11 nada rodou: o código da Onda 2 e a Emenda 2 estavam prontos, mas sem commit, e a fila da GPU só começou às 18h11 de 28/11. Os ensaios previstos para 23 a 27/11 não foram feitos nessas datas.
+
+| Dia (plano) | Trabalho | Portão | Situação em 28/11 |
+|---|---|---|---|
+| Sáb 21/11 | Ondas 0 e 1: ambiente e protocolo v2 com pré-registro | G0; G1 depende de aprovação | **Feito em 21/11.** G0 passou; pré-registro aprovado por Vinicius e em commit (`7370a66`). Emenda 1 no mesmo dia (`17b585d`). Também saiu o E011, que o plano previa para 28 e 29/11 |
+| Dom 22/11 | Onda 2: modelos (tradicionais, redes, Silverbox, planta nova) | G2 | **Código pronto em 21/11** (adiantado). **G2 só conferido e commitado em 28/11** (162 testes OK; commit `fbc1d9a`, sem push): uma semana depois do previsto |
+| Seg 23 e ter 24/11 | Onda 3: E005 e E006 | G3 | **Não feito nas datas.** Dados gerados em 28/11 às 18h10; fila iniciada às 18h11; em execução. Atraso de cinco dias |
+| Qua 25/11 | **Ponto de corte 1** | - | **Venceu** sem os blocos 1 a 4 fechados: pela letra, E009 cortado (o E011 já estava concluído) |
+| Qua 25 a sex 27/11 | Onda 4: Silverbox, saturação e atrito, varreduras | G4 | Silverbox: dados montados em 21/11, redes ainda na fila. E008 e E009: não executados |
+| Sex 27/11 | **Ponto de corte 2** | - | **Venceu** sem o Silverbox fechado: pela letra, E008 cortado. Emenda 3 proposta, **decisão pendente** |
+| Sáb 28 e dom 29/11 | Onda 5: teste final, custo, kernels. **Encerrar experimentos no fim de domingo** | G5 | Fila em andamento (fim estimado do E007: manhã de domingo). Teste final **não lido**. E010 em preparo. E011 concluído. Seleções ainda não congeladas |
+| Seg 30/11 a qui 03/12 | Redação e figuras | - | Rascunho do relatório 3 (só método, sem números) e scripts de figuras em preparo, com apoio do assistente |
+| Sex 04/12 | Versão completa para o grupo e o orientador | - | A fazer |
+| Sáb 05 e dom 06/12 | Revisão, correções e ensaio | G6 (humano) | A fazer |
+| Seg 07/12 | Entrega até 20h, no Moodle e ao orientador | - | **Confirmar no Moodle** (data inferida) |
+| Ter 08/12 | Apresentação presencial, 15 min + 5 min | - | **Confirmar no Moodle**. Roteiro-rascunho em [[Apresentacao A3]] |
+
+Se a Emenda 3 for aprovada, a leitura do teste final pode passar para a noite de domingo ou segunda 30/11 (proposta; veja [[Decisoes e propostas]]). Isso consome tempo da semana de redação.
+
+Veja [[Estado atual]] e [[Tarefas]].
