@@ -62,7 +62,9 @@ $env:PYTHONUTF8 = "1"; Start-Process -FilePath ".venv\Scripts\python.exe" -Argum
 
 ## 3. Portão G3/G4: congelar as seleções (só validação)
 
-Depois que as três execuções de um cenário terminarem (tradicionais, GRU, Mamba-3) com código 0. Conferir antes, em cada pasta: `execucao.json` sem falha, `selecao-validacao.json` presente, escolha das redes com as 5 sementes.
+**Desde 19h40 de 28/11, os três congelamentos abaixo estão na fila** (`congelar-e006`, `congelar-e005`, `congelar-e007`, cada um logo depois do Mamba-3 do seu cenário). Conferir o resultado em `estado.jsonl` (código 0) e no log da tarefa; se um falhar, corrigir a causa e congelar num arquivo novo (`-v2`), nunca sobrescrever. O congelamento grava o hash de `avaliar_teste_final.py`: qualquer mudança nele depois disso exige congelar de novo, em arquivo novo.
+
+Conferir em cada pasta antes do G4: `execucao.json` sem falha, `selecao-validacao.json` presente, escolha das redes com as 5 sementes. Comandos equivalentes, para rodar à mão:
 
 ```bash
 .venv/Scripts/python.exe experimentos/congelar_selecao_v2.py --dados resultados/e006-dados-v1 --tradicionais resultados/e006-tradicionais-v1 --mamba3 resultados/e006-mamba3-v1 --gru resultados/e006-gru-v2 --selecao resultados/e006-selecao-v1.json
