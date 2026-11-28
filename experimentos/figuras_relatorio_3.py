@@ -1016,8 +1016,12 @@ def table_layer_a(scn, out):
     tests = data.get("testes", list(LAYER_A_TESTS))
     unit = data.get("unidade", scn.unit)
     header = ["Família"] + [f"{LAYER_A_TESTS.get(t, tex(t))} [{unit}]" for t in tests]
-    rows = [[tex(LABELS.get(n, n))] + [num(data["familias"][n]["media_entre_membros"].get(t)) for t in tests]
-            for n in ordered(data["familias"])]
+    def cell(fam, t):  # divergência no teste vale RMSE infinito (null no JSON, com a marca da família)
+        if fam.get("divergente_por_teste", {}).get(t):
+            return "infinito (divergência)"
+        return num(fam["media_entre_membros"].get(t))
+
+    rows = [[tex(LABELS.get(n, n))] + [cell(data["familias"][n], t) for t in tests] for n in ordered(data["familias"])]
     note = (f"Simulação livre de cada teste inteiro a partir de {data.get('historico', 50)} medições; RMSE a partir da "
             f"amostra {data.get('a_partir_da_amostra', 51)}; redes: média entre as sementes. A flecha sem "
             "extrapolação é o trecho inicial da simulação da flecha completa.")
@@ -1034,8 +1038,9 @@ def table_groups(scn, out):
     header = ["Família", f"Dentro da faixa [{unit}]", f"Fora da faixa [{unit}]"]
     rows = []
     for name in ordered(data["familias"]):
-        mean = data["familias"][name]["media_entre_membros"]
-        rows.append([tex(LABELS.get(name, name))] + [num(scn.factor * mean[k]) if finite(mean.get(k)) else "n/d"
+        mean, flags = data["familias"][name]["media_entre_membros"], data["familias"][name].get("divergente", {})
+        rows.append([tex(LABELS.get(name, name))] + ["infinito (divergência)" if flags.get(k) else
+                                                    num(scn.factor * mean[k]) if finite(mean.get(k)) else "n/d"
                                                     for k in ("dentro", "fora")])
     note = (f"{data.get('janelas_dentro', '?')} janelas dentro e {data.get('janelas_fora', '?')} fora da faixa de "
             f"|y| do treino (limite de {num(data.get('limite'))} {data.get('unidade', 'V')}); descritivo, sem "

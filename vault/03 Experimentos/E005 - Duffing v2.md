@@ -52,7 +52,7 @@ tags: [tcc, experimento, duffing, protocolo-v2, h2]
 ## Onde estarão os resultados
 
 - Execuções: `resultados/e005-tradicionais-v1`, `resultados/e005-gru-v1` e `resultados/e005-mamba3-v1` (a pasta dos tradicionais segue o padrão da do E006; conferir o nome).
-- Registro da fila: `resultados/fila-a3-v1/estado.jsonl`.
+- Registro da fila: `resultados/fila-a3-v2/estado.jsonl`.
 - Seleção congelada: `resultados/e005-selecao-v1.json`. Teste final: `resultados/e005-teste-final-v1` (nomes do roteiro de 28/11, `planejamento/roteiro-ondas-3-a-5-2026-11-28.md`).
 
 ## Resultado

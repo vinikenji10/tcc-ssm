@@ -1,0 +1,11 @@
+# Fila da GPU da A3, v2 (28/11, 18h50). Pré-registro, seção 6.3: uma fila só para a GPU; até 3 treinos ao mesmo
+# tempo dentro de cada tarefa. Caminhos ABSOLUTOS: com --saida relativo, os processos de treino não acham
+# trabalho.json (ver resultados/fila-a3-v1/fila.txt). Uma tarefa por linha: nome | argumentos para o Python do .venv.
+# Relida ao fim de cada tarefa. Se a fila for interrompida no meio de uma tarefa, troque o nome da tarefa e
+# acrescente --retomar ao comando.
+e006-gru | -u experimentos/experimento_neural_v2.py --dados C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e006-dados-v1 --familia gru --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e006-gru-v2 --device cuda
+e006-mamba3 | -u experimentos/experimento_neural_v2.py --dados C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e006-dados-v1 --familia mamba3 --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e006-mamba3-v1 --device cuda
+e005-gru | -u experimentos/experimento_neural_v2.py --dados C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e005-dados-v1 --familia gru --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e005-gru-v1 --device cuda
+e005-mamba3 | -u experimentos/experimento_neural_v2.py --dados C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e005-dados-v1 --familia mamba3 --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e005-mamba3-v1 --device cuda
+e007-gru | -u experimentos/experimento_neural_v2.py --dados C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/dados-externos/silverbox/e007 --familia gru --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e007-gru-v1 --device cuda
+e007-mamba3 | -u experimentos/experimento_neural_v2.py --dados C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/dados-externos/silverbox/e007 --familia mamba3 --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e007-mamba3-v1 --device cuda

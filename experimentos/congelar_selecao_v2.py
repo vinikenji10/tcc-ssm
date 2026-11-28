@@ -7,8 +7,10 @@ do cenário (decisão 3) e os hashes de todo o código usado. No E006 aceita tam
 dados do E009 (seção 3.4), para que o teste do E006 continue sendo lido uma única vez.
 
 Antes de gravar, confere: os dados de cada execução são os do cenário (hashes do desenvolvimento e da
-configuração); o código registrado por cada execução é o código atual; a família de cada rede é a esperada; todos
-os artefatos existem; execuções `--smoke` são recusadas, a não ser com `--permitir-smoke` (só para testes).
+configuração); o código registrado por cada execução é o código atual; a família de cada rede é a esperada; o modo
+de cada execução (famílias principais: busca da seção 6.4 nas redes e grade completa nos tradicionais, nunca a
+sensibilidade da Emenda 2, item 5, nem a varredura; extras do E009: só a varredura da seção 7); todos os
+artefatos existem; execuções `--smoke` são recusadas, a não ser com `--permitir-smoke` (só para testes).
 Não lê nada em `teste-final/`.
 
 Uso (a partir da raiz do repositório, com PYTHONUTF8=1):
@@ -48,6 +50,10 @@ MODEL_CODE = ("experimentos/tradicionais_v2.py", "experimentos/experimento_tradi
               "experimentos/treino_neural_v2.py", "experimentos/experimento_neural_v2.py",
               "experimentos/experimento_mamba3.py", "experimentos/mamba3_referencia.py")
 TRADITIONAL_FAMILIES = ("arx", "narx_completo", "frols", "narx_se")
+# Modos aceitos (`modo` de `selecao-validacao.json`): as famílias principais vêm da busca da seção 6.4 (redes) e da
+# grade completa das seções 5.1 a 5.4 (tradicionais); a sensibilidade (Emenda 2, item 5) e a varredura (seção 7)
+# não entram como principais. As extras do E009 vêm só da varredura. "smoke" só com --permitir-smoke.
+MAIN_NETWORK_MODE, MAIN_TRADITIONAL_MODE, SWEEP_MODE = "busca", "completo", "varredura"
 H3_NETWORK, H3_COMPETITORS = "mamba3", ["melhor_tradicional", "gru"]
 H3_COMPARISONS = [["mamba3", "melhor_tradicional"], ["mamba3", "gru"]]
 
@@ -144,13 +150,28 @@ def check_smoke(is_smoke, allow_smoke, origin, notes):
         notes.setdefault("execucoes_smoke", []).append(origin)
 
 
-def traditional_families(run_dir, selection_dir, manifest, train_episodes, allow_smoke, code_root, notes, label):
-    """Famílias tradicionais de uma saída de `experimento_tradicionais_v2.py`."""
+def check_traditional_mode(record, sweep, label):
+    """Principal: grade completa (ou "smoke" fora da varredura). Extra do E009: varredura (ou o "smoke" dela)."""
+    mode, is_sweep = record.get("modo"), bool(record.get("varredura"))
+    if sweep:
+        accepted = mode == SWEEP_MODE or (mode == "smoke" and is_sweep)
+        expected = f"'{SWEEP_MODE}' (grade reduzida da seção 7)"
+    else:
+        accepted = (mode == MAIN_TRADITIONAL_MODE and not is_sweep) or (mode == "smoke" and not is_sweep)
+        expected = f"'{MAIN_TRADITIONAL_MODE}' (grade das seções 5.1 a 5.4)"
+    if not accepted:
+        raise ValueError(f"{label}: modo {mode!r}{' (varredura)' if is_sweep else ''}; esperado {expected}.")
+
+
+def traditional_families(run_dir, selection_dir, manifest, train_episodes, allow_smoke, code_root, notes, label,
+                         sweep=False):
+    """Famílias tradicionais de uma saída de `experimento_tradicionais_v2.py` (`sweep`: extra do E009)."""
     import experimento_tradicionais_v2 as et
     run_dir = Path(run_dir)
     record = read_json(run_dir / "selecao-validacao.json")
     if record.get("formato") != TRADITIONAL_FORMAT:
         raise ValueError(f"{run_dir}: não é uma saída de experimento_tradicionais_v2.py.")
+    check_traditional_mode(record, sweep, label)
     check_data(record.get("dados"), manifest, label)
     if record["dados"].get("trajetorias_treino") != train_episodes:
         raise ValueError(f"{label}: ajustada com {record['dados'].get('trajetorias_treino')} trajetórias de "
@@ -162,8 +183,12 @@ def traditional_families(run_dir, selection_dir, manifest, train_episodes, allow
 
 
 def network_family(run_dir, family, selection_dir, manifest, train_episodes, allow_smoke, code_root, notes, label,
-                   mode=None):
-    """Entrada de família de uma saída de `experimento_neural_v2.py` (sem importar o torch)."""
+                   mode):
+    """Entrada de família de uma saída de `experimento_neural_v2.py` (sem importar o torch).
+
+    `mode`: "busca" (seção 6.4) nas famílias principais, "varredura" (seção 7) nas extras do E009; a sensibilidade
+    (Emenda 2, item 5) nunca entra. O "smoke" das redes é marcado à parte (`smoke`), não no modo.
+    """
     from experimento_neural_v2 import family_entry
     run_dir = Path(run_dir)
     record, plan = read_json(run_dir / "selecao-validacao.json"), read_json(run_dir / "plano.json")
@@ -171,8 +196,8 @@ def network_family(run_dir, family, selection_dir, manifest, train_episodes, all
         raise ValueError(f"{run_dir}: não é uma saída de experimento_neural_v2.py.")
     if record.get("familia") != family or plan.get("familia") != family:
         raise ValueError(f"{label}: a execução é da família {record.get('familia')}, esperado {family}.")
-    if mode is not None and record.get("modo") != mode:
-        raise ValueError(f"{label}: modo {record.get('modo')}, esperado {mode}.")
+    if record.get("modo") != mode or plan.get("modo") != mode:
+        raise ValueError(f"{label}: modo {record.get('modo')!r} (plano: {plan.get('modo')!r}), esperado {mode!r}.")
     check_data(plan.get("dados"), manifest, label)
     trained = plan.get("trajetorias_treino")
     if (trained if trained is not None else train_episodes) != train_episodes:
@@ -247,7 +272,7 @@ def build_selection(data_dir, traditional_dir, network_dirs, selection_path, ext
 
     for family in NETWORKS:
         entry, record = network_family(network_dirs[family], family, selection_dir, manifest, train_episodes,
-                                       allow_smoke, code_root, notes, family)
+                                       allow_smoke, code_root, notes, family, mode=MAIN_NETWORK_MODE)
         families[family] = entry
         code_files |= set(record["codigo_para_congelar"])
         notes["execucoes"][family] = relative_path(network_dirs[family], selection_dir)
@@ -255,9 +280,7 @@ def build_selection(data_dir, traditional_dir, network_dirs, selection_path, ext
     sweep = {}
     for n, run_dir in sorted((extra_traditional or {}).items()):
         extra, extra_best, record = traditional_families(run_dir, selection_dir, manifest, n, allow_smoke, code_root,
-                                                         notes, f"tradicionais_treino{n}")
-        if record.get("modo") not in ("varredura", "smoke"):
-            raise ValueError(f"tradicionais_treino{n}: modo {record.get('modo')}; a varredura usa a grade da seção 7.")
+                                                         notes, f"tradicionais_treino{n}", sweep=True)
         suffix = f"_treino{n}"
         renamed = {(name if name.endswith(suffix) else name + suffix): entry for name, entry in extra.items()}
         families.update(_no_collision(families, renamed))
@@ -268,7 +291,7 @@ def build_selection(data_dir, traditional_dir, network_dirs, selection_path, ext
     for (family, n), run_dir in sorted((extra_networks or {}).items()):
         name = f"{family}_treino{n}"
         entry, record = network_family(run_dir, family, selection_dir, manifest, n, allow_smoke, code_root, notes,
-                                       name, mode="varredura")
+                                       name, mode=SWEEP_MODE)
         families.update(_no_collision(families, {name: entry}))
         sweep[name] = {"familias": [name]}
         code_files |= set(record["codigo_para_congelar"])

@@ -1,9 +1,6 @@
-# Fila da GPU da A3 (pré-registro, seção 6.3: uma fila só para a GPU; até 3 treinos ao mesmo tempo, dentro de cada tarefa).
-# Uma tarefa por linha: nome | argumentos para o Python do .venv. Relida ao fim de cada tarefa.
-# Se a fila for interrompida no meio de uma tarefa, troque o nome da tarefa e acrescente --retomar ao comando.
+# Fila v1 encerrada em 28/11, 18h50. Os treinos da tarefa e006-gru caíram ao iniciar (18h11): o executor passou
+# caminhos relativos (--saida relativo) aos processos de treino, que rodam em outro diretório
+# (FileNotFoundError em treinos/*/semente*/trabalho.json), e o executor pai ficou esperando. Nenhum treino rodou.
+# A pasta resultados/e006-gru-v1 fica como registro da largada falha. As tarefas seguem em resultados/fila-a3-v2,
+# com caminhos absolutos. Esta fila não tem mais tarefas: se o executor parado terminar, ela sai.
 e006-gru | experimentos/experimento_neural_v2.py --dados resultados/e006-dados-v1 --familia gru --saida resultados/e006-gru-v1 --device cuda
-e006-mamba3 | -u experimentos/experimento_neural_v2.py --dados resultados/e006-dados-v1 --familia mamba3 --saida resultados/e006-mamba3-v1 --device cuda
-e005-gru | -u experimentos/experimento_neural_v2.py --dados resultados/e005-dados-v1 --familia gru --saida resultados/e005-gru-v1 --device cuda
-e005-mamba3 | -u experimentos/experimento_neural_v2.py --dados resultados/e005-dados-v1 --familia mamba3 --saida resultados/e005-mamba3-v1 --device cuda
-e007-gru | -u experimentos/experimento_neural_v2.py --dados dados-externos/silverbox/e007 --familia gru --saida resultados/e007-gru-v1 --device cuda
-e007-mamba3 | -u experimentos/experimento_neural_v2.py --dados dados-externos/silverbox/e007 --familia mamba3 --saida resultados/e007-mamba3-v1 --device cuda

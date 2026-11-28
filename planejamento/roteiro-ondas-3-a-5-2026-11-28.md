@@ -11,8 +11,13 @@ Todos os comandos rodam na raiz do repositório, no Git Bash, com `export PYTHON
 | 18h | Ensaio curto de ponta a ponta pela linha de comando (gerar, tradicionais, GRU, Mamba-3, congelar, teste final), em dados temporários com a semente 4242, fora do pré-registro | scratchpad da sessão; nada em `resultados/` |
 | 18h09 | Commit local `fbc1d9a` "Portão G2: modelos v2, Silverbox, congelamento e Emenda 2" | `git log` (sem push) |
 | 18h10 | Dados do E005 e do E006 gerados uma única vez | `resultados/e005-dados-v1`, `resultados/e006-dados-v1` (manifestos com SHA-256) |
-| 18h11 | Fila da GPU iniciada, como processo independente da sessão | `resultados/fila-a3-v1/estado.jsonl` |
+| 18h11 | Fila da GPU iniciada, como processo independente da sessão (v1) | `resultados/fila-a3-v1/estado.jsonl` |
 | 18h11 | Tradicionais do E006, E005 e E007 na CPU | `resultados/e00X-tradicionais-v1` |
+| 18h11 | **Falha na largada da fila v1:** os 3 primeiros treinos da GRU do E006 caíram ao iniciar (`FileNotFoundError` em `treinos/*/semente*/trabalho.json`), porque `--saida` relativo vira caminho relativo para os processos de treino, que rodam com `cwd` em `experimentos/` (`experimento_neural_v2.py:230-233`). Nenhum treino rodou. Percebido às 18h44 | `resultados/e006-gru-v1/treinos/*/semente*/log.txt` (pasta mantida como registro) |
+| 18h45 | Fila v1 esvaziada; **fila v2** iniciada com caminhos absolutos; GRU do E006 em `resultados/e006-gru-v2`. O executor parado da v1 (processos 20180/34140, e a fila v1, 11332/11600) não pôde ser encerrado pelo assistente (permissão negada) e fica ocioso: não usa a GPU | `resultados/fila-a3-v2/estado.jsonl`; nota em `resultados/fila-a3-v1/fila.txt` |
+| 18h50 | Revisão independente do código de leitura do teste: 2 bloqueantes (B1: GRU seria lida em TF32, porque `avaliar_teste_final.py` não chamava `configure_determinism`; B2: divergência não valia infinito na camada A e nos grupos de amplitude), 3 importantes e 2 menores. Corrigidos só em `avaliar_teste_final.py` e `congelar_selecao_v2.py` (o congelamento tolera mudança nesses dois), com testes; código de modelo intacto (`git diff` vazio). 87 testes OK nas suítes de protocolo, congelamento, avaliação, figuras e custo | seção 5; testes em `experimentos/test_avaliar_teste_final.py` |
+
+**Defeito conhecido, não corrigido de propósito:** em `run_jobs` (`experimento_neural_v2.py:222-239`), depois da falha de um treino o laço para de lançar novos, mas só sai quando não há pendentes; com pendentes, gira para sempre. Uma queda de treino no meio da noite trava a fila inteira em vez de passar à tarefa seguinte. Corrigir exigiria mudar código de modelo, cujo hash já está registrado pelos treinos em andamento (o congelamento recusaria). Mitigação: um vigia avisa o orquestrador se aparecer `Traceback` em qualquer `log.txt` de treino; se acontecer, encerrar o executor parado (Gerenciador de Tarefas ou `Stop-Process -Id <pid>`), trocar o nome da tarefa em `fila.txt`, acrescentar `--retomar` e relançar a fila. Corrigir depois da A3.
 
 ### Tradicionais, só validação (observado, 28/11)
 
@@ -24,7 +29,7 @@ Escolhas de `experimento_tradicionais_v2.py` (grade completa, 3 processos com 2 
 | E006 | 75,3 s | ARX(32,32) `medido`, 1,01e-1 m | NARX(10,10) grau 3 `medido`, 2,74e-2 m | 25 termos (10,3) `medido`, 2,55e-2 m | 25 termos (10,3) `janela`, 1,99e-2 m | NARX-SE |
 | E007 | 44,1 s | ARX(16,32) `medido`, 3,72e-3 V | NARX(2,2) grau 4 `medido`, 3,17e-3 V | 30 termos (10,3) `medido`, 4,72e-4 V | 30 termos (10,3) `medido`, 3,10e-4 V | NARX-SE |
 
-Fonte: `resultados/fila-a3-v1/e00X-tradicionais.log` e o campo `melhor_tradicional` de `resultados/e00X-tradicionais-v1/selecao-validacao.json`. No E005 (sem ruído, classe polinomial certa), o NARX completo de grau 3 fica no nível do arredondamento numérico, como no E003. No E006, o NARX-SE fica perto do desvio do ruído de medição (0,02 m).
+Fonte: `resultados/fila-a3-v1/e00X-tradicionais.log` (os logs dos tradicionais ficaram na pasta da fila v1) e o campo `melhor_tradicional` de `resultados/e00X-tradicionais-v1/selecao-validacao.json`. No E005 (sem ruído, classe polinomial certa), o NARX completo de grau 3 fica no nível do arredondamento numérico, como no E003. No E006, o NARX-SE fica perto do desvio do ruído de medição (0,02 m).
 
 ### Código novo de 28/11 (com apoio do assistente, sem efeito nos treinos)
 
@@ -34,20 +39,20 @@ Fonte: `resultados/fila-a3-v1/e00X-tradicionais.log` e o campo `melhor_tradicion
 
 ## 2. Fila da GPU
 
-`experimentos/fila_execucoes.py` roda as linhas de `resultados/fila-a3-v1/fila.txt` em ordem, uma tarefa por vez (cada tarefa faz até 3 treinos ao mesmo tempo, seção 6.3). O arquivo é relido ao fim de cada tarefa: dá para acrescentar tarefas sem parar a fila. Ordem: E006 GRU, E006 Mamba-3, E005 GRU, E005 Mamba-3, E007 GRU, E007 Mamba-3.
+`experimentos/fila_execucoes.py` roda as linhas de `resultados/fila-a3-v2/fila.txt` em ordem, uma tarefa por vez (cada tarefa faz até 3 treinos ao mesmo tempo, seção 6.3). O arquivo é relido ao fim de cada tarefa: dá para acrescentar tarefas sem parar a fila. Ordem: E006 GRU, E006 Mamba-3, E005 GRU, E005 Mamba-3, E007 GRU, E007 Mamba-3.
 
 Acompanhar:
 
 ```bash
-cat resultados/fila-a3-v1/estado.jsonl          # início e fim de cada tarefa, com código de saída
-tail -20 resultados/fila-a3-v1/<tarefa>.log      # saída do executor (a primeira tarefa só escreve no fim)
+cat resultados/fila-a3-v2/estado.jsonl          # início e fim de cada tarefa, com código de saída
+tail -20 resultados/fila-a3-v2/<tarefa>.log      # saída do executor (a primeira tarefa só escreve no fim)
 nvidia-smi
 ```
 
 **Se o PC reiniciar ou a fila morrer no meio de uma tarefa:** a tarefa tem `inicio` e não tem `fim` em `estado.jsonl`. Troque o nome dela em `fila.txt` (por exemplo `e006-mamba3` → `e006-mamba3-retomada`) e acrescente `--retomar` ao comando; os treinos já terminados são aproveitados. Depois relance a fila:
 
 ```powershell
-$env:PYTHONUTF8 = "1"; Start-Process -FilePath ".venv\Scripts\python.exe" -ArgumentList "experimentos/fila_execucoes.py","--fila","resultados/fila-a3-v1/fila.txt","--pasta","resultados/fila-a3-v1" -WindowStyle Hidden
+$env:PYTHONUTF8 = "1"; Start-Process -FilePath ".venv\Scripts\python.exe" -ArgumentList "experimentos/fila_execucoes.py","--fila","resultados/fila-a3-v2/fila.txt","--pasta","resultados/fila-a3-v2" -WindowStyle Hidden
 ```
 
 **E008 (só se a Emenda 3 for aprovada e estiver em commit):** comandos em `planejamento/proposta-emenda-3-2026-11-28.md`.
@@ -57,7 +62,7 @@ $env:PYTHONUTF8 = "1"; Start-Process -FilePath ".venv\Scripts\python.exe" -Argum
 Depois que as três execuções de um cenário terminarem (tradicionais, GRU, Mamba-3) com código 0. Conferir antes, em cada pasta: `execucao.json` sem falha, `selecao-validacao.json` presente, escolha das redes com as 5 sementes.
 
 ```bash
-.venv/Scripts/python.exe experimentos/congelar_selecao_v2.py --dados resultados/e006-dados-v1 --tradicionais resultados/e006-tradicionais-v1 --mamba3 resultados/e006-mamba3-v1 --gru resultados/e006-gru-v1 --selecao resultados/e006-selecao-v1.json
+.venv/Scripts/python.exe experimentos/congelar_selecao_v2.py --dados resultados/e006-dados-v1 --tradicionais resultados/e006-tradicionais-v1 --mamba3 resultados/e006-mamba3-v1 --gru resultados/e006-gru-v2 --selecao resultados/e006-selecao-v1.json
 .venv/Scripts/python.exe experimentos/congelar_selecao_v2.py --dados resultados/e005-dados-v1 --tradicionais resultados/e005-tradicionais-v1 --mamba3 resultados/e005-mamba3-v1 --gru resultados/e005-gru-v1 --selecao resultados/e005-selecao-v1.json
 .venv/Scripts/python.exe experimentos/congelar_selecao_v2.py --dados dados-externos/silverbox/e007 --tradicionais resultados/e007-tradicionais-v1 --mamba3 resultados/e007-mamba3-v1 --gru resultados/e007-gru-v1 --selecao resultados/e007-selecao-v1.json
 ```

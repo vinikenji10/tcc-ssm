@@ -1,0 +1,2166 @@
+% relatorio-3.tex -- Relatório final (A3) do TCC.
+% Redigido em 28/11/2026, com apoio do assistente, antes de qualquer leitura de teste final.
+% Regra deste arquivo: todo número tem a fonte num comentário próximo (% fonte: arquivo, seção).
+% Trechos que dependem de resultado ou de decisão do grupo estão marcados com \pendente{...}.
+% A lista dos pendentes e a origem de cada número estão em relatorio-3/README.md.
+% Compilação: pdfLaTeX no Overleaf (o PC do grupo não tem LaTeX), duas passadas.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\sisetup{output-decimal-marker={,}, exponent-product=\times, group-minimum-digits=4,
+         group-separator={.}, round-mode=none}
+\captionsetup{font=small, labelfont=bf}
+\setlength{\parskip}{0.3em}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Trecho que depende de resultado ou de decisão do grupo.
+\newcommand{\pendente}[1]{\textcolor{red}{[PENDENTE: #1]}}
+% Caixa no lugar de uma figura que ainda não existe.
+\newcommand{\figurapendente}[1]{\fbox{\parbox{0.92\linewidth}{\centering\small\pendente{#1}}}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE Relatório Final}\\[0.6em]
+  {\large Identificação de Sistemas Dinâmicos com Modelos de Espaço de Estados Estruturados (SSMs):\\
+  comparação com métodos tradicionais de identificação}\\[1.2em]
+  Gustavo Jae Min Yu -- N\textsuperscript{o} USP 13782762\\
+  Ian Seo Takose -- N\textsuperscript{o} USP 13680592\\
+  Vinicius Kenji Yamada -- N\textsuperscript{o} USP 13782863\\[0.8em]
+  7 de dezembro de 2026 \pendente{confirmar no Moodle a data e o horário da entrega}
+\end{center}
+% fonte: nomes e números USP de relatorio-2/relatorio-2.tex, capa; datas de entrega e apresentação de
+% fonte: planejamento/plano-a3-2026-11-21.md, cabeçalho e seção 6 (data inferida, a confirmar)
+
+\vspace{0.8em}
+\noindent\textbf{Trabalho de Conclusão de Curso -- 2\textsuperscript{o} semestre de 2026}\\
+\textbf{Orientação:} Felipe Miguel Pait.\\
+\textbf{Apresentação final:} 8 de dezembro de 2026 \pendente{confirmar no Moodle}.
+% fonte: planejamento/plano-a3-2026-11-21.md, cabeçalho e seção 6; orientador e semestre de relatorio-2/relatorio-2.tex, capa
+
+\begin{abstract}
+\noindent\pendente{resumo de um parágrafo, escrito depois do teste final: pergunta, protocolo (pré-registro,
+teste de uso único, \emph{bootstrap}), cenários que rodaram e veredito de H1, H2 e H3, com os números das
+tabelas da seção~\ref{sec:resultados}.}
+\end{abstract}
+
+\tableofcontents
+
+% ---------------------------------------------------------------------------
+\section{Introdução}\label{sec:introducao}
+
+\subsection{Do relatório 1 ao relatório final}
+
+O relatório 1 (14/09/2026) propôs investigar modelos de espaço de estados estruturados (SSMs) na
+identificação de sistemas e, depois, o seu uso como modelo de previsão em controle preditivo (MPC).
+Naquela fase houve apenas um estudo introdutório do S4~\cite{gu2022s4}, do mecanismo seletivo do
+Mamba~\cite{gu2023mamba} e do HiPPO~\cite{gu2020hippo}. Em outubro, com o orientador, o objetivo foi
+delimitado: o TCC passou a tratar da \textbf{identificação de sistemas por SSMs, comparada com métodos
+tradicionais}. O MPC passou a ser a motivação (para que se quer um bom modelo de previsão de vários passos)
+e uma possível extensão.
+% fonte: relatorio-2/relatorio-2.tex, seção 1
+
+O relatório 2 (26/10/2026) descreveu quatro ensaios (E001 a E004) e formulou a tese do trabalho em três
+hipóteses (seção~\ref{sec:tese}). Os ensaios mostraram que a rede Mamba-3 identificou os três cenários sem
+divergir, com NRMSE de simulação de 50 passos de 2,4\,\% na planta linear e de 5,4 a 5,5\,\% no oscilador
+de Duffing, com e sem ruído; que o método tradicional foi muito mais preciso e barato quando a sua classe
+representava bem o sistema; e que, com ruído, a vantagem aparente da rede sobre o NARX polinomial
+desapareceu quando a grade do NARX foi ampliada num diagnóstico posterior ao teste. A hipótese de interesse
+(H3) ficou em aberto, e o próprio relatório 2 apontou as falhas de protocolo que impediam decidi-la
+(seção~\ref{sec:mudancas}).
+% fonte: relatorio-2/relatorio-2.tex, seções 3.6 (O que os ensaios mostram) e 4
+
+Este relatório descreve a terceira etapa (A3). Os ensaios foram planejados para decidir H3 com um protocolo
+fixado antes de qualquer execução: E005 e E006 (Duffing sem e com ruído, com dados novos), E007
+(\emph{benchmark} Silverbox, dados reais), E008 (não linearidade não polinomial) e E009 (varreduras de ruído
+e de quantidade de dados). Completam o quadro a medida de custo computacional (E010) e a comparação da nossa
+implementação do Mamba-3 com os \emph{kernels} oficiais (E011).
+\pendente{depende da decisão de corte do E008/E009}
+% fonte: planejamento/plano-a3-2026-11-21.md, seção 3; planejamento/pre-registro-a3.md, seção 3
+
+As seções~\ref{sec:mudancas} a~\ref{sec:ameacas}, que descrevem o método, foram redigidas em 28/11/2026,
+com apoio do assistente, a partir do pré-registro e dos registros de implementação, antes de existir
+qualquer número de teste final. As seções~\ref{sec:resultados} a~\ref{sec:conclusao} trazem os resultados e
+a sua leitura.
+% fonte: data desta redação, registrada em relatorio-3/README.md
+
+\subsection{Trabalhos relacionados}
+
+\paragraph{Mamba como preditor em MPC.} O antecedente mais próximo que encontramos é o trabalho de Cevaal,
+de Jong e Lazar~\cite{cevaal2026}, resumido no relatório 2. Os autores usam a arquitetura Mamba completa
+como preditor de vários passos num MPC, em dois sistemas simulados e numa bancada física. Três
+características desse trabalho orientam o nosso recorte: a comparação é feita só com outras redes (LSTM e
+\emph{Transformer}), sem métodos tradicionais de identificação; o preditor recebe o estado físico medido como
+condição inicial, enquanto, em identificação por entrada e saída, o estado precisa ser reconstruído a partir
+do histórico medido; e a versão usada é o Mamba original, sem as mudanças do Mamba-3~\cite{lahoti2026mamba3}.
+% fonte: relatorio-2/relatorio-2.tex, seção 2
+
+\paragraph{SSMs no Silverbox.} O Silverbox~\cite{wigren2013,nlbenchmark} é um circuito eletrônico que
+implementa um oscilador do tipo Duffing~\cite{pintelon2001}. Há resultados publicados de métodos tradicionais
+e de redes recorrentes com a divisão oficial dos dados~\cite{champneys2024} e de SSMs profundas lineares por
+camada (S4, S5 e LRU), com outra definição de um dos testes~\cite{bonassi2024}. Nas fontes que consultamos,
+não encontramos resultado de Mamba, nem de outra SSM seletiva, nesse \emph{benchmark}. A busca foi limitada, e
+a afirmação vale só para essas fontes.
+% fonte: planejamento/levantamento-silverbox-2026-11-21.md, seções 1, 2, 4.2 e 4.3
+
+\subsection{Tese e hipóteses}\label{sec:tese}
+
+A tese foi formulada no relatório 2 e é mantida sem mudança:
+\begin{quote}
+\textbf{Tese.} Um modelo de espaço de estados estruturado e seletivo (Mamba-3), treinado apenas com dados
+de entrada e saída, é uma estratégia \emph{viável} de identificação caixa-preta de sistemas dinâmicos para
+previsão de vários passos. Ele não supera os métodos tradicionais quando a classe de modelos destes
+representa bem o sistema e os dados são limpos. Ele é \emph{interessante} se, nos cenários em que os métodos
+tradicionais exigem escolhas cuidadosas (ordem, termos, tratamento do ruído e do estado inicial), alcançar
+erro igual ou menor com um procedimento de ajuste padronizado e a um custo aceitável, e se essa vantagem for
+própria das SSMs, e não de qualquer rede recorrente.
+\end{quote}
+% fonte: relatorio-2/relatorio-2.tex, seção 4
+
+As três hipóteses também vêm do relatório 2, onde os limiares foram fixados depois dos ensaios E001 a E004,
+para valer sem alteração nos ensaios seguintes. O pré-registro da A3 tornou cada uma operacional; os
+detalhes estatísticos estão na seção~\ref{sec:incerteza}.
+% fonte: relatorio-2/relatorio-2.tex, seção 4; planejamento/pre-registro-a3.md, seção 8
+\begin{description}\itemsep2pt
+  \item[H1 -- viabilidade.] Em todos os sistemas avaliados, a rede atinge NRMSE de simulação de 50 passos de
+  no máximo 10\,\% no teste, sem valores não finitos em nenhuma semente. \emph{Critério:} em cada cenário
+  de H1, o NRMSE da trajetória de 50 passos do Mamba-3 no teste final, média entre as cinco sementes, é de no
+  máximo 10\,\%, e nenhuma semente tem valor não finito. O erro é medido contra a saída sem ruído nos
+  cenários simulados e contra a medição no Silverbox.
+  \item[H2 -- limite.] Quando a classe tradicional representa bem o sistema e não há ruído, o método
+  tradicional tem erro menor que a rede e custo de ajuste ao menos cem vezes menor. \emph{Critério:} no
+  E005, o intervalo da diferença de RMSE (Mamba-3 menos melhor tradicional) fica inteiro acima de zero, e o
+  tempo de relógio do procedimento completo de escolha do tradicional é ao menos 100 vezes menor que o da
+  rede, no mesmo PC.
+  \item[H3 -- interesse.] Em pelo menos um cenário com ruído, não linearidade não polinomial ou dados reais,
+  o erro médio da rede é menor que o do melhor método tradicional e o da melhor rede recorrente de
+  referência (GRU), e a diferença supera a incerteza. \emph{Critério:} num cenário confirmatório (E006, E007
+  camada B e E008a), as duas diferenças de RMSE de 50 passos contra a medição (Mamba-3 menos melhor
+  tradicional e Mamba-3 menos GRU) têm intervalos de 98,33\,\% inteiramente abaixo de zero. H3 é sustentada
+  no trabalho se valer em pelo menos um desses cenários.
+\end{description}
+% fonte: planejamento/pre-registro-a3.md, seção 8 e decisão 3
+
+A tese pode ser refutada, e isso também é um resultado do TCC: se referências tradicionais bem ajustadas,
+ou a GRU, igualarem ou superarem a rede de forma consistente nos cenários de H3, a conclusão será que, para
+sistemas pequenos com uma entrada e uma saída, as SSMs não trazem vantagem que justifique o seu custo. A
+Tabela~\ref{tab:papeis} resume o papel de cada ensaio.
+% fonte: relatorio-2/relatorio-2.tex, seção 4
+
+\begin{table}[ht]
+\centering\small
+\caption{Papel de cada ensaio nas hipóteses. ``Relatado'': o valor aparece nas tabelas, mas não decide.}
+\label{tab:papeis}
+\begin{tabularx}{\linewidth}{@{}llYYY@{}}
+\toprule
+Ensaio & Sistema & H1 & H2 & H3 \\
+\midrule
+E005 & Duffing sem ruído & decide & decide (único cenário) & descritivo \\
+E006 & Duffing com ruído de \SI{2}{cm} & decide & -- & confirmatório \\
+E007 & Silverbox (dados reais) & decide & -- & camada B confirmatória; camada A descritiva \\
+E008a & saturação e atrito, APRBS & decide & -- & confirmatório \\
+E008b & saturação e atrito, multisseno & relatado & -- & descritivo \\
+E009 & varreduras de ruído e de dados & relatado & -- & descritivo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: planejamento/pre-registro-a3.md, seções 3.1, 3.3 e 8
+\noindent\pendente{depende da decisão de corte do E008/E009}: as linhas E008a, E008b e E009 só valem se os
+ensaios rodarem.
+
+% ---------------------------------------------------------------------------
+\section{O que mudou desde o relatório 2 e por quê}\label{sec:mudancas}
+
+O relatório 2 terminou com uma lista de limitações e com a observação de que H3 não podia ser decidida sem
+uma referência recorrente, sem grades definidas antes de ver os dados e sem estimativa de incerteza. A
+Tabela~\ref{tab:mudancas} liga cada crítica à mudança correspondente no protocolo da A3 (``protocolo v2'').
+% fonte: relatorio-2/relatorio-2.tex, seção 3.6 (Limitações) e seção 4 (O que a evidência atual diz)
+
+\begin{table}[ht]
+\centering\small
+\caption{Críticas feitas no próprio relatório 2 e resposta do protocolo v2.}\label{tab:mudancas}
+\begin{tabularx}{\linewidth}{@{}YYl@{}}
+\toprule
+Crítica no relatório 2 & O que mudou na A3 & Seção \\
+\midrule
+Grades das referências na borda: ARX(8,8) e NARX com $n\le4$; grau máximo 3 escolhido sabendo que a mola é
+cúbica & Grades maiores fixadas antes de rodar (ordens até 16, grau até 4, teto de termos), extensão única na
+borda, NARX com seleção de termos (FROLS) e NARX ajustado pelo erro de simulação &
+\ref{sec:escolha}, \ref{sec:tradicionais} \\
+Tradicionais sem estimação do estado inicial, enquanto a rede era aquecida com 256 medições & Estado inicial
+estimado na mesma janela de 256 medições, como variante escolhida na validação & \ref{sec:estado-inicial} \\
+Rede treinada só com erro de um passo e, provavelmente, por pouco tempo (melhores pontos entre as épocas 240
+e 300, de 300) & Perda de vários passos, até \num{1000} épocas na perda de um passo, parada pela validação &
+\ref{sec:redes} \\
+Três sementes & Cinco sementes no teste final (duas na busca), com a dispersão entre sementes dentro do
+intervalo & \ref{sec:sementes-redes}, \ref{sec:incerteza} \\
+Cinco trajetórias de teste, com origens sobrepostas, e nenhum intervalo de confiança & Vinte trajetórias de
+teste; \emph{bootstrap} pareado por trajetória com \num{10000} reamostragens; regra de equivalência &
+\ref{sec:incerteza} \\
+Teste reutilizado: o E004 foi planejado depois de ver o teste do E003, sobre as mesmas trajetórias, e o
+diagnóstico usou o teste do E004 & Dados novos com semente nova; teste final reservado e lido uma vez por
+cenário, depois de todas as seleções congeladas & \ref{sec:teste-unico} \\
+Sem GRU: o resultado não podia ser atribuído às SSMs & GRU com número de parâmetros próximo (\num{35087}
+contra \num{34949}) e o mesmo protocolo & \ref{sec:arquiteturas} \\
+Sem comparação com os \emph{kernels} oficiais do Mamba-3 & Comparação com os mesmos pesos (E011) &
+\ref{sec:e011} \\
+Só plantas simuladas, um único nível de ruído e excitação por patamares & Silverbox; varreduras de ruído e
+de dados; multisseno no E008b & \ref{sec:cenarios} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: críticas de relatorio-2/relatorio-2.tex, seções 3.4 a 3.6; respostas de
+% fonte: planejamento/pre-registro-a3.md, seções 1 a 9; contagens de parâmetros de
+% fonte: planejamento/registro-neural-v2-2026-11-21.md, seção Verificações
+
+A última linha da Tabela~\ref{tab:mudancas}, no que se refere às varreduras e ao multisseno, depende dos
+ensaios E008 e E009. \pendente{depende da decisão de corte do E008/E009}
+
+Algumas coisas não mudaram, de propósito: a convenção temporal, as origens de avaliação (a partir de
+$t=256$, a cada 16 amostras), os horizontes de 1, 10 e 50 passos, a métrica de trajetória, a arquitetura da
+rede Mamba-3 (\num{34949} parâmetros) e a planta de Duffing do E003, com a mesma excitação APRBS. Os ensaios
+E001 a E004 ficam como relatados no relatório 2 e não entram nas tabelas da A3: os dados do E005 em diante
+têm outra semente (20261121, contra 20261026 do E003/E004) e outro teste.
+% fonte: planejamento/pre-registro-a3.md, seções 1, 2, 3.1 e 6.2; relatorio-2/relatorio-2.tex, seção 3.1
+
+% ---------------------------------------------------------------------------
+\section{Protocolo v2}\label{sec:protocolo}
+
+\subsection{Pré-registro e emendas}\label{sec:prereg}
+
+O protocolo foi fixado num pré-registro (\path{planejamento/pre-registro-a3.md}), preparado com apoio do
+assistente a partir do plano da A3 e das hipóteses do relatório 2. Ele foi aprovado por um integrante do
+grupo em 21/11/2026, com as cinco recomendações da sua tabela de decisões (apêndice~\ref{ap:emendas}). As
+regras do pré-registro são: nenhum ensaio roda antes de ele entrar num \emph{commit} (portão G1); depois
+disso, os valores só mudam por emenda datada, escrita antes de qualquer leitura de teste final e com o
+motivo. O pré-registro entrou no \emph{commit} \texttt{7370a66} de 21/11/2026. Houve duas emendas, ambas
+datadas de 21/11/2026. A primeira está no \emph{commit} \texttt{17b585d}, do mesmo dia. A segunda só entrou em
+\emph{commit} em 28/11/2026 (\texttt{fbc1d9a}, às 18h10), junto com o código do portão G2: a prova de data dela é
+esse \emph{commit}, que antecede em poucos segundos a geração dos dados do E005 e do E006 e antecede qualquer
+leitura de teste final. Os valores do pré-registro estão também em arquivos de configuração legíveis por máquina
+(\path{experimentos/config-*-v2.json}), conferidos por testes.
+% fonte: planejamento/pre-registro-a3.md, cabeçalho (Situação, Regra), decisões e Emendas 1 e 2;
+% fonte: git log (7370a66 em 2026-11-21 15:03; 17b585d em 2026-11-21 17:30; fbc1d9a em 2026-11-28 18:10);
+% fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seção 1 (horários de 28/11); criado_em de
+% fonte: resultados/e005-dados-v1/manifesto.json (18:10:37) e e006-dados-v1/manifesto.json (18:10:40)
+Em 28/11/2026, uma terceira emenda foi proposta (corte do E008, nível de confiança de H3 e leitura do custo de
+H2), sem aprovação até a redação deste texto (apêndice~\ref{sec:corte}).
+% fonte: planejamento/proposta-emenda-3-2026-11-28.md, cabeçalho (Situação)
+\pendente{depende da decisão de corte do E008/E009}
+\pendente{o pré-registro ainda não tinha sido visto pelos outros integrantes nem pelo orientador em
+21/11/2026; atualizar esta frase}
+
+\subsection{Problema e divisão dos dados}
+
+Os sistemas têm uma entrada e uma saída. Nos cenários simulados, a entrada é uma força $u$ (N) e a saída é a
+posição medida $y$ (m), amostradas com $T_s=\SI{0,05}{s}$; no Silverbox, as duas são tensões (V). Nenhum
+modelo recebe o estado físico.
+% fonte: planejamento/pre-registro-a3.md, seções 3.1 e 3.3; experimentos/config-silverbox-v2.json (units)
+
+Nos cenários simulados (E005, E006, E008 e E009), cada cenário tem 45 trajetórias independentes de
+\num{2048} entradas e \num{2049} saídas, divididas em 20 de treino, 5 de validação e 20 de teste final
+\emph{antes} de qualquer recorte em janelas. Cada trajetória tem a sua semente filha
+(\texttt{SeedSequence.spawn}), registrada no manifesto dos dados (\path{manifesto.json}). O Silverbox tem
+divisão própria (seção~\ref{sec:e007}).
+% fonte: planejamento/pre-registro-a3.md, seções 1 e 2; planejamento/registro-plantas-v2-2026-11-21.md, seção 1
+
+\subsection{Convenção temporal, origens e contrato de modelo}\label{sec:contrato}
+
+\paragraph{Convenção temporal.} É a do E001: no instante $t$ são conhecidos $y_t$ e $u_t$, e $u_t$ gera
+$y_{t+1}$. Por isso cada trajetória tem uma saída a mais que entradas.
+% fonte: planejamento/pre-registro-a3.md, seção 1; experimentos/README.md (Contrato dos dados)
+
+\paragraph{Origens.} A avaliação parte de origens $t$ a partir de $t=256$, a cada 16 amostras, com espaço para
+50 passos. Numa trajetória de \num{2048} entradas são 109 origens: 545 na validação e \num{2180} no teste
+final. No Silverbox, com 109 origens por segmento, são 436 na validação e \num{3052} no teste da camada B.
+% fonte: planejamento/pre-registro-a3.md, seção 1 e Emenda 2, item 6;
+% fonte: planejamento/registro-silverbox-2026-11-21.md, seção 5
+
+\paragraph{Contrato de modelo.} Todas as famílias (persistência, ARX, NARX, GRU e Mamba-3) são avaliadas
+pela mesma interface. Em cada origem $t$, o modelo recebe as 256 medições até a origem, as 256 entradas que
+as produziram e as 50 entradas futuras, e devolve a simulação livre dos 50 passos seguintes:
+\begin{equation}\label{eq:contrato}
+\underbrace{(y_{t-255},\dots,y_t)}_{\text{256 medições}},\quad
+\underbrace{(u_{t-256},\dots,u_{t-1})}_{\text{entradas que as produziram}},\quad
+\underbrace{(u_t,\dots,u_{t+49})}_{\text{entradas futuras}}
+\;\longmapsto\;(\hat y_{t+1},\dots,\hat y_{t+50}).
+\end{equation}
+% fonte: planejamento/pre-registro-a3.md, seção 1; experimentos/protocolo_v2.py, docstring (Contrato de modelo)
+As regras do contrato são: entradas e saídas em \texttt{float64} e em unidades físicas, com a normalização
+feita dentro do modelo e calculada só com o treino; linhas independentes (o resultado não depende do tamanho
+nem da composição do lote); nenhuma outra informação chega ao modelo; valores não finitos não são
+recortados nem substituídos. Um teste automático verifica que nenhuma medição posterior à origem chega ao
+modelo: trocadas por \texttt{NaN}, essas medições não mudam a previsão.
+% fonte: experimentos/protocolo_v2.py, docstring; planejamento/pre-registro-a3.md, seção 1
+
+\subsection{Critério de escolha, desempate e borda da grade}\label{sec:escolha}
+
+\paragraph{Critério.} Todas as famílias são escolhidas pelo mesmo critério: o RMSE da trajetória simulada de
+50 passos na validação, contra a medição, que é o que existe também nos dados reais. Numa família com várias
+sementes, vale a média do RMSE entre as sementes.
+% fonte: planejamento/pre-registro-a3.md, seção 1 (Critério de escolha)
+
+\paragraph{Desempate.} Diferenças de até \SI{1e-12}{m} contam como empate numérico; vence o candidato com menos
+parâmetros e, depois, o primeiro na ordem da grade (regra do E001). A ordem de cada grade está nos registros
+de implementação.
+% fonte: planejamento/pre-registro-a3.md, seção 1 (Desempate) e Emenda 2, item 11
+
+\paragraph{Borda.} Se a escolha de um tradicional cair na borda superior de uma ordem (16), a grade é estendida
+uma única vez, para 24 e 32, ainda só com a validação. No ARX, só a dimensão (saída ou entrada) que caiu em
+16 é estendida; no NARX completo e no FROLS, só $n=16$ conta como borda, e os limites que vêm do teto de
+termos não disparam extensão. Nas redes, uma taxa de aprendizado escolhida na borda da grade é registrada
+como limitação, sem extensão, por causa do custo.
+% fonte: planejamento/pre-registro-a3.md, seção 1 e Emenda 2, item 11;
+% fonte: planejamento/registro-tradicionais-v2-2026-11-21.md, seção 6, itens 1, 2 e 8
+
+\subsection{Divergência}\label{sec:divergencia}
+
+Uma previsão diverge se não for finita ou se o seu módulo passar de 10 vezes a maior $|y|$ medida no treino
+(no Silverbox, $10\times\SI{0,2163}{V}\approx\SI{2,16}{V}$). Na validação, o candidato divergente é
+descartado, e o descarte fica registrado em \path{selecao-validacao.json}. No teste final, a divergência é
+resultado: o RMSE da família fica infinito, ela perde as comparações, e nada é removido. Uma previsão finita
+acima do limite também vale RMSE infinito no teste.
+% fonte: planejamento/pre-registro-a3.md, seção 1 e Emenda 2, item 14;
+% fonte: planejamento/registro-silverbox-2026-11-21.md, seção 5 (limite de divergência)
+
+\subsection{Normalização}
+
+A média e o desvio-padrão de entrada e saída são calculados só com o treino e gravados em
+\path{normalizacao-treino.json}. As redes trabalham em unidades normalizadas por dentro; a interface do
+contrato continua em unidades físicas. Nos NARX, as colunas da regressão são escaladas dentro do ajuste.
+% fonte: planejamento/pre-registro-a3.md, seções 1 e 5.2
+
+\subsection{Métricas}\label{sec:metricas}
+
+Para um conjunto de origens $\mathcal O$ e um horizonte $h$, o RMSE da trajetória reúne todos os passos até
+$h$, e o RMSE de ponto final usa só o passo $h$:
+\begin{equation}
+\mathrm{RMSE}^{\mathrm{traj}}_h=\sqrt{\frac{1}{|\mathcal O|\,h}\sum_{t\in\mathcal O}\sum_{j=1}^{h}
+\bigl(y_{t+j}-\hat y_{t+j}\bigr)^2},\qquad
+\mathrm{RMSE}^{\mathrm{fim}}_h=\sqrt{\frac{1}{|\mathcal O|}\sum_{t\in\mathcal O}\bigl(y_{t+h}-\hat y_{t+h}\bigr)^2}.
+\end{equation}
+O NRMSE divide o RMSE pelo desvio-padrão dos alvos avaliados no conjunto. A métrica principal é o RMSE da
+trajetória de 50 passos no teste final, contra a medição. Também são gravados os RMSE de trajetória e de
+ponto final em 1, 10 e 50 passos, o NRMSE e, nos cenários simulados com ruído, as mesmas métricas contra a
+saída sem ruído. O cálculo é o de \texttt{summarize\_rollouts}, do E001, sem mudança.
+% fonte: planejamento/pre-registro-a3.md, seção 1; experimentos/README.md (Contrato dos dados e avaliação)
+
+\subsection{Teste final de uso único}\label{sec:teste-unico}
+
+O teste reutilizado foi a crítica mais grave do relatório 2. Na A3 vale o seguinte procedimento:
+\begin{enumerate}\itemsep1pt
+  \item Os dados de cada cenário são gerados uma vez. O teste final fica numa pasta \path{teste-final/},
+  separada do desenvolvimento, com o seu SHA-256 no manifesto.
+  \item Todo o desenvolvimento (ajuste, escolha, depuração e figuras de desenvolvimento) usa só
+  \path{dados-desenvolvimento.npz}.
+  \item As escolhas de cada cenário são gravadas num arquivo de seleção congelada: escolha e nota de validação
+  por família, adaptador, membros (sementes), hashes dos artefatos, do código, da configuração e dos dados. O
+  arquivo não é sobrescrito; mudança exige outro arquivo. A seleção de um cenário confirmatório só é aceita
+  com a especificação de H3 pré-registrada, e o melhor tradicional é conferido contra as notas de validação.
+  \item Nenhum teste final é lido antes de estarem congeladas, e em \emph{commit}, as seleções de todos os
+  cenários que couberam no prazo (portão G4).
+  \item O teste só é aberto por \path{experimentos/avaliar_teste_final.py}. Antes de abrir o arquivo, o
+  programa constrói os modelos a partir da seleção, confere os hashes e exercita cada modelo em algumas
+  origens da validação, para que uma falha técnica não consuma a leitura. Depois grava uma linha no registro
+  de uso (data, chamador, hash da seleção).
+  \item Há uma leitura por cenário. Uma segunda leitura só é admitida por falha técnica antes de existirem
+  métricas, com justificativa no registro de uso e citada neste relatório (decisão~5).
+  \item Depois da leitura, nenhum modelo é reajustado. Um erro de código descoberto depois do teste é
+  corrigido, relatado e mostrado ao lado do resultado original, que não é apagado.
+\end{enumerate}
+% fonte: planejamento/pre-registro-a3.md, seção 9, decisão 5 e Emenda 2, item 14
+Na cópia de trabalho de 28/11, o programa de leitura vai além disso: no ensaio antes de abrir o teste, cada
+membro avalia a validação inteira, e o RMSE de 50 passos tem de conferir com a nota de validação congelada (com
+tolerância relativa de $10^{-6}$); a segunda leitura só é aceita se nenhuma leitura anterior tiver gravado
+métricas ou simulações; e as simulações do teste são gravadas (\path{estado-apos-simulacao.pkl} e
+\path{previsoes-teste-final.npz}), para que as métricas possam ser refeitas sem abrir o teste de novo.
+% fonte: experimentos/avaliar_teste_final.py, docstring (cópia de trabalho de 28/11/2026, ainda sem commit)
+\pendente{conferir esses pontos na versão de \path{avaliar_teste_final.py} registrada nas seleções
+congeladas e usada na leitura}
+A proteção é de procedimento: o arquivo de teste pode ser aberto por fora, mas o registro de uso, os hashes
+e os \emph{commits} tornam o uso verificável. Segundo os registros de implementação, nenhuma sessão de
+desenvolvimento abriu ou resumiu um teste final; o carregador do Silverbox recortou e gravou os trechos de
+teste sem calcular nenhuma estatística da saída deles.
+% fonte: planejamento/pre-registro-a3.md, seção 9, item 8; cabeçalhos de registro-neural-v2, registro-plantas-v2,
+% fonte: registro-tradicionais-v2 (seção 1) e registro-silverbox-2026-11-21.md (cabeçalho)
+\pendente{confirmar, depois da Onda 5, que cada cenário teve uma única leitura (arquivo
+\path{resultados/e00N-teste-final-v1/uso-teste-final.json}) e citar aqui qualquer segunda leitura com a sua
+justificativa}
+
+\subsection{Sementes}\label{sec:sementes}
+
+\begin{table}[ht]
+\centering\small
+\caption{Sementes pré-registradas.}\label{tab:sementes}
+\begin{tabularx}{0.8\linewidth}{@{}Yl@{}}
+\toprule
+Uso & Valor \\
+\midrule
+Dados do E005, E006 e E009 (mesmas forças e posições sem ruído; só o ruído muda) & 20261121 \\
+Dados do E008a (patamares) & 20261122 \\
+Dados do E008b (multisseno) & 20261123 \\
+Redes (inicialização e ordem dos lotes) & 1, 2, 3, 4 e 5 \\
+\emph{Bootstrap} & 20261129 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: planejamento/pre-registro-a3.md, seção 2
+A semente dos dados do E003 e do E004 (20261026) não é reutilizada. As medidas de tempo da Onda 2 usaram
+dados temporários com as sementes 4242, 4243 e 4343, fora do pré-registro, em pastas fora do repositório;
+nenhuma escolha dos ensaios foi feita com eles.
+% fonte: planejamento/pre-registro-a3.md, seção 2 e preâmbulo da Emenda 2;
+% fonte: planejamento/registro-tradicionais-v2-2026-11-21.md, seções 1 e 9.3; registro-neural-v2, segunda rodada
+
+% ---------------------------------------------------------------------------
+\section{Cenários}\label{sec:cenarios}
+
+\subsection{E005 e E006: Duffing sem e com ruído}\label{sec:e005}
+
+O E005 e o E006 refazem o E003 e o E004 no protocolo v2, com a mesma planta e a mesma excitação, dados novos
+e um teste final de 20 trajetórias (Tabela~\ref{tab:e005}). As trajetórias de força e de posição sem ruído
+são as mesmas nos dois ensaios; só o ruído muda, porque é o último sorteio de cada trajetória (estado
+inicial, depois excitação, depois ruído).
+% fonte: planejamento/pre-registro-a3.md, seções 2 e 3.1; planejamento/registro-plantas-v2-2026-11-21.md, seção 1
+
+\begin{table}[ht]
+\centering\small
+\caption{E005 e E006: oscilador de Duffing.}\label{tab:e005}
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}Y@{}}
+\toprule
+Item & Valor \\
+\midrule
+Planta & $m\ddot p + c\dot p + kp + k_3p^3 = u$, $y=p$, com $m=\SI{1}{kg}$, $c=\SI{0,4}{N.s/m}$,
+$k=\SI{4}{N/m}$ e $k_3=\SI{20}{N/m^3}$ (a planta do E003) \\
+Integração & Runge--Kutta de quarta ordem com 10 subpassos por período, entrada constante no período
+(segurador de ordem zero), $T_s=\SI{0,05}{s}$ \\
+Estado inicial & posição e velocidade uniformes em $\pm\SI{0,2}{m}$ e $\pm\SI{0,2}{m/s}$ \\
+Excitação & APRBS: patamares de 5 a 40 amostras, amplitude uniforme em $\pm\SI{2}{N}$ \\
+Dados & 20/5/20 trajetórias de \num{2048} entradas (\num{2049} saídas), semente 20261121 \\
+Ruído de medição & E005: nenhum. E006: gaussiano branco, desvio de \SI{0,02}{m}, somado à posição em todos os
+conjuntos \\
+Papel & E005: H1 e H2. E006: H1 e H3 (confirmatório) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: planejamento/pre-registro-a3.md, seção 3.1; experimentos/config-duffing-v2.json;
+% fonte: experimentos/config-duffing-ruido-v2.json
+
+O E005 é o cenário de H2: sem ruído, e com uma classe tradicional, o NARX polinomial, que no E003 aproximou o
+sistema quase até a precisão numérica, ainda que sem contê-lo exatamente. No treino, o desvio-padrão da
+posição é de \SI{0,2706}{m}; o ruído do E006 vale, portanto, cerca de 0,074 desse desvio. Os modelos só veem
+a medição ruidosa; a posição sem ruído fica guardada à parte e serve só para relatar o erro contra a planta.
+% fonte: relatorio-2/relatorio-2.tex, seção 3.3; planejamento/registro-plantas-v2-2026-11-21.md, seção 2
+% fonte: (0,270556 m e 0,02/0,270556 = 0,0739); planejamento/pre-registro-a3.md, seção 1
+
+\subsection{E007: Silverbox}\label{sec:e007}
+
+\paragraph{Dados.} O registro principal do Silverbox é o arquivo \path{SNLS80mV.mat}, com a entrada
+\texttt{V1} e a saída \texttt{V2}, em volts, e \num{131072} amostras. A frequência de amostragem é
+$f_s=10^7/2^{14}\approx\SI{610,35}{Hz}$, segundo a nota técnica; ela não está no arquivo, e o que se confere
+é a estrutura do sinal: o multisseno se repete a cada \num{8192} amostras, com as \num{1342} raias ímpares de
+1 a \num{2683}. O registro começa com ruído filtrado de amplitude crescente (a ``flecha'') e segue com 10
+realizações de multisseno ímpar de \num{8192} amostras. Entre os períodos de duas realizações seguidas há 500
+amostras: cerca de 100 de entrada em repouso e 400 de extensão periódica. Com $f_s$, 50 passos valem cerca de
+\SI{82}{ms}.
+% fonte: planejamento/registro-silverbox-2026-11-21.md, seções 1, 3 e 4;
+% fonte: planejamento/levantamento-silverbox-2026-11-21.md, seções 2 e 7 (50 passos = 82 ms, derivado)
+
+O arquivo foi baixado pelo endereço indicado na página oficial do \emph{benchmark}~\cite{nlbenchmark}, com
+autorização do grupo, e conferido pelo tamanho e pelo SHA-256 (\texttt{SilverboxFiles.zip}, \num{5793999} bytes, SHA-256 começando por
+\texttt{2398dda503ac}). Como a página não declara licença para os dados, o arquivo e os dados derivados ficam
+fora do Git; entram no repositório o script, os hashes e os manifestos.
+% fonte: planejamento/registro-silverbox-2026-11-21.md, seção 2; planejamento/pre-registro-a3.md, Emenda 1, item 2;
+% fonte: hash completo em experimentos/config-silverbox-v2.json (source.zip_sha256)
+
+\paragraph{Divisão.} Os índices da divisão oficial, conferidos pela entrada \texttt{V1} antes de qualquer
+ajuste, estão na Tabela~\ref{tab:silverbox}. A divisão em treino e validação é do grupo, porque não há
+validação oficial: treino e validação usam só \texttt{train\_val}, e cada realização de multisseno é cortada
+em 4 segmentos de \num{2048} amostras (\num{2047} entradas) a partir do início do seu período, de modo que
+nenhum segmento cruza uma folga. A parte da realização 8 que cai em \texttt{train\_val} (\num{3882} amostras)
+não é usada.
+% fonte: planejamento/pre-registro-a3.md, seção 3.3 e Emenda 2, item 6;
+% fonte: planejamento/registro-silverbox-2026-11-21.md, seções 4 e 5;
+% fonte: planejamento/levantamento-silverbox-2026-11-21.md, seção 3.1 (sem validação oficial)
+
+\begin{table}[ht]
+\centering\small
+\caption{E007: divisão dos dados. Índices em base 0, intervalo semiaberto $[a,b)$.}\label{tab:silverbox}
+\begin{tabularx}{\linewidth}{@{}lp{3.3cm}rY@{}}
+\toprule
+Conjunto & Índices & Amostras & Uso \\
+\midrule
+Treino & realizações 1 a 6 & 24 segmentos & ajuste \\
+Validação & realização 7 & 4 segmentos & escolha \\
+Teste multisseno & $[\num{105712}, \num{127400})$ & \num{21688} & camada A; na camada B, 9 segmentos (2 da
+realização 8, 4 da 9 e 3 da 10) \\
+Teste flecha completa & $[100, \num{40575})$ & \num{40475} & camada A; na camada B, 19 segmentos contíguos \\
+Teste flecha sem extrapolação & $[100, \num{32100})$ & \num{32000} & só camada A (trecho inicial da flecha
+completa) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: planejamento/pre-registro-a3.md, seção 3.3 e Emenda 2, itens 6 e 7;
+% fonte: planejamento/registro-silverbox-2026-11-21.md, seções 4 e 5; experimentos/config-silverbox-v2.json
+
+\paragraph{Camada A (literatura).} Simulação livre de cada teste oficial inteiro, iniciada com 50 medições:
+é o contrato da Eq.~\eqref{eq:contrato} com 50 medições e uma só origem, como na métrica oficial. O RMSE, em
+mV, é calculado a partir da amostra 51; o oficial começa na 50, e a diferença de uma amostra é declarada. A
+flecha sem extrapolação é o trecho inicial da flecha completa e sai da mesma simulação. Nos tradicionais, a
+variante de estado inicial \texttt{janela} usa as 50 medições disponíveis, e a variante de cada família é a
+escolhida na validação da camada B. Os três números são relatados na ordem oficial (multisseno, flecha
+completa, flecha sem extrapolação). A camada A é descritiva.
+% fonte: planejamento/pre-registro-a3.md, seção 3.3 e Emenda 2, item 7;
+% fonte: planejamento/levantamento-silverbox-2026-11-21.md, seção 3.2
+
+\paragraph{Camada B (protocolo do grupo, H3).} Os testes de multisseno e de flecha completa são cortados em
+28 segmentos de \num{2048} amostras, com as origens e as janelas do E005 (256 medições, 50 passos): são
+\num{3052} origens. A métrica de H3 é o RMSE de 50 passos sobre todos os segmentos, com \emph{bootstrap} por
+segmento. Também se relata, sem \emph{bootstrap}, o erro em dois grupos: janelas ``dentro'' (o maior $|y|$
+dos 50 alvos não passa do maior $|y|$ do treino, \SI{0,2163}{V}) e ``fora'' dessa faixa.
+% fonte: planejamento/pre-registro-a3.md, seção 3.3 e Emenda 2, itens 6, 8 e 9;
+% fonte: planejamento/registro-silverbox-2026-11-21.md, seção 5 (máx |y| do treino)
+
+\paragraph{Conferência do carregador.} A comparação do ARX do grupo com os números publicados (cerca de 6,95,
+14,2 e 6,58~mV) usa os testes oficiais e, por isso, só acontece na leitura única do teste final, como
+verificação do carregador (Emenda~1, item~1). Antes da seleção, o carregador foi conferido pela estrutura do
+arquivo e por um ARX avaliado só na validação: na simulação livre da realização 7, com 50 medições iniciais,
+os modelos com 2 a 4 atrasos de saída erram de 5,6 a \SI{7,3}{mV} (ARX(2,2): \SI{5,95}{mV}), e os de um
+atraso, de 46 a \SI{52}{mV}. É a ordem de grandeza do ARX publicado no multisseno.
+% fonte: planejamento/pre-registro-a3.md, seção 3.3 e Emenda 1, item 1;
+% fonte: planejamento/registro-silverbox-2026-11-21.md, seções 1 e 6
+
+\paragraph{Contexto publicado.} A Tabela~\ref{tab:literatura} reúne resultados de terceiros na camada A, de
+uma só fonte e com a divisão oficial. Os números variam entre versões: na planilha oficial de resultados
+(outubro de 2025)~\cite{nlbenchmark}, o mesmo NARX polinomial aparece com 0,505 / 1,41 / \SI{0,455}{mV} e a
+GRU com 1,07 / 4,37 / \SI{1,17}{mV}. As SSMs profundas S4, S5 e LRU erram de 3,56 a \SI{4,73}{mV} na flecha
+completa em Bonassi et al.~\cite{bonassi2024}, que usam como teste sem extrapolação as primeiras
+\num{25000} amostras; esses números não são diretamente comparáveis aos da tabela.
+% fonte: planejamento/levantamento-silverbox-2026-11-21.md, seções 4.1, 4.2 e 5 (armadilhas 2 e 3)
+
+\begin{table}[ht]
+\centering\small
+\caption{Contexto para a camada A do E007: RMSE de simulação livre [mV] publicado por Champneys et
+al.~\cite{champneys2024} (versão 2, Tabelas 3 e 4). São resultados de terceiros, não do grupo.}
+\label{tab:literatura}
+\begin{tabular}{llrrr}
+\toprule
+Método & Tipo & Multisseno & Flecha completa & Sem extrapolação \\
+\midrule
+Espaço de estados linear & tradicional, linear & 6,96 & 14,4 & 6,58 \\
+ARX & tradicional, linear & 6,95 & 14,2 & 6,59 \\
+NARX polinomial & tradicional & 0,640 & 2,25 & 0,571 \\
+GP-NARX & tradicional, \emph{kernel} & 0,301 & 0,60 & 0,259 \\
+RNN & neural & 1,64 & 4,88 & 1,73 \\
+GRU & neural & 1,49 & 2,80 & 0,947 \\
+LSTM & neural & 1,50 & 2,68 & 0,960 \\
+SUBNET & neural, espaço de estados & 0,36 & 1,4 & 0,32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% fonte: planejamento/levantamento-silverbox-2026-11-21.md, seções 4.1 e 4.2 (fonte [C])
+
+\subsection{E008: saturação e atrito}\label{sec:e008}
+
+\pendente{depende da decisão de corte do E008/E009}: pela regra de corte de 27/11 (apêndice~\ref{sec:corte}),
+o E008 sai do trabalho, a menos que o grupo aprove uma emenda; a proposta de Emenda 3 recomenda rodá-lo. O
+método fica descrito porque a planta, as configurações e os testes já existem.
+% fonte: planejamento/pre-registro-a3.md, seção 11; planejamento/proposta-emenda-3-2026-11-28.md, Opções
+
+O E008 é o cenário em que a não linearidade não é polinomial: a força passa por uma saturação e há atrito de
+Coulomb suavizado (Tabela~\ref{tab:e008}). É o cenário de H3 em que a classe polinomial não tem a estrutura
+da planta. Há duas excitações: a APRBS do E005 (E008a, confirmatório de H3) e um multisseno de fase aleatória
+(E008b, descritivo), que muda a cada amostra, como as entradas que um MPC produziria.
+% fonte: planejamento/pre-registro-a3.md, seção 3.2; planejamento/plano-a3-2026-11-21.md, seção 3 (bloco 6);
+% fonte: relatorio-2/relatorio-2.tex, seção 3.3
+
+\begin{table}[ht]
+\centering\small
+\caption{E008: massa-mola com saturação e atrito. \protect\pendente{depende da decisão de corte do E008/E009}}
+\label{tab:e008}
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}Y@{}}
+\toprule
+Item & Valor \\
+\midrule
+Planta & $m\ddot p = \mathrm{sat}(u) - c\dot p - kp - F_c\tanh(\dot p/v_\varepsilon)$, com
+$\mathrm{sat}(u)=\min(\max(u,\SI{-1,5}{N}),\SI{1,5}{N})$, $m=\SI{1}{kg}$, $c=\SI{0,4}{N.s/m}$, $k=\SI{4}{N/m}$,
+$F_c=\SI{0,3}{N}$ e $v_\varepsilon=\SI{0,01}{m/s}$ \\
+Integração & Runge--Kutta de quarta ordem com 20 subpassos, segurador de ordem zero, $T_s=\SI{0,05}{s}$ \\
+Estado inicial & o do E005 \\
+E008a & APRBS do E005; semente 20261122; ruído de \SI{0,025}{m} \\
+E008b & multisseno $u_n = A\sum_{k=1}^{204}\cos(2\pi kn/2048+\varphi_k)$, em que $A$ fixa o valor eficaz, com
+$f_0=1/(2048\times\SI{0,05}{s})
+=\SI{0,009765625}{Hz}$ (o harmônico 204 em \SI{1,9921875}{Hz}), amplitudes iguais, fases uniformes em
+$[0,2\pi)$ sorteadas por trajetória, valor eficaz $2/\sqrt3\approx\SI{1,155}{N}$ (o da APRBS), um período por
+trajetória; semente 20261123; ruído de \SI{0,011}{m} \\
+Dados & 20/5/20 trajetórias de \num{2048} entradas em cada excitação \\
+Ruído & gaussiano branco com desvio de 0,07 vezes o desvio-padrão da posição sem ruído do treino, com dois
+algarismos significativos, calculado antes de qualquer ajuste \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: planejamento/pre-registro-a3.md, seção 3.2 e Emenda 1, item 3;
+% fonte: planejamento/registro-plantas-v2-2026-11-21.md, seções 1 e 2;
+% fonte: experimentos/config-saturacao-atrito-aprbs-v2.json e config-saturacao-atrito-multisseno-v2.json
+
+\paragraph{Ruído.} A regra pré-registrada reproduz no E008 a relação entre ruído e sinal do E006. O desvio
+populacional da posição sem ruído, sobre as \num{40980} amostras de treino, é de \SI{0,361273}{m} no E008a e
+de \SI{0,154198}{m} no E008b; multiplicado por 0,07 e arredondado, dá \SI{0,025}{m} e \SI{0,011}{m}. O fator
+0,07 é o arredondamento de 0,0739, a razão do E006; foi aplicado como escrito.
+% fonte: planejamento/registro-plantas-v2-2026-11-21.md, seções 2 e 5; planejamento/pre-registro-a3.md, Emenda 1, item 3
+
+\paragraph{Integração.} Com 20 subpassos, o erro máximo de posição contra uma referência de 640 subpassos,
+nas trajetórias de treino, é de \SI{5,7e-7}{m} no E008a e de \SI{8,8e-8}{m} no E008b, de 44 mil a 125 mil
+vezes menor que o desvio do ruído. Perto de velocidade nula, o atrito suavizado age como um amortecimento
+viscoso de \SI{30}{N.s/m}; com o passo de integração de \SI{0,0025}{s}, isso fica muito dentro da região de
+estabilidade do método.
+% fonte: planejamento/registro-plantas-v2-2026-11-21.md, seção 3
+
+\paragraph{Quanto a não linearidade atua.} A Tabela~\ref{tab:atividade} mostra, só no treino e sem ruído,
+quanto a saturação e o atrito agem. Uma propriedade da planta importa para ler o E008: com
+$|\dot p|<v_\varepsilon$, o atrito não prende a massa; o movimento fica superamortecido e a posição rasteja até
+o equilíbrio, com constante de tempo $(c+F_c/v_\varepsilon)/k\approx\SI{7,6}{s}$.
+% fonte: planejamento/registro-plantas-v2-2026-11-21.md, seção 4
+
+\begin{table}[ht]
+\centering\small
+\caption{E008: atividade da saturação e do atrito nas 20 trajetórias de treino, sem ruído.
+\protect\pendente{depende da decisão de corte do E008/E009}}\label{tab:atividade}
+\begin{tabular}{lrr}
+\toprule
+Medida no treino & E008a (APRBS) & E008b (multisseno) \\
+\midrule
+Amostras de entrada saturadas ($|u|>\SI{1,5}{N}$) & 23,4\,\% & 19,4\,\% \\
+Tempo com $|\dot p|<v_\varepsilon$ & 7,7\,\% & 5,4\,\% \\
+Valor eficaz da entrada, antes da saturação & \SI{1,133}{N} & \SI{1,155}{N} \\
+Maior $|u|$ & \SI{2,00}{N} & \SI{5,30}{N} \\
+Desvio-padrão da posição & \SI{0,361}{m} & \SI{0,154}{m} \\
+Maior $|p|$ & \SI{1,34}{m} & \SI{0,63}{m} \\
+\bottomrule
+\end{tabular}
+\end{table}
+% fonte: planejamento/registro-plantas-v2-2026-11-21.md, seção 4
+
+\subsection{E009: varreduras de ruído e de dados}\label{sec:e009}
+
+\pendente{depende da decisão de corte do E008/E009}: pela regra de corte de 25/11 (apêndice~\ref{sec:corte}),
+o E009 sai do trabalho, a menos que o grupo aprove uma emenda; a proposta de Emenda 3 mantém esse corte.
+% fonte: planejamento/pre-registro-a3.md, seção 11; planejamento/proposta-emenda-3-2026-11-28.md, Opções
+
+O E009 é descritivo: troca o ponto único do E006 por curvas do erro em função do nível de ruído e da
+quantidade de dados de treino (Tabela~\ref{tab:e009}). Os pontos de ruído 0 e \SI{0,02}{m} são o E005 e o E006,
+sem nova execução; os três pontos novos têm pastas de dados próprias, com teste final próprio. Na varredura
+de dados, os modelos treinados com 2, 5 e 10 trajetórias entram como famílias extras na seleção congelada do
+E006, para que o teste do E006 continue sendo lido uma única vez. Esses modelos usam a normalização e o
+limite de divergência de validação das suas próprias trajetórias. No teste, o limite de divergência é o do
+treino do E006 (o maior $|y|$ das 20 trajetórias de treino), igual para todas as famílias: é a regra da
+seção~\ref{sec:divergencia}, aplicada pelo código, embora a Emenda 2 fale em ``desenvolvimento inteiro''.
+% fonte: planejamento/pre-registro-a3.md, seção 3.4 e Emenda 2, item 10;
+% fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seção 5 (dúvida D1 da revisão de 28/11)
+
+\begin{table}[ht]
+\centering\small
+\caption{E009: pontos das varreduras. \protect\pendente{depende da decisão de corte do E008/E009}}\label{tab:e009}
+\begin{tabularx}{\linewidth}{@{}lp{4.2cm}Y@{}}
+\toprule
+Varredura & Pontos & Dados \\
+\midrule
+Ruído & desvio de 0; 0,005; 0,01; 0,02 e \SI{0,04}{m} & semente 20261121 (as trajetórias do E005); configurações
+próprias para 0,005, 0,01 e \SI{0,04}{m} \\
+Treino & 2, 5, 10 e 20 trajetórias & dados do E006: as primeiras $n$ trajetórias de treino (aninhadas); validação
+e teste do E006; o ponto 20 é o E006 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: planejamento/pre-registro-a3.md, seção 3.4; planejamento/registro-plantas-v2-2026-11-21.md, seção 1
+
+% ---------------------------------------------------------------------------
+\section{Modelos tradicionais}\label{sec:tradicionais}
+
+Competem quatro famílias tradicionais, todas com grades fixadas antes de rodar e sem usar conhecimento da
+planta: ARX, NARX polinomial completo, NARX com seleção de termos por FROLS e NARX ajustado pelo erro de
+simulação (NARX-SE). A persistência ($\hat y_{t+j}=y_t$) é sempre relatada como referência trivial, mas não
+compete. Cada modelo é avaliado em duas variantes de estado inicial, e a variante faz parte da grade. O código
+(\path{experimentos/tradicionais_v2.py} e \path{experimentos/experimento_tradicionais_v2.py}) foi escrito
+com apoio do assistente.
+% fonte: planejamento/pre-registro-a3.md, seções 4 e 5; planejamento/registro-tradicionais-v2-2026-11-21.md, cabeçalho
+
+\subsection{\texorpdfstring{Estado inicial: variantes \texttt{medido} e \texttt{janela}}{Estado inicial: variantes medido e janela}}\label{sec:estado-inicial}
+
+Na variante \texttt{medido}, os atrasos de saída na origem são as próprias medições
+$y_{t-n_y+1},\dots,y_t$, como do E001 ao E004. Na variante \texttt{janela}, eles são estimados por mínimos
+quadrados do erro de simulação na janela de $H=256$ medições. Para um modelo com $n_y$ atrasos de saída e
+$n_u$ atrasos de entrada, seja $m=\max(n_y,n_u-1)$. As incógnitas são os $n_y$ valores
+$z=(\hat y_{t-H+1+m-n_y},\dots,\hat y_{t-H+m})$. A partir de $z$, o modelo é simulado livremente com as
+entradas medidas até $\hat y_t$ (todas estão entre $u_{t-256}$ e $u_{t-1}$), e o custo
+\begin{equation}
+J(z)=\sum_{s=t-H+1+m-n_y}^{t}\bigl(y_s-\hat y_s(z)\bigr)^2
+\end{equation}
+inclui os próprios valores de $z$.
+% fonte: planejamento/pre-registro-a3.md, seção 4, itens 1 a 3
+\begin{itemize}\itemsep1pt
+  \item No ARX, $\hat y$ é afim em $z$, e o mínimo é a solução exata de mínimos quadrados.
+  \item Nos NARX, o mínimo é buscado pelo método de Levenberg--Marquardt \pendente{referência a conferir},
+  partindo de $z$ igual às medições, com no máximo 20 passos aceitos e 60 tentativas por origem; a busca
+  para quando a redução relativa de $J$ fica abaixo de $10^{-9}$. O amortecimento é o de Marquardt ($\lambda$
+  vezes a diagonal de $G^\top G$, em que $G$ é o jacobiano dos resíduos, com $\lambda$ inicial de $10^{-3}$,
+  dividido por 10 a cada passo aceito e multiplicado por 10 a cada passo rejeitado). O jacobiano é analítico
+  (sensibilidade direta) e foi conferido por diferenças finitas num teste. No FROLS, o mesmo método é usado
+  mesmo quando o modelo escolhido é afim nos atrasos de saída.
+  \item Um passo de tentativa que torne a simulação não finita é rejeitado e aumenta o amortecimento. A
+  origem só volta à variante \texttt{medido} se a simulação no ponto de partida não for finita ou se nenhum
+  ponto finito for aceito; essas voltas são contadas e registradas.
+  \item A previsão de 50 passos parte dos valores ajustados $\hat y_{t-n_y+1},\dots,\hat y_t$, e não dos
+  medidos. No FROLS e no NARX-SE, $n_y$ e $n_u$ são os atrasos efetivamente usados pelos termos escolhidos.
+\end{itemize}
+% fonte: planejamento/pre-registro-a3.md, seção 4, itens 4 a 6, e Emenda 2, itens 2, 11 e 13;
+% fonte: planejamento/registro-tradicionais-v2-2026-11-21.md, seção 6, itens 4 a 6
+Com 256 medições, a rede e os tradicionais recebem exatamente a mesma informação. A escolha entre as duas
+variantes pela validação impede que a estimação piore um tradicional sem que a validação perceba. Nas medidas
+de tempo, em dados fora do pré-registro, isso aconteceu: com ruído, a variante \texttt{janela} foi pior que a
+\texttt{medido} em quase todos os NARX completos, e o NARX-SE ficou com a \texttt{janela}. A explicação
+registrada é que a simulação livre de 256 passos de um modelo ajustado pelo erro de equação acumula o erro
+do modelo, e que o ajuste do estado na janela compensa esse erro em vez de filtrar o ruído.
+% fonte: planejamento/pre-registro-a3.md, seção 4; planejamento/registro-tradicionais-v2-2026-11-21.md, seção 5
+
+\subsection{ARX}
+
+Ordens de saída e de entrada em $\{1,2,4,8,16\}$, nas 25 combinações, com intercepto, ajustadas por mínimos
+quadrados do erro de um passo (\texttt{fit\_arx}, do E001), cada uma nas duas variantes. A extensão de borda
+usa as ordens 24 e 32, só na dimensão que caiu em 16, combinada com todas as ordens da outra; com as duas em
+16, entram as 24 combinações novas de $\{1,2,4,8,16,24,32\}^2$.
+% fonte: planejamento/pre-registro-a3.md, seção 5.1; planejamento/registro-tradicionais-v2-2026-11-21.md, seção 6, item 1
+
+\subsection{NARX polinomial completo e teto de termos}\label{sec:teto}
+
+O NARX completo usa todos os monômios de $y_t,\dots,y_{t-n+1}$ e $u_t,\dots,u_{t-n+1}$ até o grau $g$, com
+constante (\texttt{fit\_narx}, do E003), ajustados por mínimos quadrados do erro de um passo; são
+$P=\binom{2n+g}{g}$ termos. A grade é $n\in\{1,2,3,4,6,8,10,12,16\}$ e $g\in\{2,3,4\}$ (o grau 1 é o ARX),
+limitada pelo teto
+\begin{equation}
+P\le\min\bigl(2000,\lfloor N/20\rfloor\bigr),
+\end{equation}
+em que $N$ é o número de linhas do ajuste. Com 20 trajetórias de \num{2048} entradas,
+$N=20\,(2048-n+1)$, de \num{40960} ($n=1$) a \num{40660} ($n=16$). Com o teto, ficam 21 candidatos (grau 2:
+os 9; grau 3: $n\le10$; grau 4: $n\le6$), cada um nas duas variantes. A Tabela~\ref{tab:teto} mostra os
+candidatos perto do limite.
+% fonte: planejamento/pre-registro-a3.md, seção 5.2 e decisão 1
+
+\begin{table}[ht]
+\centering\small
+\caption{NARX completo: tamanho dos candidatos perto do teto de \num{2000} termos.}\label{tab:teto}
+\begin{tabular}{rrrrrrl}
+\toprule
+$n$ & $g$ & Termos $P$ & Linhas $N$ & Matriz $N\times P$ (float64) & $N/P$ & Entra \\
+\midrule
+16 & 2 & 561 & \num{40660} & 174 MiB & 72,5 & sim \\
+8 & 3 & 969 & \num{40820} & 302 MiB & 42,1 & sim \\
+10 & 3 & \num{1771} & \num{40780} & 551 MiB & 23,0 & sim \\
+12 & 3 & \num{2925} & \num{40740} & 909 MiB & 13,9 & não \\
+4 & 4 & 495 & \num{40900} & 154 MiB & 82,6 & sim \\
+5 & 4 & \num{1001} & \num{40880} & 312 MiB & 40,8 & fora da grade de $n$ \\
+6 & 4 & \num{1820} & \num{40860} & 567 MiB & 22,5 & sim \\
+8 & 4 & \num{4845} & \num{40820} & \num{1509} MiB & 8,4 & não \\
+16 & 4 & \num{58905} & \num{40660} & 17,8 GiB & 0,7 & não \\
+\bottomrule
+\end{tabular}
+\end{table}
+% fonte: planejamento/pre-registro-a3.md, seção 5.2 (tabela)
+
+O teto tem quatro justificativas, todas anteriores aos dados:
+\begin{itemize}\itemsep1pt
+  \item \textbf{Memória.} O ajuste monta uma matriz intermediária com $N\times P\times g$ valores, e
+  \texttt{lstsq} copia a matriz de regressão. O pico estimado é $N\times P\times\SI{8}{B}\times(g+3)$:
+  \SI{3,3}{GB} no maior candidato de grau 3 e \SI{4,0}{GB} no de grau 4. O grau 4 com 16 atrasos (17,8 GiB
+  só a matriz) não cabe na memória do PC (32 GB); é ele que torna um teto necessário. O pico medido foi de
+  2,83 GiB, no NARX(10,10) de grau 3.
+  \item \textbf{Amostras por parâmetro.} Com ruído branco no erro de equação, o excesso esperado de erro
+  quadrático de um passo devido à estimação é de cerca de $\sigma^2P/N$. Com $N/P\ge20$, ele fica abaixo de
+  5\,\% da variância do ruído.
+  \item \textbf{Condicionamento.} As colunas são escaladas, e \texttt{lstsq} usa o corte padrão,
+  $\mathrm{rcond}=\varepsilon\max(N,P)\approx9\times10^{-12}$: direções com número de condição acima de cerca
+  de $10^{11}$ são truncadas. O número de condição escalado e o posto ficam registrados por candidato; um
+  candidato com posto incompleto é avaliado (solução de norma mínima) e marcado.
+  \item \textbf{Ressalva.} O teto não usa os dados nem a planta, mas foi escolhido conhecendo o diagnóstico do
+  E004, em que o NARX de grau 3 com 10 atrasos (\num{1771} termos) empatou com a rede. Com o teto de
+  \num{2000}, esse candidato entra na grade, o que favorece o competidor tradicional, o lado conservador para
+  a tese (decisão~1). O teto alternativo de \num{1000} o excluiria e deixaria 19 candidatos.
+\end{itemize}
+% fonte: planejamento/pre-registro-a3.md, seção 5.2 (Justificativa do teto) e decisão 1;
+% fonte: planejamento/registro-tradicionais-v2-2026-11-21.md, seção 2 (pico de 2,83 GiB);
+% fonte: planejamento/registro-ambiente-pc-2026-11-21.md, seção Ambiente (32 GB)
+
+\subsection{NARX com FROLS}
+
+O FROLS~\cite{billings2013} escolhe termos de um dicionário polinomial completo. Para cada grau, o dicionário
+é o maior da grade do NARX completo sob o teto: $(n,g)=(16,2)$ com 561 termos, $(10,3)$ com \num{1771} e
+$(6,4)$ com \num{1820}. A ortogonalização é a de Gram--Schmidt modificada, no treino. A cada passo entra o
+termo de maior taxa de redução de erro (ERR); um termo cuja norma ortogonalizada fique abaixo de $10^{-10}$
+vezes a original é pulado, por ser dependente. O caminho para com 50 termos, ou quando
+$1-\sum\mathrm{ERR}<10^{-12}$. O número de termos é escolhido na validação entre
+$\{1,2,3,4,5,6,8,10,12,15,20,25,30,40,50\}$ (prefixos do caminho), nos três dicionários e nas duas variantes
+de estado inicial; os coeficientes de cada prefixo são de mínimos quadrados nos termos escolhidos. Quando o
+caminho para antes de 50 termos, os prefixos maiores não existem e ficam registrados. Na borda, a extensão
+acrescenta o dicionário $(24,2)$, com \num{1225} termos; o $(32,2)$, com \num{2145}, fica fora do teto.
+% fonte: planejamento/pre-registro-a3.md, seção 5.3; planejamento/registro-tradicionais-v2-2026-11-21.md, seção 6, itens 2 e 7
+
+\subsection{NARX por erro de simulação}
+
+O NARX-SE parte do modelo FROLS escolhido na validação (termos e coeficientes do erro de equação) e refina os
+coeficientes, com os mesmos termos. O custo de treino é a soma dos erros quadráticos das simulações de 50
+passos a partir de todas as origens do treino (de $t=256$, a cada 16 amostras), com atrasos iniciais medidos.
+A otimização é por Levenberg--Marquardt, com no máximo 100 passos aceitos e 300 tentativas, e para quando a
+redução relativa do custo fica abaixo de $10^{-8}$. Um passo que torne alguma simulação não finita é
+rejeitado. Se o custo final não for menor que o inicial, fica o ponto de partida, registrado. Se o modelo de
+partida não for finito em alguma origem de treino, essa origem sai do custo, contada e registrada; se nenhuma
+for finita, o NARX-SE fica igual ao ponto de partida. O modelo refinado é avaliado nas duas variantes de
+estado inicial e compete como família própria. O NARX completo não é refinado: com até \num{2000} parâmetros,
+o jacobiano de cerca de 109 mil resíduos não cabia no tempo do plano.
+% fonte: planejamento/pre-registro-a3.md, seção 5.4 e Emenda 2, itens 12 e 13
+
+\subsection{Melhor tradicional}
+
+O melhor tradicional, que enfrenta a rede em H2 e H3, é o de menor nota na validação entre ARX, NARX
+completo, FROLS e NARX-SE, com o desempate da seção~\ref{sec:escolha} (decisão~2). Todas as famílias aparecem
+nas tabelas do teste. Uma família sem nenhum candidato válido sai do melhor tradicional, com o motivo
+registrado; se o FROLS falhar, o NARX-SE fica sem escolha, porque depende dele.
+% fonte: planejamento/pre-registro-a3.md, seção 5.4 (Melhor tradicional) e decisão 2;
+% fonte: planejamento/registro-tradicionais-v2-2026-11-21.md, seção 10.1
+
+\subsection{Custo medido antes dos ensaios}\label{sec:custo-tradicionais}
+
+O tempo da grade completa foi medido no tamanho real, em dados fora do pré-registro (Duffing com ruído de
+\SI{0,02}{m}, semente 4242), com 3 processos de 2 threads de BLAS cada e o PC compartilhado com outras sessões
+(carga de CPU de até 96\,\%). Com o código final, a grade levou 98,2 e 91,6~s de relógio em duas execuções
+(Tabela~\ref{tab:custo-trad}), com pico de memória de 2,83 GiB num processo: cerca de 1,5 a 1,7 min por
+cenário. Por isso o item 5 das regras de corte (variante \texttt{janela} só nos três melhores NARX completos)
+não foi aplicado. As escolhas feitas nesses dados não são resultados de nenhum ensaio.
+% fonte: planejamento/registro-tradicionais-v2-2026-11-21.md, seções 1, 2 e 10.3; planejamento/pre-registro-a3.md, Emenda 2, item 1
+
+\begin{table}[ht]
+\centering\small
+\caption{Tempo somado das tarefas de cada família na medida de tempo (dados fora do pré-registro, código
+final). Cada tarefa roda num processo com 2 threads.}\label{tab:custo-trad}
+\begin{tabular}{lrr}
+\toprule
+Família & Execução 1 [s] & Execução 2 [s] \\
+\midrule
+ARX & 4,7 & 3,5 \\
+NARX completo & 201,7 & 193,0 \\
+FROLS & 47,6 & 47,6 \\
+NARX-SE & 3,0 & 1,8 \\
+\midrule
+Grade inteira, tempo de relógio & 98,2 & 91,6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% fonte: planejamento/registro-tradicionais-v2-2026-11-21.md, seção 10.3 (terceira rodada e repetição)
+
+% ---------------------------------------------------------------------------
+\section{Redes}\label{sec:redes}
+
+As duas redes, Mamba-3 e GRU \pendente{referência a conferir para a GRU}, usam a mesma entrada, a mesma saída,
+um número de parâmetros próximo, a mesma grade de treino e o mesmo critério de escolha. O código comum
+(\path{experimentos/treino_neural_v2.py} e \path{experimentos/experimento_neural_v2.py}) foi escrito com
+apoio do assistente; a rede Mamba-3 é importada de \path{experimentos/experimento_mamba3.py}, sem alteração.
+% fonte: planejamento/pre-registro-a3.md, seção 6; planejamento/registro-neural-v2-2026-11-21.md, seção O que existe
+
+\subsection{Entrada, saída e avaliação}
+
+No instante $s$, as redes recebem $(u_s,y_s)$ normalizados pelo treino e preveem $y_{s+1}$. Na avaliação,
+seguem o contrato da Eq.~\eqref{eq:contrato}: o estado é aquecido com as 256 medições em modo de previsão
+(pares $(u_s,y_s)$, $s=t-255,\dots,t$) e, depois, a rede simula livremente, realimentando as próprias
+previsões. A mesma simulação é usada no treino de vários passos, na validação e no teste. Para que o resultado
+não dependa da composição do lote, a avaliação processa as origens em blocos fixos de 128 linhas, com
+enchimento; isso deixa a avaliação cerca de duas vezes mais lenta que a do E002 (1,42 contra 0,69~s nas 545
+origens).
+% fonte: planejamento/pre-registro-a3.md, seção 6.1; planejamento/registro-neural-v2-2026-11-21.md, seções
+% fonte: O que existe, Verificações e Medida de tempo (último parágrafo)
+
+\subsection{Arquiteturas}\label{sec:arquiteturas}
+
+\begin{table}[ht]
+\centering\small
+\caption{Arquiteturas das redes. As contagens foram conferidas com a soma dos elementos dos parâmetros.}
+\label{tab:arquiteturas}
+\begin{tabularx}{\linewidth}{@{}lYr@{}}
+\toprule
+Rede & Estrutura & Parâmetros \\
+\midrule
+Mamba-3 & Linear($2\to64$); um bloco Mamba-3 SISO (\texttt{d\_state} 64, \texttt{expand} 2, \texttt{headdim} 64,
+duas cabeças) com RMSNorm e conexão residual; Linear($64\to1$). A arquitetura do E002 ao E004 &
+\num{34949} \\
+GRU & uma camada, entrada 2, estado de 106; Linear($106\to1$);
+$3\cdot106\cdot(2+106)+6\cdot106+107$ & \num{35087} ($+0{,}4\,\%$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: planejamento/pre-registro-a3.md, seção 6.2; planejamento/registro-neural-v2-2026-11-21.md, Verificações;
+% fonte: resultados/mamba3-kernels-oficiais-v1/resumo.md (duas cabeças)
+
+O termo SISO se refere à estrutura interna do bloco Mamba-3, não ao sistema. O bloco é uma reimplementação
+em PyTorch construída em torno das funções de referência publicadas pelos autores (\emph{commit}
+\texttt{e9594ce})~\cite{lahoti2026mamba3,mambarepo}; a seção~\ref{sec:e011} a compara com os \emph{kernels}
+oficiais. A GRU não tem camada de entrada: uma projeção Linear($2\to64$) antes dela seria redundante com os
+pesos de entrada da própria GRU, e os parâmetros ficam na recorrência. O estado de 106 foi escolhido para que
+a contagem ficasse a mais próxima possível da do Mamba-3.
+% fonte: relatorio-2/relatorio-2.tex, seção 3.1; planejamento/pre-registro-a3.md, seções 6.2 e 12
+
+\subsection{Perdas de um e de vários passos}\label{sec:perdas}
+
+\paragraph{Um passo.} Erro quadrático de um passo em janelas de 512 amostras, com passo de 128 entre janelas,
+estado zerado no início de cada janela e as primeiras 128 posições fora da perda (a perda do E002); até
+\num{1000} épocas.
+% fonte: planejamento/pre-registro-a3.md, seção 6.3 (Perda de um passo)
+
+\paragraph{Vários passos.} Para cada origem de treino (a partir de $t=256$, a cada 64 amostras: 28 por
+trajetória e 560 por época com 20 trajetórias), o estado é aquecido com 256 medições e a rede simula 50 passos
+livremente, com o gradiente passando pela realimentação. A perda é o erro quadrático médio nos 50 passos, em
+unidades normalizadas. O treino começa do zero, sem partir do modelo de um passo, e vai até 300 épocas. O
+espaçamento de 64 amostras, e não 16 como na avaliação, veio da medida de tempo: com 16, um treino do Mamba-3
+levaria cerca de 2~h, e os cenários não caberiam na janela de GPU. O espaçamento vale igualmente para a GRU.
+Um teste confere que o gradiente com a realimentação difere do gradiente com a realimentação destacada e é
+finito, nas duas redes.
+% fonte: planejamento/pre-registro-a3.md, seções 6.3 e 10; planejamento/registro-neural-v2-2026-11-21.md, Verificações
+
+No Silverbox, com 24 segmentos de treino, são 288 janelas por época na perda de um passo (9 atualizações) e
+672 origens por época na de vários passos (21 atualizações).
+% fonte: planejamento/registro-neural-v2-2026-11-21.md, segunda rodada (Formato do Silverbox)
+
+\subsection{Treino e parada}
+
+\begin{table}[ht]
+\centering\small
+\caption{Treino das redes.}\label{tab:treino}
+\begin{tabularx}{\linewidth}{@{}p{4.2cm}Y@{}}
+\toprule
+Item & Valor \\
+\midrule
+Taxas de aprendizado & $10^{-3}$, $3\times10^{-3}$ e $10^{-2}$ \\
+Grade por família & 6 configurações (3 taxas $\times$ 2 perdas); ordem para desempate: taxa por fora, perda
+por dentro \\
+Otimização & AdamW \pendente{referência a conferir}, decaimento de pesos 0, recorte de gradiente em 1,0, taxa
+com cosseno até o máximo de épocas \\
+Lotes & exatamente 32 exemplos, o último com o resto ($8\times32+4$ na perda de um passo; $17\times32+16$ na de
+vários passos) \\
+Parada pela validação & a cada 10 épocas, RMSE de 50 passos nas 545 origens da validação; guarda o melhor
+ponto; para depois de 10 avaliações seguidas sem melhora (100 épocas); avaliação divergente conta como sem
+melhora \\
+Teto de tempo por treino & 90 min (um passo) e 120 min (vários passos), em tempo de parede; o treino que bate
+no teto fica com o melhor ponto até ali e é registrado como ``limite de tempo'' \\
+Perda de treino não finita & o treino para e fica com o melhor ponto até ali; se não houver ponto, conta como
+``sem ponto válido'' \\
+Paralelismo & até 3 treinos ao mesmo tempo na GPU, 2 threads de CPU cada \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: planejamento/pre-registro-a3.md, seção 6.3 e Emenda 2, itens 4 e 11;
+% fonte: planejamento/registro-neural-v2-2026-11-21.md, Decisões de implementação, itens 1 a 4 e 6
+
+\subsection{Sementes em duas etapas}\label{sec:sementes-redes}
+
+A busca usa duas sementes, e o teste, cinco (decisão~4):
+\begin{enumerate}\itemsep1pt
+  \item Cada configuração treina com as sementes 1 e 2. A nota da configuração é a média, entre as duas, do
+  melhor RMSE de validação.
+  \item Uma configuração com alguma semente sem ponto válido (todas as avaliações divergentes) é descartada e
+  registrada.
+  \item A configuração de menor nota treina também com as sementes 3, 4 e 5. Se alguma delas não tiver ponto
+  válido, a configuração é descartada, e a seguinte da etapa 1 ocupa o lugar.
+  \item No teste entram as cinco sementes da configuração escolhida, cada uma no seu melhor ponto de
+  validação.
+\end{enumerate}
+São 15 treinos por família e cenário. A nota de validação gravada para a família é a média das cinco
+sementes, recalculada a partir dos \emph{checkpoints}; a nota da etapa 1 também fica registrada.
+% fonte: planejamento/pre-registro-a3.md, seção 6.4 e decisão 4;
+% fonte: planejamento/registro-neural-v2-2026-11-21.md, Decisões de implementação, item 5
+
+\subsection{Tempo medido antes dos ensaios}\label{sec:tempo-redes}
+
+A Tabela~\ref{tab:tempo-redes} traz a medida de tempo da Onda 2, em dados fora do pré-registro (Duffing com
+ruído de \SI{0,02}{m}, semente 4242), com a CPU compartilhada com outras sessões (72 a 99\,\% de carga nas
+medidas curtas). No treino completo de vários passos do Mamba-3 (taxa de $3\times10^{-3}$, semente 1), a
+parada pela validação não atuou: o melhor ponto foi o da época 300, com a taxa em cosseno chegando a zero.
+Com 3 treinos ao mesmo tempo, os 186 treinos previstos levariam de 27 a 30~h de GPU, contra cerca de 50~h em
+sequência.
+% fonte: planejamento/registro-neural-v2-2026-11-21.md, Medida de tempo; planejamento/pre-registro-a3.md, Emenda 2, item 3
+
+\begin{table}[ht]
+\centering\small
+\caption{Tempo das redes na RTX 4060, por época de treino (mediana, sem a primeira) e por treino completo
+sozinho na GPU. ``Vazão'': ganho com 3 treinos ao mesmo tempo.}\label{tab:tempo-redes}
+\begin{tabular}{llrrrrr}
+\toprule
+Rede & Perda & Atualizações & 1 processo [s] & 3 processos [s] & Vazão & Treino sozinho \\
+\midrule
+GRU & um passo & 9 & 0,050 & 0,148 & 1,0 & cerca de 1,0 min \\
+GRU & vários passos & 18 & 0,950 & 1,77 & 1,6 & cerca de 4,8 min \\
+Mamba-3 & um passo & 9 & 1,235 & 2,13 & 1,74 & cerca de 23 min \\
+Mamba-3 & vários passos & 18 & 6,72 & 11,45 & 1,83 & 34,6 min (medido) \\
+\bottomrule
+\end{tabular}
+\end{table}
+% fonte: planejamento/registro-neural-v2-2026-11-21.md, Medida de tempo (tabelas 1 e 3)
+
+Na camada A do Silverbox, uma simulação de \num{40500} passos levou de 7,5 a 7,7~s por membro na GRU e de 69 a
+80,5~s no Mamba-3; a camada A completa custa cerca de 1~min para a GRU e de 9 a 10~min para o Mamba-3.
+% fonte: planejamento/registro-neural-v2-2026-11-21.md, segunda rodada, item 7
+
+\subsection{Grade reduzida das varreduras}\label{sec:grade-varreduras}
+
+\pendente{depende da decisão de corte do E008/E009}. Em cada ponto do E009, a grade é reduzida
+(Tabela~\ref{tab:grade-e009}); as duas variantes de estado inicial e a escolha pela validação continuam
+valendo.
+% fonte: planejamento/pre-registro-a3.md, seção 7
+
+\begin{table}[ht]
+\centering\small
+\caption{Grade em cada ponto das varreduras do E009.}\label{tab:grade-e009}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Família & Em cada ponto \\
+\midrule
+ARX & grade completa \\
+NARX completo & não roda (o FROLS cobre a família polinomial) \\
+FROLS & só o dicionário escolhido no E006; se ele passar do teto $\lfloor N/20\rfloor$ do ponto, o maior
+dicionário do mesmo grau sob o teto; número de termos escolhido na validação \\
+NARX-SE & a partir do FROLS escolhido no ponto \\
+GRU e Mamba-3 & a configuração (taxa e perda) escolhida no E006, sem nova busca; sementes 1, 2 e 3; parada pela
+validação do ponto \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: planejamento/pre-registro-a3.md, seção 7
+
+\subsection{Análise de sensibilidade ao tempo de treino}\label{sec:sensibilidade}
+
+A Emenda 2 (item 5) prevê, se sobrar janela de GPU depois de todos os cenários, repetir o E006 para Mamba-3 e
+GRU com a perda de vários passos em 600 épocas, na taxa escolhida para essa perda e com as cinco sementes. A
+análise é descritiva: não substitui o resultado confirmatório nem entra em H3. Para não criar uma segunda
+leitura do teste do E006, esses modelos precisam entrar como famílias extras na seleção congelada do E006
+antes da leitura. Com 3 treinos ao mesmo tempo, um treino de 600 épocas do Mamba-3 levaria cerca de 116 min,
+perto do teto de 120 min.
+% fonte: planejamento/pre-registro-a3.md, Emenda 2, item 5; planejamento/registro-neural-v2-2026-11-21.md,
+% fonte: segunda rodada, item 5 e Problemas, itens 1 e 2
+A proposta de Emenda 3 prevê que a análise não rode, a não ser que sobre janela de GPU depois de todos os
+cenários.
+% fonte: planejamento/proposta-emenda-3-2026-11-28.md, Em todas as opções
+\pendente{registrar se a análise de sensibilidade rodou e, se rodou, se os modelos entraram na seleção do
+E006 antes da leitura do teste}
+
+% ---------------------------------------------------------------------------
+\section{Incerteza e critérios de decisão}\label{sec:incerteza}
+
+\subsection{\texorpdfstring{\emph{Bootstrap} pareado por trajetória}{Bootstrap pareado por trajetória}}\label{sec:bootstrap}
+
+A incerteza é estimada por \emph{bootstrap} \pendente{referência a conferir}, com $B=\num{10000}$
+reamostragens e semente 20261129. Sejam $I$ trajetórias de teste, $n_o$ origens por trajetória e $S_{f,k,i}$
+a soma dos erros quadráticos da trajetória $i$, sobre as suas origens e os passos até o horizonte $h$, para o
+membro $k$ (semente) da família $f$. Em cada reamostragem $b$:
+\begin{enumerate}\itemsep1pt
+  \item sorteiam-se, com reposição, $I$ trajetórias inteiras, $i^{(b)}_1,\dots,i^{(b)}_I$, as mesmas para
+  todas as famílias (por isso as diferenças são pareadas);
+  \item em cada família com sementes, sorteiam-se, com reposição e independentemente por família, $K$
+  membros, $k^{(b)}_1,\dots,k^{(b)}_K$ ($K=5$ nas redes);
+  \item a nota da família é a média, sobre os membros sorteados, do RMSE de cada um nas trajetórias sorteadas:
+\begin{equation}\label{eq:bootstrap}
+R^{(b)}_f=\frac{1}{K}\sum_{j=1}^{K}\sqrt{\frac{1}{I\,n_o\,h}\sum_{l=1}^{I}S_{f,\,k^{(b)}_j,\,i^{(b)}_l}}.
+\end{equation}
+\end{enumerate}
+Nas famílias tradicionais, com um membro, resta o \emph{bootstrap} por trajetória. A estimativa pontual é a
+média, entre os membros, do RMSE em todas as trajetórias; o desvio-padrão entre sementes também é relatado.
+No RMSE de ponto final, a soma usa só o passo $h$, e o denominador perde o fator $h$. Nos cenários simulados,
+$I=20$ e $n_o=109$; no Silverbox, a unidade reamostrada é o segmento ($I=28$).
+% fonte: planejamento/pre-registro-a3.md, seção 8 e Emenda 2, item 9; experimentos/protocolo_v2.py,
+% fonte: bootstrap_families (docstring e cálculo)
+Se algum membro de uma família divergir no teste, a família vale infinito na estimativa e em todas as
+reamostragens e perde as comparações; entre duas famílias divergentes, a diferença fica indeterminada.
+% fonte: experimentos/protocolo_v2.py, bootstrap_families (docstring); planejamento/pre-registro-a3.md, seção 1
+
+\subsection{Intervalos e regra de equivalência}
+
+Os intervalos são os percentis empíricos de 2,5\,\% e 97,5\,\% das reamostragens (\texttt{numpy.quantile}, com
+o método \texttt{inverted\_cdf}), para o RMSE de cada família e para cada diferença pareada. Uma diferença
+(rede menos competidor) só decide se o intervalo inteiro estiver de um lado do zero: abaixo, a rede é melhor;
+acima, o competidor é melhor; contendo o zero, os dois são considerados equivalentes. ``Equivalentes'', aqui,
+quer dizer indistinguíveis com esses dados e essa incerteza, e não um teste formal de equivalência. As
+comparações pré-registradas (Mamba-3 contra o melhor tradicional e contra a GRU) vêm primeiro nas tabelas; os
+demais pares são relatados e marcados como não pré-registrados.
+% fonte: planejamento/pre-registro-a3.md, seção 8; experimentos/avaliar_teste_final.py, comparison_pairs
+
+\subsection{Critérios de H1, H2 e H3}
+
+\begin{table}[ht]
+\centering\small
+\caption{Critérios de decisão pré-registrados. ``Medição'': o erro é calculado contra a saída medida.}
+\label{tab:criterios}
+\begin{tabularx}{\linewidth}{@{}lp{2.6cm}Yp{1.5cm}p{2.4cm}@{}}
+\toprule
+Hip. & Cenários & Critério & Intervalo & Referência do erro \\
+\midrule
+H1 & E005, E006, E007, E008a & NRMSE de 50 passos do Mamba-3, média das 5 sementes, $\le10\,\%$, sem valor não
+finito em nenhuma semente & -- & saída sem ruído (simulados); medição (E007) \\
+H2 & E005 & Mamba-3 menos melhor tradicional com intervalo acima de zero, e custo de escolha do tradicional
+ao menos 100 vezes menor & 95\,\% & medição \\
+H3 & E006, E007 (camada B), E008a & Mamba-3 menos melhor tradicional \emph{e} Mamba-3 menos GRU com
+intervalos abaixo de zero; vale no trabalho se valer em um cenário & 98,33\,\% & medição \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: planejamento/pre-registro-a3.md, seção 8 e decisões 2 e 3
+
+\paragraph{Referência do erro em H1.} Nos cenários simulados, H1 usa a saída sem ruído, como nos 5,4 a 5,5\,\%
+do relatório 2: contra a medição, só o ruído do E006 já vale cerca de 7\,\% e o limiar deixaria de medir o
+modelo. No Silverbox, usa a medição, que é a única disponível. No E009, o NRMSE é só relatado.
+% fonte: planejamento/pre-registro-a3.md, seção 8 (H1)
+
+\paragraph{Métrica de H3.} É o RMSE de 50 passos contra a medição. Nos cenários simulados, o mesmo cálculo
+contra a saída sem ruído é relatado ao lado, mas não decide. A medição foi escolhida por ser a única
+disponível no Silverbox e por ser a escolha mais conservadora: o piso de ruído é igual para todas as famílias.
+% fonte: planejamento/pre-registro-a3.md, seções 8 e 12
+
+\paragraph{Custo em H2 (E010).} O custo é o tempo de relógio do procedimento completo de escolha da família
+(grade e validação), no mesmo PC, com as redes na GPU e os tradicionais na CPU. Os tradicionais gravam duas
+medidas: o tempo somado das tarefas e o intervalo de relógio; a mais conservadora para eles é o tempo somado.
+% fonte: planejamento/pre-registro-a3.md, seção 8 (H2); planejamento/registro-tradicionais-v2-2026-11-21.md, seção 6, item 9
+A seção 8 do pré-registro não diz qual tempo de cada lado entra na razão, e a escolha pesa: num ensaio curto do
+script de custo, em dados temporários, a razão foi de 22,6 contra a execução tradicional inteira e de 678 contra
+só a família do melhor tradicional. A proposta de Emenda 3 (item 6) fixa como numerador o relógio do
+procedimento completo de escolha do Mamba-3 no E005 (as duas etapas de sementes, com 3 treinos simultâneos) e
+como denominador o relógio da execução tradicional inteira do E005 (as quatro famílias, porque achar o melhor
+tradicional exige a grade inteira), com o critério de razão de ao menos 100; as outras leituras ficam
+descritivas. É a leitura menos favorável a H2.
+% fonte: planejamento/proposta-emenda-3-2026-11-28.md, item independente da opção e texto da emenda, item 6
+\pendente{depende da aprovação da Emenda 3; sem ela, fixar a leitura do custo antes de conhecer os tempos do
+Mamba-3 e registrá-la por emenda}
+
+\subsection{Correção para vários cenários}
+
+A decisão~3 aplica a correção de Bonferroni sobre os três cenários confirmatórios (E006, E007 e E008a): os
+intervalos de H3 são de $1-0{,}05/3\approx98{,}33\,\%$. As tabelas descritivas ficam em 95\,\%. Sem a correção,
+a chance de um falso ``sustentada'' seria maior.
+% fonte: planejamento/pre-registro-a3.md, decisão 3 e seção 8
+\pendente{depende da decisão de corte do E008/E009}: se o E008a sair, restam dois cenários confirmatórios, e o
+pré-registro não diz se a correção passa a $1-0{,}05/2=97{,}5\,\%$. A proposta de Emenda 3 (item 4) mantém
+98,33\,\% em qualquer caso: é o valor pré-registrado e o lado conservador, e mudar o nível depois de cortar um
+cenário seria uma escolha feita com o andamento à vista.
+% fonte: planejamento/proposta-emenda-3-2026-11-28.md, Em todas as opções e texto da emenda, item 4
+
+% ---------------------------------------------------------------------------
+\section{Ambiente de execução e fidelidade da implementação}\label{sec:ambiente}
+
+\subsection{O PC}
+
+Os ensaios do E001 ao E004 rodaram num MacBook Air M5; os da A3 rodam no PC do grupo
+(Tabela~\ref{tab:pc}). O ambiente foi montado e registrado no portão G0, com apoio do assistente.
+% fonte: relatorio-2/relatorio-2.tex, seção 3.1; planejamento/registro-ambiente-pc-2026-11-21.md
+
+\begin{table}[ht]
+\centering\small
+\caption{Ambiente de execução da A3. Lista completa de pacotes em \texttt{experimentos/requirements-pc.txt}.}
+\label{tab:pc}
+\begin{tabularx}{\linewidth}{@{}p{3.3cm}Y@{}}
+\toprule
+Item & Valor \\
+\midrule
+Sistema & Windows 11 Pro 10.0.26300 \\
+CPU e memória & AMD Ryzen 5 7600X (6 núcleos, 12 threads); 32 GB \\
+GPU & NVIDIA GeForce RTX 4060, 8 GB, capacidade 8.9, driver 610.88, modo WDDM \\
+Python & 3.13.5, em ambiente virtual (\texttt{.venv}) \\
+PyTorch & 2.14.1+cu132 (CUDA 13.2, cuDNN 9.24.0) \\
+Demais & NumPy 2.5.4 (OpenBLAS 0.3.34), SciPy 1.18.1, Matplotlib 3.11.2, einops 0.8.2, tzdata 2026.6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: planejamento/registro-ambiente-pc-2026-11-21.md, seção Ambiente;
+% fonte: planejamento/registro-tradicionais-v2-2026-11-21.md, seção 1 (OpenBLAS)
+
+Três convenções de execução valem para todos os ensaios: os scripts rodam com \texttt{PYTHONUTF8=1}, porque
+sem isso o Windows grava e lê texto em cp1252; os hashes de arquivos de texto são calculados com fins de linha
+LF, para que uma seleção congelada no Windows confira no macOS dos outros integrantes; e os tradicionais rodam
+na CPU ao mesmo tempo que as redes na GPU, com até 3 treinos simultâneos.
+% fonte: planejamento/pre-registro-a3.md, seção 12; planejamento/registro-ambiente-pc-2026-11-21.md, Problemas, itens 1 e 3
+
+\subsection{Determinismo e reprodução}
+
+\begin{itemize}\itemsep1pt
+  \item \textbf{E001 no PC.} Reproduz dentro da precisão numérica, não bit a bit: a mesma escolha, ARX(2,2);
+  as entradas iguais bit a bit; as saídas com diferença máxima de \SI{1,3e-15}{m}; as métricas de teste do ARX
+  com diferença máxima de \SI{5,1e-14}{m}, todas no piso numérico. As diferenças vêm de bibliotecas numéricas
+  diferentes no Windows e no macOS.
+  \item \textbf{Bloco Mamba-3 em \texttt{cuda}.} O modo recorrente reproduz o modo de sequência com erro relativo
+  máximo de $3{,}9\times10^{-7}$ (de $6{,}5\times10^{-7}$ com aquecimento de 256 e 256 passos); os gradientes
+  são finitos.
+  \item \textbf{Treino em \texttt{cuda}.} Com 300 épocas, taxa de $3\times10^{-3}$ e semente 1, o melhor RMSE de
+  validação foi de \SI{1,2996e-2}{m} na época 280, contra \SI{1,3008e-2}{m} na época 270 no Mac (0,1\,\% de
+  diferença). Duas execuções no PC deram perdas e RMSE de validação idênticos bit a bit.
+  \item \textbf{Concorrência.} A mesma semente deu o mesmo resultado com 1, 3 e 5 processos na GPU. Com 3
+  processos a vazão foi 1,68 vez a de um; com 5, não cresceu.
+  \item \textbf{Redes v2.} \texttt{torch.use\_deterministic\_algorithms(True)}, cuDNN determinístico e sem
+  \texttt{benchmark}, TF32 desligado, \texttt{CUBLAS\_WORKSPACE\_CONFIG=:4096:8} e 2 threads por processo. Dois
+  treinos com a mesma semente deram pesos iguais bit a bit em \texttt{cuda}; a semente 1 sozinha e entre três
+  processos deu perdas e RMSE de validação idênticos, época a época. O adaptador em \texttt{cuda} fica a até
+  $10^{-4}$ relativo da CPU.
+\end{itemize}
+% fonte: planejamento/registro-ambiente-pc-2026-11-21.md, seções (b), Verificação do bloco Mamba-3, (c) e
+% fonte: Concorrência na GPU; planejamento/registro-neural-v2-2026-11-21.md, Verificações
+Em resumo, os ensaios são reprodutíveis neste PC; em outra plataforma, esperam-se diferenças pequenas, da
+ordem dos 0,1\,\% vistos no E002.
+
+\subsection{\texorpdfstring{Comparação com os \emph{kernels} oficiais (E011)}{Comparação com os kernels oficiais (E011)}}\label{sec:e011}
+
+Com apoio do assistente, o nosso bloco (\path{experimentos/mamba3_referencia.py}) foi comparado em
+21/11/2026 com o módulo oficial \texttt{mamba\_ssm.Mamba3} (SISO, \emph{kernels} Triton), no \emph{commit}
+\texttt{e9594ce} de \texttt{state-spaces/mamba}~\cite{mambarepo} (pacote 2.3.2.post1). A comparação rodou no
+WSL2 do mesmo PC (Ubuntu 24.04.3, Python 3.12.16, \texttt{torch} 2.14.1+cu130, Triton 3.8.0 e o compilador
+gcc 16.2.0 do conda-forge, exigido pelo Triton); \texttt{apache-tvm-ffi} foi fixado em 0.1.9 por causa da
+\emph{issue} \#986 do repositório oficial. Os dois módulos receberam o mesmo \texttt{state\_dict} (as mesmas 8
+chaves, com os mesmos formatos, carregadas com \texttt{strict=True}) e a mesma entrada, com lote de 32 e
+comprimentos de 256 e 512, em dois casos: pesos aleatórios, com a inicialização do módulo oficial (sementes 0,
+1 e 2), e pesos treinados do E002 (sementes 1 a 3), com a entrada do bloco obtida de janelas do treino do
+E001. O teste do E001 não foi lido. A comparação levou cerca de 30 min, dentro do teto de 3~h do plano.
+% fonte: planejamento/registro-kernels-oficiais-2026-11-21.md, seções O que foi feito, O que o repositório
+% fonte: oficial pede, Ambiente; resultados/mamba3-kernels-oficiais-v1/resumo.md, cabeçalho
+
+\begin{table}[ht]
+\centering\small
+\caption{E011: diferença entre o módulo oficial e o nosso, com os mesmos pesos e entradas. ``L2 rel.'':
+$\|\Delta\|_2/\|\mathrm{ref}\|_2$. Faixas sobre as sementes e os dois comprimentos.}\label{tab:e011}
+\begin{tabularx}{\linewidth}{@{}Yll@{}}
+\toprule
+Medida & Pesos aleatórios & Pesos treinados \\
+\midrule
+Saída do bloco, oficial contra o nosso em float32 (L2 rel.) & $3{,}7$ a $3{,}8\times10^{-3}$ & $1{,}9$ a
+$2{,}0\times10^{-3}$ \\
+Gradiente em relação à entrada (L2 rel.) & $4{,}2$ a $4{,}4\times10^{-3}$ & $3{,}2$ a $3{,}7\times10^{-3}$ \\
+Nosso float32 contra o nosso float64 (L2 rel.) & $3{,}3$ a $3{,}7\times10^{-7}$ & $1{,}6$ a
+$1{,}8\times10^{-7}$ \\
+Só as entradas do \emph{kernel} em bfloat16, contra float64 (L2 rel.) & $2{,}5$ a $2{,}6\times10^{-3}$ &
+$1{,}2$ a $1{,}4\times10^{-3}$ \\
+Métrica dos testes oficiais (quantil 95\,\% do erro relativo) & $3{,}1$ a $4{,}1\times10^{-2}$ & $1{,}9$ a
+$2{,}0\times10^{-2}$ \\
+Maior L2 rel. entre os gradientes dos parâmetros & até $2{,}1\times10^{-2}$ & até $4{,}4\times10^{-2}$ \\
+Rede treinada: RMS da mudança na previsão de um passo & -- & $4{,}0$ a $6{,}5\times10^{-4}$ m \\
+Rede treinada: maior mudança na previsão de um passo & -- & $2{,}0$ a $3{,}1\times10^{-3}$ m \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: resultados/mamba3-kernels-oficiais-v1/resumo.md, tabelas Saída do bloco e Gradientes dos parâmetros
+
+A leitura registrada no resumo do E011 é a seguinte. A diferença está no \emph{kernel} oficial, não no nosso
+bloco: o nosso float32 fica a no máximo $3{,}7\times10^{-7}$ da versão float64, e o oficial fica à mesma
+distância do nosso float32 e do float64. O tamanho da diferença bate com o bfloat16, que o \emph{kernel}
+oficial usa por projeto: com 8 bits de precisão, o arredondamento relativo chega a $2^{-8}\approx0{,}4\,\%$ por
+valor guardado, e arredondar só as entradas do \emph{kernel} já produz cerca de dois terços da diferença. Na
+rede treinada, trocar o nosso bloco pelo oficial muda a previsão de um passo em 4,0 a $6{,}5\times10^{-4}$~m
+RMS, cerca de metade do RMSE de um passo dessas redes no teste do E001 (1,0 a $1{,}2\times10^{-3}$~m). Duas
+chamadas seguidas do módulo oficial deram saídas iguais bit a bit.
+% fonte: resultados/mamba3-kernels-oficiais-v1/resumo.md, Interpretação, itens 1, 2 e 5, e Gradientes dos parâmetros
+
+O E011 permite afirmar que a reimplementação calcula a mesma função que o módulo oficial no \emph{commit}
+fixado, com diferença do tamanho da aritmética bfloat16 do \emph{kernel}. Não permite afirmar igualdade bit a
+bit, nem que os números dos ensaios se repetiriam com o \emph{kernel} oficial, que é menos preciso. Não foram
+verificados o \texttt{step()} oficial, o treino com o \emph{kernel} oficial, comprimentos acima de 512 nem o
+uso de \texttt{Input\_States}, e as correções de precisão ainda abertas no repositório oficial (\#1059 e
+\#1070) não foram aplicadas.
+% fonte: resultados/mamba3-kernels-oficiais-v1/resumo.md, O que isto permite afirmar;
+% fonte: planejamento/registro-kernels-oficiais-2026-11-21.md, Pendências e limites
+A regra de corte de 25/11 previa cortar o E011 se os blocos 1 a 4 não fechassem a tempo; a comparação já
+estava concluída desde 21/11, antes de qualquer ensaio, e por isso é relatada.
+\pendente{o grupo confirma que o E011, concluído antes do corte, entra no relatório}
+% fonte: planejamento/pre-registro-a3.md, seção 11; planejamento/registro-kernels-oficiais-2026-11-21.md, Status
+
+% ---------------------------------------------------------------------------
+\section{Ameaças à validade conhecidas antes dos resultados}\label{sec:ameacas}
+
+Esta seção lista o que já se sabia, antes de qualquer leitura de teste final, que pode limitar ou enviesar as
+conclusões. As limitações que aparecerem nos resultados entram na seção~\ref{sec:discussao}.
+
+\paragraph{Procedimento.}
+\begin{itemize}\itemsep1pt
+  \item A proteção do teste final é de procedimento, não técnica: o arquivo pode ser aberto por fora. O que a
+  torna verificável são o registro de uso, os hashes e os \emph{commits} (seção~\ref{sec:teste-unico}).
+  % fonte: planejamento/pre-registro-a3.md, seção 9, item 8
+  \item O pré-registro foi aprovado por um integrante do grupo e não tinha sido visto pelos outros nem pelo
+  orientador quando foi fixado. A Emenda 2, datada de 21/11, só entrou em \emph{commit} em 28/11, uma semana
+  depois; o \emph{commit} antecede os dados de cenário e o teste, mas a data de escrita da emenda depende do
+  próprio registro (seção~\ref{sec:prereg}).
+  % fonte: planejamento/pre-registro-a3.md, cabeçalho e Emenda 2; git log (fbc1d9a, 2026-11-28 18:10)
+  \item O Silverbox tem uma cópia convertida do registro inteiro, com as saídas dos testes oficiais, fora da
+  pasta \path{teste-final/} (\path{dados-externos/silverbox/convertido/}); o registro de uso do teste não cobre
+  esse arquivo, e a regra de não abri-lo até a leitura do E007 é só de procedimento.
+  % fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seção 5 (achado M2 da revisão de 28/11)
+  \item As emendas foram escritas depois de medidas de tempo e de validação em dados fora do pré-registro
+  (sementes 4242, 4243 e 4343). Nenhuma usou dados de cenário, mas algumas regras (por exemplo, a rejeição de
+  passos não finitos na variante \texttt{janela}) foram decididas vendo o seu efeito nesses dados. Todas as
+  mudanças desse tipo só podiam favorecer os tradicionais.
+  % fonte: planejamento/pre-registro-a3.md, Emenda 2 (preâmbulo e itens 2, 12 e 13)
+  \item No Silverbox, a tolerância de 3 amostras da conferência estrutural foi escrita na configuração depois
+  de uma primeira passada que reprovava; o critério substantivo (o período de cada realização dentro do trecho
+  periódico detectado) vale com folga. Do Silverbox, só foram vistos a entrada, o treino e a validação antes
+  da seleção; os resultados publicados, porém, foram levantados antes de qualquer ajuste.
+  % fonte: planejamento/registro-silverbox-2026-11-21.md, seção 4 (Aviso de procedimento);
+  % fonte: planejamento/pre-registro-a3.md, Emenda 2 (preâmbulo); planejamento/levantamento-silverbox-2026-11-21.md
+  \item Se os cortes do E008 e do E009 se confirmarem, saem do trabalho o único cenário confirmatório de não
+  linearidade não polinomial e as curvas de ruído e de dados.
+  \pendente{depende da decisão de corte do E008/E009}
+  % fonte: planejamento/pre-registro-a3.md, seções 3.2, 3.4 e 11
+  \item Um treino que bate no teto de tempo depende da carga do PC; os tetos foram ampliados (Emenda 2, item
+  4) para reduzir esse risco, mas não o eliminam.
+  % fonte: planejamento/pre-registro-a3.md, Emenda 2, item 4
+\end{itemize}
+
+\paragraph{Conhecimento prévio e justiça da comparação.}
+\begin{itemize}\itemsep1pt
+  \item O E005 e o E006 usam a planta e a excitação do E003 e do E004, cujos resultados o grupo conhecia. As
+  grades não usam a planta, mas foram fixadas por quem a conhecia; o teto de \num{2000} termos foi escolhido
+  sabendo que o NARX de grau 3 com 10 atrasos empatou com a rede no diagnóstico do E004
+  (seção~\ref{sec:teto}). O efeito esperado é favorecer o tradicional.
+  % fonte: planejamento/pre-registro-a3.md, decisão 1 e seção 5.2
+  \item O contrato dá a mesma informação a todas as famílias, mas o uso é diferente: a rede aquece um estado
+  com 256 medições, e os tradicionais escolhem entre partir das medições e estimar o estado na janela. A
+  estimação na janela não tem modelo de ruído e, nas medidas de tempo, foi pior que as medições nos NARX
+  completos com ruído (seção~\ref{sec:estado-inicial}).
+  % fonte: planejamento/registro-tradicionais-v2-2026-11-21.md, seção 5
+  \item Não há modelo de ruído nos tradicionais (o NARMAX completo ficou fora do escopo). O ajuste pelo erro de
+  equação com saídas ruidosas dá coeficientes enviesados~\cite{ljung1999,billings2013}, como mostrou o E004; o
+  NARX-SE pode reduzir esse efeito, mas só parte do FROLS.
+  % fonte: planejamento/plano-a3-2026-11-21.md, seção 3 (Fora do escopo); relatorio-2/relatorio-2.tex, seção 3.4;
+  % fonte: planejamento/pre-registro-a3.md, seção 5.4
+  \item A APRBS não excita persistentemente os regressores polinomiais: com patamares de pelo menos 5
+  amostras, $(u_t-u_{t-1})(u_{t-1}-u_{t-2})=0$ sempre, e os NARX completos com $n\ge3$ ficaram com posto
+  incompleto nas medidas de tempo. Esses candidatos são avaliados com a solução de norma mínima e marcados.
+  % fonte: planejamento/registro-tradicionais-v2-2026-11-21.md, seção 5; relatorio-2/relatorio-2.tex, seção 3.3
+  \item Nas medidas de tempo, o ARX caiu na borda da extensão (ordem 32). A regra permite uma só extensão; se
+  isso se repetir nos ensaios, fica como limitação.
+  % fonte: planejamento/registro-tradicionais-v2-2026-11-21.md, seção 5
+  \item As redes têm uma só arquitetura e um só tamanho (cerca de 35 mil parâmetros, uma camada), e a taxa
+  escolhida na borda não leva a extensão. No treino completo de vários passos medido, a parada pela validação
+  não atuou, o que deixa em aberto se 300 épocas bastam ao Mamba-3; a análise de sensibilidade com 600 épocas
+  (seção~\ref{sec:sensibilidade}) foi prevista para isso, mas é opcional. A GRU recebe o mesmo orçamento de
+  épocas, a um custo por época muito menor (Tabela~\ref{tab:tempo-redes}).
+  % fonte: planejamento/pre-registro-a3.md, seções 1 e 6 e Emenda 2, itens 3 e 5;
+  % fonte: planejamento/registro-neural-v2-2026-11-21.md, Medida de tempo
+  \item O custo de H2 compara redes na GPU e tradicionais na CPU, num PC compartilhado por várias sessões, com
+  variação de cerca de 10\,\% entre execuções. A leitura da razão foi proposta depois de conhecidos os tempos dos
+  tradicionais nos cenários, mas antes de qualquer tempo do Mamba-3, e ainda depende de aprovação
+  (seção~\ref{sec:incerteza}).
+  % fonte: planejamento/registro-ambiente-pc-2026-11-21.md, seção (c); planejamento/pre-registro-a3.md, seção 8;
+  % fonte: planejamento/proposta-emenda-3-2026-11-28.md, item independente da opção
+\end{itemize}
+
+\paragraph{Estatística.}
+\begin{itemize}\itemsep1pt
+  \item Nos cenários simulados, as trajetórias são independentes por construção, e o \emph{bootstrap} por
+  trajetória trata a dependência entre origens da mesma trajetória. Com 20 trajetórias e 5 sementes, os
+  intervalos são aproximados, e o desvio entre 5 sementes é pouco preciso.
+  % fonte: planejamento/pre-registro-a3.md, seção 8
+  \item No Silverbox, o \emph{bootstrap} reamostra os 28 segmentos de um mesmo registro, e segmentos vizinhos
+  não são independentes como as trajetórias simuladas: o intervalo tende a ser otimista (Emenda 2, item 9).
+  % fonte: planejamento/pre-registro-a3.md, Emenda 2, item 9
+  \item A correção de Bonferroni é conservadora; se o E008 sair, a escolha do nível fica pendente
+  (seção~\ref{sec:incerteza}). Os pares não pré-registrados são relatados sem correção e não decidem nada.
+  % fonte: planejamento/pre-registro-a3.md, decisão 3; experimentos/avaliar_teste_final.py, comparison_pairs
+  \item ``Equivalente'' quer dizer que o intervalo contém o zero, não que as famílias sejam iguais.
+\end{itemize}
+
+\paragraph{Alcance dos resultados.}
+\begin{itemize}\itemsep1pt
+  \item Só sistemas com uma entrada e uma saída e de baixa ordem; à exceção do Silverbox, todos simulados.
+  % fonte: planejamento/plano-a3-2026-11-21.md, seção 3 (Fora do escopo: MIMO)
+  \item Ruído só de medição, gaussiano e branco; não há ruído de processo nem ruído colorido. O nível de ruído
+  confirmatório é um só (E006); as varreduras dependem do E009.
+  % fonte: planejamento/pre-registro-a3.md, seções 3.1, 3.2 e 3.4
+  \item A excitação é por patamares na maior parte dos cenários; entradas que mudam a cada amostra aparecem só
+  no multisseno do E008b e no Silverbox.
+  % fonte: planejamento/pre-registro-a3.md, seções 3.1 a 3.3; relatorio-2/relatorio-2.tex, seção 3.3
+  \item O horizonte é de 50 passos: \SI{2,5}{s} nos cenários simulados e cerca de \SI{82}{ms} no Silverbox.
+  No Silverbox, esse horizonte é bem mais fácil que a simulação livre dos testes inteiros, e os dois números
+  não devem ser misturados.
+  % fonte: relatorio-2/relatorio-2.tex, seção 3.1; planejamento/levantamento-silverbox-2026-11-21.md, seção 7.B, item 4
+\end{itemize}
+
+\paragraph{Silverbox.}
+\begin{itemize}\itemsep1pt
+  \item Na camada A, todos os modelos partem de 50 medições, enquanto as redes foram treinadas com aquecimento
+  de 256 (vários passos) ou com as primeiras 128 posições fora da perda (um passo). A camada A coloca as redes
+  fora da condição de treino, o que pode prejudicá-las mais que aos tradicionais.
+  % fonte: planejamento/pre-registro-a3.md, seção 6.3 e Emenda 2, item 7
+  \item A flecha passa da amplitude do treino, que é só multisseno de amplitude constante. Os autores do
+  SUBNET atribuem a essa extrapolação quase todo o erro maior no teste completo: sem a região de
+  extrapolação, o erro deles cai de 1,4 para \SI{0,32}{mV}~\cite{beintema2021}. Modelos com a estrutura cúbica
+  certa tendem a extrapolar melhor, o que favorece os polinomiais nesse teste.
+  % fonte: planejamento/levantamento-silverbox-2026-11-21.md, seção 5, armadilha 1
+  \item O Silverbox tem relação sinal-ruído alta, e os autores dos resultados de referência observam que o
+  NARX polinomial fica perto do estado da arte com custo mínimo~\cite{champneys2024}: o \emph{benchmark}
+  favorece os polinomiais, e o ``ruído'' de H3 não é testado nele.
+  % fonte: planejamento/levantamento-silverbox-2026-11-21.md, seção 5, armadilha 10
+  \item O RMSE da camada A começa na amostra 51, e não na 50 como na métrica oficial; o \emph{offset} de cerca
+  de \SI{6,2}{mV} da entrada não é removido, como no carregador oficial; a realização 8 é partida entre
+  \texttt{train\_val} e o teste multisseno (a parte de \texttt{train\_val} não é usada).
+  % fonte: planejamento/pre-registro-a3.md, seção 3.3; planejamento/registro-silverbox-2026-11-21.md, seções 2, 4 e 10
+\end{itemize}
+
+\paragraph{Implementação.}
+\begin{itemize}\itemsep1pt
+  \item A rede é uma reimplementação: difere do \emph{kernel} oficial em 0,2 a 0,4\,\% na saída do bloco, e os
+  números não se repetiriam exatamente com ele (seção~\ref{sec:e011}).
+  % fonte: resultados/mamba3-kernels-oficiais-v1/resumo.md, Frase sugerida para o relatório
+  \item O código foi escrito com apoio do assistente. Uma revisão independente, feita em 21/11 por outra sessão
+  do assistente que recebeu o código e o pré-registro, e não as conclusões, não encontrou vazamento de dados
+  nem desalinhamento temporal; os ajustes que ela pediu entraram na Emenda 2 (item 14).
+  \pendente{o grupo informa se e como revisou o código e os ensaios}
+  % fonte: planejamento/pre-registro-a3.md, Emenda 2, item 14; planejamento/plano-a3-2026-11-21.md, seções 5 e 8
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+% ESQUELETO A PARTIR DAQUI: nenhuma célula tem número. Cada \pendente diz de qual arquivo de resultados/ vem o
+% conteúdo. Pastas com os nomes de planejamento/roteiro-ondas-3-a-5-2026-11-28.md, N = 5, 6 ou 7:
+%   resultados/e00N-dados-v1/          dados do cenário (no E007: dados-externos/silverbox/e007/)
+%   resultados/e00N-tradicionais-v1/   escolha dos tradicionais (experimento_tradicionais_v2.py)
+%   resultados/e00N-gru-v1/, e00N-mamba3-v1/   escolha das redes (experimento_neural_v2.py)
+%   resultados/e00N-selecao-v1.json    seleção congelada (congelar_selecao_v2.py)
+%   resultados/e00N-teste-final-v1/    leitura única do teste final (avaliar_teste_final.py)
+%   relatorio-3/figuras/, relatorio-3/tabelas/   saídas de experimentos/figuras_relatorio_3.py
+% E008 e E009 não têm nomes no roteiro; ficam abreviados como <E008a-teste> etc.
+% fonte: os valores de protocolo citados nas legendas do esqueleto (horizontes de 1, 10 e 50 passos, cinco
+% fonte: sementes, 95 % e 98,33 %, 28 segmentos, amostra 51) vêm de planejamento/pre-registro-a3.md, seções 1,
+% fonte: 3.3, 6.4 e 8, decisão 3 e Emenda 2, itens 6 e 7
+% ---------------------------------------------------------------------------
+\section{Resultados}\label{sec:resultados}
+
+Esta seção é preenchida depois da leitura única do teste final de cada cenário, só com números de arquivos de
+\path{resultados/}. As pastas seguem os nomes do roteiro de execução de 28/11, com N igual a 5, 6 ou 7:
+\path{resultados/e00N-dados-v1/} (dados; no E007, \path{dados-externos/silverbox/e007/}),
+\path{resultados/e00N-tradicionais-v1/}, \path{resultados/e00N-gru-v1/} e \path{resultados/e00N-mamba3-v1/}
+(escolhas na validação), \path{resultados/e00N-selecao-v1.json} (seleção congelada) e
+\path{resultados/e00N-teste-final-v1/} (leitura do teste final). O script \path{experimentos/figuras_relatorio_3.py}
+só relê esses arquivos e grava figuras em \path{relatorio-3/figuras/} e tabelas em \path{relatorio-3/tabelas/}.
+As tabelas abaixo mostram só a ordem e o formato previstos.
+% fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seções 2 a 4; experimentos/figuras_relatorio_3.py, docstring
+\pendente{conferir que as pastas reais têm esses nomes; trocar cada tabela pela tabela gerada correspondente
+(ou preenchê-la) e apagar as células com reticências; ao usar \texttt{\textbackslash input} das tabelas geradas,
+apagar a tabela do esqueleto para não repetir rótulos}
+
+\subsection{Execução dos ensaios e uso do teste final}\label{sec:res-execucao}
+
+\begin{table}[ht]
+\centering\small
+\caption{Execução de cada ensaio e uso do teste final.}\label{tab:res-execucao}
+\begin{tabularx}{\linewidth}{@{}lYYYY@{}}
+\toprule
+Ensaio & Situação & Seleção congelada (SHA-256) & Leitura do teste (data, número) & Ocorrências \\
+\midrule
+E005 & \dots & \dots & \dots & \dots \\
+E006 & \dots & \dots & \dots & \dots \\
+E007 & \dots & \dots & \dots & \dots \\
+E008a & \dots & \dots & \dots & \dots \\
+E008b & \dots & \dots & \dots & \dots \\
+E009 & \dots & \dots & \dots & \dots \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\pendente{Situação: \path{resultados/e00N-teste-final-v1/execucao.json} (\texttt{status}); seleção e
+hash: \path{resultados/e00N-selecao-v1.json} e \texttt{selection\_sha256} em \path{resultados/e00N-teste-final-v1/execucao.json};
+leitura: \path{resultados/e00N-teste-final-v1/uso-teste-final.json} (data, uso e usos anteriores, com a
+justificativa de qualquer segunda leitura); membros exercitados antes da leitura:
+\path{resultados/e00N-teste-final-v1/ensaio-antes-do-teste.json}. Ocorrências das redes (treinos no teto de tempo,
+perda não finita, configurações descartadas): \path{resultados/e00N-mamba3-v1/selecao-validacao.json},
+\path{resultados/e00N-gru-v1/selecao-validacao.json} e os \path{treino.json} de cada treino. Ocorrências dos
+tradicionais (descartes por divergência, voltas à variante medido, posto incompleto, falhas):
+\path{resultados/e00N-tradicionais-v1/selecao-validacao.json}. Cenários cortados aparecem com o motivo
+(apêndice~\ref{sec:corte}).}
+\pendente{depende da decisão de corte do E008/E009}
+
+\subsection{Escolhas na validação}\label{sec:res-escolhas}
+
+\begin{table}[ht]
+\centering\small
+\caption{Modelo escolhido em cada família e nota de validação (RMSE de 50 passos contra a medição).}
+\label{tab:res-escolhas}
+\begin{tabularx}{\linewidth}{@{}lYYYYY@{}}
+\toprule
+Família & E005 & E006 & E007 & E008a & E008b \\
+\midrule
+ARX (ordens, variante) & \dots & \dots & \dots & \dots & \dots \\
+NARX completo ($n$, $g$, variante) & \dots & \dots & \dots & \dots & \dots \\
+FROLS (dicionário, termos, variante) & \dots & \dots & \dots & \dots & \dots \\
+NARX-SE (termos, variante) & \dots & \dots & \dots & \dots & \dots \\
+Melhor tradicional & \dots & \dots & \dots & \dots & \dots \\
+GRU (taxa, perda) & \dots & \dots & \dots & \dots & \dots \\
+Mamba-3 (taxa, perda) & \dots & \dots & \dots & \dots & \dots \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\pendente{tradicionais: \path{resultados/e00N-tradicionais-v1/selecao-validacao.json}
+(\texttt{familias\_para\_congelar} e \texttt{melhor\_tradicional}); redes:
+\path{resultados/e00N-mamba3-v1/selecao-validacao.json} e \path{resultados/e00N-gru-v1/selecao-validacao.json}
+(escolha, nota de validação das cinco sementes e nota da etapa 1); conferir tudo contra
+\path{resultados/e00N-selecao-v1.json}. Marcar as escolhas na borda (extensão do ARX, taxa na borda da grade) e os
+candidatos com posto incompleto. Tabela gerada: \path{relatorio-3/tabelas/tabela-escolhas-validacao.tex}; notas
+de todos os candidatos tradicionais: \path{relatorio-3/figuras/notas-validacao-tradicionais-E00N.pdf}}
+\pendente{depende da decisão de corte do E008/E009}
+
+\begin{figure}[ht]
+\centering
+\figurapendente{curvas de validação (RMSE de 50 passos por época) das duas redes no E006, uma curva por
+configuração e semente; fonte: \path{resultados/e006-mamba3-v1/treinos/<config>/semente<k>/curvas.csv} e
+o mesmo caminho em \path{resultados/e006-gru-v2}; figura gerada:
+\path{relatorio-3/figuras/curvas-validacao-E006.pdf}}
+\caption{Curvas de validação das redes no E006.}\label{fig:curvas}
+\end{figure}
+
+\subsection{E005: Duffing sem ruído}\label{sec:res-e005}
+
+\begin{table}[ht]
+\centering\small
+\caption{E005: RMSE da trajetória simulada no teste final [m], contra a medição. Redes: média das cinco
+sementes. Intervalo de 95\,\% por \emph{bootstrap}.}\label{tab:res-e005}
+\begin{tabularx}{\linewidth}{@{}lrrrrY@{}}
+\toprule
+Família & Parâmetros & 1 passo & 10 passos & 50 passos & Intervalo (50 passos) \\
+\midrule
+Persistência & \dots & \dots & \dots & \dots & \dots \\
+ARX & \dots & \dots & \dots & \dots & \dots \\
+NARX completo & \dots & \dots & \dots & \dots & \dots \\
+FROLS & \dots & \dots & \dots & \dots & \dots \\
+NARX-SE & \dots & \dots & \dots & \dots & \dots \\
+GRU & \dots & \dots & \dots & \dots & \dots \\
+Mamba-3 & \dots & \dots & \dots & \dots & \dots \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\pendente{RMSE, intervalo e desvio entre sementes: \path{resultados/e005-teste-final-v1/intervalos-bootstrap.json},
+chaves \path{medida/trajectory/1}, \path{medida/trajectory/10} e \path{medida/trajectory/50} de
+\texttt{intervals} (campos \texttt{point}, \texttt{interval} e \texttt{seed\_std}); parâmetros:
+\path{resultados/e005-teste-final-v1/avaliacao-teste-final.json} (\texttt{parameters}); valores por semente:
+\path{resultados/e005-teste-final-v1/metricas-teste-final.csv}. Tabela gerada:
+\path{relatorio-3/tabelas/tabela-rmse-teste-E005.tex}; comparação entre cenários:
+\path{relatorio-3/figuras/rmse-teste-por-familia.pdf}}
+
+\begin{table}[ht]
+\centering\small
+\caption{E005: diferenças pareadas de RMSE de 50 passos [m], com intervalo de 95\,\%. As duas primeiras
+linhas são as pré-registradas.}\label{tab:res-comp-e005}
+\begin{tabularx}{\linewidth}{@{}llrYl@{}}
+\toprule
+a & b & a $-$ b & Intervalo & Veredito \\
+\midrule
+Mamba-3 & melhor tradicional & \dots & \dots & \dots \\
+Mamba-3 & GRU & \dots & \dots & \dots \\
+\dots & \dots & \dots & \dots & \dots \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\pendente{\path{resultados/e005-teste-final-v1/intervalos-bootstrap.json}, lista \texttt{comparisons} da
+chave \path{medida/trajectory/50} (campos \texttt{difference}, \texttt{interval}, \texttt{verdict} e
+\texttt{pre\_registrada}); a primeira linha decide a parte de erro de H2 (intervalo acima de zero); o NRMSE do
+Mamba-3 para H1 vem de \path{resultados/e005-teste-final-v1/h1.json}. Tabela gerada para H2:
+\path{relatorio-3/tabelas/tabela-h2.tex}}
+
+\begin{figure}[ht]
+\centering
+\figurapendente{RMSE no passo futuro $h$, de 1 a 50, por família, em escala logarítmica, com a faixa entre a
+menor e a maior semente das redes; fonte: \path{resultados/e005-teste-final-v1/avaliacao-teste-final.json}
+(\texttt{rmse\_curve} de cada membro); o mesmo formato para E006, E007 (camada B) e E008; figura gerada:
+\path{relatorio-3/figuras/rmse-por-horizonte.pdf}}
+\caption{E005: erro por passo do horizonte no teste final.}\label{fig:horizonte}
+\end{figure}
+
+\subsection{E006: Duffing com ruído}\label{sec:res-e006}
+
+\begin{table}[ht]
+\centering\small
+\caption{E006: RMSE de 50 passos no teste final [m], contra a medição (decide H3) e contra a saída sem ruído
+(relatado). Redes: média das cinco sementes. Intervalos de 95\,\%.}\label{tab:res-e006}
+\begin{tabularx}{\linewidth}{@{}lrYrY@{}}
+\toprule
+Família & Medição & Intervalo & Sem ruído & Intervalo \\
+\midrule
+Persistência & \dots & \dots & \dots & \dots \\
+ARX & \dots & \dots & \dots & \dots \\
+NARX completo & \dots & \dots & \dots & \dots \\
+FROLS & \dots & \dots & \dots & \dots \\
+NARX-SE & \dots & \dots & \dots & \dots \\
+GRU & \dots & \dots & \dots & \dots \\
+Mamba-3 & \dots & \dots & \dots & \dots \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\pendente{\path{resultados/e006-teste-final-v1/intervalos-bootstrap.json}, chaves
+\path{medida/trajectory/50} e \path{sem_ruido/trajectory/50}; horizontes de 1 e 10 passos e valores por
+semente em \path{metricas-teste-final.csv} e \path{metricas-teste-final-sem-ruido.csv} da mesma pasta. Tabela
+gerada: \path{relatorio-3/tabelas/tabela-rmse-teste-E006.tex}; contra a saída sem ruído, entre cenários:
+\path{relatorio-3/figuras/rmse-teste-sem-ruido-por-familia.pdf}}
+
+\begin{table}[ht]
+\centering\small
+\caption{H3 no E006: diferenças de RMSE de 50 passos contra a medição [m], com intervalos de 98,33\,\%.}
+\label{tab:res-h3-e006}
+\begin{tabularx}{\linewidth}{@{}llrYl@{}}
+\toprule
+a & b & a $-$ b & Intervalo de 98,33\,\% & Veredito \\
+\midrule
+Mamba-3 & melhor tradicional & \dots & \dots & \dots \\
+Mamba-3 & GRU & \dots & \dots & \dots \\
+\midrule
+\multicolumn{5}{@{}l}{H3 no E006: \dots} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\pendente{chave \texttt{h3} de \path{resultados/e006-teste-final-v1/intervalos-bootstrap.json} (campos
+\texttt{comparisons}, \texttt{verdicts}, \texttt{sustained} e \texttt{confidence}, que deve valer 0,98333);
+H1 do E006, contra a saída sem ruído: \path{resultados/e006-teste-final-v1/h1.json}. Tabela e figura geradas
+para H3 nos cenários confirmatórios: \path{relatorio-3/tabelas/tabela-h3.tex} e
+\path{relatorio-3/figuras/h3-diferencas-pareadas.pdf}}
+
+\begin{figure}[ht]
+\centering
+\figurapendente{exemplo de simulação de 50 passos de cada família, com medição e saída sem ruído; figura
+gerada: \path{relatorio-3/figuras/trajetorias-exemplo-E006.pdf}, a partir de
+\path{resultados/e006-teste-final-v1/previsoes-teste-final.npz}, gravado na própria leitura única. Se esse
+arquivo não existir, usar uma trajetória da validação (\path{resultados/e006-dados-v1/dados-desenvolvimento.npz}
+e os modelos de \path{resultados/e006-selecao-v1.json}): refazer as previsões no teste seria uma segunda leitura}
+\caption{E006: exemplo de simulação de 50 passos.}\label{fig:simulacao}
+\end{figure}
+
+\subsection{E007: Silverbox}\label{sec:res-e007}
+
+\begin{table}[ht]
+\centering\small
+\caption{E007, camada A (descritiva): RMSE de simulação livre de cada teste oficial inteiro [mV], com 50
+medições iniciais e RMSE a partir da amostra 51. Redes: média das cinco sementes. Comparar com a
+Tabela~\ref{tab:literatura}.}\label{tab:res-camada-a}
+\begin{tabular}{lrrr}
+\toprule
+Família & Multisseno & Flecha completa & Sem extrapolação \\
+\midrule
+Persistência & \dots & \dots & \dots \\
+ARX & \dots & \dots & \dots \\
+NARX completo & \dots & \dots & \dots \\
+FROLS & \dots & \dots & \dots \\
+NARX-SE & \dots & \dots & \dots \\
+GRU & \dots & \dots & \dots \\
+Mamba-3 & \dots & \dots & \dots \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent\pendente{\path{resultados/e007-teste-final-v1/camada-a.json}, campo \texttt{familias}
+(\texttt{media\_entre\_membros} e, por semente, \texttt{membros}); a linha do ARX é a verificação do
+carregador contra os cerca de 6,95, 14,2 e 6,58~mV publicados (Emenda~1, item~1). Tabela gerada:
+\path{relatorio-3/tabelas/tabela-e007-camada-a.tex}}
+
+\begin{table}[ht]
+\centering\small
+\caption{E007, camada B: RMSE de 50 passos nos 28 segmentos de teste [mV], contra a medição; intervalos de
+95\,\% por \emph{bootstrap} de segmentos; diferenças de H3 com 98,33\,\%.}\label{tab:res-camada-b}
+\begin{tabularx}{\linewidth}{@{}lrY@{}}
+\toprule
+Família ou comparação & RMSE ou diferença & Intervalo \\
+\midrule
+Famílias (sete linhas, como na Tabela~\ref{tab:res-e006}) & \dots & \dots \\
+Mamba-3 $-$ melhor tradicional (98,33\,\%) & \dots & \dots \\
+Mamba-3 $-$ GRU (98,33\,\%) & \dots & \dots \\
+\midrule
+\multicolumn{3}{@{}l}{H3 no E007: \dots} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\pendente{\path{resultados/e007-teste-final-v1/intervalos-bootstrap.json}, chave
+\path{medida/trajectory/50} e chave \texttt{h3}; valores em V nos arquivos, convertidos para mV pelo fator de
+relato da configuração (1.000); H1 do E007, contra a medição: \path{resultados/e007-teste-final-v1/h1.json}.
+Tabela gerada: \path{relatorio-3/tabelas/tabela-rmse-teste-E007.tex}}
+% fonte: experimentos/config-silverbox-v2.json (units.report_factor = 1000)
+
+\begin{table}[ht]
+\centering\small
+\caption{E007, camada B, por grupo de amplitude (descritivo, sem \emph{bootstrap}): RMSE de 50 passos [mV] nas
+janelas dentro e fora da faixa de $|y|$ do treino.}\label{tab:res-grupos}
+\begin{tabular}{lrr}
+\toprule
+Família & Dentro & Fora \\
+\midrule
+Número de janelas & \dots & \dots \\
+\midrule
+Persistência, tradicionais e redes (sete linhas) & \dots & \dots \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent\pendente{\path{resultados/e007-teste-final-v1/grupos-amplitude.json} (campos \texttt{janelas\_dentro},
+\texttt{janelas\_fora} e, por família, \texttt{media\_entre\_membros}). Tabela e figura geradas:
+\path{relatorio-3/tabelas/tabela-e007-grupos-amplitude.tex} e
+\path{relatorio-3/figuras/e007-grupos-amplitude.pdf}}
+
+\subsection{E008: saturação e atrito}\label{sec:res-e008}
+
+\pendente{depende da decisão de corte do E008/E009}. Se o E008 rodar, o E008a tem as mesmas tabelas do E006
+(com H1 e H3 confirmatório) e o E008b, as mesmas sem H3 confirmatório.
+\pendente{fontes: \path{resultados/<E008a-teste>/} e \path{resultados/<E008b-teste>/}, com os mesmos arquivos
+do E006 (\path{intervalos-bootstrap.json}, \path{h1.json}, \path{metricas-teste-final.csv} e
+\path{metricas-teste-final-sem-ruido.csv})}
+
+\subsection{E009: varreduras de ruído e de dados}\label{sec:res-e009}
+
+\pendente{depende da decisão de corte do E008/E009}
+
+\begin{figure}[ht]
+\centering
+\figurapendente{RMSE de 50 passos (contra a medição e contra a saída sem ruído) e NRMSE em função do desvio
+do ruído (0; 0,005; 0,01; 0,02 e 0,04~m), por família; fontes: \path{resultados/e005-teste-final-v1/},
+\path{resultados/e006-teste-final-v1/} e as pastas de teste dos três pontos novos
+(\path{<E009-ruido-0005-teste>}, \path{<E009-ruido-001-teste>} e \path{<E009-ruido-004-teste>}), arquivo
+\path{intervalos-bootstrap.json}; figura gerada: \path{relatorio-3/figuras/e009-ruido.pdf}}
+\caption{E009: erro em função do nível de ruído.}\label{fig:e009-ruido}
+\end{figure}
+% fonte: planejamento/pre-registro-a3.md, seção 3.4 (pontos da varredura)
+
+\begin{figure}[ht]
+\centering
+\figurapendente{RMSE de 50 passos em função do número de trajetórias de treino (2, 5, 10 e 20), por família;
+fonte: \path{resultados/e006-teste-final-v1/intervalos-bootstrap.json}, famílias extras da varredura de dados
+(nomes \path{<familia>_treino<n>}, por exemplo \path{mamba3_treino5}) e, para o ponto 20, as famílias do próprio E006; figura gerada:
+\path{relatorio-3/figuras/e009-dados.pdf}}
+\caption{E009: erro em função da quantidade de dados de treino.}\label{fig:e009-dados}
+\end{figure}
+% fonte: planejamento/pre-registro-a3.md, seção 3.4
+
+\subsection{Custo computacional (E010)}\label{sec:res-custo}
+
+\begin{table}[ht]
+\centering\small
+\caption{E010: tempo de relógio do procedimento completo de escolha de cada família e tempo de simulação no
+teste final.}\label{tab:res-custo}
+\begin{tabularx}{\linewidth}{@{}llYY@{}}
+\toprule
+Família & Dispositivo & Escolha (grade e validação) & Simulação no teste \\
+\midrule
+ARX & CPU & \dots & \dots \\
+NARX completo & CPU & \dots & \dots \\
+FROLS & CPU & \dots & \dots \\
+NARX-SE & CPU & \dots & \dots \\
+GRU & GPU & \dots & \dots \\
+Mamba-3 & GPU & \dots & \dots \\
+\midrule
+\multicolumn{4}{@{}l}{Fator de custo do E005 para H2 (rede sobre melhor tradicional): \dots} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\pendente{tempos e razões de custo: \path{custo-registros.json} da saída de
+\path{experimentos/custo_e010.py}~\texttt{registros} (no exemplo do script, \path{resultados/e010-registros-e005-v1/}),
+que lê \path{execucao.json} e \path{selecao-validacao.json} de \path{resultados/e00N-tradicionais-v1/} e os
+\path{treino.json} de \path{resultados/e00N-mamba3-v1/} e \path{resultados/e00N-gru-v1/}; para H2, os campos
+\texttt{relogio\_s} (Mamba-3) e \texttt{total\_relogio\_s} (tradicionais), se a Emenda 3 for aprovada
+(seção~\ref{sec:incerteza}); simulação no teste: \texttt{simulation\_seconds} em
+\path{resultados/e00N-teste-final-v1/avaliacao-teste-final.json}; medida dedicada, se rodar:
+\path{custo_e010.py}~\texttt{medir} (no exemplo, \path{resultados/e010-medicoes-e005-v1/})}
+% fonte: experimentos/custo_e010.py, docstring; planejamento/proposta-emenda-3-2026-11-28.md (item do custo de H2)
+
+\subsection{Veredito das hipóteses}\label{sec:res-veredito}
+
+\begin{table}[ht]
+\centering\small
+\caption{Veredito de H1, H2 e H3 pelos critérios pré-registrados (Tabela~\ref{tab:criterios}).}
+\label{tab:res-veredito}
+\begin{tabularx}{\linewidth}{@{}llYl@{}}
+\toprule
+Hipótese & Cenário & Valor que decide & Veredito \\
+\midrule
+H1 & E005 & NRMSE médio do Mamba-3: \dots & \dots \\
+H1 & E006 & NRMSE médio do Mamba-3: \dots & \dots \\
+H1 & E007 & NRMSE médio do Mamba-3: \dots & \dots \\
+H1 & E008a & NRMSE médio do Mamba-3: \dots & \dots \\
+H2 & E005 & diferença de RMSE e fator de custo: \dots & \dots \\
+H3 & E006 & duas diferenças com 98,33\,\%: \dots & \dots \\
+H3 & E007 (camada B) & duas diferenças com 98,33\,\%: \dots & \dots \\
+H3 & E008a & duas diferenças com 98,33\,\%: \dots & \dots \\
+\midrule
+H3 & no trabalho & sustentada em pelo menos um cenário? & \dots \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\noindent\pendente{H1: \texttt{nrmse\_medio}, \texttt{valores\_nao\_finitos\_por\_semente} e
+\texttt{sustentada} em \path{resultados/e00N-teste-final-v1/h1.json}; H2: primeira linha da
+Tabela~\ref{tab:res-comp-e005} e fator da Tabela~\ref{tab:res-custo}; H3: chave \texttt{h3} de
+\path{resultados/e00N-teste-final-v1/intervalos-bootstrap.json}. Tabelas geradas:
+\path{relatorio-3/tabelas/tabela-h1.tex}, \path{tabela-h2.tex} e \path{tabela-h3.tex}}
+\pendente{depende da decisão de corte do E008/E009}: as linhas do E008a saem se o E008 for cortado.
+
+\subsection{Análise de sensibilidade ao tempo de treino}\label{sec:res-sensibilidade}
+
+\pendente{só se a análise da seção~\ref{sec:sensibilidade} tiver rodado e entrado na seleção do E006 antes da
+leitura: RMSE de 50 passos do Mamba-3 e da GRU com 600 épocas, ao lado do confirmatório, marcado como
+descritivo; fonte: \path{resultados/e006-teste-final-v1/intervalos-bootstrap.json} (famílias extras da
+sensibilidade) e \path{selecao-validacao.json} da execução com \texttt{--sensibilidade}}
+
+% ---------------------------------------------------------------------------
+\section{Discussão}\label{sec:discussao}
+
+\subsection{A tese diante dos resultados}
+\pendente{ler H1, H2 e H3 a partir da Tabela~\ref{tab:res-veredito}, sem números novos; se H3 não for
+sustentada, dizer isso com a mesma clareza e tirar a conclusão já prevista na seção~\ref{sec:tese}}
+
+\subsection{O que mudou em relação ao relatório 2}
+\pendente{comparar a leitura do E005 e do E006 com a do E003 e do E004: efeito da estimação do estado inicial,
+do FROLS, do NARX-SE e das grades maiores sobre os tradicionais; efeito da perda de vários passos sobre as
+redes; se o empate do NARX de ordem alta com a rede, visto só no diagnóstico do E004, se repete num teste
+lido uma única vez. Fontes: Tabelas~\ref{tab:res-escolhas}, \ref{tab:res-e005} e \ref{tab:res-e006}}
+
+\subsection{Mamba-3 contra GRU}
+\pendente{a vantagem ou desvantagem do Mamba-3 é própria das SSMs ou de qualquer rede recorrente do mesmo
+tamanho? Usar as comparações Mamba-3 contra GRU de cada cenário e o custo por época da
+Tabela~\ref{tab:tempo-redes}}
+
+\subsection{Silverbox e a literatura}
+\pendente{situar a camada A (Tabela~\ref{tab:res-camada-a}) entre os números publicados
+(Tabela~\ref{tab:literatura}), com as ressalvas de versão e de divisão; ler os grupos de amplitude
+(Tabela~\ref{tab:res-grupos}) como evidência sobre extrapolação; lembrar que o \emph{bootstrap} de segmentos é
+otimista}
+
+\subsection{Não linearidade não polinomial, ruído e quantidade de dados}
+\pendente{depende da decisão de corte do E008/E009}
+
+\subsection{Custo}
+\pendente{H2 e o custo das redes em todos os cenários, a partir da Tabela~\ref{tab:res-custo}; separar o
+custo de ajuste do custo de simulação}
+
+\subsection{Limitações observadas nos resultados}
+\pendente{acrescentar às ameaças da seção~\ref{sec:ameacas} o que os resultados mostrarem: escolhas na borda,
+divergências no teste, treinos no teto de tempo, posto incompleto, segunda leitura, se houver}
+
+% ---------------------------------------------------------------------------
+\section{Conclusão}\label{sec:conclusao}
+
+\subsection{Respostas às hipóteses}
+\pendente{um parágrafo por hipótese, com o veredito da Tabela~\ref{tab:res-veredito} e o alcance da
+conclusão (sistemas pequenos, com uma entrada e uma saída)}
+
+\subsection{O que o trabalho entrega}
+
+Independentemente do veredito, o trabalho entrega:
+\begin{itemize}\itemsep1pt
+  \item uma reimplementação em PyTorch do bloco Mamba-3 SISO, construída em torno das funções de referência
+  dos autores e comparada com os \emph{kernels} oficiais, com diferença do tamanho da aritmética bfloat16
+  destes (seção~\ref{sec:e011});
+  \item um protocolo de comparação pré-registrado, com teste de uso único, entre uma SSM seletiva, uma GRU com
+  número de parâmetros próximo e quatro famílias tradicionais com estimação do estado inicial
+  (seções~\ref{sec:protocolo} a~\ref{sec:incerteza});
+  \item o código, as configurações e os registros de execução, públicos no repositório do
+  grupo\footnote{\url{https://github.com/vinikenji10/tcc-ssm}}.
+\end{itemize}
+% fonte: resultados/mamba3-kernels-oficiais-v1/resumo.md; planejamento/pre-registro-a3.md;
+% fonte: relatorio-2/relatorio-2.tex, seção 3 (endereço do repositório)
+\pendente{se o E007 tiver rodado: a primeira avaliação de um Mamba-3 no Silverbox nas fontes que consultamos,
+dita assim, sem afirmar que não existe outra}
+
+\subsection{Trabalhos futuros}
+
+Ficaram fora do escopo, por decisão de planejamento, e são extensões naturais: a comparação com o Mamba-2; o
+uso do modelo identificado como preditor num MPC, que é a motivação do trabalho; sistemas com várias entradas
+e saídas; e um modelo de ruído completo (NARMAX) para os tradicionais. Do lado da implementação, falta
+verificar o \texttt{step()} oficial e o treino com o \emph{kernel} oficial.
+% fonte: planejamento/plano-a3-2026-11-21.md, seção 3 (Fora do escopo); relatorio-2/relatorio-2.tex, seção 5;
+% fonte: planejamento/registro-kernels-oficiais-2026-11-21.md, Pendências e limites
+\pendente{acrescentar os trabalhos futuros que os resultados sugerirem}
+
+% ---------------------------------------------------------------------------
+\begin{thebibliography}{99}\small\itemsep0pt
+
+\bibitem{cevaal2026} CEVAAL, M.; DE JONG, T. O.; LAZAR, M. \emph{Mamba Sequence Modeling meets Model
+Predictive Control}. arXiv:2604.13857, versão 2, 28 set. 2026. Disponível em:
+\url{https://arxiv.org/abs/2604.13857}.
+
+\bibitem{gu2022s4} GU, A.; GOEL, K.; RÉ, C. \emph{Efficiently Modeling Long Sequences with
+Structured State Spaces}. ICLR, 2022. Disponível em: \url{https://arxiv.org/abs/2111.00396}.
+
+\bibitem{gu2023mamba} GU, A.; DAO, T. \emph{Mamba: Linear-Time Sequence Modeling with Selective State
+Spaces}. 2023; versão revisada em 2024. Disponível em: \url{https://arxiv.org/abs/2312.00752}.
+
+\bibitem{gu2020hippo} GU, A.; DAO, T.; ERMON, S.; RUDRA, A.; RÉ, C. \emph{HiPPO: Recurrent Memory
+with Optimal Polynomial Projections}. NeurIPS, 2020. Disponível em:
+\url{https://arxiv.org/abs/2008.07669}.
+
+\bibitem{lahoti2026mamba3} LAHOTI, A.; LI, K. Y.; CHEN, B.; WANG, C.; BICK, A.; KOLTER, J. Z.; DAO, T.;
+GU, A. \emph{Mamba-3: Improved Sequence Modeling using State Space Principles}. arXiv:2603.15569, 2026.
+Disponível em: \url{https://arxiv.org/abs/2603.15569}.
+
+\bibitem{mambarepo} STATE-SPACES. \emph{mamba} (repositório de código, licença Apache-2.0),
+\emph{commit} \texttt{e9594ce1c732d97440f0332fdc43170a2294dbfa}, 22 jul. 2026. Disponível em:
+\url{https://github.com/state-spaces/mamba}. Acesso em: 17 out. 2026.
+
+\bibitem{ljung1999} LJUNG, L. \emph{System Identification: Theory for the User}. 2. ed. Upper Saddle
+River: Prentice Hall, 1999.
+
+\bibitem{billings2013} BILLINGS, S. A. \emph{Nonlinear System Identification: NARMAX Methods in the
+Time, Frequency, and Spatio-Temporal Domains}. Chichester: Wiley, 2013.
+
+\bibitem{wigren2013} WIGREN, T.; SCHOUKENS, J. Three free data sets for development and benchmarking in
+nonlinear system identification. In: \emph{2013 European Control Conference (ECC)}. Zurique, 2013.
+p.~2933--2938. DOI: 10.23919/ECC.2013.6669201.
+
+\bibitem{nlbenchmark} NONLINEAR BENCHMARK. \emph{Silverbox}: página do \emph{benchmark}, com dados, nota
+técnica e planilha de resultados. Disponível em:
+\url{https://sites.google.com/view/nonlinear-benchmark/benchmarks/silverbox}. Acesso em: 21 nov. 2026.
+
+\bibitem{pintelon2001} PINTELON, R.; SCHOUKENS, J. \emph{System Identification: A Frequency Domain
+Approach}. IEEE Press, 2001.
+
+\bibitem{champneys2024} CHAMPNEYS; BEINTEMA; TÓTH; SCHOUKENS; ROGERS. \emph{Baseline Results for Selected
+Nonlinear System Identification Benchmarks}. arXiv:2405.10779, versão 2, ago. 2024. Disponível em:
+\url{https://arxiv.org/pdf/2405.10779}. \pendente{referência a conferir: prenomes dos autores}
+
+\bibitem{bonassi2024} BONASSI; ANDERSSON; MATTSSON; SCHÖN. \emph{Structured state-space models are deep Wiener
+models}. IFAC, 2024. arXiv:2312.06211. Disponível em: \url{https://arxiv.org/pdf/2312.06211}.
+\pendente{referência a conferir: prenomes dos autores e dados da publicação no IFAC}
+
+\bibitem{beintema2021} BEINTEMA; TÓTH; SCHOUKENS. \emph{Nonlinear state-space identification using deep
+encoder networks}. 2021. arXiv:2012.07697. Disponível em: \url{https://arxiv.org/pdf/2012.07697}.
+\pendente{referência a conferir: prenomes dos autores e veículo de publicação}
+
+\end{thebibliography}
+% fonte: as nove primeiras referências são as de relatorio-2/relatorio-2.tex; wigren2013 completada e as
+% fonte: cinco últimas tiradas de planejamento/levantamento-silverbox-2026-11-21.md, seções 1 e 4
+
+% ---------------------------------------------------------------------------
+\appendix
+
+\section{Decisões, emendas e afastamentos do plano}\label{ap:emendas}
+
+\subsection{Decisões de 21/11/2026}
+
+O pré-registro trazia cinco decisões, cada uma com uma recomendação e uma alternativa
+(Tabela~\ref{tab:decisoes}). As cinco recomendações foram aprovadas por um integrante do grupo em
+21/11/2026.
+% fonte: planejamento/pre-registro-a3.md, Decisões que dependem de Vinicius
+
+\begin{table}[ht]
+\centering\small
+\caption{Decisões do pré-registro. Valeu a recomendação nas cinco.}\label{tab:decisoes}
+\begin{tabularx}{\linewidth}{@{}lp{3.4cm}YY@{}}
+\toprule
+\# & Decisão & Recomendação aprovada & Alternativa \\
+\midrule
+1 & Teto de termos do NARX completo e do dicionário do FROLS & \num{2000} termos (no máximo um parâmetro a cada
+20 amostras); favorece o tradicional & \num{1000} termos (um a cada 40 amostras); exclui o NARX(10) de grau 3 \\
+2 & Quem é o melhor tradicional em H3 & o tradicional de menor nota na validação; todas as famílias nas
+tabelas & exigir que a rede vença cada família tradicional \\
+3 & Correção por vários cenários em H3 & Bonferroni sobre E006, E007 e E008a: intervalos de 98,33\,\%; tabelas
+descritivas em 95\,\% & 95\,\% em cada cenário, sem correção \\
+4 & Sementes das redes & duas etapas: sementes 1 e 2 em todas as configurações e 3 a 5 na escolhida (15
+treinos por família e cenário) & cinco sementes em todas (30 treinos) \\
+5 & Uso único do teste final & uma leitura por cenário; segunda só por falha técnica antes de existirem
+métricas, com justificativa & proibição absoluta: falha técnica vira cenário perdido \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: planejamento/pre-registro-a3.md, Decisões que dependem de Vinicius
+
+\subsection{Afastamentos do plano registrados no pré-registro}
+
+O plano da A3 (\path{planejamento/plano-a3-2026-11-21.md}) propôs o protocolo; o pré-registro o fixou com
+estes afastamentos e decisões de detalhe:
+\begin{itemize}\itemsep1pt
+  \item \textbf{Sementes em duas etapas} (decisão 4): o plano fala em cinco sementes; o teste continua com
+  cinco, mas a busca usa duas.
+  \item \textbf{Estado inicial em duas variantes}: o plano pede a estimação na janela de 256 medições; ela
+  passou a ser uma das duas variantes, escolhidas na validação, para não piorar um tradicional às cegas.
+  \item \textbf{Perda de vários passos treinada desde o início}, com até 300 épocas e origens de treino a cada
+  64 amostras; o plano não fixava esses valores, e o espaçamento veio da medida de tempo.
+  \item \textbf{Hashes de texto com fins de linha LF}, para que a seleção congelada feita no Windows confira no
+  macOS.
+  \item \textbf{Codificação}: todas as execuções no PC usam \texttt{PYTHONUTF8=1}.
+  \item \textbf{GRU sem camada de entrada}, porque a projeção seria redundante com os pesos de entrada da GRU.
+  \item \textbf{NARX por erro de simulação só a partir do FROLS}, por custo.
+  \item \textbf{E009 reaproveita o E005 e o E006} como pontos da varredura, e os modelos da varredura de dados
+  entram na seleção do E006 para que o teste não seja relido.
+  \item \textbf{Extensão única da grade na borda} para os tradicionais, em resposta à crítica do relatório 2.
+  \item \textbf{Métrica de decisão contra a medição}, e não contra a saída sem ruído (a do E004).
+  \item \textbf{Teto do NARX dependente de $N$} ($\lfloor N/20\rfloor$), para que a varredura com 2
+  trajetórias não tenha mais termos que amostras.
+  \item No código, os nomes de funções e variáveis seguem o inglês do repositório; docstrings, mensagens e
+  arquivos estão em português.
+\end{itemize}
+% fonte: planejamento/pre-registro-a3.md, seção 12
+
+\subsection{Emenda 1 (21/11/2026)}
+
+Escrita antes de gerar qualquer dado de cenário e de qualquer ajuste.
+\begin{enumerate}\itemsep1pt
+  \item \textbf{Sanidade do Silverbox.} A comparação do ARX com os números publicados nos testes oficiais
+  passou para a leitura única do teste final, como verificação do carregador; antes da seleção, o carregador é
+  conferido pela estrutura do arquivo e por um ARX na validação. Motivo: a regra de uso único prevalece.
+  \item \textbf{Local dos dados do Silverbox}: \path{dados-externos/silverbox/}, fora do Git.
+  \item \textbf{Ruído do E008 por cenário}: a regra de 0,07 vezes o desvio da posição do treino, aplicada a
+  cada excitação (\SI{0,025}{m} no E008a e \SI{0,011}{m} no E008b).
+  \item \textbf{Hash da planta do E008}: a seleção congelada do E008 inclui
+  \path{experimentos/plantas_v2.py}.
+\end{enumerate}
+% fonte: planejamento/pre-registro-a3.md, Emenda 1
+
+\subsection{Emenda 2 (21/11/2026)}
+
+Escrita depois das medidas de tempo da Onda 2, em dados temporários fora do pré-registro, antes de gerar
+qualquer dado de cenário simulado; do Silverbox, já montado, tinham sido vistos só a entrada, o treino e a
+validação.
+\begin{enumerate}\itemsep1pt
+  \item \textbf{Orçamento dos tradicionais}: a grade completa cabe com folga; o item 5 das regras de corte não
+  é aplicado.
+  \item \textbf{Passo não finito na variante \texttt{janela}}: é rejeitado, em vez de devolver a origem à
+  variante \texttt{medido}; a correção só pode favorecer os tradicionais.
+  \item \textbf{Orçamento das redes}: tempos medidos e total de 27 a 30~h de GPU com 3 treinos simultâneos.
+  \item \textbf{Teto de tempo por treino}: 90 e 120 min, em vez de 60 e 90 min.
+  \item \textbf{Análise de sensibilidade} com 600 épocas no E006, descritiva e opcional.
+  \item \textbf{Segmentação do Silverbox}: 24 segmentos de treino, 4 de validação e 28 de teste na camada B.
+  \item \textbf{Camada A do Silverbox}: 50 medições iniciais para todas as famílias; a flecha sem
+  extrapolação sai da simulação da flecha completa.
+  \item \textbf{Grupos de amplitude do Silverbox}: descritivos, sem \emph{bootstrap}.
+  \item \textbf{Incerteza no Silverbox}: o \emph{bootstrap} de segmentos tende a ser otimista, o que é
+  declarado como limitação.
+  \item \textbf{Varredura de dados do E009}: normalização e limite de divergência de validação das próprias
+  trajetórias; no teste, o limite do desenvolvimento inteiro do E006.
+  \item \textbf{Detalhes de implementação registrados}, sem mudança de valor (lotes, extensão de borda,
+  atrasos efetivos, ordem da grade).
+  \item \textbf{NARX-SE com ponto de partida divergente}: as origens não finitas saem do custo; nenhuma família
+  é perdida por isso.
+  \item \textbf{Iteração do Levenberg--Marquardt} é passo aceito (20 na \texttt{janela} e 100 no NARX-SE), com
+  teto de tentativas de 3 vezes esse número.
+  \item \textbf{Conformidade do código}, a partir da revisão independente: previsão finita acima do limite de
+  divergência vale RMSE infinito no teste; a seleção de um cenário confirmatório exige a especificação de H3;
+  os hashes de todo o código de modelos entram na seleção; cada modelo é exercitado na validação antes de
+  abrir o teste.
+\end{enumerate}
+% fonte: planejamento/pre-registro-a3.md, Emenda 2
+A Emenda 2 entrou no \emph{commit} \texttt{fbc1d9a}, em 28/11/2026.
+% fonte: git log (fbc1d9a, 2026-11-28 18:10)
+
+\subsection{Regras de corte e situação dos ensaios}\label{sec:corte}
+
+As regras de corte vêm do plano da A3 e foram mantidas no pré-registro:
+\begin{itemize}\itemsep1pt
+  \item Blocos 1 a 4 (protocolo, tradicionais fortes, GRU e Mamba-3, E005 e E006) não fechados até 25/11:
+  cortar o E009 e a comparação com os \emph{kernels} oficiais (E011).
+  \item Silverbox não fechado até 27/11: cortar o E008 e relatar o Silverbox no estado em que estiver.
+  \item Domingo, 29/11, fim do dia: encerrar os experimentos, sem exceção; o que não rodou vira limitação
+  declarada.
+  \item Se o orçamento não couber, cortar, antes de começar e nesta ordem: o máximo de épocas pela metade; o
+  E008b; as redes no E009; o E009 reduzido a dois pontos de ruído e dois de dados; e, na CPU, a variante
+  \texttt{janela} só nos três melhores NARX completos. As sementes do teste e as grades do E005 ao E008a não
+  são cortadas por tempo; se nem assim couber, o cenário inteiro sai.
+\end{itemize}
+% fonte: planejamento/pre-registro-a3.md, seção 11; planejamento/plano-a3-2026-11-21.md, seção 3
+\paragraph{Situação em 28/11/2026.} O pré-registro previa a janela de GPU de 23 a 27/11. Entre 21/11 e 28/11
+nada rodou: o código e a Emenda 2 ficaram prontos, mas sem \emph{commit}, e a fila de execuções não foi
+aberta. Os dados do E005 e do E006 foram gerados em 28/11, às 18h10, e a fila da GPU começou às 18h11. As datas
+de corte de 25/11 e 27/11 venceram por esse atraso de execução, e não por algo observado nos dados. Pela letra
+da seção 11, o E009 e o E008 estão cortados; o E011 já estava concluído desde 21/11
+(seção~\ref{sec:e011}).
+% fonte: planejamento/pre-registro-a3.md, seção 10 (janela de GPU); planejamento/proposta-emenda-3-2026-11-28.md,
+% fonte: O problema; planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seção 1
+Uma proposta de Emenda 3, escrita em 28/11 antes de qualquer resultado de cenário, recomenda (opção A): rodar
+o E008a e o E008b no domingo, 29/11, depois do E007, mantendo o encerramento dos treinos no fim do dia; manter
+o corte do E009; manter a correção de Bonferroni sobre três cenários; admitir as leituras do teste final até
+segunda, 30/11, depois de todas as seleções congeladas e em \emph{commit}; e fixar a leitura do custo de H2. As
+alternativas são rodar só o E008a (opção B) ou seguir a letra da seção 11 (opção C). A emenda só vale se for
+aprovada e estiver em \emph{commit} antes de gerar qualquer dado do E008.
+% fonte: planejamento/proposta-emenda-3-2026-11-28.md, Opções e Texto da emenda
+\pendente{depende da decisão de corte do E008/E009}: registrar aqui a decisão sobre a Emenda 3 (aprovada, com
+qual opção, e o \emph{commit}, ou rejeitada) e o que de fato rodou até o fim de 29/11.
+
+\subsection{Outros pontos de procedimento}
+
+\begin{itemize}\itemsep1pt
+  \item Os dados do E008 são gerados por \path{plantas_v2.py}~\texttt{gerar}, e não por
+  \path{protocolo_v2.py}~\texttt{gerar}, como diz o texto da seção 9 do pré-registro; o primeiro só importa as
+  plantas novas e chama a mesma função.
+  % fonte: planejamento/registro-plantas-v2-2026-11-21.md, seção 5, item 5
+  \item No E008, o fator 0,07 é o arredondamento de 0,0739, a razão do E006; foi aplicado como escrito.
+  % fonte: planejamento/registro-plantas-v2-2026-11-21.md, seções 2 e 5
+  \item No Silverbox, a tolerância de 3 amostras foi escrita depois de uma primeira passada que reprovava
+  (seção~\ref{sec:ameacas}).
+  % fonte: planejamento/registro-silverbox-2026-11-21.md, seção 4
+  \item A análise de sensibilidade, se rodar, precisa entrar na seleção do E006 antes da leitura do teste
+  (seção~\ref{sec:sensibilidade}).
+  % fonte: planejamento/registro-neural-v2-2026-11-21.md, Problemas, item 2
+  \item A Emenda 2, datada de 21/11, só entrou em \emph{commit} em 28/11 (seção~\ref{sec:prereg}).
+  % fonte: git log (fbc1d9a)
+  \item No teste da varredura de dados, o limite de divergência é o do treino do E006, que é a regra da
+  seção 1 do pré-registro; o texto da Emenda 2 (item 10) fala em ``desenvolvimento inteiro''
+  (seção~\ref{sec:e009}).
+  % fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seção 5 (dúvida D1)
+  \item A cópia convertida do registro do Silverbox fica fora de \path{teste-final/}
+  (seção~\ref{sec:ameacas}).
+  % fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seção 5 (achado M2)
+\end{itemize}
+
+\section{Declaração de uso de assistente de IA}\label{ap:ia}
+
+\pendente{o grupo valida a redação}
+
+Este trabalho usou um assistente de IA (Claude, da Anthropic; modelos Opus 5.5 e Sonnet 5.5) como ferramenta
+de apoio, sob a orientação e a responsabilidade do grupo. Com apoio do assistente foram feitos: o código dos
+ensaios e dos testes automáticos; a execução e o registro dos ensaios no PC do grupo; o levantamento de
+literatura do Silverbox; o rascunho do plano e do pré-registro da A3 e das suas emendas; revisões
+independentes de código e de método, feitas por sessões separadas do assistente, que recebiam o código e não
+as conclusões; e a redação deste relatório, incluindo as seções de método, escritas antes dos resultados.
+% fonte: planejamento/plano-a3-2026-11-21.md, seções 5, 7 e Revisão em 21/11 (modelos); cabeçalhos dos
+% fonte: registros em planejamento/
+Ficaram com o grupo o recorte do trabalho, combinado com o orientador, a aprovação do pré-registro e das
+emendas, as autorizações de download e de execução e a validação do texto final. Cada número do texto vem de
+um arquivo do repositório, indicado no código-fonte deste relatório.
+\pendente{o grupo informa o que revisou pessoalmente (código, ensaios, referências) e confirma que as
+referências citadas foram consultadas}
+
+\section{Código e reprodução}\label{ap:codigo}
+
+O código e os registros estão no repositório do grupo\footnote{\url{https://github.com/vinikenji10/tcc-ssm}};
+os dados do Silverbox ficam fora dele e são obtidos pelo próprio script. A Tabela~\ref{tab:codigo} lista os
+arquivos dos ensaios da A3; as instruções de execução estão em \path{experimentos/README.md} e nos registros
+de \path{planejamento/}.
+% fonte: relatorio-2/relatorio-2.tex, seção 3; planejamento/pre-registro-a3.md, seção 13 e Emenda 1, item 2
+
+\begin{table}[ht]
+\centering\small
+\caption{Arquivos dos ensaios da A3, em \texttt{experimentos/}.}\label{tab:codigo}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Arquivo & Papel \\
+\midrule
+\path{protocolo_v2.py} & dados com teste reservado, contrato de modelo, métricas, divergência,
+\emph{bootstrap}, seleção congelada e acesso ao teste \\
+\path{plantas_v2.py} & planta do E008 e multisseno \\
+\path{dados_silverbox.py} & download, conversão, conferência, montagem e sanidade do E007 \\
+\path{tradicionais_v2.py}, \path{experimento_tradicionais_v2.py} & modelos tradicionais, estado inicial e
+executor da escolha \\
+\path{treino_neural_v2.py}, \path{experimento_neural_v2.py} & GRU, perdas, laço de treino e executor da escolha
+das redes \\
+\path{experimento_mamba3.py}, \path{mamba3_referencia.py} & rede e bloco Mamba-3 \\
+\path{congelar_selecao_v2.py} & seleção congelada de cada cenário \\
+\path{avaliar_teste_final.py} & leitura única do teste final, intervalos, H1, H3, camada A e grupos de
+amplitude \\
+\path{fila_execucoes.py} & fila única de execuções longas \\
+\path{custo_e010.py} & custo computacional (E010): tempos dos registros e medição dedicada \\
+\path{figuras_relatorio_3.py} & figuras e tabelas deste relatório, só a partir de arquivos gravados \\
+\path{comparar_kernels_oficiais.py} & comparação com os \emph{kernels} oficiais (E011) \\
+\path{test_*.py} & testes automáticos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: listagem de experimentos/; docstrings dos scripts; registros em planejamento/
+No portão G2, em 28/11/2026, a suíte de testes tinha 162 testes aprovados e 1 pulado (o treino longo, que só
+roda quando pedido).
+% fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seção 1
+\pendente{rodar a suíte inteira antes da entrega e atualizar este número}
+
+\end{document}

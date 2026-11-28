@@ -73,7 +73,7 @@ PYTHONUTF8=1 .venv/Scripts/python.exe experimentos/plantas_v2.py gerar --config 
 PYTHONUTF8=1 .venv/Scripts/python.exe experimentos/plantas_v2.py gerar --config experimentos/config-saturacao-atrito-multisseno-v2.json --output resultados/e008b-dados-v1
 ```
 
-E, no fim de `resultados/fila-a3-v1/fila.txt` (a fila relê o arquivo ao fim de cada tarefa):
+E, no fim de `resultados/fila-a3-v2/fila.txt` (a fila relê o arquivo ao fim de cada tarefa):
 
 ```
 e008a-gru | experimentos/experimento_neural_v2.py --dados resultados/e008a-dados-v1 --familia gru --saida resultados/e008a-gru-v1 --device cuda

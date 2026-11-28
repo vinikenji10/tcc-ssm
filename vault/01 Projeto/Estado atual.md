@@ -30,7 +30,7 @@ Atualização de **sábado, 28/11/2026, no fim da tarde**, a partir dos arquivos
 
 ## Rodando agora (observado: iniciado; estimativas não são resultado)
 
-- **Fila da GPU**, iniciada às 18h11 (`experimentos/fila_execucoes.py`, registros em `resultados/fila-a3-v1/`): uma tarefa por vez, até 3 treinos ao mesmo tempo dentro de cada tarefa. Ordem: E006 GRU, E006 Mamba-3, E005 GRU, E005 Mamba-3, E007 GRU, E007 Mamba-3.
+- **Fila da GPU**, iniciada às 18h11 (`experimentos/fila_execucoes.py`, registros em `resultados/fila-a3-v2/`; a v1 caiu na largada, veja o [[Diario]]): uma tarefa por vez, até 3 treinos ao mesmo tempo dentro de cada tarefa. Ordem: E006 GRU, E006 Mamba-3, E005 GRU, E005 Mamba-3, E007 GRU, E007 Mamba-3.
 - **Tradicionais na CPU**, ao mesmo tempo, para E006, E005 e E007 (cerca de 2 min cada, estimativa).
 - **Estimativa** a partir das medidas da Emenda 2: cerca de 5 h por cenário; fim do E007 por volta da manhã de domingo 29/11. Pode encurtar com a parada pela validação ou alongar com a carga do PC.
 - **Em preparo, com apoio do assistente:** revisão independente do código de leitura do teste; rascunho do relatório 3 (`relatorio-3/`, só o método, sem números); scripts de custo (E010) e de figuras.

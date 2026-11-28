@@ -43,14 +43,14 @@ Demais itens (origens, contrato, escolha na validação, sementes, grades): como
 |---|---|
 | Dados | gerados uma vez, 18h10: `resultados/e006-dados-v1` |
 | Tradicionais (CPU) | iniciados às 18h11: `resultados/e006-tradicionais-v1` |
-| GRU (GPU) | primeira tarefa da fila, iniciada às 18h11: `resultados/e006-gru-v1` |
+| GRU (GPU) | primeira tarefa da fila, iniciada às 18h11: `resultados/e006-gru-v2` |
 | Mamba-3 (GPU) | segunda tarefa da fila: `resultados/e006-mamba3-v1`. Estimativa de cerca de 5 h por cenário, a partir das medidas da Emenda 2 (não é resultado) |
 | Seleção congelada | pendente |
 | Teste final | **não lido** |
 
 ## Onde estarão os resultados
 
-Execuções nas pastas acima; registro da fila em `resultados/fila-a3-v1/estado.jsonl`; seleção congelada em `resultados/e006-selecao-v1.json` e teste final em `resultados/e006-teste-final-v1` (nomes do roteiro de 28/11).
+Execuções nas pastas acima; registro da fila em `resultados/fila-a3-v2/estado.jsonl`; seleção congelada em `resultados/e006-selecao-v1.json` e teste final em `resultados/e006-teste-final-v1` (nomes do roteiro de 28/11).
 
 ## Resultado
 

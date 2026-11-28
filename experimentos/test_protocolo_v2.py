@@ -5,6 +5,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -58,6 +59,21 @@ def reference_families(arx_name="arx"):
             arx_name: {"adaptador": "arx_medido", "escolha": {"output_order": 4, "input_order": 4},
                        "nota_validacao": {"rmse_trajetoria_m": 0.1, "horizonte_passos": 50},
                        "membros": [{"semente": None, "artefatos": {"modelo": "modelo-arx.json"}}]}}
+
+
+def validation_rmse(model, development, settings):
+    """A nota de validação de um membro, como a seleção congelada a grava (`validation_score`)."""
+    return validation_score([model], development, settings)["members"][0]["rmse_trajectory_m"]
+
+
+def scored_families(development, settings, arx):
+    """`reference_families` com as notas de validação verdadeiras: o ensaio antes do teste as confere."""
+    families = reference_families()
+    families["persistencia"]["nota_validacao"]["rmse_trajetoria_m"] = validation_rmse(
+        StepModelAdapter(Persistence()), development, settings)
+    families["arx"]["nota_validacao"]["rmse_trajetoria_m"] = validation_rmse(StepModelAdapter(arx), development,
+                                                                             settings)
+    return families
 
 
 class Probe:
@@ -455,24 +471,35 @@ class FinalEvaluationChecks(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.config = small_config(noise=0.01)
         self.data_dir = make_dataset(self.root, self.config)
-        development, _ = load_development(self.data_dir)
-        self.arx = fit_arx(development["treino_u"], development["treino_y"], 4, 4)
+        self.development, _ = load_development(self.data_dir)
+        self.settings = evaluation_settings(self.config)
+        self.arx = fit_arx(self.development["treino_u"], self.development["treino_y"], 4, 4)
         write_json(self.root / "modelo-arx.json", self.arx.to_dict())
         self.selection = self.root / "selecao-congelada.json"
 
     def tearDown(self):
         self.tmp.cleanup()
 
+    def families(self):
+        return scored_families(self.development, self.settings, self.arx)
+
     def test_evaluates_once_with_intervals(self):
-        freeze_selection(self.selection, scenario="teste", data_dir=self.data_dir, families=reference_families(),
+        freeze_selection(self.selection, scenario="teste", data_dir=self.data_dir, families=self.families(),
                          best_traditional="arx", comparisons=[("arx", "persistencia")])
         out = avaliar_teste_final.run(self.selection, self.root / "avaliacao")
         for name in ("metricas-teste-final.csv", "metricas-teste-final-sem-ruido.csv", "intervalos-bootstrap.json",
-                     "avaliacao-teste-final.json", "execucao.json", "resumo.md", "uso-teste-final.json"):
+                     "avaliacao-teste-final.json", "execucao.json", "resumo.md", "uso-teste-final.json",
+                     "ensaio-antes-do-teste.json", "estado-apos-simulacao.pkl", "previsoes-teste-final.npz"):
             self.assertTrue((out / name).exists(), name)
         lines = (self.data_dir / USAGE_LOG).read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(lines), 1)
-        self.assertEqual(json.loads(lines[0])["chamador"], "avaliar_teste_final.py:run")
+        # Decisão 5 (M1): o chamador grava a pasta de saída, relativa à pasta de dados.
+        caller = json.loads(lines[0])["chamador"]
+        self.assertTrue(caller.startswith("avaliar_teste_final.py:run saida="), caller)
+        self.assertEqual(avaliar_teste_final.previous_output_dir(json.loads(lines[0]), self.data_dir), out.resolve())
+        rehearsal = read_json(out / "ensaio-antes-do-teste.json")
+        self.assertTrue(rehearsal["confere"])
+        self.assertEqual([m["diferenca_relativa"] for m in rehearsal["membros"]], [0.0, 0.0])
 
         with np.load(self.data_dir / TEST_FILE) as f:  # conferência independente, só neste teste
             u, y = f["teste_final_u"], f["teste_final_y"]
@@ -497,7 +524,34 @@ class FinalEvaluationChecks(unittest.TestCase):
         self.assertEqual(len((out / "uso-teste-final.jsonl").read_text(encoding="utf-8").splitlines()), 1)
         self.assertEqual(read_json(out / "uso-teste-final.json")["usos_anteriores"], [])
 
-        # Decisão 5: segunda leitura com justificativa; a saída lista os usos anteriores e copia o registro.
+        # Decisão 5 (M1): a primeira leitura produziu métricas; nem com justificativa há segunda leitura.
+        with self.assertRaisesRegex(PermissionError, "--recalcular"):
+            avaliar_teste_final.run(self.selection, self.root / "avaliacao-3",
+                                    justification="falha técnica antes das métricas")
+        self.assertEqual(len((self.data_dir / USAGE_LOG).read_text(encoding="utf-8").splitlines()), 1)
+        self.assertFalse((self.root / "avaliacao-3").exists())
+
+    def test_second_read_only_after_a_failure_before_metrics(self):
+        """Decisão 5: segunda leitura com justificativa só se a primeira parou antes das métricas e das simulações
+        gravadas; a saída lista os usos anteriores e copia o registro."""
+        freeze_selection(self.selection, scenario="teste", data_dir=self.data_dir, families=self.families(),
+                         best_traditional="arx", comparisons=[("arx", "persistencia")])
+        original = avaliar_teste_final.evaluate_members
+
+        def fails_in_the_test(*args, **kwargs):
+            if kwargs.get("divergence_is_infinite"):  # só a simulação do teste, não o ensaio na validação
+                raise MemoryError("falha técnica simulada na simulação do teste")
+            return original(*args, **kwargs)
+        with mock.patch.object(avaliar_teste_final, "evaluate_members", fails_in_the_test):
+            with self.assertRaises(MemoryError):
+                avaliar_teste_final.run(self.selection, self.root / "avaliacao")
+        first = self.root / "avaliacao"
+        self.assertFalse((first / "metricas-teste-final.csv").exists())
+        self.assertFalse((first / "estado-apos-simulacao.pkl").exists())
+        self.assertEqual(len((self.data_dir / USAGE_LOG).read_text(encoding="utf-8").splitlines()), 1)
+
+        with self.assertRaises(PermissionError):  # sem justificativa, não
+            avaliar_teste_final.run(self.selection, self.root / "avaliacao-2")
         again = avaliar_teste_final.run(self.selection, self.root / "avaliacao-3",
                                         justification="falha técnica antes das métricas")
         copied = (again / "uso-teste-final.jsonl").read_text(encoding="utf-8").splitlines()
@@ -507,9 +561,29 @@ class FinalEvaluationChecks(unittest.TestCase):
         self.assertIn("Usos anteriores", (again / "resumo.md").read_text(encoding="utf-8"))
         self.assertEqual(read_json(again / "execucao.json")["previous_test_uses"][0]["uso"], 1)
         self.assertTrue((again / "ensaio-antes-do-teste.json").exists())
+        # A segunda leitura produziu métricas: a terceira é recusada antes de abrir o teste.
+        with self.assertRaisesRegex(PermissionError, "uso 2"):
+            avaliar_teste_final.run(self.selection, self.root / "avaliacao-4", justification="outra")
+        self.assertEqual(len((self.data_dir / USAGE_LOG).read_text(encoding="utf-8").splitlines()), 2)
+
+    def test_previous_use_that_cannot_be_checked_blocks_a_new_read(self):
+        """Decisão 5: uso anterior sem pasta de saída no chamador, ou com a pasta ausente, não pode ser conferido."""
+        freeze_selection(self.selection, scenario="teste", data_dir=self.data_dir, families=self.families(),
+                         best_traditional="arx", comparisons=[("arx", "persistencia")])
+        load_final_test(self.data_dir, self.selection, caller="outro_script.py:ler")  # sem a pasta de saída
+        with self.assertRaisesRegex(PermissionError, "não registra a pasta"):
+            avaliar_teste_final.run(self.selection, self.root / "avaliacao", justification="falha técnica")
+        log = self.data_dir / USAGE_LOG
+        entry = json.loads(log.read_text(encoding="utf-8"))
+        entry["chamador"] = "avaliar_teste_final.py:run saida=../nao-existe"
+        log.write_text(json.dumps(entry) + "\n", encoding="utf-8")
+        with self.assertRaisesRegex(PermissionError, "não existe"):
+            avaliar_teste_final.run(self.selection, self.root / "avaliacao", justification="falha técnica")
+        self.assertEqual(len(log.read_text(encoding="utf-8").splitlines()), 1)
+        self.assertFalse((self.root / "avaliacao").exists())
 
     def freeze_with(self, name, adapter):
-        families = reference_families()
+        families = self.families()
         families["quebrado"] = {**copy.deepcopy(families["persistencia"]), "adaptador": adapter}
         return freeze_selection(self.root / name, scenario="teste", data_dir=self.data_dir, families=families,
                                 best_traditional="arx", code_files=DEFAULT_CODE_FILES + (THIS_MODULE,))
@@ -551,15 +625,17 @@ class FinalEvaluationChecks(unittest.TestCase):
 
     def test_evaluator_applies_the_divergence_rule(self):
         """No avaliador, a família com previsão finita acima do limite fica infinita e perde a comparação."""
-        development, _ = load_development(self.data_dir)
-        level = 12 * float(np.max(np.abs(development["treino_y"])))
+        level = 12 * float(np.max(np.abs(self.development["treino_y"])))
 
         @register_adapter("pico_teste")
         def spike(entry, member, context):
             return Spike(level)
         try:
-            families = reference_families()
+            families = self.families()
             families["pico"] = {**copy.deepcopy(families["persistencia"]), "adaptador": "pico_teste"}
+            families["pico"]["nota_validacao"] = {"rmse_trajetoria_m": validation_rmse(Spike(level), self.development,
+                                                                                       self.settings),
+                                                  "horizonte_passos": 50}
             freeze_selection(self.selection, scenario="teste", data_dir=self.data_dir, families=families,
                              best_traditional="arx", comparisons=[("arx", "pico")],
                              code_files=DEFAULT_CODE_FILES + (THIS_MODULE,))
@@ -583,7 +659,7 @@ class FinalEvaluationChecks(unittest.TestCase):
         def outside(entry, member, context):
             return StepModelAdapter(Persistence())
         try:
-            families = reference_families()
+            families = self.families()
             families["fora"] = {**copy.deepcopy(families["persistencia"]), "adaptador": "fora_do_codigo"}
             freeze_selection(self.selection, scenario="teste", data_dir=self.data_dir, families=families,
                              best_traditional="arx")  # sem este módulo na lista de código

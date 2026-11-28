@@ -14,7 +14,7 @@ Responsável de todas: **a combinar**. As tarefas marcadas "assistente" já têm
 ### Execução dos ensaios
 
 - [ ] **Decidir a Emenda 3** (rodar ou não o E008a/E008b no domingo): decisão de Vinicius. Opções em [[Decisoes e propostas]]. Se aprovada, precisa estar em commit antes de gerar qualquer dado do E008.
-- [ ] Acompanhar a fila da GPU (`resultados/fila-a3-v1/estado.jsonl`) e os tradicionais na CPU; conferir cada `execucao.json`. Assistente, com conferência do grupo.
+- [ ] Acompanhar a fila da GPU (`resultados/fila-a3-v2/estado.jsonl`) e os tradicionais na CPU; conferir cada `execucao.json`. Assistente, com conferência do grupo.
 - [ ] Congelar as seleções de [[E005 - Duffing v2]], [[E006 - Duffing com ruido v2]] e [[E007 - Silverbox]] e fazer o commit (portão G4), **antes** de qualquer leitura do teste.
 - [ ] Ler o teste final, uma vez por cenário (portão G5). Nenhum agente de desenvolvimento lê `teste-final/`.
 - [ ] Medir o custo ([[E010 - Custo computacional]]) com a máquina livre. Assistente (script em preparo).

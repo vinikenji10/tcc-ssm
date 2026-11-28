@@ -8,11 +8,13 @@ longo (cerca de 3 min) e só roda com TCC_TESTES_LONGOS=1.
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -98,7 +100,8 @@ def fake_network_run(run_dir, family, data_dir, seeds=SEEDS, train_episodes=None
         members.append({"semente": seed, "artefatos": {"modelo": path}})
     entry = {"adaptador": adapter,
              "escolha": {"familia": family, "rotulo": "minima", "trajetorias_treino": n, "sementes": list(seeds)},
-             "nota_validacao": {"rmse_trajetoria_m": float(np.mean(scores)), "horizonte_passos": 50},
+             "nota_validacao": {"rmse_trajetoria_m": float(np.mean(scores)), "horizonte_passos": 50,
+                                "por_semente": dict(zip(map(str, seeds), scores))},
              "membros": members}
     data = {"desenvolvimento_sha256": manifest["arquivos_sha256"][DEVELOPMENT_FILE],
             "configuracao_sha256": manifest["configuracao_sha256"]}
@@ -337,6 +340,49 @@ class SimulatedScenarioChecks(unittest.TestCase):
         self.assertEqual(log.read_text(encoding="utf-8") if log.exists() else "", before)
         self.assertFalse((self.root / "avaliacao-h3").exists())
 
+    def test_main_families_need_the_main_mode(self):
+        """I3: as famílias principais vêm da busca (redes) e da grade completa (tradicionais); sensibilidade e
+        varredura não entram como principais; as extras do E009 continuam exigindo a varredura."""
+        for mode in ("sensibilidade", "varredura"):
+            with self.subTest(rede=mode):
+                run = fake_network_run(self.root / f"mamba3-{mode}", "mamba3", self.data, mode=mode, smoke=True)
+                with self.assertRaisesRegex(ValueError, "modo"):
+                    cs.build_selection(self.data, self.trad, {**self.nets, "mamba3": run},
+                                       self.root / "selecoes" / f"principal-{mode}.json", allow_smoke=True)
+                self.assertFalse((self.root / "selecoes" / f"principal-{mode}.json").exists())
+        # Plano e registro com modos diferentes também não passam.
+        mixed = fake_network_run(self.root / "gru-misto", "gru", self.data, smoke=True)
+        plan = read_json(mixed / "plano.json")
+        write_json(mixed / "plano.json", {**plan, "modo": "sensibilidade"})
+        with self.assertRaisesRegex(ValueError, "modo"):
+            cs.build_selection(self.data, self.trad, {**self.nets, "gru": mixed},
+                               self.root / "selecoes" / "principal-misto.json", allow_smoke=True)
+        # Tradicionais: uma varredura (mesmo com todas as trajetórias), ou o "smoke" dela, não é principal.
+        for label, changes in (("varredura", {"modo": "varredura", "varredura": True}),
+                               ("smoke da varredura", {"modo": "smoke", "varredura": True}),
+                               ("modo desconhecido", {"modo": "outro"})):
+            with self.subTest(tradicionais=label):
+                copy_dir = self.root / f"trad-{label.replace(' ', '-')}"
+                shutil.copytree(self.trad, copy_dir)
+                record = read_json(copy_dir / "selecao-validacao.json")
+                write_json(copy_dir / "selecao-validacao.json", {**record, **changes})
+                with self.assertRaisesRegex(ValueError, "modo"):
+                    cs.build_selection(self.data, copy_dir, self.nets,
+                                       self.root / "selecoes" / f"trad-{label.replace(' ', '-')}.json",
+                                       allow_smoke=True)
+        # Extras do E009: só a varredura (aqui, a principal em smoke e uma rede de busca são recusadas).
+        trad_main = self.root / "trad-como-extra"
+        shutil.copytree(self.trad, trad_main)
+        record = read_json(trad_main / "selecao-validacao.json")
+        write_json(trad_main / "selecao-validacao.json",
+                   {**record, "dados": {**record["dados"], "trajetorias_treino": 2}})
+        with self.assertRaisesRegex(ValueError, "modo"):
+            self.freeze("extra-principal.json", extra_traditional={2: trad_main})
+        search = fake_network_run(self.root / "mamba3-n2-busca", "mamba3", self.data, seeds=[1, 2, 3],
+                                  train_episodes=2, mode="busca", smoke=True)
+        with self.assertRaisesRegex(ValueError, "modo"):
+            self.freeze("extra-busca.json", extra_networks={("mamba3", 2): search})
+
     def test_command_line(self):
         cs.main(["--dados", str(self.data), "--tradicionais", str(self.trad), "--mamba3", str(self.nets["mamba3"]),
                  "--gru", str(self.nets["gru"]), "--selecao", str(self.root / "selecoes" / "cli.json"),
@@ -414,6 +460,31 @@ class SilverboxFormatChecks(unittest.TestCase):
     def test_rehearsal_covers_layer_a(self):
         rehearsal = read_json(self.out / "ensaio-antes-do-teste.json")
         self.assertEqual(rehearsal["camada_a"], {"historico": 50, "horizonte": 1000})
+        self.assertTrue(rehearsal["confere"])
+        self.assertTrue(all(m["confere"] for m in rehearsal["membros"]))
+        self.assertEqual(len(rehearsal["membros"]), sum(len(e["membros"]) for e in self.selection["familias"].values()))
+
+    def test_recompute_reproduces_the_outputs_without_reading(self):
+        """I2: as saídas do E007 (camadas A e B, grupos) são refeitas do estado, sem abrir o teste."""
+        log = self.data / USAGE_LOG
+        before = log.read_text(encoding="utf-8")
+        with mock.patch.object(avaliar_teste_final, "load_final_test", side_effect=AssertionError("leu o teste")):
+            again = avaliar_teste_final.recompute(self.out, self.root / "recalculo-e007")
+        self.assertEqual(log.read_text(encoding="utf-8"), before)
+        for name in ("resumo.md", "camada-a.json", "grupos-amplitude.json", "intervalos-bootstrap.json", "h1.json",
+                     "avaliacao-teste-final.json", "uso-teste-final.json", "uso-teste-final.jsonl",
+                     "ensaio-antes-do-teste.json", "metricas-teste-final.csv"):
+            self.assertEqual((again / name).read_bytes(), (self.out / name).read_bytes(), name)
+        with np.load(self.out / avaliar_teste_final.PREDICTIONS_FILE) as a, \
+                np.load(again / avaliar_teste_final.PREDICTIONS_FILE) as b:
+            self.assertEqual(sorted(a.files), sorted(b.files))
+            for key in a.files:
+                np.testing.assert_array_equal(a[key], b[key])
+            self.assertEqual(a["alvos"].shape, (4 * 109, 50))
+            self.assertNotIn("alvos_sem_ruido", a.files)  # dados medidos
+        execution = read_json(again / "execucao.json")
+        self.assertEqual(execution["recalculo"]["de"], str(self.out.resolve()))
+        self.assertFalse(execution["recalculo"]["nova_leitura_do_teste"])
 
     def test_rehearsal_catches_a_model_that_fails_on_long_horizons(self):
         """Uma rede que só falha com H = 50 e K longo é pega na validação, sem abrir o teste."""
