@@ -1,0 +1,90 @@
+{
+  "scenario": "E007",
+  "description": "Silverbox (dados reais) no protocolo v2: segmentos de 2.048 amostras das realizações de multisseno 1 a 6 (treino) e 7 (validação); teste final = os três testes oficiais",
+  "pre_registration": "planejamento/pre-registro-a3.md (seção 3.3; Emenda 1, itens 1 e 2)",
+  "source": {
+    "benchmark": "Silverbox, Nonlinear Benchmark (https://sites.google.com/view/nonlinear-benchmark/benchmarks/silverbox)",
+    "citation": "T. Wigren e J. Schoukens, Three free data sets for development and benchmarking in nonlinear system identification, ECC 2013, pp. 2933-2938, doi: 10.23919/ECC.2013.6669201",
+    "url": "https://drive.google.com/uc?export=download&id=17iS-6oBUUgrmiAcrZoG9S5sOaljZnDSy",
+    "zip": "SilverboxFiles.zip",
+    "zip_bytes": 5793999,
+    "zip_sha256": "2398dda503ac4c30f46c7a1ba09d8a8864d001cc71bbeb59f207a054cc592d8c",
+    "mat_member": "SilverboxFiles/SNLS80mV.mat",
+    "mat_bytes": 2097520,
+    "mat_sha256": "5c7413a52255af0cb4e2f93fb6903beb92b08965ba1e6ad0a6ffedfed8477ed4",
+    "variables": {"input": "V1", "output": "V2"},
+    "local_folder": "dados-externos/silverbox (fora do Git)"
+  },
+  "units": {"signal": "V", "rmse_reported": "mV", "report_factor": 1000},
+  "sample_rate_hz": 610.3515625,
+  "data": {
+    "record_samples_min": 127400,
+    "multisine_period": 8192,
+    "realization_starts": [40986, 49678, 58370, 67062, 75754, 84446, 93138, 101830, 110522, 119214],
+    "train_val": [40650, 105712],
+    "train_realizations": [1, 2, 3, 4, 5, 6],
+    "validation_realizations": [7],
+    "segment_length": 2048,
+    "steps": 2047,
+    "tests": {
+      "multisseno": [105712, 127400],
+      "flecha_completa": [100, 40575],
+      "flecha_sem_extrapolacao": [100, 32100]
+    },
+    "test_order": ["multisseno", "flecha_completa", "flecha_sem_extrapolacao"],
+    "layer_b_tests": ["multisseno", "flecha_completa"],
+    "test_segmentation": {
+      "multisseno": "por_realizacao",
+      "flecha_completa": "contigua"
+    },
+    "structure_tolerance_samples": 3
+  },
+  "layer_a": {
+    "description": "simulação livre de cada teste oficial inteiro, contrato com H = 50 e uma origem",
+    "history": 50,
+    "origin": 50,
+    "metric_from_index": 51,
+    "official_metric_from_index": 50,
+    "tests": ["multisseno", "flecha_completa", "flecha_sem_extrapolacao"],
+    "metric": "RMSE de simulação livre contra a medição, em mV"
+  },
+  "layer_b": {
+    "description": "segmentos de 2.048 amostras dos testes; origens e janelas do E005 (bloco evaluation)",
+    "tests": ["multisseno", "flecha_completa"],
+    "bootstrap_unit": "segmento",
+    "h3_metric": "RMSE da trajetória de 50 passos sobre todos os segmentos de teste",
+    "h3_confidence": 0.9833333333333333,
+    "amplitude_groups": {"criterion": "dentro: max |y| dos 50 alvos da janela <= max |y| medido no treino; fora: acima"}
+  },
+  "evaluation": {"history": 256, "warmup": 256, "origin_stride": 16, "horizons": [1, 10, 50],
+                 "selection_horizon": 50, "divergence_factor": 10, "tie_tolerance_m": 1e-12},
+  "bootstrap": {"resamples": 10000, "confidence": 0.95, "seed": 20261129},
+  "grids": {
+    "initial_state": {"variants": ["medido", "janela"], "window": 256,
+                      "nonlinear_solver": {"method": "levenberg-marquardt", "max_iterations": 20,
+                                           "relative_tolerance": 1e-9}},
+    "arx": {"output_orders": [1, 2, 4, 8, 16], "input_orders": [1, 2, 4, 8, 16], "edge_extension": [24, 32]},
+    "narx_polynomial": {"orders": [1, 2, 3, 4, 6, 8, 10, 12, 16], "degrees": [2, 3, 4], "max_terms": 2000},
+    "frols": {"dictionaries": [{"order": 16, "degree": 2}, {"order": 10, "degree": 3}, {"order": 6, "degree": 4}],
+              "max_terms_selected": 50, "esr_tolerance": 1e-12,
+              "terms_grid": [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50]},
+    "narx_simulation_error": {"start": "modelo FROLS escolhido", "horizon": 50, "origin_stride": 16,
+                              "method": "levenberg-marquardt", "max_iterations": 100, "relative_tolerance": 1e-8},
+    "networks": {
+      "families": {
+        "mamba3": {"d_model": 64, "n_layers": 1, "d_state": 64, "expand": 2, "headdim": 64,
+                   "parameters_reference": 34949},
+        "gru": {"input_size": 2, "hidden_size": 106, "num_layers": 1, "output": "Linear(106, 1)",
+                "parameters_expected": 35087}
+      },
+      "learning_rates": [0.001, 0.003, 0.01],
+      "losses": {
+        "one_step": {"window": 512, "window_stride": 128, "loss_skip": 128, "max_epochs": 1000},
+        "multi_step": {"warmup": 256, "horizon": 50, "origin_stride": 64, "max_epochs": 300}
+      },
+      "batch_size": 32, "optimizer": "AdamW", "weight_decay": 0.0, "grad_clip": 1.0, "lr_schedule": "cosine",
+      "eval_every": 10, "patience_evaluations": 10,
+      "selection_seeds": [1, 2], "final_seeds": [1, 2, 3, 4, 5]
+    }
+  }
+}

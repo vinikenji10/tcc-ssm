@@ -38,6 +38,7 @@ import importlib
 import inspect
 import json
 import os
+import sys
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -415,12 +416,32 @@ def divergence_report(predictions, limit, n_trajectories):
             "nonfinite_values": int((~np.isfinite(predictions)).sum()), "limit_m": limit}
 
 
-def evaluate_members(members, u, y, settings, y_clean=None, divergence_limit_m=None, batch_size=None):
+def mark_divergent_as_infinite(entry):
+    """Seção 1, no teste: membro que diverge (inclusive por previsão finita acima do limite) tem RMSE infinito.
+
+    As linhas e as somas de erro do membro viram infinitas; as linhas calculadas ficam em `rows_before_divergence_rule`.
+    """
+    for key, errors in (("measured", "squared_errors"), ("clean", "squared_errors_clean")):
+        if key not in entry:
+            continue
+        rows = entry[key]["rows"]
+        entry[key]["rows_before_divergence_rule"] = [dict(r) for r in rows]
+        for row in rows:
+            row.update(rmse_endpoint_m=np.inf, rmse_trajectory_m=np.inf, nrmse_endpoint=np.inf, nrmse_trajectory=np.inf)
+        entry[errors] = np.full_like(entry[errors], np.inf)
+    entry["divergence"]["rmse_infinite"] = True
+
+
+def evaluate_members(members, u, y, settings, y_clean=None, divergence_limit_m=None, batch_size=None,
+                     divergence_is_infinite=False):
     """Avalia cada membro (um por semente) nas mesmas origens e com as mesmas janelas.
 
     Devolve, por membro, as métricas do E001 contra a medição (e contra a saída sem ruído, se houver), as somas
-    de erro quadrático por trajetória para o bootstrap e o relatório de divergência.
+    de erro quadrático por trajetória para o bootstrap e o relatório de divergência. Com `divergence_is_infinite`
+    (o teste final), um membro divergente pelo limite fica com RMSE infinito (`mark_divergent_as_infinite`).
     """
+    if divergence_is_infinite and divergence_limit_m is None:
+        raise ValueError("A regra de divergência do teste exige o limite de divergência.")
     history, horizon = settings["history"], max(settings["horizons"])
     origins = evaluation_origins(u.shape[1], settings)
     windows = rollout_windows(u, y, origins, history, horizon)
@@ -439,6 +460,8 @@ def evaluate_members(members, u, y, settings, y_clean=None, divergence_limit_m=N
             entry["squared_errors_clean"] = trajectory_squared_errors(predictions, clean_targets, len(u))
         if divergence_limit_m is not None:
             entry["divergence"] = divergence_report(predictions, divergence_limit_m, len(u))
+            if divergence_is_infinite and entry["divergence"]["diverged"]:
+                mark_divergent_as_infinite(entry)
         results.append(entry)
     return {"origins": origins, "origins_per_episode": len(origins), "members": results}
 
@@ -516,6 +539,10 @@ def bootstrap_families(errors, origins_per_trajectory, horizon, kind="trajectory
     cada membro é calculado nas trajetórias sorteadas e a nota da família é a média sobre os membros sorteados.
     Com um membro (tradicionais), resta o bootstrap por trajetória. A estimativa pontual é a média, entre os
     membros, do RMSE em todas as trajetórias.
+
+    Divergência (seção 1): se algum membro tiver erro infinito (valor não finito ou, no teste, previsão acima do
+    limite, por `mark_divergent_as_infinite`), a família vale infinito na estimativa e em todas as reamostragens,
+    e perde as comparações. Duas famílias divergentes não têm diferença definida ("indeterminado").
     """
     names = sorted(errors)
     arrays = {name: np.asarray(errors[name], dtype=np.float64) for name in names}
@@ -535,8 +562,12 @@ def bootstrap_families(errors, origins_per_trajectory, horizon, kind="trajectory
             member_replicates = np.sqrt(values[:, trajectory_index].sum(axis=-1) / count).T  # (B, membros)
         member_index = rng.integers(0, len(values), size=(resamples, len(values)))
         replicates[name] = np.take_along_axis(member_replicates, member_index, axis=1).mean(axis=1)
-        families[name] = {"point": float(member_point.mean()), "members": member_point.tolist(),
-                          "seed_std": float(member_point.std(ddof=1)) if len(values) > 1 else None,
+        diverged = not np.isfinite(values).all()
+        if diverged:
+            replicates[name] = np.full(resamples, np.inf)
+        families[name] = {"point": np.inf if diverged else float(member_point.mean()),
+                          "members": member_point.tolist(), "diverged": diverged,
+                          "seed_std": float(member_point.std(ddof=1)) if len(values) > 1 and not diverged else None,
                           "interval": percentile_interval(replicates[name], confidence)}
     comparisons = []
     for a, b in pairs:
@@ -690,16 +721,39 @@ def register_adapter(name):
     return decorate
 
 
-def resolve_adapter(spec):
-    """Nome registrado, ou "modulo:funcao" de um módulo de experimentos/ (cujo hash deve estar na seleção)."""
+def check_module_hash(path, code_sha256, code_root, spec):
+    """O módulo de um adaptador precisa estar em `codigo_sha256` da seleção, com o mesmo hash."""
+    try:
+        key = Path(path).resolve().relative_to(Path(code_root).resolve()).as_posix()
+    except ValueError:
+        raise ValueError(f"O adaptador {spec} está fora de {code_root}.") from None
+    if key not in code_sha256:
+        raise ValueError(f"O módulo {key} do adaptador {spec} não está em codigo_sha256 da seleção.")
+    if sha256_file(path) != code_sha256[key]:
+        raise ValueError(f"O módulo {key} do adaptador {spec} mudou depois do congelamento.")
+
+
+def resolve_adapter(spec, code_sha256=None, code_root=ROOT):
+    """Nome registrado, ou "modulo:funcao" de um módulo de experimentos/.
+
+    Com `code_sha256` (o da seleção congelada), o módulo do adaptador precisa estar listado e com o mesmo hash;
+    no caso "modulo:funcao", isso é conferido antes de importar e de novo no arquivo importado.
+    """
     if spec in ADAPTERS:
-        return ADAPTERS[spec]
+        loader = ADAPTERS[spec]
+        if code_sha256 is not None:
+            check_module_hash(sys.modules[loader.__module__].__file__, code_sha256, code_root, spec)
+        return loader
     module_name, separator, function = spec.partition(":")
     if not separator:
         raise KeyError(f"Adaptador desconhecido: {spec}")
+    if code_sha256 is not None:
+        check_module_hash(Path(__file__).resolve().parent / f"{module_name}.py", code_sha256, code_root, spec)
     module = importlib.import_module(module_name)
     if Path(module.__file__).resolve().parent != Path(__file__).resolve().parent:
         raise ValueError(f"O adaptador {spec} precisa estar em experimentos/.")
+    if code_sha256 is not None:
+        check_module_hash(module.__file__, code_sha256, code_root, spec)
     return getattr(module, function)
 
 
@@ -707,8 +761,9 @@ def artifact_path(member, label, context):
     return Path(context["selection_dir"]) / member["artefatos"][label]["caminho"]
 
 
-def build_members(entry, context):
-    loader = resolve_adapter(entry["adaptador"])
+def build_members(entry, context, code_sha256=None, code_root=ROOT):
+    """Membros de uma família. Com `code_sha256`, recusa adaptador fora da lista de código congelado."""
+    loader = resolve_adapter(entry["adaptador"], code_sha256=code_sha256, code_root=code_root)
     return [loader(entry, member, context) for member in entry["membros"]]
 
 

@@ -11,13 +11,15 @@ import numpy as np
 import avaliar_teste_final
 import experimento_duffing
 from experimento_linear import ARX, Persistence, evaluate, fit_arx
-from protocolo_v2 import (ADAPTERS, MANIFEST_FILE, TEST_FILE, USAGE_LOG, StepModelAdapter, aprbs, arrays_sha256,
-                          bootstrap_families, duffing_plant, evaluate_members, evaluation_settings, freeze_selection,
-                          generate_dataset, h3_verdict, load_development, load_final_test, read_json,
-                          register_adapter, rollout_targets, rollout_windows, save_dataset, select_candidate,
-                          time_aligned_pairs, validate_config, validation_score, write_json)
+from protocolo_v2 import (ADAPTERS, DEFAULT_CODE_FILES, MANIFEST_FILE, TEST_FILE, USAGE_LOG, StepModelAdapter, aprbs,
+                          arrays_sha256, bootstrap_families, divergence_limit, duffing_plant, evaluate_members,
+                          evaluation_settings, freeze_selection, generate_dataset, h3_verdict, load_development,
+                          load_final_test, read_json, register_adapter, resolve_adapter, rollout_targets,
+                          rollout_windows, save_dataset, select_candidate, time_aligned_pairs, validate_config,
+                          validation_score, write_json)
 
 HERE = Path(__file__).resolve().parent
+THIS_MODULE = "experimentos/test_protocolo_v2.py"
 
 
 def small_config(noise=0.0, seed=7):
@@ -93,6 +95,19 @@ class HashChecks(unittest.TestCase):
             raw_lf.write_bytes(b"a\nb")
             raw_crlf.write_bytes(b"a\r\nb")
             self.assertNotEqual(protocolo_v2.sha256_file(raw_lf), protocolo_v2.sha256_file(raw_crlf))
+
+
+class Spike:
+    """Persistência, com um valor finito `level` no passo 10 de uma janela a cada sete."""
+    name, parameters = "pico", 0
+
+    def __init__(self, level):
+        self.level = level
+
+    def simulate(self, y_past, u_past, u_future):
+        out = np.repeat(y_past[:, -1:], u_future.shape[1], axis=1)
+        out[::7, 10] = self.level
+        return out
 
 
 class DataChecks(unittest.TestCase):
@@ -273,6 +288,38 @@ class DivergenceChecks(unittest.TestCase):
                                     pairs=[("persistencia", "nan")])
         self.assertEqual(result["comparisons"][0]["verdict"], "a_menor")
 
+    def test_finite_divergence_above_the_limit_is_infinite_in_the_test(self):
+        """Seção 1 e Emenda 2, item 14: previsão finita acima do limite vale RMSE infinito no teste."""
+        u, y = self.data["teste_final_u"], self.data["teste_final_y"]
+        limit = divergence_limit(self.data, self.settings["divergence_factor"])
+        spike = Spike(12 * float(np.max(np.abs(self.data["treino_y"]))))
+        persistence = StepModelAdapter(Persistence())
+        lenient = evaluate_members([spike], u, y, self.settings, divergence_limit_m=limit)["members"][0]
+        self.assertTrue(lenient["divergence"]["diverged"])
+        self.assertTrue(np.isfinite(lenient["measured"]["rows"][-1]["rmse_trajectory_m"]))  # validação: como antes
+        evaluation = evaluate_members([spike, persistence], u, y, self.settings, divergence_limit_m=limit,
+                                      divergence_is_infinite=True)
+        diverged, fine = evaluation["members"]
+        self.assertEqual(diverged["divergence"]["nonfinite_values"], 0)
+        self.assertGreater(diverged["divergence"]["divergent_rollouts"], 0)
+        self.assertLess(diverged["divergence"]["divergent_rollouts"], len(evaluation["origins"]) * len(u))
+        self.assertTrue(all(np.isinf(r["rmse_trajectory_m"]) for r in diverged["measured"]["rows"]))
+        self.assertTrue(np.isfinite(diverged["measured"]["rows_before_divergence_rule"][-1]["rmse_trajectory_m"]))
+        self.assertTrue(np.isinf(diverged["squared_errors"]).all())
+        self.assertFalse(fine["divergence"]["diverged"])
+        # Família com um só membro divergente entre três: infinita em todas as reamostragens.
+        network = np.stack([fine["squared_errors"], diverged["squared_errors"], fine["squared_errors"]])
+        errors = {"rede": network, "persistencia": fine["squared_errors"][None]}
+        result = bootstrap_families(errors, evaluation["origins_per_episode"], 50, resamples=2000, seed=1,
+                                    pairs=[("rede", "persistencia")])
+        self.assertTrue(np.isinf(result["replicates"]["rede"]).all())
+        self.assertTrue(result["families"]["rede"]["diverged"] and np.isinf(result["families"]["rede"]["point"]))
+        self.assertEqual(result["comparisons"][0]["verdict"], "b_menor")
+        self.assertFalse(h3_verdict(result["comparisons"], "rede", ["persistencia"])["sustained"])
+        both = bootstrap_families({"a": network, "b": network}, evaluation["origins_per_episode"], 50,
+                                  resamples=1000, pairs=[("a", "b")])
+        self.assertEqual(both["comparisons"][0]["verdict"], "indeterminado")
+
 
 class BootstrapChecks(unittest.TestCase):
     def test_two_trajectories_have_the_exact_distribution(self):
@@ -447,22 +494,110 @@ class FinalEvaluationChecks(unittest.TestCase):
 
         with self.assertRaises(PermissionError):
             avaliar_teste_final.run(self.selection, self.root / "avaliacao-2")
+        self.assertEqual(len((out / "uso-teste-final.jsonl").read_text(encoding="utf-8").splitlines()), 1)
+        self.assertEqual(read_json(out / "uso-teste-final.json")["usos_anteriores"], [])
+
+        # Decisão 5: segunda leitura com justificativa; a saída lista os usos anteriores e copia o registro.
+        again = avaliar_teste_final.run(self.selection, self.root / "avaliacao-3",
+                                        justification="falha técnica antes das métricas")
+        copied = (again / "uso-teste-final.jsonl").read_text(encoding="utf-8").splitlines()
+        self.assertEqual([json.loads(line)["uso"] for line in copied], [1, 2])
+        previous = read_json(again / "uso-teste-final.json")["usos_anteriores"]
+        self.assertEqual([p["uso"] for p in previous], [1])
+        self.assertIn("Usos anteriores", (again / "resumo.md").read_text(encoding="utf-8"))
+        self.assertEqual(read_json(again / "execucao.json")["previous_test_uses"][0]["uso"], 1)
+        self.assertTrue((again / "ensaio-antes-do-teste.json").exists())
+
+    def freeze_with(self, name, adapter):
+        families = reference_families()
+        families["quebrado"] = {**copy.deepcopy(families["persistencia"]), "adaptador": adapter}
+        return freeze_selection(self.root / name, scenario="teste", data_dir=self.data_dir, families=families,
+                                best_traditional="arx", code_files=DEFAULT_CODE_FILES + (THIS_MODULE,))
+
+    def assert_test_not_read(self, out):
+        self.assertFalse((self.data_dir / USAGE_LOG).exists())
+        self.assertFalse(out.exists())
 
     def test_adapter_failure_does_not_consume_the_test(self):
         @register_adapter("falha_teste")
         def failing(entry, member, context):
             raise RuntimeError("adaptador quebrado")
         try:
-            families = reference_families()
-            families["quebrado"] = {**copy.deepcopy(families["persistencia"]), "adaptador": "falha_teste"}
-            freeze_selection(self.selection, scenario="teste", data_dir=self.data_dir, families=families,
-                             best_traditional="arx")
+            self.freeze_with("selecao-falha.json", "falha_teste")
             with self.assertRaises(RuntimeError):
-                avaliar_teste_final.run(self.selection, self.root / "avaliacao")
-            self.assertFalse((self.data_dir / USAGE_LOG).exists())
-            self.assertFalse((self.root / "avaliacao").exists())
+                avaliar_teste_final.run(self.root / "selecao-falha.json", self.root / "avaliacao")
+            self.assert_test_not_read(self.root / "avaliacao")
         finally:
             ADAPTERS.pop("falha_teste")
+
+    def test_simulation_failure_is_caught_by_the_rehearsal(self):
+        """Emenda 2, item 14: o modelo é exercitado na validação antes de abrir o teste."""
+        class Broken:
+            name, parameters = "quebrado na simulação", 0
+
+            def simulate(self, y_past, u_past, u_future):
+                raise RuntimeError("falha de simulação")
+
+        @register_adapter("simulacao_quebrada")
+        def broken(entry, member, context):
+            return Broken()
+        try:
+            self.freeze_with("selecao-ensaio.json", "simulacao_quebrada")
+            with self.assertRaisesRegex(RuntimeError, "Ensaio antes do teste"):
+                avaliar_teste_final.run(self.root / "selecao-ensaio.json", self.root / "avaliacao")
+            self.assert_test_not_read(self.root / "avaliacao")
+        finally:
+            ADAPTERS.pop("simulacao_quebrada")
+
+    def test_evaluator_applies_the_divergence_rule(self):
+        """No avaliador, a família com previsão finita acima do limite fica infinita e perde a comparação."""
+        development, _ = load_development(self.data_dir)
+        level = 12 * float(np.max(np.abs(development["treino_y"])))
+
+        @register_adapter("pico_teste")
+        def spike(entry, member, context):
+            return Spike(level)
+        try:
+            families = reference_families()
+            families["pico"] = {**copy.deepcopy(families["persistencia"]), "adaptador": "pico_teste"}
+            freeze_selection(self.selection, scenario="teste", data_dir=self.data_dir, families=families,
+                             best_traditional="arx", comparisons=[("arx", "pico")],
+                             code_files=DEFAULT_CODE_FILES + (THIS_MODULE,))
+            out = avaliar_teste_final.run(self.selection, self.root / "avaliacao")
+        finally:
+            ADAPTERS.pop("pico_teste")
+        stored = read_json(out / "avaliacao-teste-final.json")["pico"][0]
+        self.assertTrue(stored["divergence"]["diverged"] and stored["divergence"]["rmse_infinite"])
+        self.assertEqual(stored["divergence"]["nonfinite_values"], 0)
+        self.assertIsNone(stored["rows"][-1]["rmse_trajectory_m"])  # infinito vira null no JSON
+        self.assertIsNotNone(stored["rows_before_divergence_rule"][-1]["rmse_trajectory_m"])
+        main = read_json(out / "intervalos-bootstrap.json")["intervals"]["medida/trajectory/50"]
+        self.assertTrue(main["families"]["pico"]["diverged"])
+        verdict = next(c for c in main["comparisons"] if (c["a"], c["b"]) == ("arx", "pico"))["verdict"]
+        self.assertEqual(verdict, "a_menor")
+        self.assertIn("infinito (divergência)", (out / "resumo.md").read_text(encoding="utf-8"))
+
+    def test_adapter_outside_the_frozen_code_is_refused(self):
+        """Emenda 2, item 14: o módulo do adaptador precisa estar em codigo_sha256, com o mesmo hash."""
+        @register_adapter("fora_do_codigo")
+        def outside(entry, member, context):
+            return StepModelAdapter(Persistence())
+        try:
+            families = reference_families()
+            families["fora"] = {**copy.deepcopy(families["persistencia"]), "adaptador": "fora_do_codigo"}
+            freeze_selection(self.selection, scenario="teste", data_dir=self.data_dir, families=families,
+                             best_traditional="arx")  # sem este módulo na lista de código
+            with self.assertRaisesRegex(ValueError, "codigo_sha256"):
+                avaliar_teste_final.run(self.selection, self.root / "avaliacao")
+            self.assert_test_not_read(self.root / "avaliacao")
+        finally:
+            ADAPTERS.pop("fora_do_codigo")
+        code = {"experimentos/protocolo_v2.py": "0" * 64}
+        with self.assertRaisesRegex(ValueError, "mudou"):
+            resolve_adapter("persistencia", code_sha256=code)
+        with self.assertRaisesRegex(ValueError, "não está"):
+            resolve_adapter("experimento_linear:ARX", code_sha256=code)
+        self.assertIs(resolve_adapter("persistencia"), ADAPTERS["persistencia"])  # sem hashes: como antes
 
 
 if __name__ == "__main__":
