@@ -536,13 +536,9 @@ class FinalEvaluationChecks(unittest.TestCase):
         gravadas; a saída lista os usos anteriores e copia o registro."""
         freeze_selection(self.selection, scenario="teste", data_dir=self.data_dir, families=self.families(),
                          best_traditional="arx", comparisons=[("arx", "persistencia")])
-        original = avaliar_teste_final.evaluate_members
-
-        def fails_in_the_test(*args, **kwargs):
-            if kwargs.get("divergence_is_infinite"):  # só a simulação do teste, não o ensaio na validação
-                raise MemoryError("falha técnica simulada na simulação do teste")
-            return original(*args, **kwargs)
-        with mock.patch.object(avaliar_teste_final, "evaluate_members", fails_in_the_test):
+        # Só a simulação do teste (simulate_test), não o ensaio na validação (evaluate_members).
+        failure = MemoryError("falha técnica simulada na simulação do teste")
+        with mock.patch.object(avaliar_teste_final, "simulate_test", side_effect=failure):
             with self.assertRaises(MemoryError):
                 avaliar_teste_final.run(self.selection, self.root / "avaliacao")
         first = self.root / "avaliacao"

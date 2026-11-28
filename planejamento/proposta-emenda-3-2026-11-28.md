@@ -39,7 +39,7 @@ A parada pela validação pode encurtar os treinos; carga da máquina pode along
 Em todas as opções:
 
 - **Bonferroni continua com 3 cenários (98,33 %)**, mesmo se o E008a sair. É o valor pré-registrado e o lado conservador; mudar para 2 depois de cortar um cenário seria uma escolha feita com o andamento à vista.
-- **A análise de sensibilidade (Emenda 2, item 5) não roda**, a não ser que sobre janela depois de tudo, e, se rodar, os modelos entram como famílias extras na seleção congelada do E006 antes da leitura do teste (o ponto 2 do registro das redes, seção "Problemas e pontos para o orquestrador").
+- **A análise de sensibilidade (Emenda 2, item 5) não roda.** Além de não haver janela de GPU, o congelador não tem caminho para incluí-la como família extra do E006 (`--extra-rede` só aceita execuções de varredura; revisão de 28/11, dúvida D-2), e depois da leitura do E006 uma segunda leitura é recusada. Se rodar, fica só na validação, como descritivo.
 - **O teste final continua sendo lido depois de todas as seleções congeladas e em commit** (portão G4). Com a opção A, isso fica para a noite de domingo ou a manhã de segunda 30/11. A redação dos resultados começa logo depois.
 
 ## Item independente da opção: leitura do custo do H2 (E010)

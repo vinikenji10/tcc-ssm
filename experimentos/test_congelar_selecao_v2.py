@@ -471,10 +471,18 @@ class SilverboxFormatChecks(unittest.TestCase):
         with mock.patch.object(avaliar_teste_final, "load_final_test", side_effect=AssertionError("leu o teste")):
             again = avaliar_teste_final.recompute(self.out, self.root / "recalculo-e007")
         self.assertEqual(log.read_text(encoding="utf-8"), before)
-        for name in ("resumo.md", "camada-a.json", "grupos-amplitude.json", "intervalos-bootstrap.json", "h1.json",
+        for name in ("camada-a.json", "grupos-amplitude.json", "intervalos-bootstrap.json", "h1.json",
                      "avaliacao-teste-final.json", "uso-teste-final.json", "uso-teste-final.jsonl",
                      "ensaio-antes-do-teste.json", "metricas-teste-final.csv"):
             self.assertEqual((again / name).read_bytes(), (self.out / name).read_bytes(), name)
+        # O resumo do recálculo só ganha a primeira linha (e a linha em branco depois dela).
+        note, blank, *rest = (again / "resumo.md").read_bytes().splitlines(keepends=True)
+        self.assertTrue(note.startswith("Recálculo das saídas da leitura 1".encode()), note)
+        self.assertEqual((blank.strip(), b"".join(rest)), (b"", (self.out / "resumo.md").read_bytes()))
+        # Dados medidos (manifesto com dados_medidos, configuração com source): estado e previsões fora do Git.
+        for folder in (self.out, again):
+            ignored = (folder / avaliar_teste_final.GITIGNORE_FILE).read_text(encoding="utf-8").splitlines()
+            self.assertLessEqual({avaliar_teste_final.STATE_FILE, avaliar_teste_final.PREDICTIONS_FILE}, set(ignored))
         with np.load(self.out / avaliar_teste_final.PREDICTIONS_FILE) as a, \
                 np.load(again / avaliar_teste_final.PREDICTIONS_FILE) as b:
             self.assertEqual(sorted(a.files), sorted(b.files))

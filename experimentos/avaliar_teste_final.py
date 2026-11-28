@@ -15,12 +15,22 @@ Ordem de uma leitura:
 4. ensaio (Emenda 2, item 14): cada membro avalia a validação inteira, com as mesmas configurações, e o RMSE de 50
    passos tem de conferir com a nota de validação congelada (tolerância relativa de 1e-6); no E007, também uma
    simulação com o H da camada A e um K longo. Qualquer falha ou diferença aborta antes de abrir o teste;
-5. leitura do teste e simulações (camada B e, no E007, camada A);
-6. `estado-apos-simulacao.pkl` (tudo o que é preciso para refazer as saídas) e `previsoes-teste-final.npz`;
-7. métricas, bootstrap, H1, H3, camada A, grupos de amplitude e resumo.
+5. leitura do teste e simulações (camada B e, no E007, camada A), só as previsões;
+6. `estado-apos-simulacao.pkl` (previsões, origens, alvos do teste e tudo o mais que as saídas usam), o seu hash em
+   `estado-apos-simulacao.sha256` e no `execucao.json`, e `previsoes-teste-final.npz`;
+7. a partir do estado gravado (relido do disco): métricas de cada membro refeitas das previsões e dos alvos, com a
+   regra de divergência, bootstrap, H1, H3, camada A, grupos de amplitude e resumo.
 
-Se o passo 7 falhar, as saídas são refeitas com `--recalcular <pasta da leitura>`, numa pasta nova, a partir do
-`.pkl`, sem abrir o teste e sem gravar linha de uso.
+Se o passo 7 falhar, ou se depois aparecer um erro no código das métricas (seção 9, item 7: corrigido, relatado e
+mostrado ao lado do original), as saídas são refeitas com `--recalcular <pasta da leitura>`, numa pasta nova, a
+partir do `.pkl`, sem abrir o teste e sem gravar linha de uso. O recálculo confere o hash do estado, refaz as
+métricas pelas mesmas funções do passo 7 (com o mesmo código, as saídas são iguais byte a byte às da leitura, fora a
+primeira linha do resumo), grava os hashes atuais do código congelado e acrescenta uma linha a
+`recalculos.jsonl` na pasta da leitura.
+
+Ambiente: rode a leitura com `OPENBLAS_NUM_THREADS=2` e `OMP_NUM_THREADS=2` exportados antes de iniciar o Python e
+sem `--lote`, como nas notas de validação; outra configuração só gera aviso (os valores ficam no `execucao.json`).
+Com dados medidos de terceiros (Silverbox), a pasta de saída ganha um `.gitignore` para o estado e as previsões.
 
 Na mesma leitura, conforme a configuração do cenário:
 - H1 (seção 8): NRMSE da trajetória de 50 passos do Mamba-3, contra a saída sem ruído nos cenários simulados e
@@ -53,17 +63,20 @@ import pickle  # noqa: E402
 import platform  # noqa: E402
 import re  # noqa: E402
 import sys  # noqa: E402
+import warnings  # noqa: E402
 from itertools import combinations  # noqa: E402
 from pathlib import Path  # noqa: E402
+from time import perf_counter  # noqa: E402
 
 import numpy as np  # noqa: E402
 
 from congelar_selecao_v2 import check_h3_spec  # noqa: E402
 from experimento_linear import evaluation_origins, write_csv  # noqa: E402
 from protocolo_v2 import (ROOT, USAGE_LOG, bootstrap_families, build_members, divergence_limit,  # noqa: E402
-                          evaluate_members, evaluation_settings, h3_verdict, load_development, load_final_test,
-                          load_frozen_selection, now_iso, relative_path, rollout_targets, selection_data_dir,
-                          sha256_file, sha256_text, simulate_checked, write_json)
+                          divergence_report, evaluate_members, evaluation_settings, h3_verdict, load_development,
+                          load_final_test, load_frozen_selection, mark_divergent_as_infinite, metric_result, now_iso,
+                          read_json, relative_path, rollout_targets, rollout_windows, selection_data_dir,
+                          sha256_file, sha256_text, simulate_checked, trajectory_squared_errors, write_json)
 
 THIS_FILE = "experimentos/avaliar_teste_final.py"
 H1_NETWORK = "mamba3"
@@ -84,11 +97,25 @@ CALLER = "avaliar_teste_final.py:run"
 CALLER_PATTERN = re.compile(rf"{re.escape(CALLER)} saida=(.+)")
 METRICS_FILE = "metricas-teste-final.csv"
 STATE_FILE = "estado-apos-simulacao.pkl"
-STATE_FORMAT = "tcc-ssm/estado-teste-final/v1"
+# v2: o estado guarda as previsões (não as métricas), que leitura e recálculo transformam pelas mesmas funções.
+STATE_FORMAT = "tcc-ssm/estado-teste-final/v2"
+STATE_HASH_FILE = "estado-apos-simulacao.sha256"
 PREDICTIONS_FILE = "previsoes-teste-final.npz"
 USAGE_COPY = "uso-teste-final.jsonl"
+EXECUTION_FILE = "execucao.json"
+SUMMARY_FILE = "resumo.md"
+RECOMPUTE_LOG = "recalculos.jsonl"  # na pasta da leitura: uma linha por recálculo
 # Arquivos que mostram que uma leitura anterior já passou das simulações: uma nova leitura não é permitida.
 PRODUCED_FILES = (METRICS_FILE, STATE_FILE)
+# Dados medidos de terceiros (Emenda 1, item 2): o estado e as previsões contêm as medições e ficam fora do Git.
+GITIGNORE_FILE = ".gitignore"
+THIRD_PARTY_IGNORED = (STATE_FILE, STATE_FILE + ".tmp", PREDICTIONS_FILE)
+# Threads da álgebra linear das notas de validação (`experimento_tradicionais_v2.py`, roteiro da Onda 5). Outra
+# configuração muda os últimos dígitos: o ensaio do `narx_completo` do E005 (nota de 2,5e-10 m) varia até 1,1e-7
+# relativo, ainda dentro da tolerância; por isso só há aviso.
+BLAS_THREAD_VARIABLES = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS")
+RECORDED_THREAD_VARIABLES = BLAS_THREAD_VARIABLES + ("MKL_NUM_THREADS",)
+EXPECTED_BLAS_THREADS = "2"
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -199,6 +226,71 @@ def check_runtime(info):
 
 
 # ---------------------------------------------------------------------------------------------------
+# Ambiente numérico e dados de terceiros
+
+def numeric_environment(batch_size=None, threads=TORCH_THREADS):
+    """Threads da álgebra linear, lote e threads do torch da leitura (gravados no `execucao.json`).
+
+    As notas de validação saíram com 2 threads de BLAS e sem lote. Outra configuração não é recusada (o ensaio já
+    confere a tolerância de 1e-6), mas fica em `avisos`: o `narx_completo` do E005 varia até 1,1e-7 relativo.
+    As variáveis valem quando exportadas antes de iniciar o Python (o OpenBLAS as lê ao carregar o NumPy).
+    """
+    values = {name: os.environ.get(name) for name in RECORDED_THREAD_VARIABLES}
+    notices = [f"{name} = {values[name]!r} (as notas de validação saíram com {EXPECTED_BLAS_THREADS})"
+               for name in BLAS_THREAD_VARIABLES if values[name] != EXPECTED_BLAS_THREADS]
+    if batch_size is not None:
+        notices.append(f"--lote {batch_size} (as notas de validação saíram sem lote)")
+    return {"variaveis": values, "esperado": EXPECTED_BLAS_THREADS, "lote": batch_size, "threads_torch": threads,
+            "avisos": notices}
+
+
+def warn_numeric_environment(info):
+    """Aviso (não recusa) quando a leitura não roda com a configuração numérica das notas de validação."""
+    if info["avisos"]:
+        warnings.warn("Leitura com configuração numérica diferente da das notas de validação: "
+                      + "; ".join(info["avisos"]) + ". Não é recusa (o ensaio confere a tolerância de "
+                      f"{REHEARSAL_RELATIVE_TOLERANCE:g}), mas o narx_completo do E005 varia até 1,1e-7 relativo "
+                      "com outra configuração. Para repetir a das notas, exporte OPENBLAS_NUM_THREADS=2 e "
+                      "OMP_NUM_THREADS=2 antes de iniciar o Python e rode sem --lote.", RuntimeWarning, stacklevel=2)
+
+
+def third_party_markers(manifest, config):
+    """Marcas de dados medidos de terceiros: `dados_medidos` e `fonte` no manifesto (gravados por
+    `dados_silverbox.assemble`) e `source` na configuração (`config-silverbox-v2.json`). Vazio nos simulados."""
+    markers = [f"manifesto: {key}" for key in ("dados_medidos", "fonte") if manifest.get(key)]
+    if config.get("source"):
+        markers.append("configuração: source")
+    return markers
+
+
+def write_third_party_gitignore(out, markers):
+    """Com dados de terceiros (Emenda 1, item 2), `<saída>/.gitignore` deixa o estado e as previsões, que contêm as
+    medições, fora do Git. Gravado antes desses arquivos. Devolve se gravou."""
+    if not markers:
+        return False
+    lines = [f"# Dados medidos de terceiros ({'; '.join(markers)}): o estado e as previsões contêm as medições e "
+             "ficam fora do Git (Emenda 1, item 2).", *THIRD_PARTY_IGNORED]
+    (Path(out) / GITIGNORE_FILE).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return True
+
+
+def shown_path(path, root=ROOT):
+    """Caminho para o resumo e os registros: relativo à raiz do repositório quando estiver dentro dela."""
+    path = Path(path).resolve()
+    try:
+        return path.relative_to(Path(root).resolve()).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def code_changes(frozen, code_root=ROOT):
+    """Hashes atuais dos arquivos de `codigo_sha256` da seleção e os que mudaram desde o congelamento."""
+    current = {name: sha256_file(Path(code_root) / name) if (Path(code_root) / name).is_file() else None
+               for name in frozen}
+    return current, sorted(name for name, digest in frozen.items() if current[name] != digest)
+
+
+# ---------------------------------------------------------------------------------------------------
 # Ensaio antes da leitura (Emenda 2, item 14)
 
 def frozen_member_scores(entry, n_members):
@@ -230,7 +322,9 @@ def rehearse(families, entries, development, settings, config, batch_size=None):
     """Antes de abrir o teste: cada membro avalia a validação inteira (`evaluate_members`, as mesmas configurações e
     o mesmo processo, logo o mesmo dispositivo) e o RMSE da trajetória no horizonte de escolha tem de conferir com
     a nota de validação congelada, com tolerância relativa de 1e-6. No E007, cada membro também simula com o H da
-    camada A e um K longo (mas curto). Qualquer erro ou diferença aborta a avaliação sem consumir a leitura."""
+    camada A e um K longo (mas curto). Qualquer erro ou diferença aborta a avaliação sem consumir a leitura.
+
+    Nota por semente (`por_semente`) sem alguma das sementes da família: recusa antes de qualquer simulação."""
     u, y = development["validacao_u"], development["validacao_y"]
     horizon = settings["selection_horizon"]
     long_case = None
@@ -238,10 +332,17 @@ def rehearse(families, entries, development, settings, config, batch_size=None):
         h, t = config["layer_a"]["history"], config["layer_a"]["origin"]
         k = min(REHEARSAL_LONG_HORIZON, u.shape[1] - t)
         long_case = (y[:1, t - h + 1:t + 1], u[:1, t - h:t], u[:1, t:t + k])
+    notes = {name: frozen_member_scores(entries[name], len(members)) for name, members in families.items()}
+    missing = [f"{name} / semente {member.get('semente')}" for name, (frozen, basis) in notes.items()
+               if basis == "por semente" for member, reference in zip(entries[name]["membros"], frozen)
+               if reference is None]
+    if missing:
+        raise RuntimeError("Ensaio antes do teste: nota de validação ausente em nota_validacao.por_semente para "
+                           + ", ".join(missing) + ". O teste final NÃO foi aberto.")
     members_record, families_record, mismatches = [], [], []
     for name, members in families.items():
         entry = entries[name]
-        frozen, basis = frozen_member_scores(entry, len(members))
+        frozen, basis = notes[name]
         recomputed = []
         for model, member, reference in zip(members, entry["membros"], frozen):
             try:
@@ -489,6 +590,8 @@ def run(selection_path, output_path, justification=None, batch_size=None, code_r
     selection_path, out = Path(selection_path), Path(output_path)
     if out.exists():
         raise FileExistsError(f"A pasta {out} já existe. Escolha outra saída para preservar a execução.")
+    numeric = numeric_environment(batch_size, threads)
+    warn_numeric_environment(numeric)  # antes de qualquer custo: dá para interromper e rodar de novo
     selection = load_frozen_selection(selection_path, code_root=code_root)
     data_dir = selection_data_dir(selection, selection_path)
     development, manifest = load_development(data_dir)
@@ -502,6 +605,7 @@ def run(selection_path, output_path, justification=None, batch_size=None, code_r
     # Emenda 2, item 14: especificação de H3 e melhor tradicional repetidos antes de abrir o teste.
     check_h3_spec(selection["cenario"], selection["familias"], selection["melhor_tradicional"],
                   selection.get("comparacoes", []), selection.get("h3"), settings["tie_tolerance_m"])
+    markers = third_party_markers(manifest, config)
     check_previous_uses(data_dir, justification)  # decisão 5, antes de qualquer custo
     configured = prepare_determinism(selection["familias"], threads)  # antes de construir as redes
     context = {"selection_dir": selection_path.parent, "development": development, "config": config}
@@ -512,6 +616,7 @@ def run(selection_path, output_path, justification=None, batch_size=None, code_r
     check_runtime(runtime)
 
     out.mkdir(parents=True)
+    write_third_party_gitignore(out, markers)  # antes de existir qualquer arquivo com as medições
     write_json(out / "ensaio-antes-do-teste.json", rehearsal)
     # Única leitura do teste final: tudo abaixo (camada B, H1, camada A, grupos) usa este `test`.
     test, usage = load_final_test(data_dir, selection_path, caller=caller_for(out, data_dir),
@@ -522,10 +627,7 @@ def run(selection_path, output_path, justification=None, batch_size=None, code_r
     previous_uses = [json.loads(line) for line in log_lines.splitlines() if line.strip()][:-1]
     y_clean = test.get("teste_final_y_limpo")
     limit = divergence_limit(development, settings["divergence_factor"])
-    evaluations = {name: evaluate_members(members, test["teste_final_u"], test["teste_final_y"], settings,
-                                          y_clean=y_clean, divergence_limit_m=limit, batch_size=batch_size,
-                                          divergence_is_infinite=True)
-                   for name, members in families.items()}
+    simulations = simulate_test(families, test["teste_final_u"], test["teste_final_y"], settings, batch_size)
     layer_a = None
     if "layer_a" in config:
         layer_a = {"previsoes": simulate_layer_a(families, test, config),
@@ -538,18 +640,22 @@ def run(selection_path, output_path, justification=None, batch_size=None, code_r
         "uso": usage, "usos_anteriores": previous_uses, "registro_de_uso": log_lines,
         "config": config, "settings": settings, "units": units, "h1_referencia": h1_reference(test, manifest),
         "limite_divergencia": limit, "treino_y_max_abs": float(np.abs(development["treino_y"]).max()),
-        "avaliacoes": without_targets(evaluations), "camada_a": layer_a,
+        "simulacoes": simulations, "camada_a": layer_a,
         "teste": {"teste_final_y": test["teste_final_y"], "teste_final_y_limpo": y_clean,
                   "trajetorias": int(len(test["teste_final_u"]))},
-        "ensaio": rehearsal, "ambiente": runtime_state(selection["familias"], families, configured),
+        "ensaio": rehearsal, "ambiente": runtime, "ambiente_numerico": numeric, "dados_de_terceiros": markers,
         "codigo_avaliacao_sha256": sha256_file(Path(__file__))}
-    save_state(out, state)
+    digest = save_state(out, state)
     try:
+        write_json(out / EXECUTION_FILE, {
+            "status": "simulações gravadas; saídas em cálculo", "created_at": now_iso(),
+            "scenario": selection["cenario"], "test_use": usage["uso"], "estado_apos_simulacao": STATE_FILE,
+            "estado_apos_simulacao_sha256": digest, "determinismo": runtime, "ambiente_numerico_da_leitura": numeric,
+            "dados_de_terceiros": markers})
+        # As saídas saem do estado relido do disco, pelas mesmas funções do recálculo.
+        state, digest = load_state(out)
         write_predictions(out, state)
-        write_json(out / "execucao.json", {"status": "simulações gravadas; saídas em cálculo", "created_at": now_iso(),
-                                           "scenario": selection["cenario"], "test_use": usage["uso"],
-                                           "estado_apos_simulacao": STATE_FILE, "determinismo": state["ambiente"]})
-        compute_outputs(state, out)
+        compute_outputs(state, out, state_sha256=digest)
     except Exception as error:
         raise RuntimeError(f"Falha depois das simulações do teste final ({error}). As simulações estão em "
                            f"{out / STATE_FILE}; corrija o código e refaça as saídas com --recalcular {out} "
@@ -557,79 +663,181 @@ def run(selection_path, output_path, justification=None, batch_size=None, code_r
     return out
 
 
-def recompute(previous_output, output_path):
+def recompute(previous_output, output_path, code_root=ROOT):
     """Refaz todas as saídas de uma leitura a partir de `estado-apos-simulacao.pkl`, numa pasta nova.
 
-    Não chama `load_final_test`, não abre `teste-final/` e não grava linha no registro de uso.
+    Confere o hash do estado (recusa se divergir), refaz as métricas de cada membro a partir das previsões gravadas
+    e dos alvos, com a regra de divergência, e segue as mesmas saídas da leitura. Não chama `load_final_test`, não
+    abre `teste-final/` e não grava linha no registro de uso. Registra os hashes atuais do código congelado (e o
+    que mudou desde o congelamento) no `execucao.json`, na primeira linha do resumo e em `recalculos.jsonl`, na
+    pasta da leitura (seção 9, item 7: o resultado original não é apagado).
     """
     previous, out = Path(previous_output), Path(output_path)
     if out.exists():
         raise FileExistsError(f"A pasta {out} já existe. Escolha outra saída para preservar a execução.")
-    state_path = previous / STATE_FILE
-    if not state_path.is_file():
-        raise FileNotFoundError(f"{state_path} não existe: só se recalcula uma leitura que gravou as simulações.")
-    with state_path.open("rb") as f:
-        state = pickle.load(f)
-    if not isinstance(state, dict) or state.get("formato") != STATE_FORMAT:
-        raise ValueError(f"{state_path} não é um estado no formato {STATE_FORMAT}.")
+    state, digest = load_state(previous)
+    current, changed = code_changes(state["selecao"]["codigo_sha256"], code_root)
+    evaluator = sha256_file(Path(__file__))
     out.mkdir(parents=True)
+    write_third_party_gitignore(out, state.get("dados_de_terceiros", []))
     (out / USAGE_COPY).write_text(state["registro_de_uso"], encoding="utf-8")
     write_predictions(out, state)
-    compute_outputs(state, out, recalculation={
-        "de": str(previous.resolve()), "estado": STATE_FILE, "estado_sha256": sha256_file(state_path),
+    compute_outputs(state, out, state_sha256=digest, recalculation={
+        "de": str(previous.resolve()), "leitura": state["uso"]["uso"], "pasta_da_leitura": shown_path(previous),
+        "estado": STATE_FILE, "estado_sha256": digest, "estado_sha256_conferido": True,
         "nova_leitura_do_teste": False, "linha_de_uso_gravada": False,
+        "metricas": "refeitas das previsões gravadas e dos alvos do teste, com a regra de divergência",
         "codigo_avaliacao_sha256_na_leitura": state.get("codigo_avaliacao_sha256"),
-        "codigo_avaliacao_sha256_no_recalculo": sha256_file(Path(__file__))})
+        "codigo_avaliacao_sha256_no_recalculo": evaluator,
+        "codigo_sha256_no_congelamento": state["selecao"]["codigo_sha256"], "codigo_sha256_atual": current,
+        "codigo_alterado_desde_o_congelamento": changed})
+    with (previous / RECOMPUTE_LOG).open("a", encoding="utf-8") as f:
+        f.write(json.dumps({"data": now_iso(), "pasta": shown_path(out), "estado_sha256": digest,
+                            "codigo_avaliacao_sha256": evaluator, "codigo_alterado_desde_o_congelamento": changed},
+                           ensure_ascii=False) + "\n")
     return out
 
 
 # ---------------------------------------------------------------------------------------------------
-# Estado depois das simulações e previsões
+# Simulações do teste, métricas a partir das previsões e estado
 
-def without_targets(evaluations):
-    """Avaliações sem os alvos por membro (iguais em todas as famílias e refeitos a partir de `teste`)."""
-    def strip(member):
-        return {**member, **{key: {k: v for k, v in member[key].items() if k != "target"}
-                             for key in ("measured", "clean") if key in member}}
-    return {name: {**ev, "members": [strip(m) for m in ev["members"]]} for name, ev in evaluations.items()}
+def simulate_test(families, u, y, settings, batch_size=None):
+    """Camada B: as simulações de `protocolo_v2.evaluate_members` (mesmas origens e janelas), sem as métricas.
+
+    Devolve {família: {"origins", "origins_per_episode", "trajectories", "members": [{"name", "parameters",
+    "simulation_seconds", "prediction"}]}}, com `prediction` (trajetórias × origens, K), na ordem trajetória e
+    depois origem: tudo o que `evaluations_from_predictions` precisa, além dos alvos.
+    """
+    history, horizon = settings["history"], max(settings["horizons"])
+    origins = evaluation_origins(u.shape[1], settings)
+    windows = rollout_windows(u, y, origins, history, horizon)
+    simulations = {}
+    for name, members in families.items():
+        runs = []
+        for model in members:
+            start = perf_counter()
+            prediction = simulate_checked(model, *windows, batch_size=batch_size)
+            runs.append({"name": model.name, "parameters": model.parameters,
+                         "simulation_seconds": perf_counter() - start, "prediction": prediction})
+        simulations[name] = {"origins": origins, "origins_per_episode": len(origins), "trajectories": len(u),
+                             "members": runs}
+    return simulations
+
+
+def member_metrics(member, targets, clean_targets, settings, origins_per_episode, n_trajectories, limit):
+    """Métricas de um membro a partir das suas previsões: o que `protocolo_v2.evaluate_members` faz depois da
+    simulação, com a regra de divergência do teste (seção 1; `mark_divergent_as_infinite`), pelas mesmas funções
+    do protocolo. O formato é o de um membro de `evaluate_members`."""
+    name, parameters, predictions = member["name"], member["parameters"], member["prediction"]
+    entry = {"name": name, "parameters": parameters, "simulation_seconds": member["simulation_seconds"],
+             "measured": metric_result(name, parameters, predictions, targets, settings, origins_per_episode),
+             "squared_errors": trajectory_squared_errors(predictions, targets, n_trajectories)}
+    if clean_targets is not None:
+        entry["clean"] = metric_result(name, parameters, predictions, clean_targets, settings, origins_per_episode)
+        entry["squared_errors_clean"] = trajectory_squared_errors(predictions, clean_targets, n_trajectories)
+    entry["divergence"] = divergence_report(predictions, limit, n_trajectories)
+    if entry["divergence"]["diverged"]:
+        mark_divergent_as_infinite(entry)
+    return entry
+
+
+def evaluations_from_predictions(simulations, test, settings, limit):
+    """Camada B: métricas de todos os membros a partir das previsões gravadas e dos alvos (`rollout_targets` sobre
+    `teste_final_y` e, se houver, `teste_final_y_limpo`, nas origens gravadas). A leitura e o recálculo passam por
+    aqui; o resultado tem o formato de `evaluate_members` com `divergence_is_infinite=True`."""
+    horizon = max(settings["horizons"])
+    y, y_clean = test["teste_final_y"], test.get("teste_final_y_limpo")
+    evaluations = {}
+    for name, simulation in simulations.items():
+        origins = np.asarray(simulation["origins"])
+        n_trajectories, per_trajectory = simulation["trajectories"], simulation["origins_per_episode"]
+        if n_trajectories != len(y) or per_trajectory != len(origins):
+            raise ValueError(f"{name}: {n_trajectories} trajetórias e {per_trajectory} origens gravadas; o teste "
+                             f"tem {len(y)} trajetórias e a lista, {len(origins)} origens.")
+        targets = rollout_targets(y, origins, horizon)
+        clean_targets = rollout_targets(y_clean, origins, horizon) if y_clean is not None else None
+        members = []
+        for member in simulation["members"]:
+            if np.shape(member["prediction"]) != targets.shape:
+                raise ValueError(f"{name} / {member['name']}: previsões com formato {np.shape(member['prediction'])}; "
+                                 f"os alvos têm {targets.shape}.")
+            members.append(member_metrics(member, targets, clean_targets, settings, per_trajectory, n_trajectories,
+                                          limit))
+        evaluations[name] = {"origins": origins, "origins_per_episode": per_trajectory, "members": members}
+    return evaluations
 
 
 def save_state(out, state):
-    """`estado-apos-simulacao.pkl`, gravado por inteiro ou não gravado (arquivo temporário e troca)."""
-    temporary = Path(out) / (STATE_FILE + ".tmp")
+    """`estado-apos-simulacao.pkl`, gravado por inteiro ou não gravado (arquivo temporário e troca), e logo depois
+    `estado-apos-simulacao.sha256` (no formato do `sha256sum`). Devolve o hash."""
+    out = Path(out)
+    temporary = out / (STATE_FILE + ".tmp")
     with temporary.open("wb") as f:
         pickle.dump(state, f, protocol=pickle.HIGHEST_PROTOCOL)
-    os.replace(temporary, Path(out) / STATE_FILE)
+    os.replace(temporary, out / STATE_FILE)
+    digest = sha256_file(out / STATE_FILE)
+    (out / STATE_HASH_FILE).write_text(f"{digest}  {STATE_FILE}\n", encoding="utf-8")
+    return digest
+
+
+def load_state(folder):
+    """Estado de uma leitura, só depois de conferir o hash do `.pkl` com `estado-apos-simulacao.sha256` e com o
+    `execucao.json` da leitura (quando existe). Recusa se algum divergir. Devolve (estado, hash)."""
+    folder = Path(folder)
+    state_path, hash_path = folder / STATE_FILE, folder / STATE_HASH_FILE
+    if not state_path.is_file():
+        raise FileNotFoundError(f"{state_path} não existe: só se recalcula uma leitura que gravou as simulações.")
+    if not hash_path.is_file():
+        raise ValueError(f"{hash_path} não existe: sem o hash gravado na leitura, o estado não é usado.")
+    recorded = (hash_path.read_text(encoding="utf-8").split() or [None])[0]
+    digest = sha256_file(state_path)
+    if digest != recorded:
+        raise ValueError(f"O hash de {state_path} ({digest}) não confere com o gravado na leitura em {hash_path} "
+                         f"({recorded}): o estado mudou depois da leitura. Recálculo recusado.")
+    execution = folder / EXECUTION_FILE
+    if execution.is_file():
+        noted = read_json(execution).get("estado_apos_simulacao_sha256")
+        if noted != digest:
+            raise ValueError(f"O hash de {state_path} ({digest}) não confere com o do {execution} ({noted}). "
+                             "Recálculo recusado.")
+    with state_path.open("rb") as f:
+        state = pickle.load(f)
+    if not isinstance(state, dict) or state.get("formato") != STATE_FORMAT:
+        raise ValueError(f"{state_path} não é um estado no formato {STATE_FORMAT}.")
+    return state, digest
 
 
 def write_predictions(out, state):
     """`previsoes-teste-final.npz` no formato de `figuras_relatorio_3.py`: `origens` (n, 2) com trajetória e t,
     `alvos` (n, K) medidos, `alvos_sem_ruido` (n, K) quando houver e `<família>__m<k>` (n, K) em float32, k a partir
     de 1 na ordem dos membros; K é o maior horizonte (50)."""
-    evaluations, test = state["avaliacoes"], state["teste"]
+    simulations, test = state["simulacoes"], state["teste"]
     horizon = max(state["settings"]["horizons"])
-    origins = np.asarray(next(iter(evaluations.values()))["origins"], dtype=np.int64)
+    origins = np.asarray(next(iter(simulations.values()))["origins"], dtype=np.int64)
     n_trajectories = len(test["teste_final_y"])
     arrays = {"origens": np.stack([np.repeat(np.arange(n_trajectories), len(origins)),
                                    np.tile(origins, n_trajectories)], axis=1),
               "alvos": rollout_targets(test["teste_final_y"], origins, horizon)}
     if test.get("teste_final_y_limpo") is not None:
         arrays["alvos_sem_ruido"] = rollout_targets(test["teste_final_y_limpo"], origins, horizon)
-    for name, evaluation in evaluations.items():
-        for k, member in enumerate(evaluation["members"], start=1):
+    for name, simulation in simulations.items():
+        for k, member in enumerate(simulation["members"], start=1):
             with np.errstate(over="ignore", invalid="ignore"):
-                arrays[f"{name}__m{k}"] = member["measured"]["prediction"][:, :horizon].astype(np.float32)
+                arrays[f"{name}__m{k}"] = member["prediction"][:, :horizon].astype(np.float32)
     np.savez_compressed(Path(out) / PREDICTIONS_FILE, **arrays)
 
 
 # ---------------------------------------------------------------------------------------------------
 # Saídas (as mesmas na leitura e no recálculo)
 
-def compute_outputs(state, out, recalculation=None):
+def compute_outputs(state, out, recalculation=None, state_sha256=None):
+    """Todas as saídas a partir do estado: as métricas da camada B são refeitas das previsões gravadas
+    (`evaluations_from_predictions`), depois vêm bootstrap, H1, H3, camada A, grupos e resumo."""
     selection, settings, config, units = state["selecao"], state["settings"], state["config"], state["units"]
-    evaluations, usage, previous_uses = state["avaliacoes"], state["uso"], state["usos_anteriores"]
+    usage, previous_uses = state["uso"], state["usos_anteriores"]
     rehearsal, limit = state["ensaio"], state["limite_divergencia"]
     y_clean = state["teste"]["teste_final_y_limpo"]
+    evaluations = evaluations_from_predictions(state["simulacoes"], state["teste"], settings, limit)
 
     def rows_for(target):
         rows = []
@@ -697,7 +905,8 @@ def compute_outputs(state, out, recalculation=None):
         for name, ev in evaluations.items()})
     write_json(out / "uso-teste-final.json", {**usage, "usos_anteriores": previous_uses})
     write_json(out / "ensaio-antes-do-teste.json", rehearsal)
-    write_json(out / "execucao.json", {
+    markers = state.get("dados_de_terceiros", [])
+    write_json(out / EXECUTION_FILE, {
         "status": "concluido", "tipo": "recálculo das saídas, sem nova leitura" if recalculation else "leitura",
         "recalculo": recalculation, "created_at": now_iso(), "scenario": selection["cenario"],
         "python": sys.version, "platform": platform.platform(), "numpy": np.__version__,
@@ -706,16 +915,28 @@ def compute_outputs(state, out, recalculation=None):
         "origins_per_trajectory": origins, "trajectories": state["teste"]["trajetorias"],
         "divergence_limit": limit, "layer_a": layer_a is not None, "amplitude_groups": groups is not None,
         "previous_test_uses": previous_uses, "rehearsal_members": len(rehearsal["membros"]),
-        "determinismo": state["ambiente"], "estado_apos_simulacao": STATE_FILE, "previsoes": PREDICTIONS_FILE,
-        "leitura_original": state["pasta_da_leitura"]})
+        "determinismo": state["ambiente"], "ambiente_numerico_da_leitura": state.get("ambiente_numerico"),
+        "estado_apos_simulacao": STATE_FILE, "estado_apos_simulacao_sha256": state_sha256,
+        "previsoes": PREDICTIONS_FILE, "dados_de_terceiros": markers,
+        "fora_do_git": list(THIRD_PARTY_IGNORED) if markers else [], "leitura_original": state["pasta_da_leitura"]})
 
     write_summary(out, selection, state["selecao_nome"], usage, settings, boot, units, intervals, evaluations, h1,
-                  h3, layer_a, groups, previous_uses)
+                  h3, layer_a, groups, previous_uses, note=recalculation_note(recalculation))
     return out
 
 
+def recalculation_note(recalculation):
+    """Primeira linha do resumo de um recálculo (o resto do resumo é o da leitura)."""
+    if not recalculation:
+        return None
+    changed = recalculation["codigo_alterado_desde_o_congelamento"]
+    listed = ", ".join(f"`{name}`" for name in changed) if changed else "nenhum"
+    return (f"Recálculo das saídas da leitura {recalculation['leitura']}, a partir de "
+            f"`{recalculation['pasta_da_leitura']}`; código alterado desde o congelamento: {listed}.")
+
+
 def write_summary(out, selection, selection_name, usage, settings, boot, units, intervals, evaluations, h1, h3,
-                  layer_a, groups, previous_uses=()):
+                  layer_a, groups, previous_uses=(), note=None):
     factor, unit = units["report_factor"], units["rmse_reported"]
     infinite = "infinito (divergência)"
 
@@ -772,7 +993,9 @@ def write_summary(out, selection, selection_name, usage, settings, boot, units, 
         for name, family in groups["familias"].items():
             mean = family["media_entre_membros"]
             text.append(f"| {name} | {value(mean['dentro'])} | {value(mean['fora'])} |")
-    (out / "resumo.md").write_text("\n".join(text) + "\n", encoding="utf-8")
+    if note:
+        text = [note, ""] + text
+    (out / SUMMARY_FILE).write_text("\n".join(text) + "\n", encoding="utf-8")
 
 
 def main(argv=None):

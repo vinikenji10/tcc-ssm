@@ -17,6 +17,9 @@ Todos os comandos rodam na raiz do repositório, no Git Bash, com `export PYTHON
 | 18h45 | Fila v1 esvaziada; **fila v2** iniciada com caminhos absolutos; GRU do E006 em `resultados/e006-gru-v2`. O executor parado da v1 (processos 20180/34140, e a fila v1, 11332/11600) não pôde ser encerrado pelo assistente (permissão negada) e fica ocioso: não usa a GPU | `resultados/fila-a3-v2/estado.jsonl`; nota em `resultados/fila-a3-v1/fila.txt` |
 | 18h50 | Revisão independente do código de leitura do teste: 2 bloqueantes (B1: GRU seria lida em TF32, porque `avaliar_teste_final.py` não chamava `configure_determinism`; B2: divergência não valia infinito na camada A e nos grupos de amplitude), 3 importantes e 2 menores. Corrigidos só em `avaliar_teste_final.py` e `congelar_selecao_v2.py` (o congelamento tolera mudança nesses dois), com testes; código de modelo intacto (`git diff` vazio). 87 testes OK nas suítes de protocolo, congelamento, avaliação, figuras e custo | seção 5; testes em `experimentos/test_avaliar_teste_final.py` |
 
+| 19h06 | GRU do E006 concluída em 21 min, código 0. Escolhida `lr1e-3-one_step`; nota de validação (média das 5 sementes) de 2,0158e-2 m. Mamba-3 do E006 iniciado em seguida | `resultados/e006-gru-v2/selecao-validacao.json`; `resultados/fila-a3-v2/e006-gru.log` |
+| 19h30 | Segunda revisão independente das correções: nenhum bloqueante. Corrigidos: `--recalcular` passa a refazer as métricas a partir das previsões (antes copiava as gravadas); hash do estado gravado e conferido; recálculo registra o código alterado desde o congelamento; `.gitignore` automático na saída de cenário com dados de terceiros; aviso se BLAS não estiver com 2 threads. 98 testes OK; ensaio de ponta a ponta na GPU (dados temporários) OK: TF32 desligado, ensaio na validação com diferença 0, recálculo igual, segunda leitura recusada | `experimentos/test_avaliar_teste_final.py` |
+
 **Defeito conhecido, não corrigido de propósito:** em `run_jobs` (`experimento_neural_v2.py:222-239`), depois da falha de um treino o laço para de lançar novos, mas só sai quando não há pendentes; com pendentes, gira para sempre. Uma queda de treino no meio da noite trava a fila inteira em vez de passar à tarefa seguinte. Corrigir exigiria mudar código de modelo, cujo hash já está registrado pelos treinos em andamento (o congelamento recusaria). Mitigação: um vigia avisa o orquestrador se aparecer `Traceback` em qualquer `log.txt` de treino; se acontecer, encerrar o executor parado (Gerenciador de Tarefas ou `Stop-Process -Id <pid>`), trocar o nome da tarefa em `fila.txt`, acrescentar `--retomar` e relançar a fila. Corrigir depois da A3.
 
 ### Tradicionais, só validação (observado, 28/11)
@@ -71,9 +74,12 @@ Depois de todas as seleções dos cenários que couberam no prazo: **commit das 
 
 ## 4. Onda 5: teste final, uma leitura por cenário
 
-Só depois do commit do G4. Uma vez por cenário; uma segunda leitura exige `--justificativa` (decisão 5).
+Só depois do commit do G4. Uma vez por cenário. Uma segunda leitura só é aceita se a primeira falhou antes de gravar métricas ou o estado das simulações (decisão 5); se a falha for depois, use `--recalcular <pasta da leitura> --saida <pasta nova>`, que refaz as saídas sem abrir o teste. Antes de abrir, o avaliador reavalia a validação inteira e confere as notas congeladas; se não conferir, para sem abrir o teste.
+
+Rodar com 2 threads de BLAS e sem `--lote` (revisão de 28/11: a nota de 2,5e-10 m do NARX completo do E005 varia até 1,1e-7 relativo com outra configuração, ainda dentro da tolerância de 1e-6 do ensaio):
 
 ```bash
+export OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2
 .venv/Scripts/python.exe experimentos/avaliar_teste_final.py --selecao resultados/e006-selecao-v1.json --saida resultados/e006-teste-final-v1
 .venv/Scripts/python.exe experimentos/avaliar_teste_final.py --selecao resultados/e005-selecao-v1.json --saida resultados/e005-teste-final-v1
 .venv/Scripts/python.exe experimentos/avaliar_teste_final.py --selecao resultados/e007-selecao-v1.json --saida resultados/e007-teste-final-v1
@@ -88,9 +94,13 @@ O E007 inclui a camada A (simulação livre dos testes oficiais inteiros, cerca 
 - **Não abrir `dados-externos/silverbox/convertido/snls80mv.npz` até a leitura do E007** (revisão de 28/11, achado M2): ele tem o registro inteiro do Silverbox, inclusive as saídas dos testes oficiais, fora de `teste-final/`. Os subcomandos `conferir` e `sanidade` de `dados_silverbox.py` o carregam; não rodá-los de novo. A proteção é de procedimento (seção 9, item 8), e o registro de uso não cobre esse arquivo.
 - **Limite de divergência do E009 no teste** (revisão de 28/11, dúvida D1): a Emenda 2, item 10, fala em "desenvolvimento inteiro do E006"; o código usa o maior |y| das 20 trajetórias de treino do E006 (sem a validação), que é a regra da seção 1. Na redação, dizer "treino do E006". Só mudaria algo se uma previsão caísse entre os dois limites.
 - Não rodar nada pesado na GPU com a fila ativa (o teto de tempo dos treinos é de parede).
+- **Grupos de amplitude do E007** (revisão de 28/11, dúvida D-1): um membro que diverge só em janelas "fora" vale infinito no grupo "fora" e finito no "dentro"; na tabela principal ele vale infinito em tudo. Declarar essa leitura no relatório.
+- **`test_dados_silverbox.py`** calcula o SHA-256 do arquivo de teste real do E007 (`dados-externos/silverbox/e007/teste-final/`). Só lê bytes para o hash, sem usar o conteúdo, mas convém não rodá-lo de novo antes da leitura do E007 (a suíte completa do G2, às 18h de 28/11, rodou esse teste uma vez).
 
 ## 6. Conferências
 
 ```bash
-.venv/Scripts/python.exe -m unittest discover -s experimentos -p "test_*.py"
+cd experimentos && ../.venv/Scripts/python.exe -m unittest test_protocolo_v2 test_congelar_selecao_v2 test_avaliar_teste_final test_tradicionais_v2 test_treino_neural_v2 test_plantas_v2 test_figuras_relatorio_3 test_custo_e010
 ```
+
+Sem `test_dados_silverbox` antes da leitura do E007 (seção 5). Com treinos na GPU, prefixar `CUDA_VISIBLE_DEVICES=""`.
