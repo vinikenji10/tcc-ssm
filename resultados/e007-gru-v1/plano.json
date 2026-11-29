@@ -1,0 +1,111 @@
+{
+  "formato": "tcc-ssm/execucao-neural/v1",
+  "familia": "gru",
+  "modo": "busca",
+  "natureza": "confirmatória (pré-registro, seção 6.4)",
+  "smoke": false,
+  "dispositivo": "cuda",
+  "trajetorias_treino": null,
+  "dados": {
+    "diretorio": "C:\\Users\\Vinicius\\Projetos\\TCC_SSM\\tcc-ssm\\dados-externos\\silverbox\\e007",
+    "desenvolvimento_sha256": "fbe8152014d36ce1766041ab37f90b582564f63019b63570113bc7f7f23aa8e4",
+    "configuracao_sha256": "cc334f3b1a018a3e8113851d3bb78f4034a17c1a2d6c552e59e3152001dbcf61"
+  },
+  "codigo_sha256": {
+    "experimentos/avaliar_teste_final.py": "0da7084b972d1d65d12c3273da76de2f8a05e1565b85028e917a64c461b51c84",
+    "experimentos/experimento_duffing.py": "3620466e153d40bb80534fab2c30e21e72fc54e6ffa04189c893f72a226a0b9b",
+    "experimentos/experimento_linear.py": "6b86d97eb62ef3fcaa50ef879df47740e65d92b66444ad2426f3c71ee10a9ef5",
+    "experimentos/experimento_mamba3.py": "56d1d8fb9c75fc667222b2520a0315db98b910a4583e6491d871a9acbcb7c198",
+    "experimentos/experimento_neural_v2.py": "4fdf0b14135dd8befd09ebad2723a5fed868d3cac6c7f9d25395f25f009c1339",
+    "experimentos/mamba3_referencia.py": "f969446987d251abdbd420a4914e9958649ca33420bca9933542ea923d0d2e0a",
+    "experimentos/protocolo_v2.py": "9a835f67f565e8cfff5febef8f3bb8a5c2ef49df312f31d4390e448cc433a93c",
+    "experimentos/treino_neural_v2.py": "50b8e5cd110714c27dffc39efae5dc2d593cd74815efef01d63240d5bbd6187d"
+  },
+  "redes": {
+    "families": {
+      "mamba3": {
+        "d_model": 64,
+        "n_layers": 1,
+        "d_state": 64,
+        "expand": 2,
+        "headdim": 64
+      },
+      "gru": {
+        "input_size": 2,
+        "hidden_size": 106
+      }
+    },
+    "expected_parameters": {
+      "mamba3": 34949,
+      "gru": 35087
+    },
+    "learning_rates": [
+      0.001,
+      0.003,
+      0.01
+    ],
+    "losses": {
+      "one_step": {
+        "window": 512,
+        "window_stride": 128,
+        "loss_skip": 128,
+        "max_epochs": 1000,
+        "max_minutes": 90
+      },
+      "multi_step": {
+        "warmup": 256,
+        "horizon": 50,
+        "origin_stride": 64,
+        "max_epochs": 300,
+        "max_minutes": 120
+      }
+    },
+    "batch_size": 32,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "lr_schedule": "cosine",
+    "eval_every": 10,
+    "patience_evaluations": 10,
+    "selection_seeds": [
+      1,
+      2
+    ],
+    "final_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "sweep_seeds": [
+      1,
+      2,
+      3
+    ],
+    "sensitivity": {
+      "loss": "multi_step",
+      "max_epochs": 600,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "avaliacao": {
+    "history": 256,
+    "warmup": 256,
+    "origin_stride": 16,
+    "horizons": [
+      1,
+      10,
+      50
+    ],
+    "selection_horizon": 50,
+    "divergence_factor": 10,
+    "tie_tolerance_m": 1e-12
+  }
+}
