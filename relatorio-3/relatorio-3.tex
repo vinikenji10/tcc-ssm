@@ -1,5 +1,6 @@
 % relatorio-3.tex -- Relatório final (A3) do TCC.
 % Redigido em 28/11/2026, com apoio do assistente, antes de qualquer leitura de teste final.
+% Atualizado em 29/11/2026 (números da validação; Emenda 3), ainda antes de qualquer leitura de teste final.
 % Regra deste arquivo: todo número tem a fonte num comentário próximo (% fonte: arquivo, seção).
 % Trechos que dependem de resultado ou de decisão do grupo estão marcados com \pendente{...}.
 % A lista dos pendentes e a origem de cada número estão em relatorio-3/README.md.
@@ -89,12 +90,16 @@ fixado antes de qualquer execução: E005 e E006 (Duffing sem e com ruído, com 
 (\emph{benchmark} Silverbox, dados reais), E008 (não linearidade não polinomial) e E009 (varreduras de ruído
 e de quantidade de dados). Completam o quadro a medida de custo computacional (E010) e a comparação da nossa
 implementação do Mamba-3 com os \emph{kernels} oficiais (E011).
-\pendente{depende da decisão de corte do E008/E009}
 % fonte: planejamento/plano-a3-2026-11-21.md, seção 3; planejamento/pre-registro-a3.md, seção 3
+O E008 entra nas duas excitações (E008a, confirmatório, e E008b, descritivo) pela Emenda 3, aprovada em
+29/11/2026. O E009 foi cortado pela regra de corte por data, que a Emenda 3 manteve: a data venceu por um
+atraso de execução, sem relação com os dados. O E009 fica como limitação declarada (apêndice~\ref{sec:corte}).
+% fonte: planejamento/pre-registro-a3.md, seção 11 e Emenda 3 (preâmbulo e itens 1 e 3)
 
 As seções~\ref{sec:mudancas} a~\ref{sec:ameacas}, que descrevem o método, foram redigidas em 28/11/2026,
 com apoio do assistente, a partir do pré-registro e dos registros de implementação, antes de existir
-qualquer número de teste final. As seções~\ref{sec:resultados} a~\ref{sec:conclusao} trazem os resultados e
+qualquer número de teste final. Foram atualizadas em 29/11/2026, depois da aprovação da Emenda 3, ainda antes
+de qualquer leitura de teste final. As seções~\ref{sec:resultados} a~\ref{sec:conclusao} trazem os resultados e
 a sua leitura.
 % fonte: data desta redação, registrada em relatorio-3/README.md
 
@@ -174,13 +179,13 @@ E006 & Duffing com ruído de \SI{2}{cm} & decide & -- & confirmatório \\
 E007 & Silverbox (dados reais) & decide & -- & camada B confirmatória; camada A descritiva \\
 E008a & saturação e atrito, APRBS & decide & -- & confirmatório \\
 E008b & saturação e atrito, multisseno & relatado & -- & descritivo \\
-E009 & varreduras de ruído e de dados & relatado & -- & descritivo \\
+E009 & varreduras de ruído e de dados & \multicolumn{3}{l@{}}{cortado por data (apêndice~\ref{sec:corte})} \\
 \bottomrule
 \end{tabularx}
 \end{table}
-% fonte: planejamento/pre-registro-a3.md, seções 3.1, 3.3 e 8
-\noindent\pendente{depende da decisão de corte do E008/E009}: as linhas E008a, E008b e E009 só valem se os
-ensaios rodarem.
+% fonte: planejamento/pre-registro-a3.md, seções 3.1, 3.3, 8 e 11 e Emenda 3, itens 1 e 3
+O E008a e o E008b entram pela Emenda 3. O E009 estava previsto como descritivo (H1 só relatado; H3 descritivo)
+e foi cortado (seção~\ref{sec:e009}).
 
 % ---------------------------------------------------------------------------
 \section{O que mudou desde o relatório 2 e por quê}\label{sec:mudancas}
@@ -218,8 +223,8 @@ Sem GRU: o resultado não podia ser atribuído às SSMs & GRU com número de par
 contra \num{34949}) e o mesmo protocolo & \ref{sec:arquiteturas} \\
 Sem comparação com os \emph{kernels} oficiais do Mamba-3 & Comparação com os mesmos pesos (E011) &
 \ref{sec:e011} \\
-Só plantas simuladas, um único nível de ruído e excitação por patamares & Silverbox; varreduras de ruído e
-de dados; multisseno no E008b & \ref{sec:cenarios} \\
+Só plantas simuladas, um único nível de ruído e excitação por patamares & Silverbox; multisseno no E008b;
+varreduras de ruído e de dados previstas no E009, que foi cortado & \ref{sec:cenarios} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -227,8 +232,9 @@ de dados; multisseno no E008b & \ref{sec:cenarios} \\
 % fonte: planejamento/pre-registro-a3.md, seções 1 a 9; contagens de parâmetros de
 % fonte: planejamento/registro-neural-v2-2026-11-21.md, seção Verificações
 
-A última linha da Tabela~\ref{tab:mudancas}, no que se refere às varreduras e ao multisseno, depende dos
-ensaios E008 e E009. \pendente{depende da decisão de corte do E008/E009}
+A última linha da Tabela~\ref{tab:mudancas} responde só em parte: o multisseno entra pelo E008b, mas as
+varreduras de ruído e de dados não rodaram, porque o E009 foi cortado (seção~\ref{sec:e009}).
+% fonte: planejamento/pre-registro-a3.md, seção 11 e Emenda 3, itens 1 e 3
 
 Algumas coisas não mudaram, de propósito: a convenção temporal, as origens de avaliação (a partir de
 $t=256$, a cada 16 amostras), os horizontes de 1, 10 e 50 passos, a métrica de trajetória, a arquitetura da
@@ -247,20 +253,24 @@ assistente a partir do plano da A3 e das hipóteses do relatório 2. Ele foi apr
 grupo em 21/11/2026, com as cinco recomendações da sua tabela de decisões (apêndice~\ref{ap:emendas}). As
 regras do pré-registro são: nenhum ensaio roda antes de ele entrar num \emph{commit} (portão G1); depois
 disso, os valores só mudam por emenda datada, escrita antes de qualquer leitura de teste final e com o
-motivo. O pré-registro entrou no \emph{commit} \texttt{7370a66} de 21/11/2026. Houve duas emendas, ambas
-datadas de 21/11/2026. A primeira está no \emph{commit} \texttt{17b585d}, do mesmo dia. A segunda só entrou em
-\emph{commit} em 28/11/2026 (\texttt{fbc1d9a}, às 18h10), junto com o código do portão G2: a prova de data dela é
-esse \emph{commit}, que antecede em poucos segundos a geração dos dados do E005 e do E006 e antecede qualquer
+motivo. O pré-registro entrou no \emph{commit} \texttt{7370a66} de 21/11/2026. Houve três emendas. As duas
+primeiras são datadas de 21/11/2026. A primeira está no \emph{commit} \texttt{17b585d}, do mesmo dia. A
+segunda só entrou em \emph{commit} em 28/11/2026 (\texttt{fbc1d9a}, às 18h10), junto com o código do portão
+G2: a prova de data dela é esse \emph{commit}, que antecede em poucos segundos a geração dos dados do E005 e do E006 e antecede qualquer
 leitura de teste final. Os valores do pré-registro estão também em arquivos de configuração legíveis por máquina
 (\path{experimentos/config-*-v2.json}), conferidos por testes.
 % fonte: planejamento/pre-registro-a3.md, cabeçalho (Situação, Regra), decisões e Emendas 1 e 2;
 % fonte: git log (7370a66 em 2026-11-21 15:03; 17b585d em 2026-11-21 17:30; fbc1d9a em 2026-11-28 18:10);
 % fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seção 1 (horários de 28/11); criado_em de
 % fonte: resultados/e005-dados-v1/manifesto.json (18:10:37) e e006-dados-v1/manifesto.json (18:10:40)
-Em 28/11/2026, uma terceira emenda foi proposta (corte do E008, nível de confiança de H3 e leitura do custo de
-H2), sem aprovação até a redação deste texto (apêndice~\ref{sec:corte}).
-% fonte: planejamento/proposta-emenda-3-2026-11-28.md, cabeçalho (Situação)
-\pendente{depende da decisão de corte do E008/E009}
+A terceira emenda foi proposta em 28/11/2026 e aprovada em 29/11/2026, por volta das 9h50, pelo mesmo
+integrante que aprovou o pré-registro. Ela trata do corte do E008 e do E009, do nível de confiança de H3, do
+prazo das leituras do teste, da leitura do custo de H2 e da análise de sensibilidade. Entrou no \emph{commit}
+\texttt{9c23ccf}, às 9h54 de
+29/11, antes de gerar qualquer dado do E008 e de qualquer leitura de teste final (apêndice~\ref{sec:emenda3}).
+% fonte: planejamento/pre-registro-a3.md, cabeçalho (Situação) e Emenda 3 (preâmbulo);
+% fonte: git log (9c23ccf em 2026-11-29 09:54:08); criado_em de resultados/e008a-dados-v1/manifesto.json
+% fonte: (09:54:18) e resultados/e008b-dados-v1/manifesto.json (09:54:23)
 \pendente{o pré-registro ainda não tinha sido visto pelos outros integrantes nem pelo orientador em
 21/11/2026; atualizar esta frase}
 
@@ -271,7 +281,7 @@ posição medida $y$ (m), amostradas com $T_s=\SI{0,05}{s}$; no Silverbox, as du
 modelo recebe o estado físico.
 % fonte: planejamento/pre-registro-a3.md, seções 3.1 e 3.3; experimentos/config-silverbox-v2.json (units)
 
-Nos cenários simulados (E005, E006, E008 e E009), cada cenário tem 45 trajetórias independentes de
+Nos cenários simulados (E005, E006, E008a e E008b), cada cenário tem 45 trajetórias independentes de
 \num{2048} entradas e \num{2049} saídas, divididas em 20 de treino, 5 de validação e 20 de teste final
 \emph{antes} de qualquer recorte em janelas. Cada trajetória tem a sua semente filha
 (\texttt{SeedSequence.spawn}), registrada no manifesto dos dados (\path{manifesto.json}). O Silverbox tem
@@ -581,10 +591,11 @@ SUBNET & neural, espaço de estados & 0,36 & 1,4 & 0,32 \\
 
 \subsection{E008: saturação e atrito}\label{sec:e008}
 
-\pendente{depende da decisão de corte do E008/E009}: pela regra de corte de 27/11 (apêndice~\ref{sec:corte}),
-o E008 sai do trabalho, a menos que o grupo aprove uma emenda; a proposta de Emenda 3 recomenda rodá-lo. O
-método fica descrito porque a planta, as configurações e os testes já existem.
-% fonte: planejamento/pre-registro-a3.md, seção 11; planejamento/proposta-emenda-3-2026-11-28.md, Opções
+Pela regra de corte de 27/11 (apêndice~\ref{sec:corte}), o E008 sairia do trabalho. A Emenda 3, aprovada em
+29/11, não aplica esse corte: o E008a e o E008b rodam no domingo, 29/11, depois do E007, nesta ordem. Os dados
+dos dois foram gerados em 29/11, às 9h54, logo depois do \emph{commit} da emenda.
+% fonte: planejamento/pre-registro-a3.md, seção 11 e Emenda 3, item 1; git log (9c23ccf, 2026-11-29 09:54:08);
+% fonte: criado_em de resultados/e008a-dados-v1/manifesto.json (09:54:18) e e008b-dados-v1/manifesto.json (09:54:23)
 
 O E008 é o cenário em que a não linearidade não é polinomial: a força passa por uma saturação e há atrito de
 Coulomb suavizado (Tabela~\ref{tab:e008}). É o cenário de H3 em que a classe polinomial não tem a estrutura
@@ -595,7 +606,7 @@ da planta. Há duas excitações: a APRBS do E005 (E008a, confirmatório de H3) 
 
 \begin{table}[ht]
 \centering\small
-\caption{E008: massa-mola com saturação e atrito. \protect\pendente{depende da decisão de corte do E008/E009}}
+\caption{E008: massa-mola com saturação e atrito.}
 \label{tab:e008}
 \begin{tabularx}{\linewidth}{@{}p{3.3cm}Y@{}}
 \toprule
@@ -643,8 +654,7 @@ o equilíbrio, com constante de tempo $(c+F_c/v_\varepsilon)/k\approx\SI{7,6}{s}
 
 \begin{table}[ht]
 \centering\small
-\caption{E008: atividade da saturação e do atrito nas 20 trajetórias de treino, sem ruído.
-\protect\pendente{depende da decisão de corte do E008/E009}}\label{tab:atividade}
+\caption{E008: atividade da saturação e do atrito nas 20 trajetórias de treino, sem ruído.}\label{tab:atividade}
 \begin{tabular}{lrr}
 \toprule
 Medida no treino & E008a (APRBS) & E008b (multisseno) \\
@@ -660,38 +670,16 @@ Maior $|p|$ & \SI{1,34}{m} & \SI{0,63}{m} \\
 \end{table}
 % fonte: planejamento/registro-plantas-v2-2026-11-21.md, seção 4
 
-\subsection{E009: varreduras de ruído e de dados}\label{sec:e009}
+\subsection{E009: varreduras de ruído e de dados (cortado)}\label{sec:e009}
 
-\pendente{depende da decisão de corte do E008/E009}: pela regra de corte de 25/11 (apêndice~\ref{sec:corte}),
-o E009 sai do trabalho, a menos que o grupo aprove uma emenda; a proposta de Emenda 3 mantém esse corte.
-% fonte: planejamento/pre-registro-a3.md, seção 11; planejamento/proposta-emenda-3-2026-11-28.md, Opções
-
-O E009 é descritivo: troca o ponto único do E006 por curvas do erro em função do nível de ruído e da
-quantidade de dados de treino (Tabela~\ref{tab:e009}). Os pontos de ruído 0 e \SI{0,02}{m} são o E005 e o E006,
-sem nova execução; os três pontos novos têm pastas de dados próprias, com teste final próprio. Na varredura
-de dados, os modelos treinados com 2, 5 e 10 trajetórias entram como famílias extras na seleção congelada do
-E006, para que o teste do E006 continue sendo lido uma única vez. Esses modelos usam a normalização e o
-limite de divergência de validação das suas próprias trajetórias. No teste, o limite de divergência é o do
-treino do E006 (o maior $|y|$ das 20 trajetórias de treino), igual para todas as famílias: é a regra da
-seção~\ref{sec:divergencia}, aplicada pelo código, embora a Emenda 2 fale em ``desenvolvimento inteiro''.
-% fonte: planejamento/pre-registro-a3.md, seção 3.4 e Emenda 2, item 10;
-% fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seção 5 (dúvida D1 da revisão de 28/11)
-
-\begin{table}[ht]
-\centering\small
-\caption{E009: pontos das varreduras. \protect\pendente{depende da decisão de corte do E008/E009}}\label{tab:e009}
-\begin{tabularx}{\linewidth}{@{}lp{4.2cm}Y@{}}
-\toprule
-Varredura & Pontos & Dados \\
-\midrule
-Ruído & desvio de 0; 0,005; 0,01; 0,02 e \SI{0,04}{m} & semente 20261121 (as trajetórias do E005); configurações
-próprias para 0,005, 0,01 e \SI{0,04}{m} \\
-Treino & 2, 5, 10 e 20 trajetórias & dados do E006: as primeiras $n$ trajetórias de treino (aninhadas); validação
-e teste do E006; o ponto 20 é o E006 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-% fonte: planejamento/pre-registro-a3.md, seção 3.4; planejamento/registro-plantas-v2-2026-11-21.md, seção 1
+O E009 foi planejado como ensaio descritivo: curvas do erro em função do nível de ruído (desvio de 0 a
+\SI{0,04}{m}) e da quantidade de dados de treino (de 2 a 20 trajetórias), com o E005 e o E006 como pontos e
+uma grade reduzida (pré-registro, seção 7). Ele foi cortado pela regra de corte de 25/11
+(apêndice~\ref{sec:corte}), que a Emenda 3 manteve (item 3). A data venceu por um atraso de execução entre
+21/11 e 28/11, sem relação com os dados, e nenhum dado do E009 foi gerado. O trabalho fica sem as curvas de
+ruído e de dados, o que é declarado como limitação (seção~\ref{sec:ameacas}).
+% fonte: planejamento/pre-registro-a3.md, seções 3.4, 7 e 11 e Emenda 3 (preâmbulo e item 3);
+% fonte: listagem de resultados/ em 29/11/2026 (nenhuma pasta do E009)
 
 % ---------------------------------------------------------------------------
 \section{Modelos tradicionais}\label{sec:tradicionais}
@@ -1025,32 +1013,6 @@ Na camada A do Silverbox, uma simulação de \num{40500} passos levou de 7,5 a 7
 80,5~s no Mamba-3; a camada A completa custa cerca de 1~min para a GRU e de 9 a 10~min para o Mamba-3.
 % fonte: planejamento/registro-neural-v2-2026-11-21.md, segunda rodada, item 7
 
-\subsection{Grade reduzida das varreduras}\label{sec:grade-varreduras}
-
-\pendente{depende da decisão de corte do E008/E009}. Em cada ponto do E009, a grade é reduzida
-(Tabela~\ref{tab:grade-e009}); as duas variantes de estado inicial e a escolha pela validação continuam
-valendo.
-% fonte: planejamento/pre-registro-a3.md, seção 7
-
-\begin{table}[ht]
-\centering\small
-\caption{Grade em cada ponto das varreduras do E009.}\label{tab:grade-e009}
-\begin{tabularx}{\linewidth}{@{}lY@{}}
-\toprule
-Família & Em cada ponto \\
-\midrule
-ARX & grade completa \\
-NARX completo & não roda (o FROLS cobre a família polinomial) \\
-FROLS & só o dicionário escolhido no E006; se ele passar do teto $\lfloor N/20\rfloor$ do ponto, o maior
-dicionário do mesmo grau sob o teto; número de termos escolhido na validação \\
-NARX-SE & a partir do FROLS escolhido no ponto \\
-GRU e Mamba-3 & a configuração (taxa e perda) escolhida no E006, sem nova busca; sementes 1, 2 e 3; parada pela
-validação do ponto \\
-\bottomrule
-\end{tabularx}
-\end{table}
-% fonte: planejamento/pre-registro-a3.md, seção 7
-
 \subsection{Análise de sensibilidade ao tempo de treino}\label{sec:sensibilidade}
 
 A Emenda 2 (item 5) prevê, se sobrar janela de GPU depois de todos os cenários, repetir o E006 para Mamba-3 e
@@ -1061,9 +1023,9 @@ antes da leitura. Com 3 treinos ao mesmo tempo, um treino de 600 épocas do Mamb
 perto do teto de 120 min.
 % fonte: planejamento/pre-registro-a3.md, Emenda 2, item 5; planejamento/registro-neural-v2-2026-11-21.md,
 % fonte: segunda rodada, item 5 e Problemas, itens 1 e 2
-A proposta de Emenda 3 prevê que a análise não rode, a não ser que sobre janela de GPU depois de todos os
-cenários.
-% fonte: planejamento/proposta-emenda-3-2026-11-28.md, Em todas as opções
+A Emenda 3 (item 7) fixou que a análise não roda: não há janela de GPU, e o programa de congelamento não tem
+caminho para incluir esses modelos como famílias extras do E006.
+% fonte: planejamento/pre-registro-a3.md, Emenda 3, item 7
 Até o congelamento da seleção do E006, em 28/11 às 22h16, a análise não tinha rodado: a seleção congelada tem só
 as sete famílias do protocolo, e todas as execuções das redes em \path{resultados/} estão no modo de busca, sem a
 análise.
@@ -1135,7 +1097,8 @@ intervalos abaixo de zero; vale no trabalho se valer em um cenário & 98,33\,\% 
 
 \paragraph{Referência do erro em H1.} Nos cenários simulados, H1 usa a saída sem ruído, como nos 5,4 a 5,5\,\%
 do relatório 2: contra a medição, só o ruído do E006 já vale cerca de 7\,\% e o limiar deixaria de medir o
-modelo. No Silverbox, usa a medição, que é a única disponível. No E009, o NRMSE é só relatado.
+modelo. No Silverbox, usa a medição, que é a única disponível. H1 vale para o E005, o E006, o E007 e o
+E008a; no E008b, o NRMSE é só relatado (Tabela~\ref{tab:papeis}).
 % fonte: planejamento/pre-registro-a3.md, seção 8 (H1)
 
 \paragraph{Métrica de H3.} É o RMSE de 50 passos contra a medição. Nos cenários simulados, o mesmo cálculo
@@ -1147,16 +1110,22 @@ disponível no Silverbox e por ser a escolha mais conservadora: o piso de ruído
 (grade e validação), no mesmo PC, com as redes na GPU e os tradicionais na CPU. Os tradicionais gravam duas
 medidas: o tempo somado das tarefas e o intervalo de relógio; a mais conservadora para eles é o tempo somado.
 % fonte: planejamento/pre-registro-a3.md, seção 8 (H2); planejamento/registro-tradicionais-v2-2026-11-21.md, seção 6, item 9
-A seção 8 do pré-registro não diz qual tempo de cada lado entra na razão, e a escolha pesa: num ensaio curto do
-script de custo, em dados temporários, a razão foi de 22,6 contra a execução tradicional inteira e de 678 contra
-só a família do melhor tradicional. A proposta de Emenda 3 (item 6) fixa como numerador o relógio do
-procedimento completo de escolha do Mamba-3 no E005 (as duas etapas de sementes, com 3 treinos simultâneos) e
-como denominador o relógio da execução tradicional inteira do E005 (as quatro famílias, porque achar o melhor
-tradicional exige a grade inteira), com o critério de razão de ao menos 100; as outras leituras ficam
-descritivas. É a leitura menos favorável a H2.
-% fonte: planejamento/proposta-emenda-3-2026-11-28.md, item independente da opção e texto da emenda, item 6
-\pendente{depende da aprovação da Emenda 3; sem ela, fixar a leitura do custo antes de conhecer os tempos do
-Mamba-3 e registrá-la por emenda}
+A seção 8 do pré-registro não dizia qual tempo de cada lado entra na razão, e a escolha pesa: num ensaio curto
+do script de custo, em dados temporários, a razão foi de 22,6 contra a execução tradicional inteira e de 678
+contra só a família do melhor tradicional. A Emenda 3 (item 6) fixou como numerador o relógio do procedimento
+completo de escolha do Mamba-3 no E005 (as duas etapas de sementes, com 3 treinos simultâneos) e como
+denominador o relógio da execução tradicional inteira do E005 (as quatro famílias, porque achar o melhor
+tradicional exige a grade inteira), com o critério de razão de ao menos 100. A razão contra só a família do
+melhor tradicional, os tempos somados e a medição dedicada ficam descritivos. É a leitura menos favorável a H2.
+% fonte: planejamento/proposta-emenda-3-2026-11-28.md, item independente da opção (ensaio curto: 22,6 e 678);
+% fonte: planejamento/pre-registro-a3.md, Emenda 3, item 6
+A própria emenda registra quando essa leitura foi escrita e quando foi aprovada. A proposta do item foi
+escrita às 18h45 de 28/11, antes de qualquer tempo do Mamba-3 em dado de cenário. Na aprovação, em 29/11, os
+tempos do E005 já eram conhecidos: razão de 163,0 contra a execução tradicional inteira e de 177,6 contra só o
+NARX completo (seção~\ref{sec:res-custo}). As duas leituras passam de 100, e a escolha do denominador não muda
+o resultado da parte de custo.
+% fonte: planejamento/pre-registro-a3.md, Emenda 3, item 6 (Registro);
+% fonte: resultados/e010-registros-e005-v1/custo-registros.json, h2_custo (163,03 e 177,59)
 
 \subsection{Correção para vários cenários}
 
@@ -1164,11 +1133,11 @@ A decisão~3 aplica a correção de Bonferroni sobre os três cenários confirma
 intervalos de H3 são de $1-0{,}05/3\approx98{,}33\,\%$. As tabelas descritivas ficam em 95\,\%. Sem a correção,
 a chance de um falso ``sustentada'' seria maior.
 % fonte: planejamento/pre-registro-a3.md, decisão 3 e seção 8
-\pendente{depende da decisão de corte do E008/E009}: se o E008a sair, restam dois cenários confirmatórios, e o
-pré-registro não diz se a correção passa a $1-0{,}05/2=97{,}5\,\%$. A proposta de Emenda 3 (item 4) mantém
-98,33\,\% em qualquer caso: é o valor pré-registrado e o lado conservador, e mudar o nível depois de cortar um
-cenário seria uma escolha feita com o andamento à vista.
-% fonte: planejamento/proposta-emenda-3-2026-11-28.md, Em todas as opções e texto da emenda, item 4
+A Emenda 3 (item 4) fixou que a correção continua sobre três cenários, com 98,33\,\%, qualquer que seja o
+número de cenários confirmatórios que chegue ao teste. É o valor pré-registrado e o lado conservador; mudar o
+nível depois de perder um cenário seria uma escolha feita com o andamento à vista.
+% fonte: planejamento/pre-registro-a3.md, Emenda 3, item 4; planejamento/proposta-emenda-3-2026-11-28.md,
+% fonte: Em todas as opções
 
 % ---------------------------------------------------------------------------
 \section{Ambiente de execução e fidelidade da implementação}\label{sec:ambiente}
@@ -1325,10 +1294,11 @@ conclusões. As limitações que aparecerem nos resultados entram na seção~\re
   da seleção; os resultados publicados, porém, foram levantados antes de qualquer ajuste.
   % fonte: planejamento/registro-silverbox-2026-11-21.md, seção 4 (Aviso de procedimento);
   % fonte: planejamento/pre-registro-a3.md, Emenda 2 (preâmbulo); planejamento/levantamento-silverbox-2026-11-21.md
-  \item Se os cortes do E008 e do E009 se confirmarem, saem do trabalho o único cenário confirmatório de não
-  linearidade não polinomial e as curvas de ruído e de dados.
-  \pendente{depende da decisão de corte do E008/E009}
-  % fonte: planejamento/pre-registro-a3.md, seções 3.2, 3.4 e 11
+  \item O E009 foi cortado por data (seção~\ref{sec:e009}): o trabalho não tem as curvas do erro em função do
+  ruído e da quantidade de dados. O E008 entrou pela Emenda 3, aprovada quando as seleções do E005, do E006 e
+  do E007 já estavam congeladas, só com a validação; nenhum teste final tinha sido lido e nenhum dado do E008
+  existia (apêndice~\ref{sec:emenda3}).
+  % fonte: planejamento/pre-registro-a3.md, seções 3.2, 3.4 e 11 e Emenda 3 (preâmbulo e itens 1 e 3)
   \item Um treino que bate no teto de tempo depende da carga do PC; os tetos foram ampliados (Emenda 2, item
   4) para reduzir esse risco, mas não o eliminam.
   % fonte: planejamento/pre-registro-a3.md, Emenda 2, item 4
@@ -1361,16 +1331,17 @@ conclusões. As limitações que aparecerem nos resultados entram na seção~\re
   \item As redes têm uma só arquitetura e um só tamanho (cerca de 35 mil parâmetros, uma camada), e a taxa
   escolhida na borda não leva a extensão. No treino completo de vários passos medido, a parada pela validação
   não atuou, o que deixa em aberto se 300 épocas bastam ao Mamba-3; a análise de sensibilidade com 600 épocas
-  (seção~\ref{sec:sensibilidade}) foi prevista para isso, mas é opcional. A GRU recebe o mesmo orçamento de
-  épocas, a um custo por época muito menor (Tabela~\ref{tab:tempo-redes}).
-  % fonte: planejamento/pre-registro-a3.md, seções 1 e 6 e Emenda 2, itens 3 e 5;
+  (seção~\ref{sec:sensibilidade}) foi prevista para isso, mas não roda (Emenda 3, item 7). A GRU recebe o
+  mesmo orçamento de épocas, a um custo por época muito menor (Tabela~\ref{tab:tempo-redes}).
+  % fonte: planejamento/pre-registro-a3.md, seções 1 e 6, Emenda 2, itens 3 e 5, e Emenda 3, item 7;
   % fonte: planejamento/registro-neural-v2-2026-11-21.md, Medida de tempo
   \item O custo de H2 compara redes na GPU e tradicionais na CPU, num PC compartilhado por várias sessões, com
   variação de cerca de 10\,\% entre execuções. A leitura da razão foi proposta depois de conhecidos os tempos dos
-  tradicionais nos cenários, mas antes de qualquer tempo do Mamba-3, e ainda depende de aprovação
+  tradicionais nos cenários, mas antes de qualquer tempo do Mamba-3. Foi aprovada (Emenda 3, item 6) quando os
+  tempos do E005 já eram conhecidos, o que a emenda registra; as duas leituras possíveis passam de 100
   (seção~\ref{sec:incerteza}).
-  % fonte: planejamento/registro-ambiente-pc-2026-11-21.md, seção (c); planejamento/pre-registro-a3.md, seção 8;
-  % fonte: planejamento/proposta-emenda-3-2026-11-28.md, item independente da opção
+  % fonte: planejamento/registro-ambiente-pc-2026-11-21.md, seção (c); planejamento/pre-registro-a3.md, seção 8
+  % fonte: e Emenda 3, item 6; planejamento/proposta-emenda-3-2026-11-28.md, item independente da opção
 \end{itemize}
 
 \paragraph{Estatística.}
@@ -1382,9 +1353,11 @@ conclusões. As limitações que aparecerem nos resultados entram na seção~\re
   \item No Silverbox, o \emph{bootstrap} reamostra os 28 segmentos de um mesmo registro, e segmentos vizinhos
   não são independentes como as trajetórias simuladas: o intervalo tende a ser otimista (Emenda 2, item 9).
   % fonte: planejamento/pre-registro-a3.md, Emenda 2, item 9
-  \item A correção de Bonferroni é conservadora; se o E008 sair, a escolha do nível fica pendente
-  (seção~\ref{sec:incerteza}). Os pares não pré-registrados são relatados sem correção e não decidem nada.
-  % fonte: planejamento/pre-registro-a3.md, decisão 3; experimentos/avaliar_teste_final.py, comparison_pairs
+  \item A correção de Bonferroni é conservadora e fica sobre três cenários mesmo que um deles não chegue ao
+  teste (Emenda 3, item 4; seção~\ref{sec:incerteza}). Os pares não pré-registrados são relatados sem correção e
+  não decidem nada.
+  % fonte: planejamento/pre-registro-a3.md, decisão 3 e Emenda 3, item 4; experimentos/avaliar_teste_final.py,
+  % fonte: comparison_pairs
   \item ``Equivalente'' quer dizer que o intervalo contém o zero, não que as famílias sejam iguais.
 \end{itemize}
 
@@ -1393,8 +1366,8 @@ conclusões. As limitações que aparecerem nos resultados entram na seção~\re
   \item Só sistemas com uma entrada e uma saída e de baixa ordem; à exceção do Silverbox, todos simulados.
   % fonte: planejamento/plano-a3-2026-11-21.md, seção 3 (Fora do escopo: MIMO)
   \item Ruído só de medição, gaussiano e branco; não há ruído de processo nem ruído colorido. O nível de ruído
-  confirmatório é um só (E006); as varreduras dependem do E009.
-  % fonte: planejamento/pre-registro-a3.md, seções 3.1, 3.2 e 3.4
+  confirmatório é um só (E006), e não há varredura de ruído, porque o E009 foi cortado.
+  % fonte: planejamento/pre-registro-a3.md, seções 3.1, 3.2, 3.4 e 11 e Emenda 3, item 3
   \item A excitação é por patamares na maior parte dos cenários; entradas que mudam a cada amostra aparecem só
   no multisseno do E008b e no Silverbox.
   % fonte: planejamento/pre-registro-a3.md, seções 3.1 a 3.3; relatorio-2/relatorio-2.tex, seção 3.3
@@ -1450,7 +1423,8 @@ conclusões. As limitações que aparecerem nos resultados entram na seção~\re
 %   resultados/e00N-selecao-v1.json    seleção congelada (congelar_selecao_v2.py)
 %   resultados/e00N-teste-final-v1/    leitura única do teste final (avaliar_teste_final.py)
 %   relatorio-3/figuras/, relatorio-3/tabelas/   saídas de experimentos/figuras_relatorio_3.py
-% E008 e E009 não têm nomes no roteiro; ficam abreviados como <E008a-teste> etc.
+% E008: os mesmos nomes, com e008a e e008b no lugar de e00N (resultados/fila-a3-v3/fila.txt); a pasta de leitura do
+% teste do E008 ainda não tem nome fixado. E009: cortado (Emenda 3, item 3), sem pastas.
 % fonte: os valores de protocolo citados nas legendas do esqueleto (horizontes de 1, 10 e 50 passos, cinco
 % fonte: sementes, 95 % e 98,33 %, 28 segmentos, amostra 51) vêm de planejamento/pre-registro-a3.md, seções 1,
 % fonte: 3.3, 6.4 e 8, decisão 3 e Emenda 2, itens 6 e 7
@@ -1466,11 +1440,14 @@ seguem os nomes do roteiro de execução de 28/11, com N igual a 5, 6 ou 7: \pat
 \path{resultados/e00N-selecao-v1.json} (seleção congelada) e \path{resultados/e00N-teste-final-v1/} (leitura do
 teste final). Há uma exceção: a GRU do E006 está em \path{resultados/e006-gru-v2/}, porque
 \path{resultados/e006-gru-v1/} só registra uma largada que falhou antes de qualquer treino
-(seção~\ref{sec:res-execucao}). O script \path{experimentos/figuras_relatorio_3.py} só relê esses arquivos e
-grava figuras em \path{relatorio-3/figuras/} e tabelas em \path{relatorio-3/tabelas/}. As tabelas de teste
-mostram só a ordem e o formato previstos.
+(seção~\ref{sec:res-execucao}). O E008 usa os mesmos nomes, com \path{e008a} e \path{e008b} no lugar de
+\path{e00N} (por exemplo, \path{resultados/e008a-selecao-v1.json}). O script
+\path{experimentos/figuras_relatorio_3.py} só relê esses arquivos e grava figuras em
+\path{relatorio-3/figuras/} e tabelas em \path{relatorio-3/tabelas/}. As tabelas de teste mostram só a ordem e
+o formato previstos.
 % fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seções 1 a 4; experimentos/figuras_relatorio_3.py, docstring;
-% fonte: listagem de resultados/ em 29/11/2026 (pastas de validação conferidas; nenhuma e00N-teste-final-v1)
+% fonte: listagem de resultados/ em 29/11/2026 (pastas de validação conferidas; nenhuma e00N-teste-final-v1);
+% fonte: resultados/fila-a3-v3/fila.txt (pastas do E008a e do E008b)
 \pendente{conferir os nomes das pastas \path{resultados/e00N-teste-final-v1/}; trocar cada tabela de teste pela
 tabela gerada correspondente (ou preenchê-la) e apagar as células com reticências; ao usar
 \texttt{\textbackslash input} das tabelas geradas, apagar a tabela do esqueleto para não repetir rótulos}
@@ -1492,12 +1469,21 @@ depois de uma largada que falhou; ARX na borda da grade estendida; NARX completo
 GRU na borda; um treino do Mamba-3 com perda não finita \\
 E007 & validação concluída; seleção congelada em 29/11, 6h29 & \texttt{bbd531e6f806} & \dots & ARX na borda da
 grade estendida; taxa do Mamba-3 na borda; descartes por divergência no ARX, no NARX completo e no FROLS \\
-E008a & \dots & \dots & \dots & \dots \\
-E008b & \dots & \dots & \dots & \dots \\
-E009 & \dots & \dots & \dots & \dots \\
+E008a & dados gerados em 29/11, 9h54; validação na fila v3, aberta às 9h54 &
+\pendente{data e SHA-256 (LF) de \path{resultados/e008a-selecao-v1.json}} & \dots &
+\pendente{\path{selecao-validacao.json} de \path{resultados/e008a-tradicionais-v1/},
+\path{resultados/e008a-gru-v1/} e \path{resultados/e008a-mamba3-v1/}} \\
+E008b & dados gerados em 29/11, 9h54; validação na fila v3, depois do E008a &
+\pendente{data e SHA-256 (LF) de \path{resultados/e008b-selecao-v1.json}} & \dots &
+\pendente{\path{selecao-validacao.json} de \path{resultados/e008b-tradicionais-v1/},
+\path{resultados/e008b-gru-v1/} e \path{resultados/e008b-mamba3-v1/}} \\
+E009 & cortado pela regra de 25/11, mantida pela Emenda 3; nenhum dado gerado & -- & -- & -- \\
 \bottomrule
 \end{tabularx}
 \end{table}
+% fonte: E008a e E008b: criado_em de resultados/e008a-dados-v1/manifesto.json (2026-11-29 09:54:18) e
+% fonte: e008b-dados-v1/manifesto.json (09:54:23); resultados/fila-a3-v3/estado.jsonl (fila_iniciada 09:54:52) e
+% fonte: fila.txt (ordem das tarefas). E009: planejamento/pre-registro-a3.md, seção 11 e Emenda 3, item 3
 % fonte: criada_em de resultados/e005-selecao-v1.json, e006-selecao-v1.json e e007-selecao-v1.json; SHA-256 calculado
 % fonte: em 29/11/2026 sobre esses arquivos com fins de linha LF (sha256_file de experimentos/protocolo_v2.py, o
 % fonte: mesmo que avaliar_teste_final.py grava em selecao_sha256): 0c417dc01605a7052e1f562bf5c4b94f28674acfeaef76a412182451c46a112d,
@@ -1543,14 +1529,20 @@ execuções, o que o congelamento confere.
 \path{resultados/e00N-teste-final-v1/uso-teste-final.json} (data, uso e usos anteriores, com a justificativa de
 qualquer segunda leitura) e \path{resultados/e00N-teste-final-v1/ensaio-antes-do-teste.json} (membros exercitados
 antes da leitura). Cenários cortados aparecem com o motivo (apêndice~\ref{sec:corte}).}
-\pendente{depende da decisão de corte do E008/E009}
+
+O E008a e o E008b rodam pela Emenda 3 numa terceira fila de execuções (\path{resultados/fila-a3-v3/}), aberta
+em 29/11 às 9h54, logo depois da geração dos dados: primeiro os tradicionais dos dois cenários, na CPU; depois
+a GRU, o Mamba-3 e o congelamento do E008a; por fim, o mesmo para o E008b. O E009 foi cortado
+(seção~\ref{sec:e009}).
+% fonte: resultados/fila-a3-v3/fila.txt (cabeçalho e ordem das tarefas) e estado.jsonl (fila_iniciada
+% fonte: 2026-11-29T09:54:52); planejamento/pre-registro-a3.md, Emenda 3, itens 1 e 3
 
 \subsection{Escolhas na validação}\label{sec:res-escolhas}
 
 \begin{table}[ht]
 \centering\small
 \caption{Modelo escolhido em cada família e nota de validação (RMSE de 50 passos contra a medição; redes: média
-das cinco sementes), em m no E005 e no E006 e em mV no E007. $^\dagger$: na borda da grade estendida;
+das cinco sementes), em m no E005, no E006 e no E008 e em mV no E007. $^\dagger$: na borda da grade estendida;
 $^\ddagger$: taxa na borda da grade; $^\ast$: posto incompleto.}
 \label{tab:res-escolhas}
 \begin{tabularx}{\linewidth}{@{}p{3.1cm}YYYcc@{}}
@@ -1602,7 +1594,13 @@ A Figura~\ref{fig:curvas} mostra as curvas de validação das duas redes no E006
 % A tabela gerada por experimentos/figuras_relatorio_3.py (relatorio-3/tabelas/tabela-escolhas-validacao.tex) e as
 % figuras de notas dos tradicionais (relatorio-3/figuras/notas-validacao-tradicionais-E00N.pdf) não foram geradas
 % nesta passada; a tabela acima foi preenchida à mão a partir dos mesmos arquivos.
-\pendente{depende da decisão de corte do E008/E009}
+\pendente{colunas E008a e E008b da Tabela~\ref{tab:res-escolhas}: tradicionais em
+\path{resultados/e008a-tradicionais-v1/selecao-validacao.json} e
+\path{resultados/e008b-tradicionais-v1/selecao-validacao.json} (\texttt{familias\_para\_congelar} e
+\texttt{melhor\_tradicional}); redes em \path{selecao-validacao.json} de \path{resultados/e008a-gru-v1/},
+\path{resultados/e008a-mamba3-v1/}, \path{resultados/e008b-gru-v1/} e \path{resultados/e008b-mamba3-v1/}
+(\texttt{entrada\_familia}); conferir tudo com \path{resultados/e008a-selecao-v1.json} e
+\path{resultados/e008b-selecao-v1.json}, depois do congelamento}
 
 \begin{figure}[ht]
 \centering
@@ -1802,36 +1800,14 @@ Persistência, tradicionais e redes (sete linhas) & \dots & \dots \\
 
 \subsection{E008: saturação e atrito}\label{sec:res-e008}
 
-\pendente{depende da decisão de corte do E008/E009}. Se o E008 rodar, o E008a tem as mesmas tabelas do E006
-(com H1 e H3 confirmatório) e o E008b, as mesmas sem H3 confirmatório.
-\pendente{fontes: \path{resultados/<E008a-teste>/} e \path{resultados/<E008b-teste>/}, com os mesmos arquivos
-do E006 (\path{intervalos-bootstrap.json}, \path{h1.json}, \path{metricas-teste-final.csv} e
-\path{metricas-teste-final-sem-ruido.csv})}
-
-\subsection{E009: varreduras de ruído e de dados}\label{sec:res-e009}
-
-\pendente{depende da decisão de corte do E008/E009}
-
-\begin{figure}[ht]
-\centering
-\figurapendente{RMSE de 50 passos (contra a medição e contra a saída sem ruído) e NRMSE em função do desvio
-do ruído (0; 0,005; 0,01; 0,02 e 0,04~m), por família; fontes: \path{resultados/e005-teste-final-v1/},
-\path{resultados/e006-teste-final-v1/} e as pastas de teste dos três pontos novos
-(\path{<E009-ruido-0005-teste>}, \path{<E009-ruido-001-teste>} e \path{<E009-ruido-004-teste>}), arquivo
-\path{intervalos-bootstrap.json}; figura gerada: \path{relatorio-3/figuras/e009-ruido.pdf}}
-\caption{E009: erro em função do nível de ruído.}\label{fig:e009-ruido}
-\end{figure}
-% fonte: planejamento/pre-registro-a3.md, seção 3.4 (pontos da varredura)
-
-\begin{figure}[ht]
-\centering
-\figurapendente{RMSE de 50 passos em função do número de trajetórias de treino (2, 5, 10 e 20), por família;
-fonte: \path{resultados/e006-teste-final-v1/intervalos-bootstrap.json}, famílias extras da varredura de dados
-(nomes \path{<familia>_treino<n>}, por exemplo \path{mamba3_treino5}) e, para o ponto 20, as famílias do próprio E006; figura gerada:
-\path{relatorio-3/figuras/e009-dados.pdf}}
-\caption{E009: erro em função da quantidade de dados de treino.}\label{fig:e009-dados}
-\end{figure}
-% fonte: planejamento/pre-registro-a3.md, seção 3.4
+O E008a tem as mesmas tabelas do E006, com H1 e H3 confirmatório. O E008b tem as mesmas tabelas, mas é
+descritivo: nele, o NRMSE de H1 é só relatado, e as diferenças de H3 não decidem. Cada um usa a seleção
+congelada do próprio cenário.
+% fonte: planejamento/pre-registro-a3.md, seções 3.2 e 8; Tabela tab:papeis
+\pendente{fontes: as pastas de leitura do teste do E008a e do E008b (nome a fixar, como
+\path{resultados/e00N-teste-final-v1/}), com os mesmos arquivos do E006 (\path{intervalos-bootstrap.json},
+\path{h1.json}, \path{metricas-teste-final.csv} e \path{metricas-teste-final-sem-ruido.csv}); seleções lidas:
+\path{resultados/e008a-selecao-v1.json} e \path{resultados/e008b-selecao-v1.json}}
 
 \subsection{Custo computacional (E010)}\label{sec:res-custo}
 
@@ -1876,14 +1852,15 @@ do relógio, os tradicionais do E005 levaram 184,8~s, e o Mamba-3 do E005, \num{
 No E005, o cenário de H2, a razão entre o relógio do Mamba-3 e o dos tradicionais é de 163,0 contra a execução
 tradicional inteira (\num{11336}~s sobre 69,5~s) e de 177,6 contra só a família do melhor tradicional, o NARX
 completo (\num{11336}~s sobre 63,8~s). Com os tempos somados, as duas razões são de 174,4 e 211,6. A leitura
-que vale para H2 depende da Emenda 3, não aprovada até esta redação (seção~\ref{sec:incerteza}). A proposta de
-leitura (item 6) foi escrita às 18h45 de 28/11, antes de qualquer tempo do Mamba-3 em dado de cenário; quando a
-proposta foi atualizada, em 29/11, esses tempos já eram conhecidos, e uma leitura fixada agora será fixada com eles
-à vista. H2 também depende do RMSE do teste (Tabela~\ref{tab:res-comp-e005}); esta tabela, sozinha, não decide
-a hipótese.
+que vale para H2 é a da Emenda 3, item 6: a razão contra a execução tradicional inteira, com o critério de ao
+menos 100; as outras são descritivas (seção~\ref{sec:incerteza}). Com 163,0, a parte de custo do critério de H2
+é atendida. A emenda registra que a proposta desse item foi escrita às 18h45 de 28/11, antes de qualquer tempo
+do Mamba-3 em dado de cenário, e que, na aprovação, em 29/11, esses tempos já eram conhecidos; as duas razões
+passam de 100, e a escolha do denominador não muda essa parte. H2 também depende do RMSE do teste
+(Tabela~\ref{tab:res-comp-e005}); esta tabela, sozinha, não decide a hipótese.
 % fonte: resultados/e010-registros-e005-v1/custo-registros.json, h2_custo e razoes.mamba3.somado
 % fonte: (todas_as_tradicionais.completo = 174,42; narx_completo.completo = 211,65);
-% fonte: planejamento/proposta-emenda-3-2026-11-28.md, cabeçalho (Situação), atualização de 29/11 e item 6
+% fonte: planejamento/pre-registro-a3.md, Emenda 3, item 6 (critério e Registro)
 
 Uma medição dedicada do E005 (\path{custo_e010.py}~\texttt{medir}, em 29/11 às 6h31, depois de a fila da GPU
 esvaziar, só com dados de desenvolvimento) dá a escala de cada etapa, de forma descritiva. Reajustar o candidato
@@ -1896,9 +1873,8 @@ mediana de 5 repetições, de 1,75 a 54,7~ms nos tradicionais; com um membro de 
 % fonte: As medições dedicadas do E006 e do E007 (resultados/e010-medicoes-e006-v1 e -e007-v1) foram gravadas às
 % fonte: 6h33 e 6h35 de 29/11, durante esta passada de preenchimento, e não foram usadas aqui.
 \pendente{simulação no teste: \texttt{simulation\_seconds} em
-\path{resultados/e00N-teste-final-v1/avaliacao-teste-final.json}; a leitura do custo de H2 depende da Emenda 3
-(seção~\ref{sec:incerteza})}
-% fonte: experimentos/custo_e010.py, docstring; planejamento/proposta-emenda-3-2026-11-28.md (item do custo de H2)
+\path{resultados/e00N-teste-final-v1/avaliacao-teste-final.json}}
+% fonte: experimentos/custo_e010.py, docstring
 
 \subsection{Veredito das hipóteses}\label{sec:res-veredito}
 
@@ -1914,7 +1890,7 @@ H1 & E005 & NRMSE médio do Mamba-3: \dots & \dots \\
 H1 & E006 & NRMSE médio do Mamba-3: \dots & \dots \\
 H1 & E007 & NRMSE médio do Mamba-3: \dots & \dots \\
 H1 & E008a & NRMSE médio do Mamba-3: \dots & \dots \\
-H2 & E005 & diferença de RMSE e fator de custo: \dots & \dots \\
+H2 & E005 & diferença de RMSE: \dots; fator de custo: 163,0 ($\ge100$, Emenda 3) & \dots \\
 H3 & E006 & duas diferenças com 98,33\,\%: \dots & \dots \\
 H3 & E007 (camada B) & duas diferenças com 98,33\,\%: \dots & \dots \\
 H3 & E008a & duas diferenças com 98,33\,\%: \dots & \dots \\
@@ -1923,19 +1899,18 @@ H3 & no trabalho & sustentada em pelo menos um cenário? & \dots \\
 \bottomrule
 \end{tabularx}
 \end{table}
+% fonte: fator de custo: resultados/e010-registros-e005-v1/custo-registros.json, h2_custo
+% fonte: (contra_todas_as_tradicionais.razao = 163,03); critério: planejamento/pre-registro-a3.md, Emenda 3, item 6
 \noindent\pendente{H1: \texttt{nrmse\_medio}, \texttt{valores\_nao\_finitos\_por\_semente} e
 \texttt{sustentada} em \path{resultados/e00N-teste-final-v1/h1.json}; H2: primeira linha da
-Tabela~\ref{tab:res-comp-e005} e fator da Tabela~\ref{tab:res-custo}; H3: chave \texttt{h3} de
-\path{resultados/e00N-teste-final-v1/intervalos-bootstrap.json}. Tabelas geradas:
-\path{relatorio-3/tabelas/tabela-h1.tex}, \path{tabela-h2.tex} e \path{tabela-h3.tex}}
-\pendente{depende da decisão de corte do E008/E009}: as linhas do E008a saem se o E008 for cortado.
+Tabela~\ref{tab:res-comp-e005} (o fator de custo já está na tabela); H3: chave \texttt{h3} de
+\path{resultados/e00N-teste-final-v1/intervalos-bootstrap.json}; no E008a, os mesmos arquivos na pasta de
+leitura do seu teste. Tabelas geradas: \path{relatorio-3/tabelas/tabela-h1.tex}, \path{tabela-h2.tex} e
+\path{tabela-h3.tex}}
 
-\subsection{Análise de sensibilidade ao tempo de treino}\label{sec:res-sensibilidade}
-
-\pendente{só se a análise da seção~\ref{sec:sensibilidade} tiver rodado e entrado na seleção do E006 antes da
-leitura: RMSE de 50 passos do Mamba-3 e da GRU com 600 épocas, ao lado do confirmatório, marcado como
-descritivo; fonte: \path{resultados/e006-teste-final-v1/intervalos-bootstrap.json} (famílias extras da
-sensibilidade) e \path{selecao-validacao.json} da execução com \texttt{--sensibilidade}}
+A análise de sensibilidade ao tempo de treino (seção~\ref{sec:sensibilidade}) não rodou (Emenda 3, item 7):
+não há resultado com 600 épocas.
+% fonte: planejamento/pre-registro-a3.md, Emenda 3, item 7
 
 % ---------------------------------------------------------------------------
 \section{Discussão}\label{sec:discussao}
@@ -1961,8 +1936,11 @@ Tabela~\ref{tab:tempo-redes}}
 (Tabela~\ref{tab:res-grupos}) como evidência sobre extrapolação; lembrar que o \emph{bootstrap} de segmentos é
 otimista}
 
-\subsection{Não linearidade não polinomial, ruído e quantidade de dados}
-\pendente{depende da decisão de corte do E008/E009}
+\subsection{Não linearidade não polinomial}
+\pendente{ler o E008a (H3 confirmatório) e o E008b (descritivo) a partir da seção~\ref{sec:res-e008}: é o
+cenário em que a classe polinomial não tem a estrutura da planta; comparar as duas excitações (patamares e
+multisseno)}
+As curvas de ruído e de quantidade de dados não existem, porque o E009 foi cortado (seção~\ref{sec:e009}).
 
 \subsection{Custo}
 \pendente{H2 e o custo das redes em todos os cenários, a partir da Tabela~\ref{tab:res-custo}; separar o
@@ -2136,7 +2114,8 @@ estes afastamentos e decisões de detalhe:
   \item \textbf{GRU sem camada de entrada}, porque a projeção seria redundante com os pesos de entrada da GRU.
   \item \textbf{NARX por erro de simulação só a partir do FROLS}, por custo.
   \item \textbf{E009 reaproveita o E005 e o E006} como pontos da varredura, e os modelos da varredura de dados
-  entram na seleção do E006 para que o teste não seja relido.
+  entram na seleção do E006 para que o teste não seja relido. Sem efeito: o E009 foi cortado
+  (seção~\ref{sec:e009}).
   \item \textbf{Extensão única da grade na borda} para os tradicionais, em resposta à crítica do relatório 2.
   \item \textbf{Métrica de decisão contra a medição}, e não contra a saída sem ruído (a do E004).
   \item \textbf{Teto do NARX dependente de $N$} ($\lfloor N/20\rfloor$), para que a varredura com 2
@@ -2173,7 +2152,8 @@ validação.
   variante \texttt{medido}; a correção só pode favorecer os tradicionais.
   \item \textbf{Orçamento das redes}: tempos medidos e total de 27 a 30~h de GPU com 3 treinos simultâneos.
   \item \textbf{Teto de tempo por treino}: 90 e 120 min, em vez de 60 e 90 min.
-  \item \textbf{Análise de sensibilidade} com 600 épocas no E006, descritiva e opcional.
+  \item \textbf{Análise de sensibilidade} com 600 épocas no E006, descritiva e opcional. Não rodou (Emenda 3,
+  item 7).
   \item \textbf{Segmentação do Silverbox}: 24 segmentos de treino, 4 de validação e 28 de teste na camada B.
   \item \textbf{Camada A do Silverbox}: 50 medições iniciais para todas as famílias; a flecha sem
   extrapolação sai da simulação da flecha completa.
@@ -2181,7 +2161,7 @@ validação.
   \item \textbf{Incerteza no Silverbox}: o \emph{bootstrap} de segmentos tende a ser otimista, o que é
   declarado como limitação.
   \item \textbf{Varredura de dados do E009}: normalização e limite de divergência de validação das próprias
-  trajetórias; no teste, o limite do desenvolvimento inteiro do E006.
+  trajetórias; no teste, o limite do desenvolvimento inteiro do E006. Sem efeito: o E009 foi cortado.
   \item \textbf{Detalhes de implementação registrados}, sem mudança de valor (lotes, extensão de borda,
   atrasos efetivos, ordem da grade).
   \item \textbf{NARX-SE com ponto de partida divergente}: as origens não finitas saem do custo; nenhuma família
@@ -2196,6 +2176,40 @@ validação.
 % fonte: planejamento/pre-registro-a3.md, Emenda 2
 A Emenda 2 entrou no \emph{commit} \texttt{fbc1d9a}, em 28/11/2026.
 % fonte: git log (fbc1d9a, 2026-11-28 18:10)
+
+\subsection{Emenda 3 (29/11/2026)}\label{sec:emenda3}
+
+Escrita com apoio do assistente em 28/11/2026 (\path{planejamento/proposta-emenda-3-2026-11-28.md}) e aprovada
+por Vinicius Kenji Yamada em 29/11/2026, por volta das 9h50, na opção A. As outras opções eram rodar só o
+E008a (B) ou seguir a letra da seção 11 do pré-registro (C). Motivo: as datas de corte venceram por um atraso
+de execução entre 21/11 e 28/11, sem relação com os dados. Na aprovação, os treinos do E005, do E006 e do E007
+já tinham terminado, e as três seleções estavam congeladas e em \emph{commit} (\texttt{0a5cde4}), só com a
+validação. Nenhum teste final tinha sido lido, e nenhum dado do E008 ou do E009 existia.
+% fonte: planejamento/pre-registro-a3.md, Emenda 3 (preâmbulo); planejamento/proposta-emenda-3-2026-11-28.md,
+% fonte: Situação e Opções
+\begin{enumerate}\itemsep1pt
+  \item \textbf{E008 mantido}: o corte do E008 por data não é aplicado. O E008a e o E008b rodam na fila da GPU
+  depois do E007, nesta ordem.
+  \item \textbf{Encerramento dos treinos} mantido em 29/11, às 23h59. O cenário cujo treino não terminar até lá
+  sai inteiro; o E008b sai antes do E008a.
+  \item \textbf{E009 cortado}: o corte do E009 por data continua valendo.
+  \item \textbf{Bonferroni sobre três cenários} (98,33\,\%), qualquer que seja o número de cenários
+  confirmatórios que chegue ao teste.
+  \item \textbf{Leituras do teste final} até segunda, 30/11, depois de todas as seleções congeladas e em
+  \emph{commit} (portão G4), inclusive as do E008a e do E008b que couberem no prazo.
+  \item \textbf{Custo de H2}: numerador, o relógio do procedimento completo de escolha do Mamba-3 no E005;
+  denominador, o relógio da execução tradicional inteira do E005 (as quatro famílias); critério, razão de ao
+  menos 100. As demais leituras são descritivas. A emenda registra que a proposta deste item foi escrita às
+  18h45 de 28/11, antes de qualquer tempo do Mamba-3 em dado de cenário, e que, na aprovação, os tempos do E005
+  já eram conhecidos (razões de 163,0 e 177,6; seção~\ref{sec:res-custo}).
+  \item \textbf{Análise de sensibilidade} (Emenda 2, item 5): não roda. Não há janela de GPU, e o programa de
+  congelamento não tem caminho para incluí-la como família extra do E006.
+\end{enumerate}
+% fonte: planejamento/pre-registro-a3.md, Emenda 3, itens 1 a 7
+A Emenda 3 entrou no \emph{commit} \texttt{9c23ccf}, em 29/11/2026, às 9h54. Os dados do E008a e do E008b foram
+gerados logo depois, no mesmo minuto.
+% fonte: git log (9c23ccf, 2026-11-29 09:54:08); criado_em de resultados/e008a-dados-v1/manifesto.json
+% fonte: (09:54:18) e resultados/e008b-dados-v1/manifesto.json (09:54:23)
 
 \subsection{Regras de corte e situação dos ensaios}\label{sec:corte}
 
@@ -2212,23 +2226,25 @@ As regras de corte vêm do plano da A3 e foram mantidas no pré-registro:
   são cortadas por tempo; se nem assim couber, o cenário inteiro sai.
 \end{itemize}
 % fonte: planejamento/pre-registro-a3.md, seção 11; planejamento/plano-a3-2026-11-21.md, seção 3
-\paragraph{Situação em 28/11/2026.} O pré-registro previa a janela de GPU de 23 a 27/11. Entre 21/11 e 28/11
-nada rodou: o código e a Emenda 2 ficaram prontos, mas sem \emph{commit}, e a fila de execuções não foi
-aberta. Os dados do E005 e do E006 foram gerados em 28/11, às 18h10, e a fila da GPU começou às 18h11. As datas
-de corte de 25/11 e 27/11 venceram por esse atraso de execução, e não por algo observado nos dados. Pela letra
-da seção 11, o E009 e o E008 estão cortados; o E011 já estava concluído desde 21/11
-(seção~\ref{sec:e011}).
+\paragraph{Situação.} O pré-registro previa a janela de GPU de 23 a 27/11. Entre 21/11 e 28/11 nada rodou: o
+código e a Emenda 2 ficaram prontos, mas sem \emph{commit}, e a fila de execuções não foi aberta. Os dados do
+E005 e do E006 foram gerados em 28/11, às 18h10, e a fila da GPU começou às 18h11. As datas de corte de 25/11 e
+27/11 venceram por esse atraso de execução, e não por algo observado nos dados. Pela letra da seção 11, o E009
+e o E008 estariam cortados; o E011 já estava concluído desde 21/11 (seção~\ref{sec:e011}).
 % fonte: planejamento/pre-registro-a3.md, seção 10 (janela de GPU); planejamento/proposta-emenda-3-2026-11-28.md,
 % fonte: O problema; planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seção 1
-Uma proposta de Emenda 3, escrita em 28/11 antes de qualquer resultado de cenário, recomenda (opção A): rodar
-o E008a e o E008b no domingo, 29/11, depois do E007, mantendo o encerramento dos treinos no fim do dia; manter
-o corte do E009; manter a correção de Bonferroni sobre três cenários; admitir as leituras do teste final até
-segunda, 30/11, depois de todas as seleções congeladas e em \emph{commit}; e fixar a leitura do custo de H2. As
-alternativas são rodar só o E008a (opção B) ou seguir a letra da seção 11 (opção C). A emenda só vale se for
-aprovada e estiver em \emph{commit} antes de gerar qualquer dado do E008.
-% fonte: planejamento/proposta-emenda-3-2026-11-28.md, Opções e Texto da emenda
-\pendente{depende da decisão de corte do E008/E009}: registrar aqui a decisão sobre a Emenda 3 (aprovada, com
-qual opção, e o \emph{commit}, ou rejeitada) e o que de fato rodou até o fim de 29/11.
+A Emenda 3 (apêndice~\ref{sec:emenda3}), aprovada em 29/11 na opção A, decidiu o corte: o E008a e o E008b rodam
+em 29/11, depois do E007; o E009 continua cortado e fica como limitação declarada (seção~\ref{sec:e009}). A
+fila do E008 (\path{resultados/fila-a3-v3/}) foi aberta às 9h54 de 29/11. Pela conta da proposta, feita com os
+tempos reais do E005 ao E007, cada cenário do E008 deve levar cerca de 3~h 30~min a 4~h (estimativa, não
+resultado), e os dois cabem antes do encerramento se a fila começar até por volta das 16h.
+% fonte: planejamento/pre-registro-a3.md, Emenda 3, itens 1 a 3; resultados/fila-a3-v3/estado.jsonl
+% fonte: (fila_iniciada 2026-11-29T09:54:52); planejamento/proposta-emenda-3-2026-11-28.md, Atualização de 29/11,
+% fonte: 06h40 (cerca de 3 h 30 min a 4 h por cenário; os dois cabem se a fila começar até por volta das 16h)
+\pendente{registrar o que de fato rodou até o encerramento dos treinos (29/11, 23h59): fim de cada tarefa em
+\path{resultados/fila-a3-v3/estado.jsonl} e \emph{commit} de \path{resultados/e008a-selecao-v1.json} e
+\path{resultados/e008b-selecao-v1.json}; um cenário do E008 que não terminar sai inteiro, o E008b antes do
+E008a (Emenda 3, item 2)}
 
 \subsection{Outros pontos de procedimento}
 
@@ -2242,15 +2258,13 @@ qual opção, e o \emph{commit}, ou rejeitada) e o que de fato rodou até o fim 
   \item No Silverbox, a tolerância de 3 amostras foi escrita depois de uma primeira passada que reprovava
   (seção~\ref{sec:ameacas}).
   % fonte: planejamento/registro-silverbox-2026-11-21.md, seção 4
-  \item A análise de sensibilidade, se rodar, precisa entrar na seleção do E006 antes da leitura do teste
+  \item A análise de sensibilidade precisaria entrar na seleção do E006 antes da leitura do teste, e o
+  programa de congelamento não tinha caminho para isso; pela Emenda 3 (item 7), ela não roda
   (seção~\ref{sec:sensibilidade}).
-  % fonte: planejamento/registro-neural-v2-2026-11-21.md, Problemas, item 2
+  % fonte: planejamento/registro-neural-v2-2026-11-21.md, Problemas, item 2; planejamento/pre-registro-a3.md,
+  % fonte: Emenda 3, item 7
   \item A Emenda 2, datada de 21/11, só entrou em \emph{commit} em 28/11 (seção~\ref{sec:prereg}).
   % fonte: git log (fbc1d9a)
-  \item No teste da varredura de dados, o limite de divergência é o do treino do E006, que é a regra da
-  seção 1 do pré-registro; o texto da Emenda 2 (item 10) fala em ``desenvolvimento inteiro''
-  (seção~\ref{sec:e009}).
-  % fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seção 5 (dúvida D1)
   \item A cópia convertida do registro do Silverbox fica fora de \path{teste-final/}
   (seção~\ref{sec:ameacas}).
   % fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seção 5 (achado M2)

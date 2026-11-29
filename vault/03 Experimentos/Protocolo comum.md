@@ -1,7 +1,7 @@
 ---
 tipo: protocolo
 status: executado-nas-referencias
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 tags: [tcc, experimento, protocolo]
 ---
 
@@ -61,7 +61,7 @@ Veja [[E001 - Referencias lineares]], [[E002 - Mamba-3]] e [[Registro de experim
 
 ## Protocolo v2 (E005 em diante, desde 21/11/2026)
 
-O protocolo acima **continua valendo para o E001 ao E004** e não foi alterado. Para os ensaios da A3 ([[E005 - Duffing v2]], [[E006 - Duffing com ruido v2]], [[E007 - Silverbox]], [[E008 - Saturacao e atrito]], [[E009 - Varreduras]]) vale o protocolo v2, fixado antes de qualquer execução em `planejamento/pre-registro-a3.md` (commit `7370a66`, na raiz do repositório, com as Emendas 1 e 2) e implementado em `experimentos/protocolo_v2.py`. Em resumo:
+O protocolo acima **continua valendo para o E001 ao E004** e não foi alterado. Para os ensaios da A3 ([[E005 - Duffing v2]], [[E006 - Duffing com ruido v2]], [[E007 - Silverbox]], [[E008 - Saturacao e atrito]], [[E009 - Varreduras]]) vale o protocolo v2, fixado antes de qualquer execução em `planejamento/pre-registro-a3.md` (commit `7370a66`, na raiz do repositório, com as Emendas 1 e 2) e implementado em `experimentos/protocolo_v2.py`. A Emenda 3 (29/11, commit `9c23ccf`) veio depois dos treinos do E005 ao E007 e antes de qualquer dado do E008 e de qualquer leitura de teste: recoloca o E008, mantém o corte do E009 e define o custo do H2. Em resumo:
 
 - **Dados:** 20 trajetórias de treino, 5 de validação e 20 de **teste final**, reservado e lido uma única vez, só depois de as escolhas estarem congeladas e em commit. O Silverbox tem divisão própria.
 - **Contrato igual para todas as famílias:** na origem, 256 medições e 256 entradas passadas, mais as 50 entradas futuras; saída de 50 passos por simulação livre. Mesmas origens (de `t = 256`, a cada 16 amostras).

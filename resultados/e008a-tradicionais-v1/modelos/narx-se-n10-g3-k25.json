@@ -1,0 +1,270 @@
+{
+  "formato": "tcc-ssm/tradicional-v2/v1",
+  "familia": "narx_se",
+  "name": "NARX-SE 25 termos (dic. 10,3)",
+  "output_lags": 10,
+  "input_lags": 10,
+  "terms": [
+    [
+      0,
+      20,
+      20
+    ],
+    [
+      9,
+      20,
+      20
+    ],
+    [
+      1,
+      20,
+      20
+    ],
+    [
+      13,
+      20,
+      20
+    ],
+    [
+      2,
+      20,
+      20
+    ],
+    [
+      3,
+      20,
+      20
+    ],
+    [
+      16,
+      20,
+      20
+    ],
+    [
+      8,
+      20,
+      20
+    ],
+    [
+      4,
+      20,
+      20
+    ],
+    [
+      11,
+      20,
+      20
+    ],
+    [
+      13,
+      15,
+      16
+    ],
+    [
+      5,
+      20,
+      20
+    ],
+    [
+      7,
+      20,
+      20
+    ],
+    [
+      17,
+      20,
+      20
+    ],
+    [
+      9,
+      9,
+      14
+    ],
+    [
+      0,
+      9,
+      16
+    ],
+    [
+      2,
+      5,
+      16
+    ],
+    [
+      12,
+      20,
+      20
+    ],
+    [
+      11,
+      11,
+      11
+    ],
+    [
+      15,
+      20,
+      20
+    ],
+    [
+      15,
+      15,
+      15
+    ],
+    [
+      9,
+      9,
+      19
+    ],
+    [
+      9,
+      9,
+      9
+    ],
+    [
+      5,
+      9,
+      9
+    ],
+    [
+      5,
+      5,
+      9
+    ]
+  ],
+  "coefficients": [
+    0.3705138932096207,
+    -0.34002800614121587,
+    0.27728354156153734,
+    0.003483049999306025,
+    0.13326832542805406,
+    0.1852001470553389,
+    0.005389775714097608,
+    -0.07865904178707327,
+    0.08775152628475903,
+    0.006153077102782118,
+    0.0005747491398343467,
+    0.16895387078593932,
+    0.08182375311101572,
+    0.002926206986598315,
+    0.007775970866369391,
+    -0.04591241978607133,
+    0.02762392848671939,
+    0.003863497411741371,
+    -0.0004964502516112657,
+    0.010341128880001691,
+    -0.002433913361336051,
+    0.007074250757186912,
+    -0.30158289962715934,
+    0.5429038864650217,
+    -0.23944472429574667
+  ],
+  "parameters": 25,
+  "variable_order": "y[t], ..., y[t-ny+1]; u[t], ..., u[t-nu+1]; constante (índice ny+nu)",
+  "equation": "y[t+1] = soma_j coefficients[j] * prod_i z[terms[j][i]]",
+  "structure": {
+    "dictionary_order": 10,
+    "dictionary_degree": 3,
+    "n_terms": 25,
+    "start_model": "FROLS 25 termos (dic. 10,3)"
+  },
+  "diagnostics": {
+    "start": "FROLS 25 termos (dic. 10,3)",
+    "rollouts_treino": 2180,
+    "rollouts_no_custo": 2180,
+    "rollouts_excluidos_nao_finitos_na_partida": 0,
+    "indices_excluidos": [],
+    "custo_inicial": 243.43284483684462,
+    "custo_final": 217.32883881764798,
+    "iteracoes": 11,
+    "tentativas": 11,
+    "passos_aceitos": 11,
+    "passos_nao_finitos": 0,
+    "parada": "tolerancia",
+    "mantido_ponto_de_partida": false,
+    "residuos": 109000,
+    "historico": [
+      {
+        "tentativa": 0,
+        "custo": 243.43284483684462,
+        "aceito": true
+      },
+      {
+        "tentativa": 1,
+        "passo": 1,
+        "custo": 220.4218714174918,
+        "aceito": true,
+        "reducao_relativa": 0.09452698724683362
+      },
+      {
+        "tentativa": 2,
+        "passo": 2,
+        "custo": 219.19609948387222,
+        "aceito": true,
+        "reducao_relativa": 0.005561026797099849
+      },
+      {
+        "tentativa": 3,
+        "passo": 3,
+        "custo": 217.51630626409798,
+        "aceito": true,
+        "reducao_relativa": 0.007663426601702983
+      },
+      {
+        "tentativa": 4,
+        "passo": 4,
+        "custo": 217.34881883400652,
+        "aceito": true,
+        "reducao_relativa": 0.0007699994219656341
+      },
+      {
+        "tentativa": 5,
+        "passo": 5,
+        "custo": 217.33205656789403,
+        "aceito": true,
+        "reducao_relativa": 7.712149623088326e-05
+      },
+      {
+        "tentativa": 6,
+        "passo": 6,
+        "custo": 217.32937778886307,
+        "aceito": true,
+        "reducao_relativa": 1.2325742797733673e-05
+      },
+      {
+        "tentativa": 7,
+        "passo": 7,
+        "custo": 217.32893363435124,
+        "aceito": true,
+        "reducao_relativa": 2.0436929252010484e-06
+      },
+      {
+        "tentativa": 8,
+        "passo": 8,
+        "custo": 217.32885563362927,
+        "aceito": true,
+        "reducao_relativa": 3.589062931745549e-07
+      },
+      {
+        "tentativa": 9,
+        "passo": 9,
+        "custo": 217.32884178795393,
+        "aceito": true,
+        "reducao_relativa": 6.370840770359296e-08
+      },
+      {
+        "tentativa": 10,
+        "passo": 10,
+        "custo": 217.328839278068,
+        "aceito": true,
+        "reducao_relativa": 1.1548793637569144e-08
+      },
+      {
+        "tentativa": 11,
+        "passo": 11,
+        "custo": 217.32883881764798,
+        "aceito": true,
+        "reducao_relativa": 2.118540792742516e-09
+      }
+    ]
+  }
+}

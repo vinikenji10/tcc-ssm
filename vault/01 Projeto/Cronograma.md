@@ -1,7 +1,7 @@
 ---
 tipo: planejamento
 status: proposto
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 tags: [tcc, cronograma]
 ---
 
@@ -54,28 +54,28 @@ Se a rede não produzir previsões até 20/10, fechar a fase com o que foi efeti
 Veja [[Tarefas]], [[Relatorio 2]] e [[Apresentacao 2]].
 
 
-## Calendário da A3 (plano de 21/11/2026) e situação em 28/11
+## Calendário da A3 (plano de 21/11/2026) e situação em 29/11
 
-Fonte: `planejamento/plano-a3-2026-11-21.md`, seção 6, e `planejamento/pre-registro-a3.md`, seção 11. O plano é **proposta preparada com apoio do assistente**; Vinicius aprovou o arranjo e o pré-registro em 21/11, mas nada foi combinado com o grupo nem com o orientador. A coluna da direita é a situação **observada** em sábado 28/11/2026, no fim da tarde.
+Fonte: `planejamento/plano-a3-2026-11-21.md`, seção 6, e `planejamento/pre-registro-a3.md`, seção 11 e Emenda 3. O plano é **proposta preparada com apoio do assistente**; Vinicius aprovou o arranjo e o pré-registro em 21/11 e a Emenda 3 em 29/11, mas nada foi combinado com o grupo nem com o orientador. A coluna da direita é a situação **observada** em sábado 28/11/2026, no fim da tarde, atualizada em domingo 29/11, por volta das 10h.
 
 > [!warning] Atraso de uma semana
 > Entre 21/11 e 28/11 nada rodou: o código da Onda 2 e a Emenda 2 estavam prontos, mas sem commit, e a fila da GPU só começou às 18h11 de 28/11. Os ensaios previstos para 23 a 27/11 não foram feitos nessas datas.
 
-| Dia (plano) | Trabalho | Portão | Situação em 28/11 |
+| Dia (plano) | Trabalho | Portão | Situação (28/11; atualizada em 29/11) |
 |---|---|---|---|
 | Sáb 21/11 | Ondas 0 e 1: ambiente e protocolo v2 com pré-registro | G0; G1 depende de aprovação | **Feito em 21/11.** G0 passou; pré-registro aprovado por Vinicius e em commit (`7370a66`). Emenda 1 no mesmo dia (`17b585d`). Também saiu o E011, que o plano previa para 28 e 29/11 |
 | Dom 22/11 | Onda 2: modelos (tradicionais, redes, Silverbox, planta nova) | G2 | **Código pronto em 21/11** (adiantado). **G2 só conferido e commitado em 28/11** (162 testes OK; commit `fbc1d9a`, sem push): uma semana depois do previsto |
-| Seg 23 e ter 24/11 | Onda 3: E005 e E006 | G3 | **Não feito nas datas.** Dados gerados em 28/11 às 18h10; fila iniciada às 18h11; em execução. Atraso de cinco dias |
-| Qua 25/11 | **Ponto de corte 1** | - | **Venceu** sem os blocos 1 a 4 fechados: pela letra, E009 cortado (o E011 já estava concluído) |
-| Qua 25 a sex 27/11 | Onda 4: Silverbox, saturação e atrito, varreduras | G4 | Silverbox: dados montados em 21/11, redes ainda na fila. E008 e E009: não executados |
-| Sex 27/11 | **Ponto de corte 2** | - | **Venceu** sem o Silverbox fechado: pela letra, E008 cortado. Emenda 3 proposta, **decisão pendente** |
-| Sáb 28 e dom 29/11 | Onda 5: teste final, custo, kernels. **Encerrar experimentos no fim de domingo** | G5 | Fila em andamento (fim estimado do E007: manhã de domingo). Teste final **não lido**. E010 em preparo. E011 concluído. Seleções ainda não congeladas |
-| Seg 30/11 a qui 03/12 | Redação e figuras | - | Rascunho do relatório 3 (só método, sem números) e scripts de figuras em preparo, com apoio do assistente |
+| Seg 23 e ter 24/11 | Onda 3: E005 e E006 | G3 | **Não feito nas datas.** Dados gerados em 28/11 às 18h10; fila iniciada às 18h11. Treinos concluídos e seleções congeladas em 29/11 (E006 às 22h16 de 28/11, E005 às 01h56). Atraso de cinco dias |
+| Qua 25/11 | **Ponto de corte 1** | - | **Venceu** sem os blocos 1 a 4 fechados: pela letra, E009 cortado (o E011 já estava concluído). **Corte do E009 mantido pela Emenda 3** (29/11) |
+| Qua 25 a sex 27/11 | Onda 4: Silverbox, saturação e atrito, varreduras | G4 | Silverbox: treinos concluídos e seleção congelada às 06h29 de 29/11. E008: dados gerados e fila v3 iniciada às 09h54 de 29/11. E009: cortado |
+| Sex 27/11 | **Ponto de corte 2** | - | **Venceu** sem o Silverbox fechado: pela letra, E008 cortado. **Emenda 3 aprovada por Vinicius em 29/11, por volta das 9h50, na opção A** (commit `9c23ccf`): o corte do E008 não se aplica |
+| Sáb 28 e dom 29/11 | Onda 5: teste final, custo, kernels. **Encerrar experimentos no fim de domingo** | G5 | E005, E006 e E007: treinos concluídos às 06h29 e seleções congeladas (`0a5cde4`). E008a e E008b na fila v3 desde 09h54 (**estimativa:** fim entre 17h e 18h). Encerramento dos treinos às 23h59 (o E008b sai antes do E008a). Teste final **não lido**: só depois do commit das seleções do E008 (G4). Custo registrado do E010 no E005 ao E007. E011 concluído |
+| Seg 30/11 a qui 03/12 | Redação e figuras | - | **Seg 30/11:** prazo das leituras do teste final (Emenda 3, item 5), o que consome parte do primeiro dia de redação. Rascunho do relatório 3 e scripts de figuras em preparo, com apoio do assistente |
 | Sex 04/12 | Versão completa para o grupo e o orientador | - | A fazer |
 | Sáb 05 e dom 06/12 | Revisão, correções e ensaio | G6 (humano) | A fazer |
 | Seg 07/12 | Entrega até 20h, no Moodle e ao orientador | - | **Confirmar no Moodle** (data inferida) |
 | Ter 08/12 | Apresentação presencial, 15 min + 5 min | - | **Confirmar no Moodle**. Roteiro-rascunho em [[Apresentacao A3]] |
 
-Se a Emenda 3 for aprovada, a leitura do teste final pode passar para a noite de domingo ou segunda 30/11 (proposta; veja [[Decisoes e propostas]]). Isso consome tempo da semana de redação.
+Com a Emenda 3 aprovada (29/11, opção A), as leituras do teste final ficam para depois do congelamento do E008 em commit e podem ir até segunda 30/11 (item 5; veja [[Decisoes e propostas]]). Isso consome tempo da semana de redação.
 
 Veja [[Estado atual]] e [[Tarefas]].

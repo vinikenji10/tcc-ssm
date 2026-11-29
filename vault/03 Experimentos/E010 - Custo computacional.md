@@ -1,27 +1,71 @@
 ---
 tipo: experimento
 id: E010
-status: em-preparo
-atualizado: 2026-11-28
+status: registros-e-medicoes-feitos
+atualizado: 2026-11-29
 tags: [tcc, experimento, custo, h2, protocolo-v2]
 ---
 
 # E010 — custo computacional
 
-**Situação em 28/11/2026:** script de medição em preparo, com apoio do assistente; **sem resultado**. O custo só pode ser fechado depois que as execuções de ajuste terminarem.
+**Situação em 29/11/2026, por volta das 10h:** registros e medição dedicada **feitos para o E005, o E006 e o E007** em 29/11, entre 06h31 e 06h35 (`resultados/e010-registros-e00N-v1`, `resultados/e010-medicoes-e00N-v1`, commit local `125f239`, sem push). No E005, a parte do custo do H2 passa de 100. **H2 ainda depende do RMSE do teste**, que não foi lido. O E008 ainda não tem custo (fila v3 em andamento). Preparado e executado com apoio do assistente; o grupo ainda deve revisar.
+
+> [!info] Emenda 3, item 6 (aprovada por Vinicius em 29/11/2026)
+> O custo do H2 passa a ser: relógio do procedimento completo de escolha do Mamba-3 no E005, dividido pelo relógio da **execução tradicional inteira** do E005 (as quatro famílias); critério: razão ≥ 100. A razão contra só a família do melhor tradicional, os tempos somados e a medição dedicada são **descritivos**. Na aprovação, os tempos registrados do E005 já eram conhecidos: 163,0 contra a execução tradicional inteira e 177,6 contra só o NARX completo (`resultados/e010-registros-e005-v1/custo-registros.md`). Veja [[Decisoes e propostas]].
 
 - **Identificador:** E010.
-- **Data e responsável:** em preparo em 28/11/2026, com apoio do assistente. Responsável do grupo: a combinar.
-- **Situação:** em preparo.
-- **Pergunta:** quanto custa, em tempo, ajustar e simular cada família, e a razão entre o custo do melhor tradicional e o do Mamba-3 passa de 100 vezes?
+- **Data e responsável:** script de 28/11/2026; registros e medição em 29/11/2026, com apoio do assistente. Responsável do grupo: a combinar.
+- **Situação:** registros e medição dedicada feitos para E005, E006 e E007; o E008 ainda não tem.
+- **Pergunta:** quanto custa, em tempo, ajustar e simular cada família, e a razão entre o custo do Mamba-3 e o da execução tradicional inteira do E005 chega a 100 vezes (Emenda 3, item 6)?
 - **Hipótese que atende:** **H2, parte do custo** (confirmatório, junto com o RMSE do E005). Nos demais cenários, descritivo.
 - **Protocolo de referência:** [[Protocolo comum]], protocolo v2.
 
 ## Desenho resumido
 
-- **Definição (pré-registro, seção 8):** tempo de relógio do procedimento completo de escolha da família (grade e validação), no mesmo PC, com as redes na GPU e os tradicionais na CPU.
-- **Fontes (plano, Onda 5):** os registros de execução (`execucao.json` de cada pasta, que guardam tempo, dispositivo e versões) e uma medição dedicada, em CPU e em `cuda`, do tempo de ajuste e de simulação por família.
-- **Script:** `experimentos/custo_e010.py` (subcomandos `registros` e `medir`, segundo o roteiro de 28/11 em `planejamento/roteiro-ondas-3-a-5-2026-11-28.md`). A medição com a GPU livre só pode rodar depois da fila.
+- **Definição (pré-registro, seção 8):** tempo de relógio do procedimento completo de escolha da família (grade e validação), no mesmo PC, com as redes na GPU e os tradicionais na CPU. O denominador do H2 é a execução tradicional inteira do E005 (Emenda 3, item 6).
+- **Fontes:** os registros de execução (`execucao.json` e `selecao-validacao.json` de cada pasta, que guardam tempo, dispositivo e versões) e uma medição dedicada, em CPU e em `cuda`, do tempo de ajuste e de simulação por família.
+- **Script:** `experimentos/custo_e010.py`, com os subcomandos `registros` (só lê os registros) e `medir` (medição dedicada, só com `dados-desenvolvimento.npz`; o teste final não é aberto).
+
+## Registros do E005 (observado; parte do H2)
+
+Fonte: `resultados/e010-registros-e005-v1/custo-registros.md`. Relógio do procedimento completo de escolha.
+
+| Família | Relógio | Observação |
+|---|---:|---|
+| Tradicionais, execução inteira (4 famílias) | 69,5 s | 3 processos × 2 threads de BLAS, 32 tarefas; tempo somado das famílias 3,1 min |
+| NARX completo (melhor tradicional) | 63,8 s | relógio da família; as famílias dividem os processos e se sobrepõem no tempo |
+| GRU | 31,4 min | 15 treinos (12 + 3), até 3 ao mesmo tempo, RTX 4060 |
+| Mamba-3 | 3,15 h | 15 treinos (12 + 3), até 3 ao mesmo tempo, RTX 4060; tempo somado dos treinos 8,96 h |
+
+| Razão de relógio Mamba-3 / tradicional | Valor | Papel |
+|---|---:|---|
+| Contra a execução tradicional inteira | **163,0** | **critério do H2** (Emenda 3, item 6); passa de 100 |
+| Contra só o NARX completo | 177,6 | descritiva; passa de 100 |
+| Tempo somado, contra a execução tradicional inteira | 174,4 | descritiva |
+
+Para comparar (descritivo): a GRU fica em 27,1 vezes a execução tradicional inteira, abaixo de 100.
+
+## Medição dedicada do E005 (observado; descritiva)
+
+Fonte: `resultados/e010-medicoes-e005-v1/custo-medicoes.md`. Mediana de 3 reajustes e de 5 simulações das 545 origens de validação, depois de aquecimento. Carga no início: CPU 2,7 %; GPU 14 %, com 1.845 MiB de memória em uso.
+
+| Família | Ajuste (CPU) | Simulação de 50 passos das 545 origens |
+|---|---:|---:|
+| ARX(32,8) | 24 ms | 1,9 ms (CPU) |
+| NARX(8,8) grau 3 | 1,96 s | 55 ms (CPU) |
+| FROLS 15 termos | 3,04 s | 2,0 ms (CPU) |
+| NARX-SE 15 termos | 3,28 s | 1,8 ms (CPU) |
+| GRU | treino: ver registros | 41 ms (GPU); 283 ms (CPU) |
+| Mamba-3 | treino: ver registros | 1,18 s (GPU); 1,56 s (CPU) |
+
+## E006 e E007 (descritivos)
+
+| Cenário | Tradicionais (execução inteira) | GRU | Mamba-3 | Razão Mamba-3 / tradicionais inteiros |
+|---|---:|---:|---:|---:|
+| E006 | 75,3 s | 21,0 min | 3,16 h | 151,0 |
+| E007 | 44,1 s | 25,9 min | 4,12 h | 336,6 |
+
+Fontes: `resultados/e010-registros-e006-v1` e `resultados/e010-registros-e007-v1`; as medições dedicadas estão em `resultados/e010-medicoes-e006-v1` e `resultados/e010-medicoes-e007-v1`.
 
 ## Medidas de planejamento (não são o resultado do E010)
 
@@ -33,25 +77,25 @@ Tiradas das medidas da Emenda 2 (`planejamento/pre-registro-a3.md`, itens 1 e 3)
 | Mamba-3, um treino sozinho | 23 min (um passo, 1.000 épocas) e 34,6 min (vários passos, 300 épocas) |
 | GRU, um treino sozinho | 1,0 min e 4,8 min |
 
-Elas dimensionam a conta de tempo dos ensaios. A razão final do H2 sairá do E010, com a mesma definição de custo para as duas famílias.
+Elas dimensionaram a conta de tempo dos ensaios.
 
 ## Cuidados
 
-- A Emenda 2 (item 4) já registra que o tempo de parede depende da carga da máquina; as execuções da fila rodam com até 3 treinos simultâneos e os tradicionais na CPU ao mesmo tempo. Proposta: a medição dedicada do E010 usa a GPU e a CPU livres e vale ao lado dos tempos dos registros, sem substituí-los.
-- Escolher a hora da medição só depois de a fila acabar.
+- O tempo de parede depende da carga da máquina (Emenda 2, item 4): nos registros, as redes rodaram com até 3 treinos ao mesmo tempo na GPU e os tradicionais com 3 processos na CPU. O relógio não é igual ao tempo somado; as duas leituras são relatadas, e só a do relógio é a do pré-registro.
+- A medição dedicada é descritiva e não substitui os registros (Emenda 3, item 6).
 
-## Onde estarão os resultados
+## Onde estão os resultados
 
-Pasta a definir pelo script (nome sugerido: `resultados/e010-custo-v1`); tempos brutos nos `execucao.json` de cada execução.
+`resultados/e010-registros-e005-v1`, `-e006-v1`, `-e007-v1` (arquivos `custo-registros.md` e `.json`) e `resultados/e010-medicoes-e005-v1`, `-e006-v1`, `-e007-v1` (`custo-medicoes.md` e `.json`). Tempos brutos nos `execucao.json` de cada execução.
 
 ## Resultado
 
-**Pendente.**
+**Parcial.** A parte do custo do H2 no E005 está registrada (163,0, acima de 100). O veredito de H2 só sai com o RMSE do teste do E005 (o melhor tradicional precisa ter RMSE menor que o Mamba-3). O E008 ainda não tem custo registrado.
 
 ## Interpretação e limites
 
-Pendente. Limites já conhecidos: um PC, uma GPU; o custo de ajuste inclui a grade escolhida pelo pré-registro, não o melhor possível de cada família; o tempo de relógio muda com a carga.
+Pendente até o teste. Limites já conhecidos: um PC, uma GPU; o custo de ajuste inclui a grade escolhida pelo pré-registro, não o melhor possível de cada família; o tempo de relógio muda com a carga; a definição do critério (item 6) foi aprovada quando os números do E005 já eram conhecidos, embora as duas leituras passem de 100.
 
 ## Próximo passo
 
-Rodar `registros` depois da fila e `medir` com a máquina livre; depois, atualizar [[E005 - Duffing v2]] (H2), [[Estado atual]] e [[Diario]].
+Usar o 163,0 no veredito de H2 junto com o RMSE do teste do [[E005 - Duffing v2]]. Proposta: rodar `registros` e `medir` também no E008a e no E008b depois da fila v3 (descritivo). Atualizar [[Estado atual]] e [[Diario]].

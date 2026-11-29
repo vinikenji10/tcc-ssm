@@ -1,0 +1,85 @@
+{
+  "formato": "tcc-ssm/tradicional-v2/v1",
+  "familia": "narx_completo",
+  "name": "NARX(1,1) grau 3",
+  "output_lags": 1,
+  "input_lags": 1,
+  "terms": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      2
+    ]
+  ],
+  "coefficients": [
+    0.009272048651498091,
+    -0.001265477346264591,
+    -0.0003429962843843817,
+    -0.00012049417483108983,
+    0.002191448464699418,
+    0.9892836068469951,
+    -0.00030100211817327057,
+    -6.946773356660541e-06,
+    0.005873803930862148,
+    1.2518274644604088e-05
+  ],
+  "parameters": 10,
+  "variable_order": "y[t], ..., y[t-ny+1]; u[t], ..., u[t-nu+1]; constante (índice ny+nu)",
+  "equation": "y[t+1] = soma_j coefficients[j] * prod_i z[terms[j][i]]",
+  "structure": {
+    "order": 1,
+    "degree": 3
+  },
+  "diagnostics": {
+    "rank": 10,
+    "columns": 10,
+    "condition_number_scaled": 3.588451331143879,
+    "fitting_samples": 40960,
+    "rank_deficient": false
+  }
+}

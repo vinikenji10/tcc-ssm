@@ -1,7 +1,7 @@
 ---
 tipo: indice
 status: atualizado
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 tags: [tcc, inicio]
 ---
 
@@ -9,8 +9,8 @@ tags: [tcc, inicio]
 
 Investigamos modelos de espaço de estados estruturados para **identificar sistemas dinâmicos a partir de dados** e, depois, avaliar seu uso em controle preditivo.
 
-> [!info] Estado atual (28/11/2026)
-> Estamos na reta final da A3 (entrega em 07/12, apresentação em 08/12, **confirmar no Moodle**). O pré-registro dos novos ensaios foi aprovado por Vinicius em 21/11; em 28/11 os dados de E005 e E006 foram gerados e a fila da GPU começou. **Nenhum resultado novo existe e nenhum teste final foi lido.** O E008 e o E009 estão cortados pela letra do pré-registro; a Emenda 3 é decisão pendente de Vinicius. Veja [[Estado atual]], [[Cronograma]] e [[Decisoes e propostas]].
+> [!info] Estado atual (29/11/2026, por volta das 10h)
+> Estamos na reta final da A3 (entrega em 07/12, apresentação em 08/12, **confirmar no Moodle**). O pré-registro dos novos ensaios foi aprovado por Vinicius em 21/11. Os treinos do E005, do E006 e do E007 terminaram na madrugada de 29/11, com as seleções congeladas. Em 29/11, por volta das 9h50, Vinicius aprovou a **Emenda 3** (opção A): o [[E008 - Saturacao e atrito]] está rodando na fila da GPU desde 09h54 e o [[E009 - Varreduras]] continua cortado. **Só há números de validação; nenhum teste final foi lido.** A leitura de cada cenário vem depois do congelamento do E008 em commit, até segunda 30/11. Veja [[Estado atual]], [[Cronograma]] e [[Decisoes e propostas]].
 >
 > Histórico até 26/10:
 > Temos uma base experimental executada: sistema massa–mola–amortecedor, referências persistência e ARX, dados independentes e gráficos. Em 17/10, uma rede com Mamba-3 foi treinada e avaliada no mesmo protocolo ([[E002 - Mamba-3]]). Em 26/10, a tese passou a ser **identificação por SSMs comparada a métodos tradicionais** ([[Decisao 2026-10 - Tese identificacao vs tradicionais]]), e foram executados [[E003 - Duffing]] e [[E004 - Duffing com ruido]]. O MPC deixou de ser objetivo. Depois da revisão de 26/10, a vantagem da rede sobre o NARX com ruído ficou em aberto (artefato de grade).

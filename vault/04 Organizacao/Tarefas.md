@@ -1,31 +1,35 @@
 ---
 tipo: tarefas
 status: atualizado
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 tags: [tcc, grupo, tarefas]
 ---
 
 # Tarefas
 
-## A3 (entrega em 07/12, apresentação em 08/12), situação em 28/11
+## A3 (entrega em 07/12, apresentação em 08/12), situação em 29/11
 
 Responsável de todas: **a combinar**. As tarefas marcadas "assistente" já têm trabalho em andamento com apoio do assistente; o grupo ainda deve revisar o resultado. Ordem aproximada no tempo. Veja [[Cronograma]] e [[Estado atual]].
 
 ### Execução dos ensaios
 
-- [ ] **Decidir a Emenda 3** (rodar ou não o E008a/E008b no domingo): decisão de Vinicius. Opções em [[Decisoes e propostas]]. Se aprovada, precisa estar em commit antes de gerar qualquer dado do E008.
-- [ ] Acompanhar a fila da GPU (`resultados/fila-a3-v2/estado.jsonl`) e os tradicionais na CPU; conferir cada `execucao.json`. Assistente, com conferência do grupo.
-- [ ] Congelar as seleções de [[E005 - Duffing v2]], [[E006 - Duffing com ruido v2]] e [[E007 - Silverbox]] e fazer o commit (portão G4), **antes** de qualquer leitura do teste.
-- [ ] Ler o teste final, uma vez por cenário (portão G5). Nenhum agente de desenvolvimento lê `teste-final/`.
-- [ ] Medir o custo ([[E010 - Custo computacional]]) com a máquina livre. Assistente (script em preparo).
-- [ ] Encerrar os experimentos no fim de domingo 29/11, salvo emenda aprovada.
-- [ ] Autorizar (ou não) o `push` do commit `fbc1d9a` e do ramo `a3-ensaios`. Só Vinicius.
+- [x] **Decidir a Emenda 3:** aprovada por Vinicius em 29/11, por volta das 9h50, na opção A; em commit (`9c23ccf`) antes de gerar qualquer dado do E008. Veja [[Decisoes e propostas]].
+- [x] Fila v2 (E005, E006 e E007): concluída às 06h29 de 29/11, todas as tarefas com código 0.
+- [ ] Acompanhar a fila v3 do [[E008 - Saturacao e atrito]] (`resultados/fila-a3-v3/estado.jsonl`): tradicionais, GRU, Mamba-3 e congelamento do E008a, depois do E008b; conferir cada `execucao.json`. Assistente, com conferência do grupo.
+- [x] Congelar as seleções de [[E005 - Duffing v2]], [[E006 - Duffing com ruido v2]] e [[E007 - Silverbox]] e fazer o commit (`0a5cde4`).
+- [ ] Fazer o commit das seleções do E008a e do E008b (fecha o portão G4), **antes** de qualquer leitura do teste.
+- [ ] Ler o teste final, uma vez por cenário (portão G5), até segunda 30/11: E005, E006, E007, E008a e E008b. Nenhum agente de desenvolvimento lê `teste-final/`.
+- [x] Custo ([[E010 - Custo computacional]]) do E005, do E006 e do E007: registros e medição dedicada feitos em 29/11 (commit `125f239`). No E005, razão de 163,0 pela definição da Emenda 3 (item 6).
+- [ ] Juntar o custo ao RMSE do teste do E005 no veredito de H2 (depois do G5).
+- [ ] Encerrar os treinos às 23h59 de domingo 29/11 (Emenda 3, item 2); se não couber, o E008b sai antes do E008a.
+- [ ] Autorizar (ou não) o `push` do ramo `a3-ensaios`, com os commits locais (de `fbc1d9a` em diante; o mais recente é `9c23ccf`). Só Vinicius.
 
 ### Revisão
 
 - [ ] **Revisar o código e os ensaios da A3:** `protocolo_v2.py`, `tradicionais_v2.py`, `treino_neural_v2.py`, `dados_silverbox.py`, `congelar_selecao_v2.py`, `avaliar_teste_final.py`. As pendências de revisão do E001 ao E004 continuam abertas (abaixo).
-- [ ] Revisão independente do código de leitura do teste final: em andamento com apoio do assistente; o grupo lê o parecer.
-- [ ] Ler o pré-registro e as Emendas 1 e 2 (`planejamento/pre-registro-a3.md`). Só Vinicius os aprovou; os outros integrantes e o orientador ainda não os viram. Dizer se o orientador precisa vê-los.
+- [x] Revisão independente do código de leitura do teste final, com apoio do assistente: duas revisões em 28/11 (18h50 e 19h30), correções só no código de leitura e no congelamento, commits `997e23a` e `719a8ad`. Detalhes em `planejamento/roteiro-ondas-3-a-5-2026-11-28.md`.
+- [ ] O grupo ler o parecer das duas revisões do código de leitura.
+- [ ] Ler o pré-registro e as Emendas 1, 2 e 3 (`planejamento/pre-registro-a3.md`). Só Vinicius os aprovou; os outros integrantes e o orientador ainda não os viram. Dizer se o orientador precisa vê-los.
 - [ ] Revisar [[E011 - Kernels oficiais]] e decidir se a frase sugerida entra no relatório.
 
 ### Relatório e apresentação
@@ -73,11 +77,11 @@ Cronograma e divisão revistos em 17/10: `planejamento/revisao-plano-2026-10-17.
 
 ## Próximos ensaios (cronograma do relatório 2) — superado em 21/11/2026 pelo plano da A3
 
-- [ ] Fixar as grades de todas as famílias antes de rodar (atrasos até 16, grau até 4), sem conhecimento da planta. Feito no pré-registro de 21/11 (`planejamento/pre-registro-a3.md`).
-- [ ] Estimar o estado inicial de ARX/NARX com a mesma janela de 256 medições. Código pronto (variante `janela`); ensaios em execução.
-- [ ] NARX por erro de simulação e com seleção de termos (FROLS); GRU como referência neural. Código pronto; ensaios em execução.
-- [ ] Treino mais longo da rede e perda de vários passos. Código pronto; ensaios em execução.
-- [ ] Conjunto de teste novo, reservado; intervalos por bootstrap. Dados gerados em 28/11; teste não lido.
+- [x] Fixar as grades de todas as famílias antes de rodar (atrasos até 16, grau até 4), sem conhecimento da planta. Feito no pré-registro de 21/11 (`planejamento/pre-registro-a3.md`).
+- [x] Estimar o estado inicial de ARX/NARX com a mesma janela de 256 medições. Variante `janela` rodada no E005, no E006 e no E007; foi a escolhida do NARX-SE no E006.
+- [x] NARX por erro de simulação e com seleção de termos (FROLS); GRU como referência neural. Rodados no E005, no E006 e no E007 (seleções congeladas em 29/11, `0a5cde4`); no E008, na fila v3.
+- [x] Treino mais longo da rede e perda de vários passos. Rodados no E005, no E006 e no E007; no E008, na fila v3.
+- [ ] Conjunto de teste novo, reservado; intervalos por bootstrap. Dados gerados (E005 e E006 em 28/11, E008 em 29/11; E007 montado em 21/11); **teste não lido**: leitura depois do G4 com o E008, até segunda 30/11.
 
 ## Frentes propostas, responsáveis a combinar
 

@@ -2,17 +2,17 @@
 tipo: experimento
 id: E009
 status: cortado-pela-regra
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 tags: [tcc, experimento, varredura, ruido, dados, protocolo-v2]
 ---
 
 # E009 — varreduras de ruído e de quantidade de dados
 
-**Situação em 28/11/2026:** configurações dos três pontos novos de ruído prontas; **nenhum dado novo gerado e nenhum modelo ajustado**. Pela seção 11 do pré-registro, o ensaio está **cortado** (o prazo de quarta 25/11 venceu sem os blocos 1 a 4 fechados) e a proposta de Emenda 3 não o recoloca. Preparado com apoio do assistente; o grupo ainda deve revisar.
+**Situação em 29/11/2026:** **continua cortado.** Configurações dos três pontos novos de ruído prontas; **nenhum dado novo gerado e nenhum modelo ajustado**. Pela seção 11 do pré-registro, o prazo de quarta 25/11 venceu sem os blocos 1 a 4 fechados. A data venceu por atraso de execução (nada rodou entre 21/11 e 28/11), não por algo observado nos dados. A Emenda 3, aprovada por Vinicius em 29/11 na opção A (commit `9c23ccf`), retira só o corte do [[E008 - Saturacao e atrito]] e mantém o do E009 (item 3). Veja [[Decisoes e propostas]]. Preparado com apoio do assistente; o grupo ainda deve revisar.
 
 - **Identificador:** E009.
 - **Data e responsável:** configurações de 21/11/2026, com apoio do assistente. Responsável do grupo: a combinar.
-- **Situação:** não executado; cortado pela regra.
+- **Situação:** não executado; cortado pela regra da seção 11, corte mantido pela Emenda 3 (item 3).
 - **Pergunta:** como o resultado muda com o nível de ruído e com a quantidade de dados de treino? Curvas em vez de um ponto só.
 - **Hipótese que atende:** **descritivo**; não decide H1, H2 nem H3 (o NRMSE é só relatado).
 - **Protocolo de referência:** [[Protocolo comum]], protocolo v2.
@@ -27,15 +27,15 @@ tags: [tcc, experimento, varredura, ruido, dados, protocolo-v2]
 
 Grade reduzida: ARX completo; FROLS só no dicionário escolhido no E006; NARX-SE a partir do FROLS; GRU e Mamba-3 com a configuração escolhida no E006, sementes 1, 2 e 3. Configurações: `experimentos/config-duffing-ruido-0005-v2.json`, `-001-` e `-004-`.
 
-## Situação em 28/11
+## Situação em 29/11
 
 | Etapa | Situação |
 |---|---|
 | Configurações dos três pontos novos | prontas (commit `17b585d`) |
 | Dados e modelos dos pontos novos | **não gerados, não rodados** |
-| Pontos 0 e 0,02 m | são o E005 e o E006, em andamento |
-| Varredura de dados | os modelos de 2, 5 e 10 trajetórias teriam de entrar na seleção congelada do E006 **antes** de o teste do E006 ser lido; como não foram treinados, não entram |
-| Regra de corte | venceu em 25/11 |
+| Pontos 0 e 0,02 m | são o E005 e o E006: treinos terminados e seleções congeladas em 29/11 (`0a5cde4`); teste não lido |
+| Varredura de dados | os modelos de 2, 5 e 10 trajetórias teriam de entrar na seleção congelada do E006 **antes** de o teste do E006 ser lido; como não foram treinados, não entram (a seleção do E006 já está congelada sem eles) |
+| Regra de corte | venceu em 25/11; **mantida pela Emenda 3** (item 3), aprovada em 29/11 |
 
 ## Onde estarão os resultados
 

@@ -1,0 +1,1345 @@
+{
+  "formato": "tcc-ssm/tradicional-v2/v1",
+  "familia": "narx_se",
+  "name": "NARX-SE 50 termos (dic. 10,3)",
+  "output_lags": 10,
+  "input_lags": 10,
+  "terms": [
+    [
+      0,
+      20,
+      20
+    ],
+    [
+      6,
+      20,
+      20
+    ],
+    [
+      12,
+      20,
+      20
+    ],
+    [
+      1,
+      20,
+      20
+    ],
+    [
+      2,
+      20,
+      20
+    ],
+    [
+      7,
+      20,
+      20
+    ],
+    [
+      16,
+      20,
+      20
+    ],
+    [
+      9,
+      20,
+      20
+    ],
+    [
+      12,
+      13,
+      13
+    ],
+    [
+      3,
+      20,
+      20
+    ],
+    [
+      15,
+      16,
+      16
+    ],
+    [
+      4,
+      20,
+      20
+    ],
+    [
+      8,
+      20,
+      20
+    ],
+    [
+      10,
+      10,
+      11
+    ],
+    [
+      9,
+      9,
+      15
+    ],
+    [
+      0,
+      9,
+      15
+    ],
+    [
+      0,
+      5,
+      15
+    ],
+    [
+      5,
+      20,
+      20
+    ],
+    [
+      9,
+      9,
+      9
+    ],
+    [
+      0,
+      9,
+      9
+    ],
+    [
+      0,
+      2,
+      9
+    ],
+    [
+      0,
+      2,
+      3
+    ],
+    [
+      13,
+      16,
+      19
+    ],
+    [
+      9,
+      14,
+      17
+    ],
+    [
+      11,
+      11,
+      15
+    ],
+    [
+      15,
+      15,
+      17
+    ],
+    [
+      14,
+      19,
+      19
+    ],
+    [
+      10,
+      10,
+      15
+    ],
+    [
+      0,
+      4,
+      15
+    ],
+    [
+      13,
+      13,
+      20
+    ],
+    [
+      2,
+      9,
+      9
+    ],
+    [
+      1,
+      8,
+      16
+    ],
+    [
+      9,
+      9,
+      19
+    ],
+    [
+      5,
+      9,
+      18
+    ],
+    [
+      0,
+      8,
+      14
+    ],
+    [
+      5,
+      7,
+      19
+    ],
+    [
+      2,
+      13,
+      18
+    ],
+    [
+      4,
+      13,
+      18
+    ],
+    [
+      10,
+      17,
+      19
+    ],
+    [
+      14,
+      16,
+      17
+    ],
+    [
+      14,
+      15,
+      19
+    ],
+    [
+      16,
+      17,
+      17
+    ],
+    [
+      0,
+      15,
+      15
+    ],
+    [
+      3,
+      15,
+      15
+    ],
+    [
+      8,
+      14,
+      14
+    ],
+    [
+      5,
+      14,
+      15
+    ],
+    [
+      3,
+      6,
+      14
+    ],
+    [
+      10,
+      20,
+      20
+    ],
+    [
+      20,
+      20,
+      20
+    ],
+    [
+      5,
+      9,
+      16
+    ]
+  ],
+  "coefficients": [
+    0.5606079019106155,
+    0.10334180392699265,
+    0.013582628099470197,
+    0.3194534021209964,
+    -0.08346851473600171,
+    -0.008464507623117434,
+    0.007466867846760182,
+    -0.1842052347335138,
+    -0.0011016970192348709,
+    0.2682115305166259,
+    0.00014704000925065992,
+    0.09556655447504606,
+    -0.039709459773929645,
+    -0.00014706143275930052,
+    0.4275805517342866,
+    -0.46893224164366165,
+    0.8971762217980592,
+    -0.10890980424080386,
+    -1.3012305277774012,
+    -3.2305997877970722,
+    0.11093650806026135,
+    -0.1572640767310589,
+    -0.0008315786968718095,
+    -0.022836722725950564,
+    0.0014357794768042529,
+    0.0008713796337437183,
+    0.00047361122198284045,
+    -0.0010427519692228723,
+    -0.4837011103719192,
+    -3.4222039615988585e-06,
+    4.357999430973393,
+    0.1466850008778169,
+    0.11943795947569745,
+    0.05321467413146089,
+    0.3793053468628187,
+    -0.0965106770099161,
+    -0.006388758259868107,
+    0.011343734341403807,
+    4.425718612879572e-05,
+    -0.00022636246027171538,
+    0.0008092078975106753,
+    -0.0006436202444201184,
+    -0.044435349420562056,
+    0.038247177506938804,
+    -0.029350820279089793,
+    0.03488532079000116,
+    -0.43105848753458537,
+    0.0002105766060874898,
+    1.063562464321263e-05,
+    -0.43447416008704376
+  ],
+  "parameters": 50,
+  "variable_order": "y[t], ..., y[t-ny+1]; u[t], ..., u[t-nu+1]; constante (índice ny+nu)",
+  "equation": "y[t+1] = soma_j coefficients[j] * prod_i z[terms[j][i]]",
+  "structure": {
+    "dictionary_order": 10,
+    "dictionary_degree": 3,
+    "n_terms": 50,
+    "start_model": "FROLS 50 termos (dic. 10,3)"
+  },
+  "diagnostics": {
+    "start": "FROLS 50 termos (dic. 10,3)",
+    "rollouts_treino": 2180,
+    "rollouts_no_custo": 2180,
+    "rollouts_excluidos_nao_finitos_na_partida": 0,
+    "indices_excluidos": [],
+    "custo_inicial": 3.7536128093124555e+41,
+    "custo_final": 45.41623443628674,
+    "iteracoes": 84,
+    "tentativas": 163,
+    "passos_aceitos": 84,
+    "passos_nao_finitos": 19,
+    "parada": "tolerancia",
+    "mantido_ponto_de_partida": false,
+    "residuos": 109000,
+    "historico": [
+      {
+        "tentativa": 0,
+        "custo": 3.7536128093124555e+41,
+        "aceito": true
+      },
+      {
+        "tentativa": 1,
+        "passo": 1,
+        "custo": 5.1438486685177855e+40,
+        "aceito": true,
+        "reducao_relativa": 0.8629627260500536
+      },
+      {
+        "tentativa": 2,
+        "passo": 2,
+        "custo": 7.051379020954771e+39,
+        "aceito": true,
+        "reducao_relativa": 0.8629162816528456
+      },
+      {
+        "tentativa": 3,
+        "passo": 3,
+        "custo": 9.670005436977365e+38,
+        "aceito": true,
+        "reducao_relativa": 0.8628636269835908
+      },
+      {
+        "tentativa": 4,
+        "passo": 4,
+        "custo": 1.3266418962588117e+38,
+        "aceito": true,
+        "reducao_relativa": 0.8628085676988522
+      },
+      {
+        "tentativa": 5,
+        "passo": 5,
+        "custo": 1.8207981498424203e+37,
+        "aceito": true,
+        "reducao_relativa": 0.8627513457115179
+      },
+      {
+        "tentativa": 6,
+        "passo": 6,
+        "custo": 2.5001045325594555e+36,
+        "aceito": true,
+        "reducao_relativa": 0.8626918347442398
+      },
+      {
+        "tentativa": 7,
+        "passo": 7,
+        "custo": 3.434397119275087e+35,
+        "aceito": true,
+        "reducao_relativa": 0.8626298590899654
+      },
+      {
+        "tentativa": 8,
+        "passo": 8,
+        "custo": 4.720056065330381e+34,
+        "aceito": true,
+        "reducao_relativa": 0.862565221743295
+      },
+      {
+        "tentativa": 9,
+        "passo": 9,
+        "custo": 6.490185349513493e+33,
+        "aceito": true,
+        "reducao_relativa": 0.8624977063898666
+      },
+      {
+        "tentativa": 10,
+        "passo": 10,
+        "custo": 8.928807827576218e+32,
+        "aceito": true,
+        "reducao_relativa": 0.862425996381667
+      },
+      {
+        "tentativa": 11,
+        "passo": 11,
+        "custo": 1.2291670682798163e+32,
+        "aceito": true,
+        "reducao_relativa": 0.8623369332148028
+      },
+      {
+        "tentativa": 12,
+        "passo": 12,
+        "custo": 1.6984622937098823e+31,
+        "aceito": true,
+        "reducao_relativa": 0.8618200619313019
+      },
+      {
+        "tentativa": 13,
+        "passo": 13,
+        "custo": 2.0434141603976857e+30,
+        "aceito": true,
+        "reducao_relativa": 0.8796903429669706
+      },
+      {
+        "tentativa": 14,
+        "passo": 14,
+        "custo": 4.313820420194868e+26,
+        "aceito": true,
+        "reducao_relativa": 0.9997888915275327
+      },
+      {
+        "tentativa": 15,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 16,
+        "passo": 15,
+        "custo": 2.060593819037148e+25,
+        "aceito": true,
+        "reducao_relativa": 0.9522327399306978
+      },
+      {
+        "tentativa": 17,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 18,
+        "passo": 16,
+        "custo": 6.514907418865273e+20,
+        "aceito": true,
+        "reducao_relativa": 0.9999683833496991
+      },
+      {
+        "tentativa": 19,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 20,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 21,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 22,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 23,
+        "passo": 17,
+        "custo": 8.864677894025224e+16,
+        "aceito": true,
+        "reducao_relativa": 0.999863932404191
+      },
+      {
+        "tentativa": 24,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 25,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 26,
+        "passo": 18,
+        "custo": 1.1040638081512468e+16,
+        "aceito": true,
+        "reducao_relativa": 0.8754535899273471
+      },
+      {
+        "tentativa": 27,
+        "custo": 1.1995933734309347e+170,
+        "aceito": false
+      },
+      {
+        "tentativa": 28,
+        "passo": 19,
+        "custo": 1536720499125803.8,
+        "aceito": true,
+        "reducao_relativa": 0.8608123472773698
+      },
+      {
+        "tentativa": 29,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 30,
+        "passo": 20,
+        "custo": 224010678029425.94,
+        "aceito": true,
+        "reducao_relativa": 0.8542280927749325
+      },
+      {
+        "tentativa": 31,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 32,
+        "custo": 1.3303615555891191e+50,
+        "aceito": false
+      },
+      {
+        "tentativa": 33,
+        "passo": 21,
+        "custo": 31954269298715.867,
+        "aceito": true,
+        "reducao_relativa": 0.8573538119708812
+      },
+      {
+        "tentativa": 34,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 35,
+        "passo": 22,
+        "custo": 5590046658719.954,
+        "aceito": true,
+        "reducao_relativa": 0.8250610393727702
+      },
+      {
+        "tentativa": 36,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 37,
+        "custo": 5.596494643740669e+50,
+        "aceito": false
+      },
+      {
+        "tentativa": 38,
+        "passo": 23,
+        "custo": 834653314451.9054,
+        "aceito": true,
+        "reducao_relativa": 0.8506893832183093
+      },
+      {
+        "tentativa": 39,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 40,
+        "passo": 24,
+        "custo": 278051839387.8583,
+        "aceito": true,
+        "reducao_relativa": 0.6668654702815773
+      },
+      {
+        "tentativa": 41,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 42,
+        "custo": 1.9251682539172684e+16,
+        "aceito": false
+      },
+      {
+        "tentativa": 43,
+        "passo": 25,
+        "custo": 41950643192.21714,
+        "aceito": true,
+        "reducao_relativa": 0.8491265395525774
+      },
+      {
+        "tentativa": 44,
+        "custo": 9.398309924670164e+26,
+        "aceito": false
+      },
+      {
+        "tentativa": 45,
+        "passo": 26,
+        "custo": 7807478458.63531,
+        "aceito": true,
+        "reducao_relativa": 0.8138889450905061
+      },
+      {
+        "tentativa": 46,
+        "passo": 27,
+        "custo": 2631160896.6926064,
+        "aceito": true,
+        "reducao_relativa": 0.6629947926679884
+      },
+      {
+        "tentativa": 47,
+        "custo": 6.724953703843993e+24,
+        "aceito": false
+      },
+      {
+        "tentativa": 48,
+        "passo": 28,
+        "custo": 1160910226.6367905,
+        "aceito": true,
+        "reducao_relativa": 0.558784022635763
+      },
+      {
+        "tentativa": 49,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 50,
+        "custo": 5850405166929153.0,
+        "aceito": false
+      },
+      {
+        "tentativa": 51,
+        "passo": 29,
+        "custo": 233624043.55215606,
+        "aceito": true,
+        "reducao_relativa": 0.7987578727521631
+      },
+      {
+        "tentativa": 52,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 53,
+        "passo": 30,
+        "custo": 226086567.45720178,
+        "aceito": true,
+        "reducao_relativa": 0.03226327213736268
+      },
+      {
+        "tentativa": 54,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 55,
+        "custo": 4.527000520544944e+56,
+        "aceito": false
+      },
+      {
+        "tentativa": 56,
+        "passo": 31,
+        "custo": 46958949.69244412,
+        "aceito": true,
+        "reducao_relativa": 0.7922965958544466
+      },
+      {
+        "tentativa": 57,
+        "custo": 5.876052842724943e+20,
+        "aceito": false
+      },
+      {
+        "tentativa": 58,
+        "passo": 32,
+        "custo": 14160286.705224916,
+        "aceito": true,
+        "reducao_relativa": 0.6984539305506792
+      },
+      {
+        "tentativa": 59,
+        "custo": 1.5405845029916684e+19,
+        "aceito": false
+      },
+      {
+        "tentativa": 60,
+        "passo": 33,
+        "custo": 2124557.645353926,
+        "aceito": true,
+        "reducao_relativa": 0.8499636561334596
+      },
+      {
+        "tentativa": 61,
+        "custo": 1565594579.2545235,
+        "aceito": false
+      },
+      {
+        "tentativa": 62,
+        "passo": 34,
+        "custo": 453134.97646315186,
+        "aceito": true,
+        "reducao_relativa": 0.7867156123280125
+      },
+      {
+        "tentativa": 63,
+        "custo": 1809684.8873508868,
+        "aceito": false
+      },
+      {
+        "tentativa": 64,
+        "custo": 3941260089223.784,
+        "aceito": false
+      },
+      {
+        "tentativa": 65,
+        "passo": 35,
+        "custo": 85648.85376170087,
+        "aceito": true,
+        "reducao_relativa": 0.8109860014995649
+      },
+      {
+        "tentativa": 66,
+        "passo": 36,
+        "custo": 406.57277219634483,
+        "aceito": true,
+        "reducao_relativa": 0.995253027281281
+      },
+      {
+        "tentativa": 67,
+        "custo": 4315213722.582806,
+        "aceito": false
+      },
+      {
+        "tentativa": 68,
+        "passo": 37,
+        "custo": 136.23743805046524,
+        "aceito": true,
+        "reducao_relativa": 0.6649125387455298
+      },
+      {
+        "tentativa": 69,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 70,
+        "custo": null,
+        "aceito": false,
+        "nao_finito": true
+      },
+      {
+        "tentativa": 71,
+        "custo": 149.13334299644686,
+        "aceito": false
+      },
+      {
+        "tentativa": 72,
+        "passo": 38,
+        "custo": 79.13436288483965,
+        "aceito": true,
+        "reducao_relativa": 0.4191437829627522
+      },
+      {
+        "tentativa": 73,
+        "passo": 39,
+        "custo": 56.14422035037036,
+        "aceito": true,
+        "reducao_relativa": 0.2905203466151072
+      },
+      {
+        "tentativa": 74,
+        "passo": 40,
+        "custo": 48.632346519928895,
+        "aceito": true,
+        "reducao_relativa": 0.13379603071452953
+      },
+      {
+        "tentativa": 75,
+        "custo": 48.83084195605491,
+        "aceito": false
+      },
+      {
+        "tentativa": 76,
+        "custo": 48.814357689203696,
+        "aceito": false
+      },
+      {
+        "tentativa": 77,
+        "passo": 41,
+        "custo": 46.82032290169009,
+        "aceito": true,
+        "reducao_relativa": 0.03725963783171064
+      },
+      {
+        "tentativa": 78,
+        "custo": 55.511825880529415,
+        "aceito": false
+      },
+      {
+        "tentativa": 79,
+        "passo": 42,
+        "custo": 46.342246000513356,
+        "aceito": true,
+        "reducao_relativa": 0.010210884324325696
+      },
+      {
+        "tentativa": 80,
+        "passo": 43,
+        "custo": 45.94607410587332,
+        "aceito": true,
+        "reducao_relativa": 0.008548828095980615
+      },
+      {
+        "tentativa": 81,
+        "custo": 119.42651199423946,
+        "aceito": false
+      },
+      {
+        "tentativa": 82,
+        "custo": 58.11104921491307,
+        "aceito": false
+      },
+      {
+        "tentativa": 83,
+        "passo": 44,
+        "custo": 45.86670202635853,
+        "aceito": true,
+        "reducao_relativa": 0.0017275051472709904
+      },
+      {
+        "tentativa": 84,
+        "custo": 45.998721919001,
+        "aceito": false
+      },
+      {
+        "tentativa": 85,
+        "passo": 45,
+        "custo": 45.71320281351985,
+        "aceito": true,
+        "reducao_relativa": 0.0033466372347955037
+      },
+      {
+        "tentativa": 86,
+        "custo": 713.304925027922,
+        "aceito": false
+      },
+      {
+        "tentativa": 87,
+        "custo": 58.19417757192697,
+        "aceito": false
+      },
+      {
+        "tentativa": 88,
+        "passo": 46,
+        "custo": 45.566018601542254,
+        "aceito": true,
+        "reducao_relativa": 0.0032197309074582145
+      },
+      {
+        "tentativa": 89,
+        "custo": 51.36550548085536,
+        "aceito": false
+      },
+      {
+        "tentativa": 90,
+        "passo": 47,
+        "custo": 45.52397087965865,
+        "aceito": true,
+        "reducao_relativa": 0.0009227868304952659
+      },
+      {
+        "tentativa": 91,
+        "custo": 49.6126606080996,
+        "aceito": false
+      },
+      {
+        "tentativa": 92,
+        "passo": 48,
+        "custo": 45.49937267625192,
+        "aceito": true,
+        "reducao_relativa": 0.0005403351889436453
+      },
+      {
+        "tentativa": 93,
+        "custo": 45.739875959911615,
+        "aceito": false
+      },
+      {
+        "tentativa": 94,
+        "passo": 49,
+        "custo": 45.472800595119814,
+        "aceito": true,
+        "reducao_relativa": 0.0005840098350625823
+      },
+      {
+        "tentativa": 95,
+        "passo": 50,
+        "custo": 45.47104843648116,
+        "aceito": true,
+        "reducao_relativa": 3.853201508860296e-05
+      },
+      {
+        "tentativa": 96,
+        "passo": 51,
+        "custo": 45.42349730308872,
+        "aceito": true,
+        "reducao_relativa": 0.0010457452605004984
+      },
+      {
+        "tentativa": 97,
+        "passo": 52,
+        "custo": 45.421253755174746,
+        "aceito": true,
+        "reducao_relativa": 4.9391791631701105e-05
+      },
+      {
+        "tentativa": 98,
+        "passo": 53,
+        "custo": 45.41888294623304,
+        "aceito": true,
+        "reducao_relativa": 5.219602599444986e-05
+      },
+      {
+        "tentativa": 99,
+        "custo": 45.42146054644289,
+        "aceito": false
+      },
+      {
+        "tentativa": 100,
+        "custo": 45.42145603589282,
+        "aceito": false
+      },
+      {
+        "tentativa": 101,
+        "custo": 45.42141130682258,
+        "aceito": false
+      },
+      {
+        "tentativa": 102,
+        "custo": 45.42099858252871,
+        "aceito": false
+      },
+      {
+        "tentativa": 103,
+        "passo": 54,
+        "custo": 45.41874840553021,
+        "aceito": true,
+        "reducao_relativa": 2.962219546224892e-06
+      },
+      {
+        "tentativa": 104,
+        "passo": 55,
+        "custo": 45.41825828555101,
+        "aceito": true,
+        "reducao_relativa": 1.0791137942006085e-05
+      },
+      {
+        "tentativa": 105,
+        "custo": 45.419977388985345,
+        "aceito": false
+      },
+      {
+        "tentativa": 106,
+        "custo": 45.41968757760889,
+        "aceito": false
+      },
+      {
+        "tentativa": 107,
+        "passo": 56,
+        "custo": 45.41805741425518,
+        "aceito": true,
+        "reducao_relativa": 4.4226992274462736e-06
+      },
+      {
+        "tentativa": 108,
+        "passo": 57,
+        "custo": 45.418028771502435,
+        "aceito": true,
+        "reducao_relativa": 6.306468038551831e-07
+      },
+      {
+        "tentativa": 109,
+        "custo": 45.419381278472216,
+        "aceito": false
+      },
+      {
+        "tentativa": 110,
+        "custo": 45.41914160502502,
+        "aceito": false
+      },
+      {
+        "tentativa": 111,
+        "passo": 58,
+        "custo": 45.417785978786355,
+        "aceito": true,
+        "reducao_relativa": 5.3457343404533904e-06
+      },
+      {
+        "tentativa": 112,
+        "custo": 45.41783500503742,
+        "aceito": false
+      },
+      {
+        "tentativa": 113,
+        "passo": 59,
+        "custo": 45.41727120903707,
+        "aceito": true,
+        "reducao_relativa": 1.133410046733151e-05
+      },
+      {
+        "tentativa": 114,
+        "custo": 45.41746291297949,
+        "aceito": false
+      },
+      {
+        "tentativa": 115,
+        "passo": 60,
+        "custo": 45.416960289192104,
+        "aceito": true,
+        "reducao_relativa": 6.845850415198387e-06
+      },
+      {
+        "tentativa": 116,
+        "custo": 45.41702926516609,
+        "aceito": false
+      },
+      {
+        "tentativa": 117,
+        "passo": 61,
+        "custo": 45.416748911337024,
+        "aceito": true,
+        "reducao_relativa": 4.654161214990927e-06
+      },
+      {
+        "tentativa": 118,
+        "custo": 45.4168774245119,
+        "aceito": false
+      },
+      {
+        "tentativa": 119,
+        "passo": 62,
+        "custo": 45.41662266705156,
+        "aceito": true,
+        "reducao_relativa": 2.7796856553404225e-06
+      },
+      {
+        "tentativa": 120,
+        "custo": 45.41667221089158,
+        "aceito": false
+      },
+      {
+        "tentativa": 121,
+        "passo": 63,
+        "custo": 45.416516791338566,
+        "aceito": true,
+        "reducao_relativa": 2.331210618036896e-06
+      },
+      {
+        "tentativa": 122,
+        "custo": 45.41659445014891,
+        "aceito": false
+      },
+      {
+        "tentativa": 123,
+        "passo": 64,
+        "custo": 45.416454250047906,
+        "aceito": true,
+        "reducao_relativa": 1.3770604854488962e-06
+      },
+      {
+        "tentativa": 124,
+        "custo": 45.41648827620239,
+        "aceito": false
+      },
+      {
+        "tentativa": 125,
+        "passo": 65,
+        "custo": 45.4163972770357,
+        "aceito": true,
+        "reducao_relativa": 1.2544575120938731e-06
+      },
+      {
+        "tentativa": 126,
+        "custo": 45.41644361211088,
+        "aceito": false
+      },
+      {
+        "tentativa": 127,
+        "passo": 66,
+        "custo": 45.4163629102181,
+        "aceito": true,
+        "reducao_relativa": 7.567050594493457e-07
+      },
+      {
+        "tentativa": 128,
+        "custo": 45.416385779348296,
+        "aceito": false
+      },
+      {
+        "tentativa": 129,
+        "passo": 67,
+        "custo": 45.41633091633917,
+        "aceito": true,
+        "reducao_relativa": 7.044570916156755e-07
+      },
+      {
+        "tentativa": 130,
+        "custo": 45.41635866601407,
+        "aceito": false
+      },
+      {
+        "tentativa": 131,
+        "passo": 68,
+        "custo": 45.416310901622396,
+        "aceito": true,
+        "reducao_relativa": 4.406942694570729e-07
+      },
+      {
+        "tentativa": 132,
+        "custo": 45.41632600744438,
+        "aceito": false
+      },
+      {
+        "tentativa": 133,
+        "passo": 69,
+        "custo": 45.416292383038794,
+        "aceito": true,
+        "reducao_relativa": 4.0775182382830577e-07
+      },
+      {
+        "tentativa": 134,
+        "custo": 45.416309111038125,
+        "aceito": false
+      },
+      {
+        "tentativa": 135,
+        "passo": 70,
+        "custo": 45.41628033176503,
+        "aceito": true,
+        "reducao_relativa": 2.6535133388173726e-07
+      },
+      {
+        "tentativa": 136,
+        "custo": 45.41629017791129,
+        "aceito": false
+      },
+      {
+        "tentativa": 137,
+        "passo": 71,
+        "custo": 45.416269376133215,
+        "aceito": true,
+        "reducao_relativa": 2.4122697268575806e-07
+      },
+      {
+        "tentativa": 138,
+        "custo": 45.41627952443517,
+        "aceito": false
+      },
+      {
+        "tentativa": 139,
+        "passo": 72,
+        "custo": 45.4162619812429,
+        "aceito": true,
+        "reducao_relativa": 1.6282469739258213e-07
+      },
+      {
+        "tentativa": 140,
+        "custo": 45.416268335490614,
+        "aceito": false
+      },
+      {
+        "tentativa": 141,
+        "passo": 73,
+        "custo": 45.416255397791616,
+        "aceito": true,
+        "reducao_relativa": 1.4495801710268446e-07
+      },
+      {
+        "tentativa": 142,
+        "custo": 45.41626158848631,
+        "aceito": false
+      },
+      {
+        "tentativa": 143,
+        "passo": 74,
+        "custo": 45.416250812284716,
+        "aceito": true,
+        "reducao_relativa": 1.0096620384592299e-07
+      },
+      {
+        "tentativa": 144,
+        "custo": 45.41625488249042,
+        "aceito": false
+      },
+      {
+        "tentativa": 145,
+        "passo": 75,
+        "custo": 45.416246812122324,
+        "aceito": true,
+        "reducao_relativa": 8.807777656685491e-08
+      },
+      {
+        "tentativa": 146,
+        "custo": 45.41625060600401,
+        "aceito": false
+      },
+      {
+        "tentativa": 147,
+        "passo": 76,
+        "custo": 45.41624395269036,
+        "aceito": true,
+        "reducao_relativa": 6.296055192985374e-08
+      },
+      {
+        "tentativa": 148,
+        "custo": 45.41624654514651,
+        "aceito": false
+      },
+      {
+        "tentativa": 149,
+        "passo": 77,
+        "custo": 45.41624150312081,
+        "aceito": true,
+        "reducao_relativa": 5.393597833451141e-08
+      },
+      {
+        "tentativa": 150,
+        "custo": 45.41624383693443,
+        "aceito": false
+      },
+      {
+        "tentativa": 151,
+        "passo": 78,
+        "custo": 45.41623971499659,
+        "aceito": true,
+        "reducao_relativa": 3.937191094256451e-08
+      },
+      {
+        "tentativa": 152,
+        "custo": 45.41624135910253,
+        "aceito": false
+      },
+      {
+        "tentativa": 153,
+        "passo": 79,
+        "custo": 45.41623820669594,
+        "aceito": true,
+        "reducao_relativa": 3.321060187706273e-08
+      },
+      {
+        "tentativa": 154,
+        "custo": 45.41623964674974,
+        "aceito": false
+      },
+      {
+        "tentativa": 155,
+        "passo": 80,
+        "custo": 45.41623708709683,
+        "aceito": true,
+        "reducao_relativa": 2.4651955978525952e-08
+      },
+      {
+        "tentativa": 156,
+        "custo": 45.416238126308855,
+        "aceito": false
+      },
+      {
+        "tentativa": 157,
+        "passo": 81,
+        "custo": 45.41623615476262,
+        "aceito": true,
+        "reducao_relativa": 2.052865383910024e-08
+      },
+      {
+        "tentativa": 158,
+        "custo": 45.41623704553133,
+        "aceito": false
+      },
+      {
+        "tentativa": 159,
+        "passo": 82,
+        "custo": 45.41623545346041,
+        "aceito": true,
+        "reducao_relativa": 1.5441662984948293e-08
+      },
+      {
+        "tentativa": 160,
+        "custo": 45.41623610864083,
+        "aceito": false
+      },
+      {
+        "tentativa": 161,
+        "passo": 83,
+        "custo": 45.41623487555951,
+        "aceito": true,
+        "reducao_relativa": 1.2724544271899892e-08
+      },
+      {
+        "tentativa": 162,
+        "custo": 45.41623542765478,
+        "aceito": false
+      },
+      {
+        "tentativa": 163,
+        "passo": 84,
+        "custo": 45.41623443628674,
+        "aceito": true,
+        "reducao_relativa": 9.672152891969376e-09
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 ---
 tipo: diario
 status: atualizado
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 tags: [tcc, acompanhamento]
 ---
 
@@ -82,11 +82,11 @@ Com apoio do assistente. Desde 21/11 nada tinha rodado: a semana de 23 a 27/11 p
 - **18h11 a 18h45, falha na largada:** os 3 primeiros treinos da GRU do E006 caíram ao iniciar, porque o executor passou caminhos relativos aos processos de treino (`--saida` relativo). O executor ficou parado em vez de sair (defeito em `run_jobs`, registrado no roteiro e não corrigido, para não mudar código de modelo já registrado pelos treinos). Nenhum treino rodou. Às 18h45 a fila foi refeita como **v2**, com caminhos absolutos (`resultados/fila-a3-v2/`); a GRU do E006 passou a gravar em `resultados/e006-gru-v2`. A pasta `resultados/e006-gru-v1` fica como registro da largada falha. Atraso de cerca de 35 min.
 - **18h50:** revisão independente do código que lê o teste final: a GRU seria lida em TF32 (a validação foi em FP32) e a divergência não valia infinito na camada A do Silverbox; mais três ajustes de procedimento. Corrigido só no código de leitura (`avaliar_teste_final.py`, `congelar_selecao_v2.py`), com testes; código de modelo intacto. Commit local `997e23a`. Detalhes em `planejamento/roteiro-ondas-3-a-5-2026-11-28.md`.
 - **Estimativa (não é resultado):** cerca de 5 h por cenário, a partir das medidas da Emenda 2; fim do E007 por volta da manhã de domingo 29/11.
-- **Regras de corte:** pela letra da seção 11, o [[E009 - Varreduras]] e o [[E008 - Saturacao e atrito]] estão cortados, e o experimento encerra no fim de domingo 29/11. O E011 já estava concluído.
+- **Regras de corte:** pela letra da seção 11, o [[E009 - Varreduras]] e o [[E008 - Saturacao e atrito]] estão cortados, e o experimento encerra no fim de domingo 29/11. O E011 já estava concluído. *(Em 29/11, a Emenda 3 retirou o corte do E008 e manteve o do E009.)*
 - **Nenhum teste final foi lido.** Ele só é lido depois de todas as seleções congeladas e em commit (portão G4).
 - **Em andamento, com apoio do assistente:** revisão independente do código de leitura do teste; rascunho do relatório 3 (`relatorio-3/`, só método, sem números); scripts de custo ([[E010 - Custo computacional]]) e de figuras; proposta de Emenda 3 (`planejamento/proposta-emenda-3-2026-11-28.md`); roteiro-rascunho da [[Apresentacao A3]].
 
-**Decisão pendente de Vinicius:** escrever ou não a Emenda 3 para rodar o E008a e o E008b no domingo, quando a GPU ficar livre. Veja [[Decisoes e propostas]].
+**Decisão pendente de Vinicius:** escrever ou não a Emenda 3 para rodar o E008a e o E008b no domingo, quando a GPU ficar livre. Veja [[Decisoes e propostas]]. *(Decidida em 29/11, por volta das 9h50: opção A; veja o registro de 29/11 de manhã.)*
 
 **Próximo passo:** acompanhar a fila, congelar as seleções e, só depois do commit, ler o teste uma vez por cenário. Notas dos ensaios: [[E005 - Duffing v2]], [[E006 - Duffing com ruido v2]], [[E007 - Silverbox]]. Estado: [[Estado atual]]; tarefas: [[Tarefas]].
 
@@ -103,4 +103,22 @@ Com apoio do assistente. A fila v2 rodou a noite inteira sem falha.
 - **06h30:** commit local `0a5cde4` com as três seleções, as pastas das redes e os registros da fila (sem push). Custo registrado do E010 para os três cenários (`resultados/e010-registros-e00N-v1`): no E005, a razão de relógio Mamba-3/tradicional é de 163 contra a execução tradicional inteira e de 178 contra só o NARX completo. Medição dedicada do custo iniciada com a GPU livre.
 - **Nenhum teste final foi lido.** Todos os números acima são de validação e não decidem as hipóteses.
 
-**Decisão pendente de Vinicius:** a Emenda 3. Com a opção A, o E008a e o E008b ainda cabem no domingo (cerca de 4 h de GPU cada, pelos tempos desta noite; encerramento às 23h59), e a leitura dos testes fica para depois do congelamento do E008. Sem o E008, os testes do E005, do E006 e do E007 podem ser lidos já. Veja [[Decisoes e propostas]].
+**Decisão pendente de Vinicius:** a Emenda 3. Com a opção A, o E008a e o E008b ainda cabem no domingo (cerca de 4 h de GPU cada, pelos tempos desta noite; encerramento às 23h59), e a leitura dos testes fica para depois do congelamento do E008. Sem o E008, os testes do E005, do E006 e do E007 podem ser lidos já. Veja [[Decisoes e propostas]]. *(Decidida às 9h50: opção A; veja abaixo.)*
+
+## 29/11/2026 (manhã) - Emenda 3 aprovada e início do E008
+
+Com apoio do assistente.
+
+**Observado:**
+- **Por volta das 9h50:** Vinicius aprovou a Emenda 3 na **opção A**. O texto que vale está no fim de `planejamento/pre-registro-a3.md`, seção "Emenda 3 - 29/11/2026". Na aprovação, nenhum teste final tinha sido lido e nenhum dado do E008 ou do E009 existia.
+- **09h54m08s:** commit local `9c23ccf` "Emenda 3: E008a e E008b rodam no domingo; custo do H2" (sem push).
+- **09h54:** dados do E008a e do E008b gerados **uma única vez**, depois do commit da emenda (`resultados/e008a-dados-v1`, `resultados/e008b-dados-v1`).
+- **09h54m52s:** fila v3 iniciada (`resultados/fila-a3-v3/fila.txt`, estado em `resultados/fila-a3-v3/estado.jsonl`). Ordem: tradicionais do E008a e do E008b (CPU); depois GRU, Mamba-3 e congelamento do E008a; depois o mesmo do E008b.
+- **09h56:** tradicionais do E008a concluídos (68 s, código 0); os do E008b começaram em seguida.
+- **Nenhum teste final foi lido.**
+
+**O que a emenda muda:** o E008a e o E008b rodam no domingo, depois do E007; o encerramento dos treinos continua às 23h59 de domingo (o E008b sai antes do E008a se não couber); o E009 continua cortado; o Bonferroni continua sobre três cenários (98,33 %); as leituras do teste vão até segunda 30/11, depois de todas as seleções congeladas e em commit, inclusive as do E008; o custo do H2 é o relógio do Mamba-3 no E005 contra a execução tradicional inteira do E005, com razão ≥ 100; a análise de sensibilidade não roda. **Ressalva:** na aprovação, já se sabia que as duas leituras do custo do E005 davam 163,0 e 177,6. Veja [[Decisoes e propostas]].
+
+**Estimativa (não é resultado):** pelos tempos da noite anterior na GPU (cerca de 3 h 30 min a 4 h para os cenários simulados, E005 e E006, e 4 h 30 min no Silverbox), a fila v3 do E008, que é simulado, termina entre 17h e 18h de domingo.
+
+**Próximo passo:** acompanhar a fila v3; fazer o commit das seleções do E008 (portão G4); depois, a leitura única do teste de cada cenário (E005, E006, E007, E008a, E008b). Notas: [[E008 - Saturacao e atrito]], [[E009 - Varreduras]], [[Estado atual]], [[Tarefas]].
