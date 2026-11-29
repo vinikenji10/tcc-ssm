@@ -15,14 +15,14 @@ Responsável de todas: **a combinar**. As tarefas marcadas "assistente" já têm
 
 - [x] **Decidir a Emenda 3:** aprovada por Vinicius em 29/11, por volta das 9h50, na opção A; em commit (`9c23ccf`) antes de gerar qualquer dado do E008. Veja [[Decisoes e propostas]].
 - [x] Fila v2 (E005, E006 e E007): concluída às 06h29 de 29/11, todas as tarefas com código 0.
-- [ ] Acompanhar a fila v3 do [[E008 - Saturacao e atrito]] (`resultados/fila-a3-v3/estado.jsonl`): tradicionais, GRU, Mamba-3 e congelamento do E008a, depois do E008b; conferir cada `execucao.json`. Assistente, com conferência do grupo.
+- [x] Fila v3 do [[E008 - Saturacao e atrito]]: vazia às 16h49 de 29/11, todas as tarefas com código 0. O grupo ainda deve conferir os `execucao.json`.
 - [x] Congelar as seleções de [[E005 - Duffing v2]], [[E006 - Duffing com ruido v2]] e [[E007 - Silverbox]] e fazer o commit (`0a5cde4`).
-- [ ] Fazer o commit das seleções do E008a e do E008b (fecha o portão G4), **antes** de qualquer leitura do teste.
-- [ ] Ler o teste final, uma vez por cenário (portão G5), até segunda 30/11: E005, E006, E007, E008a e E008b. Nenhum agente de desenvolvimento lê `teste-final/`.
-- [x] Custo ([[E010 - Custo computacional]]) do E005, do E006 e do E007: registros e medição dedicada feitos em 29/11 (commit `125f239`). No E005, razão de 163,0 pela definição da Emenda 3 (item 6).
-- [ ] Juntar o custo ao RMSE do teste do E005 no veredito de H2 (depois do G5).
-- [ ] Encerrar os treinos às 23h59 de domingo 29/11 (Emenda 3, item 2); se não couber, o E008b sai antes do E008a.
-- [ ] Autorizar (ou não) o `push` do ramo `a3-ensaios`, com os commits locais (de `fbc1d9a` em diante; o mais recente é `9c23ccf`). Só Vinicius.
+- [x] Commit das seleções do E008a (`6c2e4f0`) e do E008b (`4d8c7a7`, 16h50 de 29/11), fechando o portão G4 antes de qualquer leitura do teste.
+- [x] Ler o teste final, uma vez por cenário (portão G5): feito em 29/11, das 16h51 às 17h02 (fila v4, código 0, "Leitura 1, nenhum uso anterior"); commits `82aab45` e `8dc35bd`. Vereditos em [[Resultados e vereditos]].
+- [x] Custo ([[E010 - Custo computacional]]) do E005, do E006 e do E007: registros e medição dedicada feitos em 29/11 (commit `125f239`). No E005, razão de 163,0 pela definição da Emenda 3 (item 6). Registros do E008a e do E008b também feitos.
+- [x] Juntar o custo ao RMSE do teste do E005 no veredito de H2: **H2 sustentada**.
+- [x] Encerrar os treinos às 23h59 de domingo 29/11 (Emenda 3, item 2): terminaram às 16h49; nenhum cenário saiu.
+- [ ] Autorizar (ou não) o `push` do ramo `a3-ensaios`, com os commits locais (de `fbc1d9a` em diante; o mais recente é `8dc35bd`). Só Vinicius.
 
 ### Revisão
 
@@ -34,12 +34,13 @@ Responsável de todas: **a combinar**. As tarefas marcadas "assistente" já têm
 
 ### Relatório e apresentação
 
-- [ ] Redigir o relatório 3: rascunho do método em andamento (`relatorio-3/`, sem números), com apoio do assistente; resultados só depois do G5.
-- [ ] Figuras e tabelas por script, só recarregando resultados gravados. Assistente.
+- [ ] Redigir o relatório 3: resultados em redação em `relatorio-3/relatorio-3.tex`, com apoio do assistente, a partir das leituras de 29/11. Depois, **revisar o relatório 3 com os resultados**, incluindo a refutação de H3 sem suavizar.
+- [x] Figuras e tabelas por script, só recarregando resultados gravados (`relatorio-3/figuras/`, `relatorio-3/tabelas/`). Assistente.
+- [ ] Compilar o relatório no Overleaf (não há LaTeX instalado no PC).
 - [ ] **Revisão do relatório em 04/12:** versão completa para o grupo e o orientador (do plano; não combinado). Correções em 05 e 06/12.
 - [ ] Conferir cada número do texto contra os arquivos de `resultados/` (revisor independente).
 - [ ] Validar a redação final da tese, a declaração de uso de assistente de IA e as referências efetivamente consultadas (citar só o que o grupo consultou).
-- [ ] Revisar o roteiro [[Apresentacao A3]], dividir a fala e **ensaiar sem o assistente**, com cronômetro e perguntas.
+- [ ] Revisar o roteiro [[Apresentacao A3]] com os vereditos, dividir a fala e **ensaiar sem o assistente**, com cronômetro e perguntas.
 - [ ] Entregar até **20h de 07/12**, no Moodle e ao orientador.
 
 ### Só o grupo pode fazer (plano, seção 8)
@@ -79,9 +80,9 @@ Cronograma e divisão revistos em 17/10: `planejamento/revisao-plano-2026-10-17.
 
 - [x] Fixar as grades de todas as famílias antes de rodar (atrasos até 16, grau até 4), sem conhecimento da planta. Feito no pré-registro de 21/11 (`planejamento/pre-registro-a3.md`).
 - [x] Estimar o estado inicial de ARX/NARX com a mesma janela de 256 medições. Variante `janela` rodada no E005, no E006 e no E007; foi a escolhida do NARX-SE no E006.
-- [x] NARX por erro de simulação e com seleção de termos (FROLS); GRU como referência neural. Rodados no E005, no E006 e no E007 (seleções congeladas em 29/11, `0a5cde4`); no E008, na fila v3.
-- [x] Treino mais longo da rede e perda de vários passos. Rodados no E005, no E006 e no E007; no E008, na fila v3.
-- [ ] Conjunto de teste novo, reservado; intervalos por bootstrap. Dados gerados (E005 e E006 em 28/11, E008 em 29/11; E007 montado em 21/11); **teste não lido**: leitura depois do G4 com o E008, até segunda 30/11.
+- [x] NARX por erro de simulação e com seleção de termos (FROLS); GRU como referência neural. Rodados no E005, no E006, no E007 e no E008 (seleções congeladas em 29/11).
+- [x] Treino mais longo da rede e perda de vários passos. Rodados no E005, no E006, no E007 e no E008.
+- [x] Conjunto de teste novo, reservado; intervalos por bootstrap. Teste lido uma vez por cenário em 29/11 (16h51 a 17h02), depois do G4.
 
 ## Frentes propostas, responsáveis a combinar
 

@@ -33,7 +33,7 @@ Grade reduzida: ARX completo; FROLS só no dicionário escolhido no E006; NARX-S
 |---|---|
 | Configurações dos três pontos novos | prontas (commit `17b585d`) |
 | Dados e modelos dos pontos novos | **não gerados, não rodados** |
-| Pontos 0 e 0,02 m | são o E005 e o E006: treinos terminados e seleções congeladas em 29/11 (`0a5cde4`); teste não lido |
+| Pontos 0 e 0,02 m | são o E005 e o E006: treinos terminados e seleções congeladas em 29/11 (`0a5cde4`); teste lido em 29/11 (`82aab45`), mas o E009 foi cortado (Emenda 3, item 3): sem varredura, os dois pontos não formam resultado do E009 |
 | Varredura de dados | os modelos de 2, 5 e 10 trajetórias teriam de entrar na seleção congelada do E006 **antes** de o teste do E006 ser lido; como não foram treinados, não entram (a seleção do E006 já está congelada sem eles) |
 | Regra de corte | venceu em 25/11; **mantida pela Emenda 3** (item 3), aprovada em 29/11 |
 

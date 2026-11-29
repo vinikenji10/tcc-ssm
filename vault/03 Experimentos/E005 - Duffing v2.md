@@ -1,7 +1,7 @@
 ---
 tipo: experimento
 id: E005
-status: selecao-congelada
+status: teste-lido
 data_inicio: 2026-11-28
 atualizado: 2026-11-29
 tags: [tcc, experimento, duffing, protocolo-v2, h2]
@@ -9,11 +9,11 @@ tags: [tcc, experimento, duffing, protocolo-v2, h2]
 
 # E005 — Duffing sem ruído, no protocolo v2
 
-**Situação em 29/11/2026, por volta das 10h:** treinos concluídos e **seleção congelada** às 01h56 de 29/11 (`resultados/e005-selecao-v1.json`, commit local `0a5cde4`, sem push). **Teste final não lido.** Pela Emenda 3 (item 5), a leitura só acontece depois de todas as seleções congeladas e em commit, inclusive as do [[E008 - Saturacao e atrito]], e pode ir até segunda 30/11. Preparado e executado com apoio do assistente; o grupo ainda deve revisar o código e o pré-registro.
+**Situação em 29/11/2026, noite:** **teste final lido uma vez** às 16h51 (fila v4, código 0, "Leitura 1, nenhum uso anterior"), depois do portão G4 (`4d8c7a7`); resultados no commit local `82aab45` (sem push). **H2 sustentada; H1 sustentada.** Seleção congelada às 01h56 de 29/11 (`0a5cde4`). Preparado e executado com apoio do assistente; o grupo ainda deve revisar o código e o pré-registro. Vereditos de todos os cenários em [[Resultados e vereditos]].
 
 - **Identificador:** E005.
 - **Data e responsável:** dados gerados em 28/11/2026 às 18h10, com apoio do assistente. Responsável do grupo: a combinar.
-- **Situação:** seleção congelada; aguardando a leitura única do teste.
+- **Situação:** teste lido (29/11, 16h51); H2 e H1 sustentadas.
 - **Pergunta:** numa planta cuja classe de modelos tradicionais é a certa (polinômio) e sem ruído, o melhor método tradicional é mais exato e muito mais barato que o Mamba-3?
 - **Hipótese que atende:** **H2, confirmatório** (o melhor tradicional tem RMSE menor que o Mamba-3 e custo de ajuste ao menos 100 vezes menor). O custo vem do [[E010 - Custo computacional]], com a definição da Emenda 3 (item 6): relógio do procedimento completo de escolha do Mamba-3 contra o relógio da execução tradicional inteira do E005. Também entra em H1 (NRMSE de 50 passos do Mamba-3 ≤ 10 %). Para **H3 é descritivo** (95 %, como está na seleção congelada).
 - **Protocolo de referência:** [[Protocolo comum]], parte do protocolo v2 (`planejamento/pre-registro-a3.md`).
@@ -49,7 +49,7 @@ tags: [tcc, experimento, duffing, protocolo-v2, h2]
 | Mamba-3 (GPU) | concluído às 01h56 de 29/11, em 3 h 09 min, código 0 (15 treinos): `resultados/e005-mamba3-v1` |
 | Seleção congelada | 01h56 de 29/11, código 0: `resultados/e005-selecao-v1.json`, 7 famílias, melhor tradicional NARX completo, H3 descritivo a 95 %. Em commit (`0a5cde4`) |
 | Custo ([[E010 - Custo computacional]]) | registros e medição dedicada feitos em 29/11 às 06h31 |
-| Teste final | **não lido**; leitura depois do commit das seleções do E008 (Emenda 3, item 5), até segunda 30/11 |
+| Teste final | **lido uma vez** em 29/11 às 16h51 (fila v4, código 0): `resultados/e005-teste-final-v1`; commit `82aab45` |
 
 ## Escolhas na validação (observado; não decidem H2 nem H1)
 
@@ -70,7 +70,7 @@ RMSE da simulação de 50 passos contra a medição, na validação (545 origens
 - No E005 (sem ruído, classe polinomial certa), o NARX completo de grau 3 fica no nível do arredondamento numérico, como no E003.
 - A seleção registra que só `avaliar_teste_final.py` mudou depois da execução dos tradicionais (as correções da revisão do código de leitura).
 
-**Custo registrado (E010, parte do H2):** razão de relógio Mamba-3/tradicional de **163,0** contra a execução tradicional inteira (o critério da Emenda 3, item 6) e de 177,6 contra só o NARX completo (descritiva). As duas passam de 100. A definição foi aprovada quando os dois números já eram conhecidos (veja [[Decisoes e propostas]]). **H2 ainda depende do RMSE do teste.**
+**Custo registrado (E010, parte do H2):** razão de relógio Mamba-3/tradicional de **163,0** contra a execução tradicional inteira (o critério da Emenda 3, item 6) e de 177,6 contra só o NARX completo (descritiva). As duas passam de 100. A definição foi aprovada quando os dois números já eram conhecidos (veja [[Decisoes e propostas]]). Com o RMSE do teste (abaixo), **H2 ficou sustentada**.
 
 ## Onde estarão os resultados
 
@@ -78,14 +78,31 @@ RMSE da simulação de 50 passos contra a medição, na validação (545 origens
 - Registro da fila: `resultados/fila-a3-v2/estado.jsonl` e os logs de cada tarefa (os logs dos tradicionais ficaram em `resultados/fila-a3-v1/`).
 - Seleção congelada: `resultados/e005-selecao-v1.json`. Custo: `resultados/e010-registros-e005-v1` e `resultados/e010-medicoes-e005-v1`. Teste final: `resultados/e005-teste-final-v1` (nomes do roteiro de 28/11, `planejamento/roteiro-ondas-3-a-5-2026-11-28.md`).
 
-## Resultado
+## Resultado (teste final, observado)
 
-**Pendente.** Preencher só depois da leitura única do teste final, com tabela de RMSE e NRMSE por família, intervalos de 95 %, o veredito de H2 e de H1 e os arquivos de evidência. Incluir o caso de a hipótese ser refutada.
+Leitura 1, em 29/11/2026 às 16h51; nenhum uso anterior. RMSE da trajetória de 50 passos contra a medição (igual à saída sem ruído), 2.180 origens; intervalos de 95 % por bootstrap. Fonte: `resultados/e005-teste-final-v1/resumo.md`.
+
+| Família | RMSE no teste [m] | Intervalo de 95 % [m] |
+|---|---:|---|
+| Persistência (não compete) | 0,369 | 0,360 a 0,378 |
+| ARX | 7,96 × 10⁻² | 7,44 × 10⁻² a 8,56 × 10⁻² |
+| **NARX completo (melhor tradicional)** | 1,26 × 10⁻⁹ | 1,38 × 10⁻¹⁰ a 2,17 × 10⁻⁹ |
+| FROLS | 1,45 × 10⁻⁵ | 9,68 × 10⁻⁶ a 2,07 × 10⁻⁵ |
+| NARX-SE | 1,05 × 10⁻⁵ | 6,27 × 10⁻⁶ a 1,57 × 10⁻⁵ |
+| GRU | 1,46 × 10⁻³ | 7,46 × 10⁻⁴ a 2,37 × 10⁻³ |
+| Mamba-3 | 1,69 × 10⁻² | 8,28 × 10⁻³ a 2,64 × 10⁻² |
+
+- **H2: sustentada.** Mamba-3 − NARX completo = 1,69 × 10⁻² m, intervalo de 95 % [8,28 × 10⁻³; 2,64 × 10⁻²] m, acima de zero; razão de custo de relógio de 163,0 (critério ≥ 100; Emenda 3, item 6).
+- **H1: sustentada.** NRMSE médio do Mamba-3 de 6,12 % (limiar 10 %), sem valor não finito; por semente: 3,66 / 2,45 / 4,86 / 8,21 / 11,40 %. A semente 5 passou de 10 %; o critério é a média (`h1.json`).
+- **H3 (descritivo, 95 %):** não sustentada; Mamba-3 − GRU = 1,55 × 10⁻² m [7,30 × 10⁻³; 2,45 × 10⁻²].
+- Nenhuma família divergiu.
 
 ## Interpretação e limites
 
-Pendente. Os números acima são de validação. Limites já conhecidos: uma planta simulada, polinomial por construção; a classe NARX contém a estrutura certa, o que favorece os tradicionais; o tempo de relógio do custo sofre influência da carga do PC (as redes rodaram com 3 treinos ao mesmo tempo e os tradicionais na CPU em paralelo); taxa do Mamba-3 na borda da grade.
+**Leitura:** na planta polinomial sem ruído, o NARX completo de grau 3 fica no nível do arredondamento, como no E003, e a vantagem dos tradicionais é de várias ordens de grandeza, com custo 163 vezes menor. A GRU também fica uma ordem de grandeza à frente do Mamba-3. As sementes 3 a 5 do Mamba-3, piores na validação, aparecem de novo no teste (NRMSE de 4,9 a 11,4 %): sensibilidade à semente.
+
+Limites: uma planta simulada, polinomial por construção; a classe NARX contém a estrutura certa, o que favorece os tradicionais; o tempo de relógio do custo sofre influência da carga do PC (as redes rodaram com 3 treinos ao mesmo tempo e os tradicionais na CPU em paralelo); taxa do Mamba-3 na borda da grade; a definição do custo foi aprovada com os tempos já conhecidos.
 
 ## Próximo passo
 
-Aguardar o commit das seleções do E008 (portão G4); depois, ler o teste uma vez. Atualizar [[Estado atual]], [[Tarefas]] e [[Diario]].
+Conferir os números do relatório 3 contra `resultados/e005-teste-final-v1`. Vereditos de todos os cenários em [[Resultados e vereditos]].

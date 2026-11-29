@@ -142,3 +142,23 @@ Com apoio do assistente. A fila v3 seguiu sem falha.
 **Estimativa (não é resultado):** com os tempos do E008a, o E008b termina perto das 17h a 18h; o limite é 23h59 de domingo (se não terminar, o E008b sai inteiro).
 
 **Próximo passo:** acompanhar o E008b; commit da seleção do E008b (portão G4); depois, a leitura única do teste de cada cenário. Relatório 3 atualizado com a validação do E008a (sem commit). Notas: [[E008 - Saturacao e atrito]], [[Estado atual]].
+
+## 29/11/2026 (noite) - teste final lido
+
+Com apoio do assistente. Os vereditos saem dos critérios do pré-registro, sem mudança depois da leitura.
+
+**Observado:**
+- **13h56:** GRU do E008b concluída (29,9 min, código 0): `lr1e-2-multi_step` (taxa na borda), 1,178 × 10⁻² m na validação.
+- **16h49:** Mamba-3 do E008b concluído (2 h 53 min, código 0): `lr3e-3-one_step`, 1,880 × 10⁻² m. Seleção do E008b congelada: melhor tradicional NARX-SE, 2,05 × 10⁻² m; H3 descritivo a 95 %. **Fila v3 vazia às 16h49**, todas as tarefas com código 0, antes do limite de 23h59.
+- **16h50:** commit local `4d8c7a7`, portão G4 (todas as seleções em commit).
+- **16h51 a 17h02:** fila v4 (`resultados/fila-a3-v4/`), uma leitura do teste por cenário, todas com código 0 e "Leitura 1, nenhum uso anterior".
+- **17h07:** commit local `82aab45` (portão G5) e `8dc35bd` (registros de uso). **Sem push.**
+- **H1 sustentada:** NRMSE médio do Mamba-3 de 6,12 % (E005), 4,14 % (E006), 5,49 % (E007) e 7,06 % (E008a), limiar 10 %, sem valor não finito. E008b com 10,49 %, só relatado. No E005, uma semente passou de 10 % (11,4 %); o critério é a média.
+- **H2 sustentada (E005):** NARX completo 1,26 × 10⁻⁹ m contra Mamba-3 1,69 × 10⁻² m; diferença com intervalo de 95 % [8,3 × 10⁻³; 2,6 × 10⁻²] m; razão de custo de relógio 163 (critério ≥ 100).
+- **H3 não sustentada em nenhum confirmatório (98,33 %):** no E006 e no E007, o Mamba-3 fica atrás do NARX-SE e da GRU; no E008a, à frente do NARX-SE (−9,86 × 10⁻³ m, [−1,23 × 10⁻²; −7,6 × 10⁻³]) e atrás da GRU (+8,94 × 10⁻³ m, [6,8 × 10⁻³; 1,11 × 10⁻²]). **A hipótese principal é refutada nos termos pré-registrados.**
+- **Descritivo:** GRU à frente do Mamba-3 nos cinco cenários; GRU à frente do melhor tradicional no E008a e no E008b; NARX-SE à frente das redes no E006 e no E007. No teste, o NARX completo divergiu no E006; FROLS, NARX completo e NARX-SE divergiram no E008b. E007 camada A: NARX-SE o melhor nos três testes oficiais (0,337 / 0,640 / 0,375 mV); GRU 0,434 / 1,746 / 0,403; Mamba-3 2,976 / 6,920 / 3,450.
+- Figuras e tabelas geradas por script em `relatorio-3/figuras/` e `relatorio-3/tabelas/`. Resultados do relatório 3 em redação, com apoio do assistente.
+
+**Leitura:** o Mamba-3 identifica as plantas dentro do limiar de H1, mas não vence a GRU de porte parecido em nenhum cenário. A vitória sobre o NARX-SE no E008a, onde o polinômio não tem a estrutura certa, não basta para H3. Vale para esta configuração e este orçamento, não para SSMs em geral. Tabelas e limites em [[Resultados e vereditos]].
+
+**Próximo passo:** revisar o relatório 3 com os resultados; compilar no Overleaf (não há LaTeX no PC); Vinicius autorizar ou não o push do ramo `a3-ensaios`; preparar a [[Apresentacao A3]] de 08/12; entrega final em 07/12 até 20h. Notas: [[Estado atual]], [[Tarefas]].

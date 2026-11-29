@@ -53,6 +53,15 @@ Texto completo no fim de `planejamento/pre-registro-a3.md`. Todas foram escritas
 - **Emenda 2 (21/11/2026, commit `fbc1d9a`):** orçamento de tempo medido (tradicionais e redes), tetos de tempo por treino de 90 e 120 min, estado inicial `janela` rejeita passos não finitos, segmentação e camada A do Silverbox, regras do NARX por erro de simulação e conformidade do código com o pré-registro (14 itens).
 - **Emenda 3 (29/11/2026, commit `9c23ccf`):** o E008a e o E008b rodam no domingo; o E009 continua cortado; custo do H2 definido. Detalhes na seção abaixo.
 
+## A3: teste final lido e vereditos (29/11/2026)
+
+> [!danger] Vereditos pelos critérios pré-registrados
+> Teste lido uma vez por cenário em 29/11, das 16h51 às 17h02, depois do portão G4 (`4d8c7a7`); commits `82aab45` e `8dc35bd`, sem push. **H1 sustentada; H2 sustentada; H3 não sustentada em nenhum dos três cenários confirmatórios (98,33 %): a hipótese principal é refutada nos termos pré-registrados.** Tabelas em [[Resultados e vereditos]].
+
+- **Nenhum critério mudou depois da leitura.** Os vereditos usam as hipóteses do pré-registro, a decisão 3 (Bonferroni, 98,33 %) e a Emenda 3 (itens 4 e 6), todos em commit antes do teste. Não há emenda posterior. Proposta: qualquer análise nova a partir daqui entra no relatório marcada como exploratória.
+- **Ressalva do item 6 (abaixo), agora com o veredito:** H2 ficou sustentada com 163,0; contra só o NARX completo seria 177,6. As duas passam de 100, de modo que o veredito não depende do denominador. Proposta mantida: declarar isso no relatório.
+- **Continua com Vinicius:** a autorização do push do ramo `a3-ensaios`. Os outros integrantes e o orientador ainda não viram o pré-registro, as emendas nem os vereditos.
+
 ## A3: Emenda 3 - aprovada por Vinicius em 29/11/2026 (opção A)
 
 > [!success] Decisão tomada
@@ -73,7 +82,7 @@ Texto completo no fim de `planejamento/pre-registro-a3.md`. Todas foram escritas
 > [!warning] Ressalva do item 6
 > A proposta do item 6 foi escrita às 18h45 de 28/11, antes de qualquer tempo do Mamba-3 em dado de cenário. **Na aprovação, os tempos do E005 já eram conhecidos:** razão de 163,0 contra a execução tradicional inteira e de 177,6 contra só o NARX completo (`resultados/e010-registros-e005-v1/custo-registros.md`). As duas passam de 100, de modo que a escolha do denominador não muda o lado do critério. Proposta: declarar isso no relatório.
 
-**Depois da aprovação (observado):** os dados do E008a e do E008b foram gerados uma única vez às 09h54, depois do commit da emenda (`resultados/e008a-dados-v1`, `resultados/e008b-dados-v1`). A fila v3 começou às 09h54 (`resultados/fila-a3-v3/`). **Estimativa** (não é resultado): fim entre 17h e 18h de domingo. Veja [[E008 - Saturacao e atrito]] e o [[Diario]].
+**Depois da aprovação (observado):** os dados do E008a e do E008b foram gerados uma única vez às 09h54, depois do commit da emenda (`resultados/e008a-dados-v1`, `resultados/e008b-dados-v1`). A fila v3 começou às 09h54 (`resultados/fila-a3-v3/`) e ficou vazia às 16h49, todas as tarefas com código 0. Veja [[E008 - Saturacao e atrito]] e o [[Diario]].
 
 ### Histórico: a proposta de 28/11/2026
 

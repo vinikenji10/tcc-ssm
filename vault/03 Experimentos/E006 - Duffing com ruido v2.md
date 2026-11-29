@@ -1,7 +1,7 @@
 ---
 tipo: experimento
 id: E006
-status: selecao-congelada
+status: teste-lido
 data_inicio: 2026-11-28
 atualizado: 2026-11-29
 tags: [tcc, experimento, duffing, ruido, protocolo-v2, h3]
@@ -9,11 +9,11 @@ tags: [tcc, experimento, duffing, ruido, protocolo-v2, h3]
 
 # E006 — Duffing com ruído, no protocolo v2
 
-**Situação em 29/11/2026, por volta das 10h:** treinos concluídos e **seleção congelada** às 22h16 de 28/11 (`resultados/e006-selecao-v1.json`, commit local `0a5cde4`, sem push). **Teste final não lido.** Pela Emenda 3 (item 5), a leitura só acontece depois de todas as seleções congeladas e em commit, inclusive as do [[E008 - Saturacao e atrito]], e pode ir até segunda 30/11. Preparado e executado com apoio do assistente; o grupo ainda deve revisar.
+**Situação em 29/11/2026, noite:** **teste final lido uma vez** às 16h51 (fila v4, código 0, "Leitura 1, nenhum uso anterior"), depois do portão G4 (`4d8c7a7`); resultados no commit local `82aab45` (sem push). **H3 não sustentada neste cenário; H1 sustentada.** Seleção congelada às 22h16 de 28/11 (`0a5cde4`). Preparado e executado com apoio do assistente; o grupo ainda deve revisar. Vereditos de todos os cenários em [[Resultados e vereditos]].
 
 - **Identificador:** E006.
 - **Data e responsável:** dados gerados em 28/11/2026 às 18h10, com apoio do assistente. Responsável do grupo: a combinar.
-- **Situação:** seleção congelada; aguardando a leitura única do teste.
+- **Situação:** teste lido (29/11, 16h51); H3 não sustentada, H1 sustentada.
 - **Pergunta:** com ruído de medição, o Mamba-3 vence o melhor método tradicional **e** a GRU? É a pergunta que o [[E004 - Duffing com ruido]] deixou em aberto, depois do artefato de grade.
 - **Hipótese que atende:** **H3, confirmatório** (Mamba-3 com RMSE menor que o melhor tradicional e que a GRU, as duas diferenças com intervalo de 98,33 %, sem o zero). Também entra em H1. Serviria de base para a varredura de ruído e de dados do [[E009 - Varreduras]], que continua cortada (Emenda 3, item 3).
 - **Protocolo de referência:** [[Protocolo comum]], parte do protocolo v2.
@@ -47,7 +47,7 @@ Demais itens (origens, contrato, escolha na validação, sementes, grades): como
 | Mamba-3 (GPU) | concluído às 22h16 de 28/11, em 3 h 10 min, código 0 (15 treinos; a parada pela validação encurtou os treinos): `resultados/e006-mamba3-v1` |
 | Seleção congelada | 22h16 de 28/11, código 0: `resultados/e006-selecao-v1.json`, 7 famílias, melhor tradicional NARX-SE, H3 confirmatório a 98,33 %. Em commit (`0a5cde4`) |
 | Custo ([[E010 - Custo computacional]]) | registros e medição dedicada feitos em 29/11; descritivos neste cenário |
-| Teste final | **não lido**; leitura depois do commit das seleções do E008 (Emenda 3, item 5), até segunda 30/11 |
+| Teste final | **lido uma vez** em 29/11 às 16h51 (fila v4, código 0): `resultados/e006-teste-final-v1`; commit `82aab45` |
 
 ## Escolhas na validação (observado; não decidem H3 nem H1)
 
@@ -72,14 +72,30 @@ RMSE da simulação de 50 passos contra a medição (com ruído), na validação
 
 Execuções nas pastas acima; registro da fila em `resultados/fila-a3-v2/estado.jsonl`; seleção congelada em `resultados/e006-selecao-v1.json`; custo em `resultados/e010-registros-e006-v1` e `resultados/e010-medicoes-e006-v1`; teste final em `resultados/e006-teste-final-v1` (nomes do roteiro de 28/11).
 
-## Resultado
+## Resultado (teste final, observado)
 
-**Pendente.** Preencher depois da leitura única do teste final: RMSE por família com intervalos, as duas diferenças pareadas de H3 (98,33 %), H1 e as figuras. Se a rede não vencer, registrar como equivalência ou derrota, sem reescrever a hipótese.
+Leitura 1, em 29/11/2026 às 16h51; nenhum uso anterior. RMSE da trajetória de 50 passos contra a **medição**; intervalos de 95 % por bootstrap. Fonte: `resultados/e006-teste-final-v1/resumo.md`.
+
+| Família | RMSE no teste [m] | Intervalo de 95 % [m] |
+|---|---:|---|
+| Persistência (não compete) | 0,370 | 0,362 a 0,379 |
+| ARX | 9,62 × 10⁻² | 8,94 × 10⁻² a 0,105 |
+| NARX completo | **divergiu** (RMSE infinito) | - |
+| FROLS | 2,55 × 10⁻² | 2,52 × 10⁻² a 2,58 × 10⁻² |
+| **NARX-SE (melhor tradicional)** | 2,010 × 10⁻² | 1,993 × 10⁻² a 2,027 × 10⁻² |
+| GRU | 2,053 × 10⁻² | 2,015 × 10⁻² a 2,106 × 10⁻² |
+| Mamba-3 | 2,305 × 10⁻² | 2,240 × 10⁻² a 2,409 × 10⁻² |
+
+- **H3 neste cenário: não sustentada** (98,33 %). Mamba-3 − NARX-SE = +2,95 × 10⁻³ m [2,24 × 10⁻³; 4,30 × 10⁻³]; Mamba-3 − GRU = +2,52 × 10⁻³ m [1,86 × 10⁻³; 3,47 × 10⁻³]. O Mamba-3 é pior que os dois, com os dois intervalos acima de zero. Não é equivalência: é derrota.
+- **H1: sustentada.** NRMSE médio do Mamba-3 contra a saída sem ruído de 4,14 % (sementes de 3,58 a 4,86 %), sem valor não finito.
+- **Descritivo (95 %):** GRU − NARX-SE = +4,26 × 10⁻⁴ m [1,29 × 10⁻⁴; 9,25 × 10⁻⁴]: o NARX-SE fica à frente também da GRU. O NARX completo, segundo pior tradicional na validação (2,74 × 10⁻² m), divergiu no teste.
 
 ## Interpretação e limites
 
-Pendente. Os números acima são de validação. Limites já conhecidos: um único nível de ruído neste ensaio (as varreduras do E009 estão cortadas); o diagnóstico posterior do E004 era conhecido ao fixar o teto de 2.000 termos, o que favorece os tradicionais (ressalva da decisão 1); taxa da GRU na borda da grade.
+**Leitura:** com ruído de 0,02 m, o NARX por erro de simulação fica no nível do ruído e à frente das duas redes; a GRU fica perto dele e o Mamba-3 atrás de ambos. A pergunta que o E004 deixou em aberto fecha contra a rede, neste nível de ruído. A divergência do NARX completo no teste, depois de uma validação normal, sugere a fragilidade do ajuste por erro de equação com ruído (descritivo).
+
+Limites: um único nível de ruído (as varreduras do E009 estão cortadas); o diagnóstico posterior do E004 era conhecido ao fixar o teto de 2.000 termos, o que favorece os tradicionais (ressalva da decisão 1); taxa da GRU na borda da grade.
 
 ## Próximo passo
 
-Aguardar o commit das seleções do E008 (portão G4); depois, ler o teste uma vez. Atualizar [[Estado atual]], [[Tarefas]] e [[Diario]].
+Conferir os números do relatório 3 contra `resultados/e006-teste-final-v1`. Vereditos de todos os cenários em [[Resultados e vereditos]].
