@@ -1,0 +1,22 @@
+% Gerado por experimentos/figuras_relatorio_3.py; não editar à mão (requer \usepackage{booktabs}).
+\begin{table}[htbp]
+\centering
+\small
+\caption{E007, camada A: RMSE de simulação livre nos três testes oficiais do Silverbox.}
+\label{tab:e007-camada-a}
+\begin{tabular}{lrrr}
+\toprule
+Família & Multisseno [mV] & Flecha completa [mV] & Flecha sem extrapolação [mV] \\
+\midrule
+Persistência & 99,3 & 53,5 & 43,1 \\
+ARX & 7,15 & 14,9 & 6,67 \\
+NARX & 4,34 & 4,67 & 3,36 \\
+FROLS & 0,612 & 0,940 & 0,520 \\
+NARX-SE & 0,337 & 0,640 & 0,375 \\
+GRU & 0,434 & 1,75 & 0,403 \\
+Mamba-3 & 2,98 & 6,92 & 3,45 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize Simulação livre de cada teste inteiro a partir de 50 medições; RMSE a partir da amostra 51; redes: média entre as sementes. A flecha sem extrapolação é o trecho inicial da simulação da flecha completa.}
+\end{table}

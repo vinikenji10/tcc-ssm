@@ -306,10 +306,25 @@ def comma_axis(ax, axis="x"):
 
 
 def log_ticks(ax, axis="y"):
-    """Rótulos também nos ticks menores de eixos logarítmicos de pouca extensão."""
-    from matplotlib.ticker import LogFormatterSciNotation
-    target = ax.yaxis if axis == "y" else ax.xaxis
-    target.set_minor_formatter(LogFormatterSciNotation(minor_thresholds=(2, 0.4)))
+    """Rótulos também nos ticks menores de eixos logarítmicos de pouca extensão.
+
+    No eixo x, os rótulos em notação científica dos ticks menores se sobrepõem; ali só os menores 2 e 5 de cada
+    década ganham rótulo decimal curto (com vírgula), e só se o eixo cobrir até duas décadas."""
+    from matplotlib.ticker import FuncFormatter, LogFormatterSciNotation
+    if axis == "y":
+        ax.yaxis.set_minor_formatter(LogFormatterSciNotation(minor_thresholds=(2, 0.4)))
+        return
+
+    def minor_label(value, _pos):
+        low, high = sorted(ax.get_xlim())
+        if value <= 0 or low <= 0 or math.log10(high / low) > 2:
+            return ""
+        mantissa = value / 10 ** math.floor(math.log10(value) + 1e-9)
+        if not any(abs(mantissa - m) < 1e-6 for m in (2, 5)):
+            return ""
+        return f"{value:g}".replace(".", ",")
+
+    ax.xaxis.set_minor_formatter(FuncFormatter(minor_label))
 
 
 def integer_ticks(ax):
@@ -547,6 +562,11 @@ def fig_h3_forest(plt, scenarios, out):
                 ax.hlines(y, scn.factor * comp["interval"][0], scn.factor * comp["interval"][1], color=color, lw=2.4)
             if finite(comp.get("difference")):
                 ax.plot(scn.factor * comp["difference"], y, "o", color=color, mec="white", ms=7, zorder=4)
+            else:  # competidor (ou rede) divergiu no teste: diferença infinita, sem intervalo para desenhar
+                ax.annotate(f"{competitor_label(comp['b'])} divergiu no teste\n"
+                            f"({VERDICT_TEXT.get(comp.get('verdict'), '')})",
+                            xy=(0.5, y), xycoords=ax.get_yaxis_transform(), ha="center", va="center", fontsize=7,
+                            color=color)
         ax.axvline(0, color="black", lw=1)
         ax.set_yticks(range(len(comparisons)), [f"Mamba-3 − {competitor_label(c['b'])}" for c in reversed(comparisons)])
         ax.set_ylim(-0.6, len(comparisons) - 0.4)
@@ -917,7 +937,7 @@ def table_h2(scenarios, costs, out):
             [f"Intervalo de 95 \\% [{scn.unit}]", interval_text(interval, scn.factor)],
             ["Critério de RMSE (intervalo acima de zero)", "atendido" if rmse_ok else "não atendido"],
             ["Custo de ajuste do Mamba-3 [s]", num(cost_net)],
-            [f"Custo de ajuste do melhor tradicional [s]", num(cost_trad)],
+            ["Custo de ajuste dos tradicionais: execução inteira, quatro famílias (Emenda 3, item 6) [s]", num(cost_trad)],
             [f"Razão de custos (critério: pelo menos {COST_RATIO}) [adimensional]", num(ratio)],
             ["Critério de custo", "n/d" if cost_ok is None else "atendido" if cost_ok else "não atendido"],
             ["\\textbf{H2}", f"\\textbf{{{final}}}"]]

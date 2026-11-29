@@ -1,0 +1,54 @@
+% Gerado por experimentos/figuras_relatorio_3.py; não editar à mão (requer \usepackage{booktabs}).
+\begin{table}[htbp]
+\centering
+\small
+\caption{Escolhas feitas na validação, por família e cenário (RMSE de 50 passos na validação, contra a medição; redes: média entre as sementes).}
+\label{tab:escolhas}
+\begin{tabular}{lllllr}
+\toprule
+Família & Estrutura & Variante & Taxa & Perda & Nota de validação \\
+\midrule
+\multicolumn{6}{l}{\textit{E005: Duffing sem ruído; unidade da nota: m}} \\
+ARX & $n_y = 32$, $n_u = 8$ & medido & --- & --- & 0,0879 \\
+NARX & $n = 8$, grau 3 & medido & --- & --- & $2{,}54\times10^{-10}$ \\
+FROLS & dic. (6, 4), 15 termos & medido & --- & --- & $1{,}16\times10^{-5}$ \\
+NARX-SE & dic. (6, 4), 15 termos & medido & --- & --- & $8{,}63\times10^{-6}$ \\
+GRU & 35087 parâmetros & --- & $3\times10^{-3}$ & vários passos & $9{,}91\times10^{-4}$ \\
+Mamba-3 & 34949 parâmetros & --- & $1\times10^{-2}$$^\dagger$ & um passo & 0,0175 \\
+\midrule
+\multicolumn{6}{l}{\textit{E006: Duffing com ruído; unidade da nota: m}} \\
+ARX & $n_y = 32$, $n_u = 32$ & medido & --- & --- & 0,101 \\
+NARX & $n = 10$, grau 3 & medido & --- & --- & 0,0274 \\
+FROLS & dic. (10, 3), 25 termos & medido & --- & --- & 0,0255 \\
+NARX-SE & dic. (10, 3), 25 termos & janela & --- & --- & 0,0199 \\
+GRU & 35087 parâmetros & --- & $1\times10^{-3}$$^\dagger$ & um passo & 0,0202 \\
+Mamba-3 & 34949 parâmetros & --- & $3\times10^{-3}$ & um passo & 0,0230 \\
+\midrule
+\multicolumn{6}{l}{\textit{E007: Silverbox (camada B); unidade da nota: mV}} \\
+ARX & $n_y = 16$, $n_u = 32$ & medido & --- & --- & 3,72 \\
+NARX & $n = 2$, grau 4 & medido & --- & --- & 3,17 \\
+FROLS & dic. (10, 3), 30 termos & medido & --- & --- & 0,472 \\
+NARX-SE & dic. (10, 3), 30 termos & medido & --- & --- & 0,310 \\
+GRU & 35087 parâmetros & --- & $3\times10^{-3}$ & um passo & 0,361 \\
+Mamba-3 & 34949 parâmetros & --- & $1\times10^{-2}$$^\dagger$ & vários passos & 1,51 \\
+\midrule
+\multicolumn{6}{l}{\textit{E008a: saturação e atrito (APRBS); unidade da nota: m}} \\
+ARX & $n_y = 32$, $n_u = 24$ & medido & --- & --- & 0,0549 \\
+NARX & $n = 12$, grau 2 & medido & --- & --- & 0,0555 \\
+FROLS & dic. (10, 3), 25 termos & medido & --- & --- & 0,0465 \\
+NARX-SE & dic. (10, 3), 25 termos & medido & --- & --- & 0,0433 \\
+GRU & 35087 parâmetros & --- & $3\times10^{-3}$ & um passo & 0,0263 \\
+Mamba-3 & 34949 parâmetros & --- & $1\times10^{-3}$$^\dagger$ & um passo & 0,0344 \\
+\midrule
+\multicolumn{6}{l}{\textit{E008b: saturação e atrito (multisseno); unidade da nota: m}} \\
+ARX & $n_y = 8$, $n_u = 4$ & medido & --- & --- & 0,0352 \\
+NARX & $n = 10$, grau 3 & medido & --- & --- & 0,0230 \\
+FROLS & dic. (10, 3), 50 termos & medido & --- & --- & 0,0224 \\
+NARX-SE & dic. (10, 3), 50 termos & medido & --- & --- & 0,0205 \\
+GRU & 35087 parâmetros & --- & $1\times10^{-2}$$^\dagger$ & vários passos & 0,0118 \\
+Mamba-3 & 34949 parâmetros & --- & $3\times10^{-3}$ & um passo & 0,0188 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize $^\dagger$ taxa de aprendizado na borda da grade (limitação registrada).}
+\end{table}

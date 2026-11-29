@@ -1,0 +1,25 @@
+% Gerado por experimentos/figuras_relatorio_3.py; não editar à mão (requer \usepackage{booktabs}).
+\begin{table}[htbp]
+\centering
+\small
+\caption{H3: diferenças pareadas de RMSE de 50 passos no teste final (Mamba-3 contra o melhor tradicional e contra a GRU); veredito pelo intervalo inteiro de um lado do zero.}
+\label{tab:h3}
+\begin{tabular}{lllllrll}
+\toprule
+Cenário & Natureza & Confiança & Comparação & Unidade & Diferença & Intervalo & Veredito \\
+\midrule
+E005: Duffing sem ruído & descritivo & 95 \% & Mamba-3 $-$ NARX & m & 0,0169 & [$8{,}28\times10^{-3}$; 0,0264] & competidor melhor \\
+E005: Duffing sem ruído & descritivo & 95 \% & Mamba-3 $-$ GRU & m & 0,0155 & [$7{,}30\times10^{-3}$; 0,0245] & competidor melhor \\
+E006: Duffing com ruído & confirmatório & 98,33 \% & Mamba-3 $-$ NARX-SE & m & $2{,}95\times10^{-3}$ & [$2{,}24\times10^{-3}$; $4{,}30\times10^{-3}$] & competidor melhor \\
+E006: Duffing com ruído & confirmatório & 98,33 \% & Mamba-3 $-$ GRU & m & $2{,}52\times10^{-3}$ & [$1{,}86\times10^{-3}$; $3{,}47\times10^{-3}$] & competidor melhor \\
+E007: Silverbox (camada B) & confirmatório & 98,33 \% & Mamba-3 $-$ NARX-SE & mV & 2,45 & [1,16; 3,75] & competidor melhor \\
+E007: Silverbox (camada B) & confirmatório & 98,33 \% & Mamba-3 $-$ GRU & mV & 1,86 & [1,13; 2,66] & competidor melhor \\
+E008a: saturação e atrito (APRBS) & confirmatório & 98,33 \% & Mamba-3 $-$ NARX-SE & m & $-9{,}86\times10^{-3}$ & [$-$0,0123; $-7{,}61\times10^{-3}$] & Mamba-3 melhor \\
+E008a: saturação e atrito (APRBS) & confirmatório & 98,33 \% & Mamba-3 $-$ GRU & m & $8{,}94\times10^{-3}$ & [$6{,}83\times10^{-3}$; 0,0111] & competidor melhor \\
+E008b: saturação e atrito (multisseno) & descritivo & 95 \% & Mamba-3 $-$ NARX-SE & m & n/d & n/d & Mamba-3 melhor \\
+E008b: saturação e atrito (multisseno) & descritivo & 95 \% & Mamba-3 $-$ GRU & m & $7{,}56\times10^{-3}$ & [$5{,}63\times10^{-3}$; $9{,}69\times10^{-3}$] & competidor melhor \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize H3: não sustentada nos cenários confirmatórios disponíveis.}
+\end{table}

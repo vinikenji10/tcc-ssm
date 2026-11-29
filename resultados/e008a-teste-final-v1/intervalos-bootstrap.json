@@ -1,0 +1,4094 @@
+{
+  "unit": "m",
+  "intervals": {
+    "medida/trajectory/1": {
+      "families": {
+        "arx": {
+          "point": 0.02907368433177106,
+          "members": [
+            0.02907368433177106
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.02840146577970908,
+            0.0297640053478461
+          ]
+        },
+        "frols": {
+          "point": 0.029968493272031573,
+          "members": [
+            0.029968493272031573
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.029210037186737467,
+            0.03071109934914892
+          ]
+        },
+        "gru": {
+          "point": 0.02621681638682854,
+          "members": [
+            0.026129466729606136,
+            0.02619196146257452,
+            0.0262504071499971,
+            0.026329076003836507,
+            0.026183170588128423
+          ],
+          "diverged": false,
+          "seed_std": 7.601041150351568e-05,
+          "interval": [
+            0.02559742048769627,
+            0.026862706835116067
+          ]
+        },
+        "mamba3": {
+          "point": 0.028436188212523174,
+          "members": [
+            0.029042865715258076,
+            0.028050900920693286,
+            0.028043909544766925,
+            0.02860667833893337,
+            0.0284365865429642
+          ],
+          "diverged": false,
+          "seed_std": 0.00041816667867531883,
+          "interval": [
+            0.027687013931270755,
+            0.029247456361413432
+          ]
+        },
+        "narx_completo": {
+          "point": 0.029644241381613666,
+          "members": [
+            0.029644241381613666
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.028947442418328747,
+            0.030332307161742178
+          ]
+        },
+        "narx_se": {
+          "point": 0.031076391369985558,
+          "members": [
+            0.031076391369985558
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.030260624403786015,
+            0.03188354352429835
+          ]
+        },
+        "persistencia": {
+          "point": 0.0457810892225297,
+          "members": [
+            0.0457810892225297
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.0443843195178719,
+            0.04706696000102135
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_se",
+          "difference": -0.002640203157462384,
+          "interval": [
+            -0.0033164502936481877,
+            -0.0019325595144897567
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.0022193718256946354,
+          "interval": [
+            0.001742802806041055,
+            0.0027293911383208906
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "arx",
+          "b": "frols",
+          "difference": -0.0008948089402605122,
+          "interval": [
+            -0.0012289879290600207,
+            -0.0005282576752444167
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "gru",
+          "difference": 0.0028568679449425226,
+          "interval": [
+            0.0022977988989023417,
+            0.003380343212114608
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "mamba3",
+          "difference": 0.0006374961192478872,
+          "interval": [
+            5.348123288214171e-05,
+            0.0011743658577160962
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_completo",
+          "difference": -0.000570557049842605,
+          "interval": [
+            -0.0008200049917837689,
+            -0.00031865600112063186
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_se",
+          "difference": -0.002002707038214497,
+          "interval": [
+            -0.002445292427989413,
+            -0.001561775076014276
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "persistencia",
+          "difference": -0.01670740489075864,
+          "interval": [
+            -0.017875812180632444,
+            -0.01545713373227153
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "gru",
+          "difference": 0.003751676885203035,
+          "interval": [
+            0.003093711134856604,
+            0.004377051734116594
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "mamba3",
+          "difference": 0.0015323050595083994,
+          "interval": [
+            0.0008834109859370311,
+            0.0021489406823084756
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_completo",
+          "difference": 0.00032425189041790717,
+          "interval": [
+            9.419610197023559e-05,
+            0.0005461656727643316
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_se",
+          "difference": -0.0011078980979539847,
+          "interval": [
+            -0.0014021212413170767,
+            -0.0007791583340601982
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "persistencia",
+          "difference": -0.015812595950498127,
+          "interval": [
+            -0.016951945563930648,
+            -0.014629151642506031
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": -0.0034274249947851276,
+          "interval": [
+            -0.003923119695633907,
+            -0.0028725245279956
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_se",
+          "difference": -0.0048595749831570195,
+          "interval": [
+            -0.005579550899577221,
+            -0.004144813515919062
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "persistencia",
+          "difference": -0.01956427283570116,
+          "interval": [
+            -0.02072207251345977,
+            -0.018258608604829932
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": -0.0012080531690904922,
+          "interval": [
+            -0.0017577449160258163,
+            -0.000637061249510136
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "persistencia",
+          "difference": -0.017344901010006526,
+          "interval": [
+            -0.01854902358737747,
+            -0.01602101839601489
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "narx_se",
+          "difference": -0.0014321499883718919,
+          "interval": [
+            -0.0018525984022135164,
+            -0.0010044735193102637
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "persistencia",
+          "difference": -0.016136847840916034,
+          "interval": [
+            -0.017329282116674727,
+            -0.014879079011120087
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_se",
+          "b": "persistencia",
+          "difference": -0.014704697852544142,
+          "interval": [
+            -0.015741997168941615,
+            -0.01357590008588365
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 1,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "medida/trajectory/10": {
+      "families": {
+        "arx": {
+          "point": 0.036025055073811055,
+          "members": [
+            0.036025055073811055
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.03530946535595459,
+            0.03675452134147689
+          ]
+        },
+        "frols": {
+          "point": 0.03604306310541827,
+          "members": [
+            0.03604306310541827
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.03542777463407783,
+            0.03665469931460196
+          ]
+        },
+        "gru": {
+          "point": 0.02630298347818589,
+          "members": [
+            0.02607270554726848,
+            0.026291293025551856,
+            0.02642863800232997,
+            0.026470619681920497,
+            0.02625166113385864
+          ],
+          "diverged": false,
+          "seed_std": 0.00015786824523797007,
+          "interval": [
+            0.02594299743832843,
+            0.026674674492138645
+          ]
+        },
+        "mamba3": {
+          "point": 0.030978623142127015,
+          "members": [
+            0.03211079497834167,
+            0.029827426036482203,
+            0.03017748948710006,
+            0.03196839957091472,
+            0.03080900563779642
+          ],
+          "diverged": false,
+          "seed_std": 0.0010316625481157325,
+          "interval": [
+            0.03003949214979181,
+            0.032016979490482954
+          ]
+        },
+        "narx_completo": {
+          "point": 0.03723774978831065,
+          "members": [
+            0.03723774978831065
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.036523605661077506,
+            0.037980514473586746
+          ]
+        },
+        "narx_se": {
+          "point": 0.03640108881800188,
+          "members": [
+            0.03640108881800188
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.03567710881787864,
+            0.03719013376101161
+          ]
+        },
+        "persistencia": {
+          "point": 0.17951530574623148,
+          "members": [
+            0.17951530574623148
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.16907055559527498,
+            0.1893920076511452
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_se",
+          "difference": -0.005422465675874864,
+          "interval": [
+            -0.006420233540852801,
+            -0.004438670488906886
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.004675639663941127,
+          "interval": [
+            0.0038026441867954966,
+            0.005627021992127699
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "arx",
+          "b": "frols",
+          "difference": -1.8008031607216757e-05,
+          "interval": [
+            -0.00073724339468665,
+            0.000606946640380697
+          ],
+          "verdict": "equivalentes",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "gru",
+          "difference": 0.009722071595625166,
+          "interval": [
+            0.00904423189189327,
+            0.010421062961505204
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "mamba3",
+          "difference": 0.0050464319316840395,
+          "interval": [
+            0.0039835192509863684,
+            0.006073404894870585
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_completo",
+          "difference": -0.0012126947144995986,
+          "interval": [
+            -0.0014634680072726572,
+            -0.0009470118571613256
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_se",
+          "difference": -0.00037603374419082486,
+          "interval": [
+            -0.0011778267884296131,
+            0.00036776256384778855
+          ],
+          "verdict": "equivalentes",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "persistencia",
+          "difference": -0.14349025067242044,
+          "interval": [
+            -0.15332735934669567,
+            -0.13316690355811167
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "gru",
+          "difference": 0.009740079627232383,
+          "interval": [
+            0.009079397534311417,
+            0.010412146941145346
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "mamba3",
+          "difference": 0.005064439963291256,
+          "interval": [
+            0.004077257329865087,
+            0.0060310846271741415
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_completo",
+          "difference": -0.0011946866828923819,
+          "interval": [
+            -0.001692133921702338,
+            -0.0006203472544474078
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_se",
+          "difference": -0.0003580257125836081,
+          "interval": [
+            -0.0007711870589041728,
+            -1.6086798432658755e-05
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "persistencia",
+          "difference": -0.1434722426408132,
+          "interval": [
+            -0.15341214775210898,
+            -0.13312331960425022
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": -0.010934766310124765,
+          "interval": [
+            -0.011637361204933399,
+            -0.010279617328858015
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_se",
+          "difference": -0.010098105339815991,
+          "interval": [
+            -0.010835604170687078,
+            -0.009376996305041019
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "persistencia",
+          "difference": -0.1532123222680456,
+          "interval": [
+            -0.16290173589967485,
+            -0.14295256417889868
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": -0.006259126646183638,
+          "interval": [
+            -0.007236611220616088,
+            -0.00525183862675882
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "persistencia",
+          "difference": -0.14853668260410446,
+          "interval": [
+            -0.15819254420849754,
+            -0.13840262721026492
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "narx_se",
+          "difference": 0.0008366609703087738,
+          "interval": [
+            0.00016800850064153938,
+            0.0014575145766532113
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "persistencia",
+          "difference": -0.14227755595792083,
+          "interval": [
+            -0.1521849412693399,
+            -0.13193056816310328
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_se",
+          "b": "persistencia",
+          "difference": -0.1431142169282296,
+          "interval": [
+            -0.15290114036151572,
+            -0.13284532831859427
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 10,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "medida/trajectory/50": {
+      "families": {
+        "arx": {
+          "point": 0.058136652082803865,
+          "members": [
+            0.058136652082803865
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.056339277155584976,
+            0.06005586638184428
+          ]
+        },
+        "frols": {
+          "point": 0.047407897807118494,
+          "members": [
+            0.047407897807118494
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.046418775748064155,
+            0.04842126254341724
+          ]
+        },
+        "gru": {
+          "point": 0.026845841175210616,
+          "members": [
+            0.026490910143780206,
+            0.026730275761551035,
+            0.027061426546864827,
+            0.02712011853452234,
+            0.026826474889334664
+          ],
+          "diverged": false,
+          "seed_std": 0.00025564212154762937,
+          "interval": [
+            0.02645251321214937,
+            0.027277026074532206
+          ]
+        },
+        "mamba3": {
+          "point": 0.03578443943203517,
+          "members": [
+            0.037561084832098544,
+            0.033134823662794334,
+            0.034207924489982354,
+            0.0381159783549293,
+            0.03590238582037135
+          ],
+          "diverged": false,
+          "seed_std": 0.002127928397772334,
+          "interval": [
+            0.033972169099950975,
+            0.037659705259072904
+          ]
+        },
+        "narx_completo": {
+          "point": 0.059203044280927215,
+          "members": [
+            0.059203044280927215
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.05717307336585843,
+            0.06132744898979764
+          ]
+        },
+        "narx_se": {
+          "point": 0.04564494372296606,
+          "members": [
+            0.04564494372296606
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.04457337640527432,
+            0.04702981040192347
+          ]
+        },
+        "persistencia": {
+          "point": 0.4939538317945591,
+          "members": [
+            0.4939538317945591
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.46878706574499196,
+            0.5178400897315906
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_se",
+          "difference": -0.00986050429093089,
+          "interval": [
+            -0.011885824857929508,
+            -0.00794695285219163
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.008938598256824557,
+          "interval": [
+            0.007159093821787071,
+            0.01072736434006797
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "arx",
+          "b": "frols",
+          "difference": 0.01072875427568537,
+          "interval": [
+            0.009513450094517081,
+            0.011907040038777912
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "gru",
+          "difference": 0.03129081090759325,
+          "interval": [
+            0.02962587819368589,
+            0.03297766322619505
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "mamba3",
+          "difference": 0.022352212650768692,
+          "interval": [
+            0.020087312585490492,
+            0.02471525453061671
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_completo",
+          "difference": -0.0010663921981233504,
+          "interval": [
+            -0.001410659015090493,
+            -0.000718552927043814
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_se",
+          "difference": 0.012491708359837803,
+          "interval": [
+            0.01118204984164499,
+            0.013743449153145612
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "persistencia",
+          "difference": -0.4358171797117552,
+          "interval": [
+            -0.45866352492509577,
+            -0.41171670194749604
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "gru",
+          "difference": 0.02056205663190788,
+          "interval": [
+            0.01965536149317803,
+            0.021438530768581928
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "mamba3",
+          "difference": 0.011623458375083322,
+          "interval": [
+            0.009783237777901278,
+            0.01353164067772751
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_completo",
+          "difference": -0.01179514647380872,
+          "interval": [
+            -0.01313610086111737,
+            -0.01040708026892359
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_se",
+          "difference": 0.0017629540841524322,
+          "interval": [
+            0.0009830635698436577,
+            0.0024624727595849993
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "persistencia",
+          "difference": -0.4465459339874406,
+          "interval": [
+            -0.4699355386143206,
+            -0.42192745906743
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": -0.0323572031057166,
+          "interval": [
+            -0.034242737990002214,
+            -0.030500421276248142
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_se",
+          "difference": -0.018799102547755447,
+          "interval": [
+            -0.019918647422753608,
+            -0.017841922396751825
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "persistencia",
+          "difference": -0.4671079906193485,
+          "interval": [
+            -0.4909163535577923,
+            -0.44207781453875383
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": -0.023418604848892043,
+          "interval": [
+            -0.025908839087499566,
+            -0.021020256656236122
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "persistencia",
+          "difference": -0.4581693923625239,
+          "interval": [
+            -0.48200310009295866,
+            -0.4331642512278987
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "narx_se",
+          "difference": 0.013558100557961153,
+          "interval": [
+            0.012041545911782019,
+            0.014987291728206162
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "persistencia",
+          "difference": -0.4347507875136319,
+          "interval": [
+            -0.45747566894895,
+            -0.410853110073578
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_se",
+          "b": "persistencia",
+          "difference": -0.448308888071593,
+          "interval": [
+            -0.4719209244458356,
+            -0.42330249056522196
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 50,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "medida/endpoint/1": {
+      "families": {
+        "arx": {
+          "point": 0.02907368433177106,
+          "members": [
+            0.02907368433177106
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.02840146577970908,
+            0.0297640053478461
+          ]
+        },
+        "frols": {
+          "point": 0.029968493272031573,
+          "members": [
+            0.029968493272031573
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.029210037186737467,
+            0.03071109934914892
+          ]
+        },
+        "gru": {
+          "point": 0.02621681638682854,
+          "members": [
+            0.026129466729606136,
+            0.02619196146257452,
+            0.0262504071499971,
+            0.026329076003836507,
+            0.026183170588128423
+          ],
+          "diverged": false,
+          "seed_std": 7.601041150351568e-05,
+          "interval": [
+            0.02559742048769627,
+            0.026862706835116067
+          ]
+        },
+        "mamba3": {
+          "point": 0.028436188212523174,
+          "members": [
+            0.029042865715258076,
+            0.028050900920693286,
+            0.028043909544766925,
+            0.02860667833893337,
+            0.0284365865429642
+          ],
+          "diverged": false,
+          "seed_std": 0.00041816667867531883,
+          "interval": [
+            0.027687013931270755,
+            0.029247456361413432
+          ]
+        },
+        "narx_completo": {
+          "point": 0.029644241381613666,
+          "members": [
+            0.029644241381613666
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.028947442418328747,
+            0.030332307161742178
+          ]
+        },
+        "narx_se": {
+          "point": 0.031076391369985558,
+          "members": [
+            0.031076391369985558
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.030260624403786015,
+            0.03188354352429835
+          ]
+        },
+        "persistencia": {
+          "point": 0.0457810892225297,
+          "members": [
+            0.0457810892225297
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.0443843195178719,
+            0.04706696000102135
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_se",
+          "difference": -0.002640203157462384,
+          "interval": [
+            -0.0033164502936481877,
+            -0.0019325595144897567
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.0022193718256946354,
+          "interval": [
+            0.001742802806041055,
+            0.0027293911383208906
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "arx",
+          "b": "frols",
+          "difference": -0.0008948089402605122,
+          "interval": [
+            -0.0012289879290600207,
+            -0.0005282576752444167
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "gru",
+          "difference": 0.0028568679449425226,
+          "interval": [
+            0.0022977988989023417,
+            0.003380343212114608
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "mamba3",
+          "difference": 0.0006374961192478872,
+          "interval": [
+            5.348123288214171e-05,
+            0.0011743658577160962
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_completo",
+          "difference": -0.000570557049842605,
+          "interval": [
+            -0.0008200049917837689,
+            -0.00031865600112063186
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_se",
+          "difference": -0.002002707038214497,
+          "interval": [
+            -0.002445292427989413,
+            -0.001561775076014276
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "persistencia",
+          "difference": -0.01670740489075864,
+          "interval": [
+            -0.017875812180632444,
+            -0.01545713373227153
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "gru",
+          "difference": 0.003751676885203035,
+          "interval": [
+            0.003093711134856604,
+            0.004377051734116594
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "mamba3",
+          "difference": 0.0015323050595083994,
+          "interval": [
+            0.0008834109859370311,
+            0.0021489406823084756
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_completo",
+          "difference": 0.00032425189041790717,
+          "interval": [
+            9.419610197023559e-05,
+            0.0005461656727643316
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_se",
+          "difference": -0.0011078980979539847,
+          "interval": [
+            -0.0014021212413170767,
+            -0.0007791583340601982
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "persistencia",
+          "difference": -0.015812595950498127,
+          "interval": [
+            -0.016951945563930648,
+            -0.014629151642506031
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": -0.0034274249947851276,
+          "interval": [
+            -0.003923119695633907,
+            -0.0028725245279956
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_se",
+          "difference": -0.0048595749831570195,
+          "interval": [
+            -0.005579550899577221,
+            -0.004144813515919062
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "persistencia",
+          "difference": -0.01956427283570116,
+          "interval": [
+            -0.02072207251345977,
+            -0.018258608604829932
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": -0.0012080531690904922,
+          "interval": [
+            -0.0017577449160258163,
+            -0.000637061249510136
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "persistencia",
+          "difference": -0.017344901010006526,
+          "interval": [
+            -0.01854902358737747,
+            -0.01602101839601489
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "narx_se",
+          "difference": -0.0014321499883718919,
+          "interval": [
+            -0.0018525984022135164,
+            -0.0010044735193102637
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "persistencia",
+          "difference": -0.016136847840916034,
+          "interval": [
+            -0.017329282116674727,
+            -0.014879079011120087
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_se",
+          "b": "persistencia",
+          "difference": -0.014704697852544142,
+          "interval": [
+            -0.015741997168941615,
+            -0.01357590008588365
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 1,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "medida/endpoint/10": {
+      "families": {
+        "arx": {
+          "point": 0.044025971385956285,
+          "members": [
+            0.044025971385956285
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.04291285591443867,
+            0.04520487281907562
+          ]
+        },
+        "frols": {
+          "point": 0.04157116939405604,
+          "members": [
+            0.04157116939405604
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.040475471331436676,
+            0.04274330159188428
+          ]
+        },
+        "gru": {
+          "point": 0.0263719626139223,
+          "members": [
+            0.0260296825386395,
+            0.026228075563037814,
+            0.026498263596303646,
+            0.02672358275442855,
+            0.026380208617202
+          ],
+          "diverged": false,
+          "seed_std": 0.0002633988379236188,
+          "interval": [
+            0.025494057153973716,
+            0.02739189539329497
+          ]
+        },
+        "mamba3": {
+          "point": 0.03353908603982468,
+          "members": [
+            0.03547288466784142,
+            0.03115693283459735,
+            0.032367349435758044,
+            0.035017338373662464,
+            0.03368092488726416
+          ],
+          "diverged": false,
+          "seed_std": 0.0018022587159827858,
+          "interval": [
+            0.031758524262214816,
+            0.035431555628876676
+          ]
+        },
+        "narx_completo": {
+          "point": 0.04564724524909001,
+          "members": [
+            0.04564724524909001
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.0444836529911589,
+            0.04689413943444547
+          ]
+        },
+        "narx_se": {
+          "point": 0.04114593006866543,
+          "members": [
+            0.04114593006866543
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.03958571328012594,
+            0.043090899099645856
+          ]
+        },
+        "persistencia": {
+          "point": 0.28174764754736303,
+          "members": [
+            0.28174764754736303
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.26495459964117535,
+            0.29772379267479077
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_se",
+          "difference": -0.007606844028840751,
+          "interval": [
+            -0.00978698296010845,
+            -0.005647553575863169
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.00716712342590238,
+          "interval": [
+            0.0055742247616513176,
+            0.008805582531347236
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "arx",
+          "b": "frols",
+          "difference": 0.002454801991900242,
+          "interval": [
+            0.0016576212160520423,
+            0.0032270445075276433
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "gru",
+          "difference": 0.017654008772033984,
+          "interval": [
+            0.016547015874348373,
+            0.018809167316527237
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "mamba3",
+          "difference": 0.010486885346131604,
+          "interval": [
+            0.008732124661641284,
+            0.01227255590277971
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_completo",
+          "difference": -0.0016212738631337237,
+          "interval": [
+            -0.001999814058729725,
+            -0.0012442256881895625
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_se",
+          "difference": 0.002880041317290853,
+          "interval": [
+            0.0012623615453178708,
+            0.004266649008279624
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "persistencia",
+          "difference": -0.23772167616140674,
+          "interval": [
+            -0.2536219410698452,
+            -0.22100886572222972
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "gru",
+          "difference": 0.015199206780133742,
+          "interval": [
+            0.014058135568508955,
+            0.01637897505040314
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "mamba3",
+          "difference": 0.008032083354231362,
+          "interval": [
+            0.0063494781597665945,
+            0.009762440493443866
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_completo",
+          "difference": -0.004076075855033966,
+          "interval": [
+            -0.004799436095218705,
+            -0.0033250968821600946
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_se",
+          "difference": 0.00042523932539061116,
+          "interval": [
+            -0.0007851355008726482,
+            0.001363522349021172
+          ],
+          "verdict": "equivalentes",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "persistencia",
+          "difference": -0.240176478153307,
+          "interval": [
+            -0.25602881297797336,
+            -0.22353507254365299
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": -0.019275282635167708,
+          "interval": [
+            -0.020441911310923676,
+            -0.018206710067856065
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_se",
+          "difference": -0.014773967454743131,
+          "interval": [
+            -0.016820112573497453,
+            -0.01309711646973184
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "persistencia",
+          "difference": -0.25537568493344076,
+          "interval": [
+            -0.27132410076781394,
+            -0.2388545083226944
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": -0.012108159209265328,
+          "interval": [
+            -0.013808350520859741,
+            -0.010452516278256017
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "persistencia",
+          "difference": -0.24820856150753834,
+          "interval": [
+            -0.2639043777559555,
+            -0.23172968619887424
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "narx_se",
+          "difference": 0.004501315180424577,
+          "interval": [
+            0.002942811754431729,
+            0.005771899373656186
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "persistencia",
+          "difference": -0.23610040229827303,
+          "interval": [
+            -0.25195414360620194,
+            -0.2194660742783252
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_se",
+          "b": "persistencia",
+          "difference": -0.2406017174786976,
+          "interval": [
+            -0.2561540505273934,
+            -0.22420689958222162
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 10,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "medida/endpoint/50": {
+      "families": {
+        "arx": {
+          "point": 0.07051486769145736,
+          "members": [
+            0.07051486769145736
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.06770583428762508,
+            0.07361304966538407
+          ]
+        },
+        "frols": {
+          "point": 0.05495117438522538,
+          "members": [
+            0.05495117438522538
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.05274831793707765,
+            0.057255669116513
+          ]
+        },
+        "gru": {
+          "point": 0.0271942591412034,
+          "members": [
+            0.026894076377918668,
+            0.026778289885985934,
+            0.027291753109219954,
+            0.02788272412543177,
+            0.027124452207460677
+          ],
+          "diverged": false,
+          "seed_std": 0.00043344614110814696,
+          "interval": [
+            0.026225076154721742,
+            0.02824892659810494
+          ]
+        },
+        "mamba3": {
+          "point": 0.03857620357395657,
+          "members": [
+            0.04074915125461172,
+            0.03531932053965881,
+            0.03592085284586656,
+            0.04159412427853546,
+            0.039297568951110314
+          ],
+          "diverged": false,
+          "seed_std": 0.002828784615237232,
+          "interval": [
+            0.03603999045492,
+            0.041158426917852146
+          ]
+        },
+        "narx_completo": {
+          "point": 0.07183022373723573,
+          "members": [
+            0.07183022373723573
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.06843062945104918,
+            0.07545847135495223
+          ]
+        },
+        "narx_se": {
+          "point": 0.051150523686071724,
+          "members": [
+            0.051150523686071724
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.04934763069475527,
+            0.05315127601971423
+          ]
+        },
+        "persistencia": {
+          "point": 0.5369211527269409,
+          "members": [
+            0.5369211527269409
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.5164253085501638,
+            0.5561035158550053
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_se",
+          "difference": -0.01257432011211515,
+          "interval": [
+            -0.015422206242637251,
+            -0.00987397791350439
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.011381944432753172,
+          "interval": [
+            0.008957349860706676,
+            0.013849504408919341
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "arx",
+          "b": "frols",
+          "difference": 0.01556369330623198,
+          "interval": [
+            0.013573967576366468,
+            0.017667647772640092
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "gru",
+          "difference": 0.04332060855025396,
+          "interval": [
+            0.04082320272110869,
+            0.04590383961677671
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "mamba3",
+          "difference": 0.031938664117500785,
+          "interval": [
+            0.028672847762327362,
+            0.03536893938897264
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_completo",
+          "difference": -0.0013153560457783708,
+          "interval": [
+            -0.001959897437352226,
+            -0.0006416086135116184
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_se",
+          "difference": 0.019364344005385635,
+          "interval": [
+            0.017490167327849984,
+            0.021415958903520597
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "persistencia",
+          "difference": -0.4664062850354835,
+          "interval": [
+            -0.48466244492463467,
+            -0.4470060744244629
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "gru",
+          "difference": 0.027756915244021976,
+          "interval": [
+            0.025683341934205735,
+            0.029909570054895165
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "mamba3",
+          "difference": 0.016374970811268805,
+          "interval": [
+            0.013554739109140651,
+            0.019290508815623143
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_completo",
+          "difference": -0.01687904935201035,
+          "interval": [
+            -0.019375667139260054,
+            -0.014641366739126457
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_se",
+          "difference": 0.0038006506991536543,
+          "interval": [
+            0.00236159239309347,
+            0.0052282414755667125
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "persistencia",
+          "difference": -0.48196997834171545,
+          "interval": [
+            -0.5002378426656025,
+            -0.462453508314793
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": -0.04463596459603233,
+          "interval": [
+            -0.04773136692420103,
+            -0.041653012960789264
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_se",
+          "difference": -0.023956264544868322,
+          "interval": [
+            -0.025766776377157123,
+            -0.02216475050748838
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "persistencia",
+          "difference": -0.5097268935857374,
+          "interval": [
+            -0.5288288633032736,
+            -0.48940412123269855
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": -0.033254020163279156,
+          "interval": [
+            -0.03701249201084504,
+            -0.029647015095329382
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "persistencia",
+          "difference": -0.4983449491529843,
+          "interval": [
+            -0.5172823594327057,
+            -0.4781880864277798
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "narx_se",
+          "difference": 0.020679700051164006,
+          "interval": [
+            0.018336304242502627,
+            0.023213881597189116
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "persistencia",
+          "difference": -0.4650909289897051,
+          "interval": [
+            -0.48303389892225246,
+            -0.44603046760826515
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_se",
+          "b": "persistencia",
+          "difference": -0.48577062904086915,
+          "interval": [
+            -0.5045672047483697,
+            -0.46552632755650486
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 50,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "sem_ruido/trajectory/1": {
+      "families": {
+        "arx": {
+          "point": 0.013987753875413374,
+          "members": [
+            0.013987753875413374
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.013569449065583944,
+            0.01442158500482317
+          ]
+        },
+        "frols": {
+          "point": 0.015522956806956052,
+          "members": [
+            0.015522956806956052
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.014928301038324064,
+            0.01613712579487746
+          ]
+        },
+        "gru": {
+          "point": 0.007206703666416467,
+          "members": [
+            0.006890627900114484,
+            0.0074314979729302915,
+            0.007325132761462782,
+            0.007359826622715061,
+            0.007026433074859714
+          ],
+          "diverged": false,
+          "seed_std": 0.00023473705862291381,
+          "interval": [
+            0.006758275813745235,
+            0.007640169450726317
+          ]
+        },
+        "mamba3": {
+          "point": 0.012610633178102227,
+          "members": [
+            0.0135576261664092,
+            0.011700451305571341,
+            0.012180321731554441,
+            0.013333383155035954,
+            0.012281383531940197
+          ],
+          "diverged": false,
+          "seed_std": 0.0007970519996637567,
+          "interval": [
+            0.011878179948132474,
+            0.013381724125281
+          ]
+        },
+        "narx_completo": {
+          "point": 0.01498474938094711,
+          "members": [
+            0.01498474938094711
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.014543059339562165,
+            0.015427387563709477
+          ]
+        },
+        "narx_se": {
+          "point": 0.017469042380577077,
+          "members": [
+            0.017469042380577077
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.016880506155181503,
+            0.018059597781600344
+          ]
+        },
+        "persistencia": {
+          "point": 0.0382976757176531,
+          "members": [
+            0.0382976757176531
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.036669390603087604,
+            0.039865708373332025
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_se",
+          "difference": -0.00485840920247485,
+          "interval": [
+            -0.005705609368476684,
+            -0.003979982530017743
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.00540392951168576,
+          "interval": [
+            0.004652555755875662,
+            0.006210452455122842
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "arx",
+          "b": "frols",
+          "difference": -0.0015352029315426775,
+          "interval": [
+            -0.0020058105426117735,
+            -0.0010971972825491675
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "gru",
+          "difference": 0.006781050208996907,
+          "interval": [
+            0.00621200395074797,
+            0.007354106304161626
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "mamba3",
+          "difference": 0.001377120697311147,
+          "interval": [
+            0.0005862741118165555,
+            0.002147316272150864
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_completo",
+          "difference": -0.0009969955055337352,
+          "interval": [
+            -0.0012364353569794938,
+            -0.0007674499218940766
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_se",
+          "difference": -0.0034812885051637033,
+          "interval": [
+            -0.003964120256336256,
+            -0.0030029208019280267
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "persistencia",
+          "difference": -0.024309921842239728,
+          "interval": [
+            -0.025890061020404885,
+            -0.022697663903445072
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "gru",
+          "difference": 0.008316253140539584,
+          "interval": [
+            0.007537681350172663,
+            0.009132031159766643
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "mamba3",
+          "difference": 0.0029123236288538246,
+          "interval": [
+            0.002035165217499982,
+            0.003769743223295336
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_completo",
+          "difference": 0.0005382074260089423,
+          "interval": [
+            0.0001857971208352495,
+            0.0009143330892288238
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_se",
+          "difference": -0.0019460855736210259,
+          "interval": [
+            -0.0022103206365545486,
+            -0.0016726058416480227
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "persistencia",
+          "difference": -0.02277471891069705,
+          "interval": [
+            -0.024527797714167174,
+            -0.02101330343582915
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": -0.007778045714530642,
+          "interval": [
+            -0.00835660567383491,
+            -0.007228112388298128
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_se",
+          "difference": -0.01026233871416061,
+          "interval": [
+            -0.011103273346245541,
+            -0.00943785217832328
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "persistencia",
+          "difference": -0.031090972051236634,
+          "interval": [
+            -0.03257973308610668,
+            -0.02954608291708375
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": -0.0023741162028448823,
+          "interval": [
+            -0.00314226562905167,
+            -0.0015797720153195235
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "persistencia",
+          "difference": -0.025687042539550873,
+          "interval": [
+            -0.027275345681736028,
+            -0.02402984415993148
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "narx_se",
+          "difference": -0.002484292999629968,
+          "interval": [
+            -0.002918077464752356,
+            -0.0020232610523780933
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "persistencia",
+          "difference": -0.02331292633670599,
+          "interval": [
+            -0.024971038993702212,
+            -0.021649955950979464
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_se",
+          "b": "persistencia",
+          "difference": -0.020828633337076023,
+          "interval": [
+            -0.022479097631933707,
+            -0.01917627477910348
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 1,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "sem_ruido/trajectory/10": {
+      "families": {
+        "arx": {
+          "point": 0.025643264442556372,
+          "members": [
+            0.025643264442556372
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.024753000423645834,
+            0.02655918839948517
+          ]
+        },
+        "frols": {
+          "point": 0.02578472400745505,
+          "members": [
+            0.02578472400745505
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.025065826902764366,
+            0.026490603554487544
+          ]
+        },
+        "gru": {
+          "point": 0.008361524172929003,
+          "members": [
+            0.007731481729544737,
+            0.008404751263413047,
+            0.008692708328092866,
+            0.008718454008802851,
+            0.00826022553479151
+          ],
+          "diverged": false,
+          "seed_std": 0.0004019220472536858,
+          "interval": [
+            0.007740208134572148,
+            0.008966494338440184
+          ]
+        },
+        "mamba3": {
+          "point": 0.018199083538836033,
+          "members": [
+            0.01994490101362141,
+            0.016139258268538636,
+            0.016924949970408876,
+            0.02001934135303667,
+            0.017966967088574575
+          ],
+          "diverged": false,
+          "seed_std": 0.0017522408300698219,
+          "interval": [
+            0.016692795761826258,
+            0.01982901964013787
+          ]
+        },
+        "narx_completo": {
+          "point": 0.027317469031642845,
+          "members": [
+            0.027317469031642845
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.026446414173341082,
+            0.028242509259501846
+          ]
+        },
+        "narx_se": {
+          "point": 0.026250051928627973,
+          "members": [
+            0.026250051928627973
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.025361136273079628,
+            0.027228075132695734
+          ]
+        },
+        "persistencia": {
+          "point": 0.17800306145420564,
+          "members": [
+            0.17800306145420564
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.16763708438931876,
+            0.18790213094533556
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_se",
+          "difference": -0.00805096838979194,
+          "interval": [
+            -0.009606643684165896,
+            -0.006493240244184791
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.00983755936590703,
+          "interval": [
+            0.008364927437255852,
+            0.01138965073480056
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "arx",
+          "b": "frols",
+          "difference": -0.00014145956489867648,
+          "interval": [
+            -0.0010890950574518783,
+            0.0006921525272100479
+          ],
+          "verdict": "equivalentes",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "gru",
+          "difference": 0.01728174026962737,
+          "interval": [
+            0.01638000584785404,
+            0.018145790311683004
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "mamba3",
+          "difference": 0.00744418090372034,
+          "interval": [
+            0.005836216064982944,
+            0.009049118428580478
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_completo",
+          "difference": -0.0016742045890864726,
+          "interval": [
+            -0.0019858811635443292,
+            -0.0013362699375301622
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_se",
+          "difference": -0.0006067874860716006,
+          "interval": [
+            -0.0016676633304452682,
+            0.0003260439357534138
+          ],
+          "verdict": "equivalentes",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "persistencia",
+          "difference": -0.15235979701164926,
+          "interval": [
+            -0.16206596275047533,
+            -0.14219075164185957
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "gru",
+          "difference": 0.017423199834526046,
+          "interval": [
+            0.01662777945425483,
+            0.01826735748464759
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "mamba3",
+          "difference": 0.007585640468619016,
+          "interval": [
+            0.006008522741797372,
+            0.009094438963140435
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_completo",
+          "difference": -0.0015327450241877962,
+          "interval": [
+            -0.0022512832422186477,
+            -0.0007313498648722529
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_se",
+          "difference": -0.00046532792117292415,
+          "interval": [
+            -0.0010105170021951493,
+            -1.3333207588249463e-06
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "persistencia",
+          "difference": -0.1522183374467506,
+          "interval": [
+            -0.16215077683022686,
+            -0.1418933769862347
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": -0.018955944858713842,
+          "interval": [
+            -0.019788894299914567,
+            -0.018117267474178217
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_se",
+          "difference": -0.01788852775569897,
+          "interval": [
+            -0.018728851861189808,
+            -0.017022587572644257
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "persistencia",
+          "difference": -0.16964153728127662,
+          "interval": [
+            -0.17918449570101894,
+            -0.15959954557291
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": -0.009118385492806812,
+          "interval": [
+            -0.01064243987439811,
+            -0.007565720021367257
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "persistencia",
+          "difference": -0.1598039779153696,
+          "interval": [
+            -0.16944026109432744,
+            -0.14969222876869184
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "narx_se",
+          "difference": 0.001067417103014872,
+          "interval": [
+            0.00013572092150642562,
+            0.001863011066164575
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "persistencia",
+          "difference": -0.1506855924225628,
+          "interval": [
+            -0.16047035000730836,
+            -0.14045935617764763
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_se",
+          "b": "persistencia",
+          "difference": -0.15175300952557766,
+          "interval": [
+            -0.16149438485826095,
+            -0.14160597543354814
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 10,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "sem_ruido/trajectory/50": {
+      "families": {
+        "arx": {
+          "point": 0.05232356466673277,
+          "members": [
+            0.05232356466673277
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.05040162279637212,
+            0.05435691692875954
+          ]
+        },
+        "frols": {
+          "point": 0.04035314795030033,
+          "members": [
+            0.04035314795030033
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.039216454420299134,
+            0.04157323229951679
+          ]
+        },
+        "gru": {
+          "point": 0.010016398623233478,
+          "members": [
+            0.00907957362157808,
+            0.00984256226994693,
+            0.010489702408120426,
+            0.010674038145919747,
+            0.009996116670602202
+          ],
+          "diverged": false,
+          "seed_std": 0.0006254553808307342,
+          "interval": [
+            0.009132973381207879,
+            0.010883792314888419
+          ]
+        },
+        "mamba3": {
+          "point": 0.02560931281517851,
+          "members": [
+            0.028009786677823573,
+            0.021843687914761777,
+            0.023512197308271237,
+            0.028870045945397993,
+            0.025810846229637967
+          ],
+          "diverged": false,
+          "seed_std": 0.0029585932201320877,
+          "interval": [
+            0.023112713935210437,
+            0.028164415986967766
+          ]
+        },
+        "narx_completo": {
+          "point": 0.053528990739261144,
+          "members": [
+            0.053528990739261144
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.0513936949617351,
+            0.05576472925305531
+          ]
+        },
+        "narx_se": {
+          "point": 0.038306619125212146,
+          "members": [
+            0.038306619125212146
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.03695662210920627,
+            0.040047858369674304
+          ]
+        },
+        "persistencia": {
+          "point": 0.4933470799027839,
+          "members": [
+            0.4933470799027839
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.46828652849285773,
+            0.5170855751570644
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_se",
+          "difference": -0.012697306310033636,
+          "interval": [
+            -0.015460683638869491,
+            -0.010102407496664297
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.015592914191945032,
+          "interval": [
+            0.013080921805189508,
+            0.018105149876445705
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "arx",
+          "b": "frols",
+          "difference": 0.011970416716432439,
+          "interval": [
+            0.010666689116804164,
+            0.013185833709743869
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "gru",
+          "difference": 0.042307166043499295,
+          "interval": [
+            0.0406010627483588,
+            0.04400770568536486
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "mamba3",
+          "difference": 0.02671425185155426,
+          "interval": [
+            0.023895021796042453,
+            0.029654219810582066
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_completo",
+          "difference": -0.0012054260725283747,
+          "interval": [
+            -0.0015758534390703585,
+            -0.00083434393633873
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_se",
+          "difference": 0.014016945541520623,
+          "interval": [
+            0.012593327137598288,
+            0.015354394714954658
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "persistencia",
+          "difference": -0.44102351523605116,
+          "interval": [
+            -0.4637166440299323,
+            -0.41705622864197495
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "gru",
+          "difference": 0.030336749327066852,
+          "interval": [
+            0.029262011030666328,
+            0.03143848033851129
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "mamba3",
+          "difference": 0.01474383513512182,
+          "interval": [
+            0.012263796572311914,
+            0.0173563768193823
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_completo",
+          "difference": -0.013175842788960813,
+          "interval": [
+            -0.014553359074393944,
+            -0.011713021104300135
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_se",
+          "difference": 0.002046528825088184,
+          "interval": [
+            0.0010681612165274676,
+            0.0029030086395546023
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "persistencia",
+          "difference": -0.4529939319524836,
+          "interval": [
+            -0.4760968470962846,
+            -0.42853763105173304
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": -0.04351259211602766,
+          "interval": [
+            -0.04540927080675848,
+            -0.041631085167088897
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_se",
+          "difference": -0.02829022050197867,
+          "interval": [
+            -0.029656718569263312,
+            -0.02701400801431439
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "persistencia",
+          "difference": -0.4833306812795504,
+          "interval": [
+            -0.5068203766767826,
+            -0.4585772183464826
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": -0.027919677924082634,
+          "interval": [
+            -0.030976232570310958,
+            -0.02499654002141394
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "persistencia",
+          "difference": -0.4677377670876054,
+          "interval": [
+            -0.49133607070988566,
+            -0.44295501536376486
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "narx_se",
+          "difference": 0.015222371614048998,
+          "interval": [
+            0.013609841963273,
+            0.016724159667213627
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "persistencia",
+          "difference": -0.4398180891635228,
+          "interval": [
+            -0.4623877702353613,
+            -0.41603828915311625
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_se",
+          "b": "persistencia",
+          "difference": -0.45504046077757176,
+          "interval": [
+            -0.47843208980961466,
+            -0.4302667337058288
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 50,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "sem_ruido/endpoint/1": {
+      "families": {
+        "arx": {
+          "point": 0.013987753875413374,
+          "members": [
+            0.013987753875413374
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.013569449065583944,
+            0.01442158500482317
+          ]
+        },
+        "frols": {
+          "point": 0.015522956806956052,
+          "members": [
+            0.015522956806956052
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.014928301038324064,
+            0.01613712579487746
+          ]
+        },
+        "gru": {
+          "point": 0.007206703666416467,
+          "members": [
+            0.006890627900114484,
+            0.0074314979729302915,
+            0.007325132761462782,
+            0.007359826622715061,
+            0.007026433074859714
+          ],
+          "diverged": false,
+          "seed_std": 0.00023473705862291381,
+          "interval": [
+            0.006758275813745235,
+            0.007640169450726317
+          ]
+        },
+        "mamba3": {
+          "point": 0.012610633178102227,
+          "members": [
+            0.0135576261664092,
+            0.011700451305571341,
+            0.012180321731554441,
+            0.013333383155035954,
+            0.012281383531940197
+          ],
+          "diverged": false,
+          "seed_std": 0.0007970519996637567,
+          "interval": [
+            0.011878179948132474,
+            0.013381724125281
+          ]
+        },
+        "narx_completo": {
+          "point": 0.01498474938094711,
+          "members": [
+            0.01498474938094711
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.014543059339562165,
+            0.015427387563709477
+          ]
+        },
+        "narx_se": {
+          "point": 0.017469042380577077,
+          "members": [
+            0.017469042380577077
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.016880506155181503,
+            0.018059597781600344
+          ]
+        },
+        "persistencia": {
+          "point": 0.0382976757176531,
+          "members": [
+            0.0382976757176531
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.036669390603087604,
+            0.039865708373332025
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_se",
+          "difference": -0.00485840920247485,
+          "interval": [
+            -0.005705609368476684,
+            -0.003979982530017743
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.00540392951168576,
+          "interval": [
+            0.004652555755875662,
+            0.006210452455122842
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "arx",
+          "b": "frols",
+          "difference": -0.0015352029315426775,
+          "interval": [
+            -0.0020058105426117735,
+            -0.0010971972825491675
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "gru",
+          "difference": 0.006781050208996907,
+          "interval": [
+            0.00621200395074797,
+            0.007354106304161626
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "mamba3",
+          "difference": 0.001377120697311147,
+          "interval": [
+            0.0005862741118165555,
+            0.002147316272150864
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_completo",
+          "difference": -0.0009969955055337352,
+          "interval": [
+            -0.0012364353569794938,
+            -0.0007674499218940766
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_se",
+          "difference": -0.0034812885051637033,
+          "interval": [
+            -0.003964120256336256,
+            -0.0030029208019280267
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "persistencia",
+          "difference": -0.024309921842239728,
+          "interval": [
+            -0.025890061020404885,
+            -0.022697663903445072
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "gru",
+          "difference": 0.008316253140539584,
+          "interval": [
+            0.007537681350172663,
+            0.009132031159766643
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "mamba3",
+          "difference": 0.0029123236288538246,
+          "interval": [
+            0.002035165217499982,
+            0.003769743223295336
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_completo",
+          "difference": 0.0005382074260089423,
+          "interval": [
+            0.0001857971208352495,
+            0.0009143330892288238
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_se",
+          "difference": -0.0019460855736210259,
+          "interval": [
+            -0.0022103206365545486,
+            -0.0016726058416480227
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "persistencia",
+          "difference": -0.02277471891069705,
+          "interval": [
+            -0.024527797714167174,
+            -0.02101330343582915
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": -0.007778045714530642,
+          "interval": [
+            -0.00835660567383491,
+            -0.007228112388298128
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_se",
+          "difference": -0.01026233871416061,
+          "interval": [
+            -0.011103273346245541,
+            -0.00943785217832328
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "persistencia",
+          "difference": -0.031090972051236634,
+          "interval": [
+            -0.03257973308610668,
+            -0.02954608291708375
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": -0.0023741162028448823,
+          "interval": [
+            -0.00314226562905167,
+            -0.0015797720153195235
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "persistencia",
+          "difference": -0.025687042539550873,
+          "interval": [
+            -0.027275345681736028,
+            -0.02402984415993148
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "narx_se",
+          "difference": -0.002484292999629968,
+          "interval": [
+            -0.002918077464752356,
+            -0.0020232610523780933
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "persistencia",
+          "difference": -0.02331292633670599,
+          "interval": [
+            -0.024971038993702212,
+            -0.021649955950979464
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_se",
+          "b": "persistencia",
+          "difference": -0.020828633337076023,
+          "interval": [
+            -0.022479097631933707,
+            -0.01917627477910348
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 1,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "sem_ruido/endpoint/10": {
+      "families": {
+        "arx": {
+          "point": 0.03597678207267746,
+          "members": [
+            0.03597678207267746
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.03458639715296261,
+            0.03746518380794507
+          ]
+        },
+        "frols": {
+          "point": 0.033014922345202445,
+          "members": [
+            0.033014922345202445
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.03204180817297446,
+            0.03400442967368202
+          ]
+        },
+        "gru": {
+          "point": 0.009248640768653033,
+          "members": [
+            0.008364544476625662,
+            0.009092448526237766,
+            0.00971534821988615,
+            0.009830685888527688,
+            0.0092401767319879
+          ],
+          "diverged": false,
+          "seed_std": 0.0005836707712166032,
+          "interval": [
+            0.008448045136527657,
+            0.01006003292876575
+          ]
+        },
+        "mamba3": {
+          "point": 0.02240012910348922,
+          "members": [
+            0.024940233470117295,
+            0.0193378886223834,
+            0.02053701063637342,
+            0.024824700714915604,
+            0.02236081207365638
+          ],
+          "diverged": false,
+          "seed_std": 0.0025090212587662425,
+          "interval": [
+            0.020244171557754355,
+            0.02470832872794178
+          ]
+        },
+        "narx_completo": {
+          "point": 0.03791088132516902,
+          "members": [
+            0.03791088132516902
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.03652170907935222,
+            0.039429128750023155
+          ]
+        },
+        "narx_se": {
+          "point": 0.03260169401280396,
+          "members": [
+            0.03260169401280396
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.03100698715288646,
+            0.034624397109488315
+          ]
+        },
+        "persistencia": {
+          "point": 0.28083285854230144,
+          "members": [
+            0.28083285854230144
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.2642996113450531,
+            0.2965027427918051
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_se",
+          "difference": -0.010201564909314741,
+          "interval": [
+            -0.012642800148657683,
+            -0.007874825916137307
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.013151488334836186,
+          "interval": [
+            0.011035265330212053,
+            0.015325965437911296
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "arx",
+          "b": "frols",
+          "difference": 0.002961859727475015,
+          "interval": [
+            0.0017310318556873344,
+            0.004007069032995997
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "gru",
+          "difference": 0.026728141304024428,
+          "interval": [
+            0.025415415679053033,
+            0.027978830042746115
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "mamba3",
+          "difference": 0.013576652969188242,
+          "interval": [
+            0.011330540705622113,
+            0.015892978473030225
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_completo",
+          "difference": -0.001934099252491557,
+          "interval": [
+            -0.002345299477316355,
+            -0.0014983830822569988
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_se",
+          "difference": 0.0033750880598735003,
+          "interval": [
+            0.0017738190821938796,
+            0.004896212067166367
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "persistencia",
+          "difference": -0.24485607646962398,
+          "interval": [
+            -0.26015510770713407,
+            -0.22870602380341107
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "gru",
+          "difference": 0.023766281576549413,
+          "interval": [
+            0.022811840737287332,
+            0.024726765976139934
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "mamba3",
+          "difference": 0.010614793241713227,
+          "interval": [
+            0.008487126461190854,
+            0.012765591243947542
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_completo",
+          "difference": -0.004895958979966572,
+          "interval": [
+            -0.005988170414504564,
+            -0.0036988729865957623
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_se",
+          "difference": 0.00041322833239848533,
+          "interval": [
+            -0.0008814081317155623,
+            0.0014619046583316322
+          ],
+          "verdict": "equivalentes",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "persistencia",
+          "difference": -0.247817936197099,
+          "interval": [
+            -0.2632866785499912,
+            -0.2315276123516888
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": -0.028662240556515985,
+          "interval": [
+            -0.029909984248007095,
+            -0.027426973307537208
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_se",
+          "difference": -0.023353053244150927,
+          "interval": [
+            -0.024900051004890327,
+            -0.021949173977375017
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "persistencia",
+          "difference": -0.2715842177736484,
+          "interval": [
+            -0.28690165965841663,
+            -0.2554772667053697
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": -0.015510752221679799,
+          "interval": [
+            -0.01775623298706659,
+            -0.013313312447819088
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "persistencia",
+          "difference": -0.25843272943881224,
+          "interval": [
+            -0.27382459281789046,
+            -0.24222777529901843
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "narx_se",
+          "difference": 0.005309187312365057,
+          "interval": [
+            0.003796652133990691,
+            0.006751768851462163
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "persistencia",
+          "difference": -0.24292197721713243,
+          "interval": [
+            -0.25814669652654043,
+            -0.22678896284533664
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_se",
+          "b": "persistencia",
+          "difference": -0.24823116452949748,
+          "interval": [
+            -0.2633554803356713,
+            -0.2323496404910239
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 10,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "sem_ruido/endpoint/50": {
+      "families": {
+        "arx": {
+          "point": 0.06570279596896783,
+          "members": [
+            0.06570279596896783
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.06299265344164255,
+            0.06853520951561988
+          ]
+        },
+        "frols": {
+          "point": 0.04949600125009592,
+          "members": [
+            0.04949600125009592
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.04751476427205406,
+            0.05145779039027534
+          ]
+        },
+        "gru": {
+          "point": 0.01119098981572515,
+          "members": [
+            0.010261431118298771,
+            0.010847776780360759,
+            0.011628732635106066,
+            0.012102435554484878,
+            0.011114572990375285
+          ],
+          "diverged": false,
+          "seed_std": 0.0007088840175628936,
+          "interval": [
+            0.0101397432890563,
+            0.012266514060045922
+          ]
+        },
+        "mamba3": {
+          "point": 0.02977177266101569,
+          "members": [
+            0.03236169401659085,
+            0.025240379127169626,
+            0.02705919855963062,
+            0.03378424370872805,
+            0.030413347892959287
+          ],
+          "diverged": false,
+          "seed_std": 0.0035745916175531365,
+          "interval": [
+            0.026683193964060787,
+            0.0328689458554015
+          ]
+        },
+        "narx_completo": {
+          "point": 0.06710663331335281,
+          "members": [
+            0.06710663331335281
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.06390226132998235,
+            0.07041423850743418
+          ]
+        },
+        "narx_se": {
+          "point": 0.04579448143362356,
+          "members": [
+            0.04579448143362356
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.043544946628962286,
+            0.048535239499860126
+          ]
+        },
+        "persistencia": {
+          "point": 0.5360548556598691,
+          "members": [
+            0.5360548556598691
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.5152164848114408,
+            0.5556367419403445
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_se",
+          "difference": -0.01602270877260787,
+          "interval": [
+            -0.019804497129823243,
+            -0.012509437036288339
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.018580782845290536,
+          "interval": [
+            0.015467367062536303,
+            0.02169083910471105
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": true
+        },
+        {
+          "a": "arx",
+          "b": "frols",
+          "difference": 0.01620679471887191,
+          "interval": [
+            0.014549696007313428,
+            0.017839175975378534
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "gru",
+          "difference": 0.05451180615324268,
+          "interval": [
+            0.05209505151953377,
+            0.05693350745299001
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "mamba3",
+          "difference": 0.03593102330795214,
+          "interval": [
+            0.03223932680067742,
+            0.03972677189050569
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_completo",
+          "difference": -0.0014038373443849839,
+          "interval": [
+            -0.0020192970247878,
+            -0.0007596349421587351
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "narx_se",
+          "difference": 0.019908314535344272,
+          "interval": [
+            0.018154262356855536,
+            0.021647070981436395
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "arx",
+          "b": "persistencia",
+          "difference": -0.47035205969090127,
+          "interval": [
+            -0.488933371457985,
+            -0.4506564632238689
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "gru",
+          "difference": 0.03830501143437077,
+          "interval": [
+            0.0364514965674749,
+            0.04019565400667045
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "mamba3",
+          "difference": 0.019724228589080232,
+          "interval": [
+            0.016532597216718292,
+            0.023138381913573564
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_completo",
+          "difference": -0.017610632063256894,
+          "interval": [
+            -0.019557351045688322,
+            -0.01571185614696769
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "narx_se",
+          "difference": 0.0037015198164723623,
+          "interval": [
+            0.0018997753625429742,
+            0.005257090091273044
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "frols",
+          "b": "persistencia",
+          "difference": -0.4865588544097732,
+          "interval": [
+            -0.5050743932314128,
+            -0.46667092548328787
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": -0.05591564349762766,
+          "interval": [
+            -0.05879804271932845,
+            -0.053052545724994224
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "narx_se",
+          "difference": -0.034603491617898406,
+          "interval": [
+            -0.03686389735515993,
+            -0.03250833769892544
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "gru",
+          "b": "persistencia",
+          "difference": -0.5248638658441439,
+          "interval": [
+            -0.5442606848715499,
+            -0.5041449951735213
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": -0.037334860652337126,
+          "interval": [
+            -0.04140770002888505,
+            -0.03338386573519729
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "mamba3",
+          "b": "persistencia",
+          "difference": -0.5062830829988534,
+          "interval": [
+            -0.5255902173753059,
+            -0.4858745247586585
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "narx_se",
+          "difference": 0.021312151879729256,
+          "interval": [
+            0.019195219857263794,
+            0.0233112865846093
+          ],
+          "verdict": "b_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_completo",
+          "b": "persistencia",
+          "difference": -0.4689482223465163,
+          "interval": [
+            -0.48726690300826825,
+            -0.44958427823079694
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        },
+        {
+          "a": "narx_se",
+          "b": "persistencia",
+          "difference": -0.4902603742262455,
+          "interval": [
+            -0.5094441032742354,
+            -0.46951705540948613
+          ],
+          "verdict": "a_menor",
+          "pre_registrada": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 50,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    }
+  },
+  "h3": {
+    "network": "mamba3",
+    "verdicts": {
+      "narx_se": "a_menor",
+      "gru": "b_menor"
+    },
+    "sustained": false,
+    "confidence": 0.9833333333333333,
+    "confirmatory": true,
+    "comparisons": [
+      {
+        "a": "mamba3",
+        "b": "narx_se",
+        "difference": -0.00986050429093089,
+        "interval": [
+          -0.012278574652265208,
+          -0.007611100286410509
+        ],
+        "verdict": "a_menor"
+      },
+      {
+        "a": "mamba3",
+        "b": "gru",
+        "difference": 0.008938598256824557,
+        "interval": [
+          0.0068258819675098975,
+          0.01107847409401505
+        ],
+        "verdict": "b_menor"
+      }
+    ],
+    "metric": "RMSE da trajetória no horizonte de escolha, contra a medição"
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "testes": [
+    "multisseno",
+    "flecha_completa",
+    "flecha_sem_extrapolacao"
+  ],
+  "unidade": "mV",
+  "historico": 50,
+  "origem": 50,
+  "a_partir_da_amostra": 51,
+  "amostra_oficial": 50,
+  "flecha_sem_extrapolacao": "trecho inicial da simulação da flecha completa",
+  "limite_divergencia": 2.163327680143353,
+  "unidade_do_limite": "V",
+  "regra_de_divergencia": "seção 1: previsão não finita ou |ŷ| acima do limite vale RMSE infinito (null no JSON; veja divergencia_por_teste e divergente_por_teste)",
+  "familias": {
+    "persistencia": {
+      "membros": [
+        {
+          "modelo": "Persistência",
+          "rmse": {
+            "multisseno": 99.28559269160426,
+            "flecha_completa": 53.52517398808481,
+            "flecha_sem_extrapolacao": 43.06420390137703
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 99.28559269160426,
+            "flecha_completa": 53.52517398808481,
+            "flecha_sem_extrapolacao": 43.06420390137703
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "multisseno": 99.28559269160426,
+        "flecha_completa": 53.52517398808481,
+        "flecha_sem_extrapolacao": 43.06420390137703
+      },
+      "divergente_por_teste": {
+        "multisseno": false,
+        "flecha_completa": false,
+        "flecha_sem_extrapolacao": false
+      }
+    },
+    "arx": {
+      "membros": [
+        {
+          "modelo": "ARX(16,32) [medido]",
+          "rmse": {
+            "multisseno": 7.15157663311115,
+            "flecha_completa": 14.866813661285077,
+            "flecha_sem_extrapolacao": 6.666180320647571
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 7.15157663311115,
+            "flecha_completa": 14.866813661285077,
+            "flecha_sem_extrapolacao": 6.666180320647571
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "multisseno": 7.15157663311115,
+        "flecha_completa": 14.866813661285077,
+        "flecha_sem_extrapolacao": 6.666180320647571
+      },
+      "divergente_por_teste": {
+        "multisseno": false,
+        "flecha_completa": false,
+        "flecha_sem_extrapolacao": false
+      }
+    },
+    "narx_completo": {
+      "membros": [
+        {
+          "modelo": "NARX(2,2) grau 4 [medido]",
+          "rmse": {
+            "multisseno": 4.344732866228466,
+            "flecha_completa": 4.666165786513928,
+            "flecha_sem_extrapolacao": 3.356882290947594
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 4.344732866228466,
+            "flecha_completa": 4.666165786513928,
+            "flecha_sem_extrapolacao": 3.356882290947594
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "multisseno": 4.344732866228466,
+        "flecha_completa": 4.666165786513928,
+        "flecha_sem_extrapolacao": 3.356882290947594
+      },
+      "divergente_por_teste": {
+        "multisseno": false,
+        "flecha_completa": false,
+        "flecha_sem_extrapolacao": false
+      }
+    },
+    "frols": {
+      "membros": [
+        {
+          "modelo": "FROLS 30 termos (dic. 10,3) [medido]",
+          "rmse": {
+            "multisseno": 0.6117036620703562,
+            "flecha_completa": 0.9399802118714438,
+            "flecha_sem_extrapolacao": 0.5203728872978709
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 0.6117036620703562,
+            "flecha_completa": 0.9399802118714438,
+            "flecha_sem_extrapolacao": 0.5203728872978709
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "multisseno": 0.6117036620703562,
+        "flecha_completa": 0.9399802118714438,
+        "flecha_sem_extrapolacao": 0.5203728872978709
+      },
+      "divergente_por_teste": {
+        "multisseno": false,
+        "flecha_completa": false,
+        "flecha_sem_extrapolacao": false
+      }
+    },
+    "narx_se": {
+      "membros": [
+        {
+          "modelo": "NARX-SE 30 termos (dic. 10,3) [medido]",
+          "rmse": {
+            "multisseno": 0.33700523501904195,
+            "flecha_completa": 0.6396157748450052,
+            "flecha_sem_extrapolacao": 0.3751257367395846
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 0.33700523501904195,
+            "flecha_completa": 0.6396157748450052,
+            "flecha_sem_extrapolacao": 0.3751257367395846
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "multisseno": 0.33700523501904195,
+        "flecha_completa": 0.6396157748450052,
+        "flecha_sem_extrapolacao": 0.3751257367395846
+      },
+      "divergente_por_teste": {
+        "multisseno": false,
+        "flecha_completa": false,
+        "flecha_sem_extrapolacao": false
+      }
+    },
+    "mamba3": {
+      "membros": [
+        {
+          "modelo": "Mamba-3 (semente 1)",
+          "rmse": {
+            "multisseno": 1.7878342460038479,
+            "flecha_completa": 4.449026591242807,
+            "flecha_sem_extrapolacao": 1.51921606018812
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 1.7878342460038479,
+            "flecha_completa": 4.449026591242807,
+            "flecha_sem_extrapolacao": 1.51921606018812
+          }
+        },
+        {
+          "modelo": "Mamba-3 (semente 2)",
+          "rmse": {
+            "multisseno": 7.6289255431097205,
+            "flecha_completa": 17.403774830593633,
+            "flecha_sem_extrapolacao": 10.942365058680119
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 7.6289255431097205,
+            "flecha_completa": 17.403774830593633,
+            "flecha_sem_extrapolacao": 10.942365058680119
+          }
+        },
+        {
+          "modelo": "Mamba-3 (semente 3)",
+          "rmse": {
+            "multisseno": 1.668514166430794,
+            "flecha_completa": 3.7229321493701186,
+            "flecha_sem_extrapolacao": 1.4753499164487787
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 1.668514166430794,
+            "flecha_completa": 3.7229321493701186,
+            "flecha_sem_extrapolacao": 1.4753499164487787
+          }
+        },
+        {
+          "modelo": "Mamba-3 (semente 4)",
+          "rmse": {
+            "multisseno": 2.1180115521110845,
+            "flecha_completa": 4.583127036254185,
+            "flecha_sem_extrapolacao": 1.9837977613429876
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 2.1180115521110845,
+            "flecha_completa": 4.583127036254185,
+            "flecha_sem_extrapolacao": 1.9837977613429876
+          }
+        },
+        {
+          "modelo": "Mamba-3 (semente 5)",
+          "rmse": {
+            "multisseno": 1.6781153604221704,
+            "flecha_completa": 4.441339893930711,
+            "flecha_sem_extrapolacao": 1.3268508158217311
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 1.6781153604221704,
+            "flecha_completa": 4.441339893930711,
+            "flecha_sem_extrapolacao": 1.3268508158217311
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "multisseno": 2.9762801736155238,
+        "flecha_completa": 6.920040100278291,
+        "flecha_sem_extrapolacao": 3.449515922496347
+      },
+      "divergente_por_teste": {
+        "multisseno": false,
+        "flecha_completa": false,
+        "flecha_sem_extrapolacao": false
+      }
+    },
+    "gru": {
+      "membros": [
+        {
+          "modelo": "GRU (semente 1)",
+          "rmse": {
+            "multisseno": 0.42842372492320474,
+            "flecha_completa": 1.4981646149252263,
+            "flecha_sem_extrapolacao": 0.37587333226685515
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 0.42842372492320474,
+            "flecha_completa": 1.4981646149252263,
+            "flecha_sem_extrapolacao": 0.37587333226685515
+          }
+        },
+        {
+          "modelo": "GRU (semente 2)",
+          "rmse": {
+            "multisseno": 0.4779552304861571,
+            "flecha_completa": 1.8730302808260928,
+            "flecha_sem_extrapolacao": 0.44062550828335467
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 0.4779552304861571,
+            "flecha_completa": 1.8730302808260928,
+            "flecha_sem_extrapolacao": 0.44062550828335467
+          }
+        },
+        {
+          "modelo": "GRU (semente 3)",
+          "rmse": {
+            "multisseno": 0.4065672211608279,
+            "flecha_completa": 1.6167710317701822,
+            "flecha_sem_extrapolacao": 0.3839519866329588
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 0.4065672211608279,
+            "flecha_completa": 1.6167710317701822,
+            "flecha_sem_extrapolacao": 0.3839519866329588
+          }
+        },
+        {
+          "modelo": "GRU (semente 4)",
+          "rmse": {
+            "multisseno": 0.4996330788734555,
+            "flecha_completa": 2.124605807489786,
+            "flecha_sem_extrapolacao": 0.47209684956048076
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 0.4996330788734555,
+            "flecha_completa": 2.124605807489786,
+            "flecha_sem_extrapolacao": 0.47209684956048076
+          }
+        },
+        {
+          "modelo": "GRU (semente 5)",
+          "rmse": {
+            "multisseno": 0.35917619509588095,
+            "flecha_completa": 1.6163197621808736,
+            "flecha_sem_extrapolacao": 0.3402940000300486
+          },
+          "divergencia": false,
+          "divergencia_por_teste": {
+            "multisseno": false,
+            "flecha_completa": false,
+            "flecha_sem_extrapolacao": false
+          },
+          "rmse_antes_da_regra_de_divergencia": {
+            "multisseno": 0.35917619509588095,
+            "flecha_completa": 1.6163197621808736,
+            "flecha_sem_extrapolacao": 0.3402940000300486
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "multisseno": 0.43435109010790524,
+        "flecha_completa": 1.745778299438432,
+        "flecha_sem_extrapolacao": 0.40256833535473957
+      },
+      "divergente_por_teste": {
+        "multisseno": false,
+        "flecha_completa": false,
+        "flecha_sem_extrapolacao": false
+      }
+    }
+  }
+}

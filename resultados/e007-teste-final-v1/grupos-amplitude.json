@@ -1,0 +1,232 @@
+{
+  "criterio": "dentro: max |y| dos alvos da janela <= max |y| medido no treino",
+  "limite": 0.2163327680143353,
+  "unidade": "V",
+  "janelas_dentro": 2988,
+  "janelas_fora": 64,
+  "horizonte_passos": 50,
+  "descritivo": "sem bootstrap",
+  "limite_divergencia": 2.163327680143353,
+  "regra_de_divergencia": "seção 1: janela divergente de um membro (não finita ou |ŷ| acima do limite) faz o RMSE dele no grupo valer infinito (null no JSON; veja divergente)",
+  "familias": {
+    "persistencia": {
+      "membros": [
+        {
+          "modelo": "Persistência",
+          "dentro": 0.07274178961137763,
+          "fora": 0.1480242373748166,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "dentro": 0.07274178961137763,
+        "fora": 0.1480242373748166
+      },
+      "divergente": {
+        "dentro": false,
+        "fora": false
+      }
+    },
+    "arx": {
+      "membros": [
+        {
+          "modelo": "ARX(16,32) [medido]",
+          "dentro": 0.005842091630842615,
+          "fora": 0.046598263633825465,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "dentro": 0.005842091630842615,
+        "fora": 0.046598263633825465
+      },
+      "divergente": {
+        "dentro": false,
+        "fora": false
+      }
+    },
+    "narx_completo": {
+      "membros": [
+        {
+          "modelo": "NARX(2,2) grau 4 [medido]",
+          "dentro": 0.0031351492353292845,
+          "fora": 0.008419442037329816,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "dentro": 0.0031351492353292845,
+        "fora": 0.008419442037329816
+      },
+      "divergente": {
+        "dentro": false,
+        "fora": false
+      }
+    },
+    "frols": {
+      "membros": [
+        {
+          "modelo": "FROLS 30 termos (dic. 10,3) [medido]",
+          "dentro": 0.0005126613752727215,
+          "fora": 0.0029006291059045773,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "dentro": 0.0005126613752727215,
+        "fora": 0.0029006291059045773
+      },
+      "divergente": {
+        "dentro": false,
+        "fora": false
+      }
+    },
+    "narx_se": {
+      "membros": [
+        {
+          "modelo": "NARX-SE 30 termos (dic. 10,3) [medido]",
+          "dentro": 0.00037247236097517797,
+          "fora": 0.0020542202374209547,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "dentro": 0.00037247236097517797,
+        "fora": 0.0020542202374209547
+      },
+      "divergente": {
+        "dentro": false,
+        "fora": false
+      }
+    },
+    "mamba3": {
+      "membros": [
+        {
+          "modelo": "Mamba-3 (semente 1)",
+          "dentro": 0.0019389584619927203,
+          "fora": 0.015814541465232656,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        },
+        {
+          "modelo": "Mamba-3 (semente 2)",
+          "dentro": 0.0017789332142669487,
+          "fora": 0.01563451405117993,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        },
+        {
+          "modelo": "Mamba-3 (semente 3)",
+          "dentro": 0.0018351162659989598,
+          "fora": 0.013239705605211516,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        },
+        {
+          "modelo": "Mamba-3 (semente 4)",
+          "dentro": 0.0021994793993663927,
+          "fora": 0.015890167311894385,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        },
+        {
+          "modelo": "Mamba-3 (semente 5)",
+          "dentro": 0.0018153674941340828,
+          "fora": 0.016193957910429952,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "dentro": 0.001913570967151821,
+        "fora": 0.015354577268789688
+      },
+      "divergente": {
+        "dentro": false,
+        "fora": false
+      }
+    },
+    "gru": {
+      "membros": [
+        {
+          "modelo": "GRU (semente 1)",
+          "dentro": 0.000400082498071915,
+          "fora": 0.005682113920689402,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        },
+        {
+          "modelo": "GRU (semente 2)",
+          "dentro": 0.000467638274610784,
+          "fora": 0.007411032002878675,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        },
+        {
+          "modelo": "GRU (semente 3)",
+          "dentro": 0.0004020437573945416,
+          "fora": 0.006246724240406294,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        },
+        {
+          "modelo": "GRU (semente 4)",
+          "dentro": 0.00047172141868175217,
+          "fora": 0.008253690795025002,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        },
+        {
+          "modelo": "GRU (semente 5)",
+          "dentro": 0.0003508067860266572,
+          "fora": 0.006290953100019744,
+          "janelas_divergentes": {
+            "dentro": 0,
+            "fora": 0
+          }
+        }
+      ],
+      "media_entre_membros": {
+        "dentro": 0.00041845854695713006,
+        "fora": 0.0067769028118038225
+      },
+      "divergente": {
+        "dentro": false,
+        "fora": false
+      }
+    }
+  }
+}

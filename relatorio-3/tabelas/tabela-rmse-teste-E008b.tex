@@ -1,0 +1,20 @@
+% Gerado por experimentos/figuras_relatorio_3.py; não editar à mão (requer \usepackage{booktabs}).
+\begin{table}[htbp]
+\centering
+\small
+\caption{E008b: saturação e atrito (multisseno): RMSE da trajetória de 50 passos no teste final, contra a medição (intervalo de 95 \% por bootstrap; em negrito, o menor RMSE entre os modelos que competem).}
+\label{tab:rmse-e008b}
+\begin{tabular}{lrrrrr}
+\toprule
+Família & Membros & RMSE [m] & Intervalo de 95 \% [m] & Desvio entre sementes [m] & RMSE sem ruído [m] \\
+\midrule
+Persistência & 1 & 0,212 & [0,206; 0,218] & --- & 0,212 \\
+ARX & 1 & 0,0363 & [0,0353; 0,0375] & --- & 0,0348 \\
+NARX & 1 & diverge & n/d & --- & diverge \\
+FROLS & 1 & diverge & n/d & --- & diverge \\
+NARX-SE & 1 & diverge & n/d & --- & diverge \\
+GRU & 5 & \textbf{0,0121} & [0,0118; 0,0124] & $7{,}50\times10^{-5}$ & $5{,}03\times10^{-3}$ \\
+Mamba-3 & 5 & 0,0196 & [0,0177; 0,0218] & $2{,}56\times10^{-3}$ & 0,0162 \\
+\bottomrule
+\end{tabular}
+\end{table}

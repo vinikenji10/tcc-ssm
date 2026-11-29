@@ -1,0 +1,20 @@
+% Gerado por experimentos/figuras_relatorio_3.py; não editar à mão (requer \usepackage{booktabs}).
+\begin{table}[htbp]
+\centering
+\small
+\caption{E006: Duffing com ruído: RMSE da trajetória de 50 passos no teste final, contra a medição (intervalo de 95 \% por bootstrap; em negrito, o menor RMSE entre os modelos que competem).}
+\label{tab:rmse-e006}
+\begin{tabular}{lrrrrr}
+\toprule
+Família & Membros & RMSE [m] & Intervalo de 95 \% [m] & Desvio entre sementes [m] & RMSE sem ruído [m] \\
+\midrule
+Persistência & 1 & 0,370 & [0,362; 0,379] & --- & 0,370 \\
+ARX & 1 & 0,0962 & [0,0894; 0,105] & --- & 0,0941 \\
+NARX & 1 & diverge & n/d & --- & diverge \\
+FROLS & 1 & 0,0255 & [0,0252; 0,0258] & --- & 0,0157 \\
+NARX-SE & 1 & \textbf{0,0201} & [0,0199; 0,0203] & --- & $2{,}13\times10^{-3}$ \\
+GRU & 5 & 0,0205 & [0,0201; 0,0211] & $1{,}15\times10^{-4}$ & $4{,}68\times10^{-3}$ \\
+Mamba-3 & 5 & 0,0231 & [0,0224; 0,0241] & $6{,}74\times10^{-4}$ & 0,0115 \\
+\bottomrule
+\end{tabular}
+\end{table}
