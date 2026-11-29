@@ -1413,7 +1413,9 @@ conclusões. As limitações que aparecerem nos resultados entram na seção~\re
 % ---------------------------------------------------------------------------
 % ESQUELETO A PARTIR DAQUI. Em 29/11/2026, antes de qualquer leitura de teste final, entraram os números que vêm só
 % da validação: execução e congelamento (Tabela tab:res-execucao), escolhas (tab:res-escolhas), curvas de validação
-% do E006 (fig:curvas) e tempos de escolha (tab:res-custo). As tabelas de teste continuam sem número. Cada \pendente
+% do E006 (fig:curvas) e tempos de escolha (tab:res-custo). Por volta das 13h30 de 29/11, depois do congelamento
+% do E008a e ainda antes de qualquer leitura de teste final, entraram do mesmo modo os números de validação e de
+% tempo do E008a; o E008b continua pendente. As tabelas de teste continuam sem número. Cada \pendente
 % diz de qual arquivo de resultados/ vem o conteúdo. Pastas com os nomes de
 % planejamento/roteiro-ondas-3-a-5-2026-11-28.md, N = 5, 6 ou 7:
 %   resultados/e00N-dados-v1/          dados do cenário (no E007: dados-externos/silverbox/e007/)
@@ -1469,10 +1471,8 @@ depois de uma largada que falhou; ARX na borda da grade estendida; NARX completo
 GRU na borda; um treino do Mamba-3 com perda não finita \\
 E007 & validação concluída; seleção congelada em 29/11, 6h29 & \texttt{bbd531e6f806} & \dots & ARX na borda da
 grade estendida; taxa do Mamba-3 na borda; descartes por divergência no ARX, no NARX completo e no FROLS \\
-E008a & dados gerados em 29/11, 9h54; validação na fila v3, aberta às 9h54 &
-\pendente{data e SHA-256 (LF) de \path{resultados/e008a-selecao-v1.json}} & \dots &
-\pendente{\path{selecao-validacao.json} de \path{resultados/e008a-tradicionais-v1/},
-\path{resultados/e008a-gru-v1/} e \path{resultados/e008a-mamba3-v1/}} \\
+E008a & validação concluída; seleção congelada em 29/11, 13h26 & \texttt{b332f0fe9183} & \dots & ARX na borda
+da grade estendida; NARX completo com posto incompleto; taxa do Mamba-3 na borda \\
 E008b & dados gerados em 29/11, 9h54; validação na fila v3, depois do E008a &
 \pendente{data e SHA-256 (LF) de \path{resultados/e008b-selecao-v1.json}} & \dots &
 \pendente{\path{selecao-validacao.json} de \path{resultados/e008b-tradicionais-v1/},
@@ -1489,7 +1489,13 @@ E009 & cortado pela regra de 25/11, mantida pela Emenda 3; nenhum dado gerado & 
 % fonte: mesmo que avaliar_teste_final.py grava em selecao_sha256): 0c417dc01605a7052e1f562bf5c4b94f28674acfeaef76a412182451c46a112d,
 % fonte: 6253ae5260d363ad8fe606a598bde0ae5fa2b1bc5faef952cf761c7b206fc2d6 e
 % fonte: bbd531e6f8062bb8eb2523a318b0f43895695c9e0b9d951ebc8296d95a47a933 (os arquivos no disco têm CRLF)
-As três seleções foram congeladas pela fila de execuções, cada uma logo depois do Mamba-3 do seu cenário, e
+% fonte: E008a: criada_em de resultados/e008a-selecao-v1.json (2026-11-29T13:26:44); SHA-256 com fins de linha LF,
+% fonte: calculado em 29/11/2026 como acima: b332f0fe918302ef90697e5d0bc211ddbc055ffa83edc2c3ab2da0662d8d0f86 (CRLF
+% fonte: no disco); ocorrências: resultados/e008a-tradicionais-v1/selecao-validacao.json (familias.arx.extensao_borda,
+% fonte: candidatos[].diagnostico do NARX completo) e entrada_familia.escolha.taxa_na_borda de
+% fonte: resultados/e008a-mamba3-v1/selecao-validacao.json
+As seleções do E005, do E006 e do E007 foram congeladas pela fila de execuções, cada uma logo depois do Mamba-3
+do seu cenário, e
 entraram juntas no \emph{commit} \texttt{0a5cde4}, em 29/11 às 6h31, antes de qualquer leitura de teste final.
 As escolhas gravadas pelos executores conferem com as seleções congeladas: estruturas, variantes, configurações,
 notas de validação e membros são os mesmos nos dois arquivos. As três seleções registram que, depois das
@@ -1500,7 +1506,8 @@ execuções, o que o congelamento confere.
 % fonte: e de entrada_familia (resultados/e00N-{gru,mamba3}-v*/selecao-validacao.json) com familias de cada seleção;
 % fonte: notas.codigo_de_avaliacao_alterado_depois_da_execucao das seleções; roteiro-ondas-3-a-5-2026-11-28.md, seção 5
 \begin{itemize}\itemsep1pt
-  \item \textbf{Redes.} Nenhum treino bateu no teto de tempo, e nenhuma configuração foi descartada. A taxa
+  \item \textbf{Redes, do E005 ao E007.} Nenhum treino bateu no teto de tempo, e nenhuma configuração foi
+  descartada. A taxa
   escolhida ficou na borda da grade no Mamba-3 do E005 e do E007 ($10^{-2}$) e na GRU do E006 ($10^{-3}$); pela
   regra, isso fica registrado como limitação, sem extensão. No E006, um treino do Mamba-3 (taxa de $10^{-2}$,
   vários passos, semente 1) parou na época 124 por perda não finita, com o melhor ponto na época 40; a
@@ -1510,7 +1517,8 @@ execuções, o que o congelamento confere.
   % fonte: status, melhor_epoca e epocas_executadas de cada semente e taxa_na_borda em
   % fonte: resultados/e00N-{gru,mamba3}-v*/selecao-validacao.json (candidatos, etapa_2, entrada_familia), conferidos
   % fonte: com os treino.json; roteiro-ondas-3-a-5-2026-11-28.md, seção 1 (18h11 e 18h45 de 28/11)
-  \item \textbf{Tradicionais.} Nenhuma família falhou. Nos três cenários, a escolha do ARX caiu na borda 16, a
+  \item \textbf{Tradicionais, do E005 ao E007.} Nenhuma família falhou. Nos três cenários, a escolha do ARX caiu
+  na borda 16, a
   grade foi estendida uma vez, e a escolha final ficou na borda da extensão, na ordem 32: ARX(32,8) no E005,
   ARX(32,32) no E006 e ARX(16,32) no E007. Os NARX completos escolhidos no E005 e no E006 têm posto incompleto
   (posto 556 em 969 colunas e \num{1323} em \num{1771}); nesses dois cenários, 15 das 21 estruturas da grade do
@@ -1537,6 +1545,36 @@ a GRU, o Mamba-3 e o congelamento do E008a; por fim, o mesmo para o E008b. O E00
 % fonte: resultados/fila-a3-v3/fila.txt (cabeçalho e ordem das tarefas) e estado.jsonl (fila_iniciada
 % fonte: 2026-11-29T09:54:52); planejamento/pre-registro-a3.md, Emenda 3, itens 1 e 3
 
+No E008a, as quatro tarefas da fila terminaram com código 0: os tradicionais em 68~s, a GRU em 25~min, o
+Mamba-3 em 3~h 04~min e o congelamento às 13h26, logo depois do Mamba-3. A seleção entrou no \emph{commit}
+\texttt{6c2e4f0}, em 29/11 às 13h27, antes de qualquer leitura de teste final. As escolhas gravadas pelos
+executores conferem com a seleção congelada, e os hashes de código gravados nela são os das execuções.
+% fonte: resultados/fila-a3-v3/estado.jsonl (fim de e008a-tradicionais, 09:56:00, 67,9 s; e008a-gru, 10:22:31,
+% fonte: 1477,2 s; e008a-mamba3, 13:26:43, 11052,0 s; congelar-e008a, 13:26:44; codigo 0 nas quatro); git log
+% fonte: (6c2e4f0, 2026-11-29 13:27:53, com resultados/e008a-selecao-v1.json, sem mudança depois); comparação, em
+% fonte: 29/11/2026, de familias_para_congelar (resultados/e008a-tradicionais-v1/selecao-validacao.json) e de
+% fonte: entrada_familia (resultados/e008a-{gru,mamba3}-v1/selecao-validacao.json) com familias da seleção, e de
+% fonte: codigo_sha256 da seleção com o dos três executores
+\begin{itemize}\itemsep1pt
+  \item \textbf{Redes no E008a.} Nenhum treino bateu no teto de tempo, nenhum teve perda não finita, e nenhuma
+  configuração foi descartada. A taxa escolhida do Mamba-3 ($10^{-3}$) ficou na ponta de baixo da grade; pela
+  regra, isso fica registrado como limitação, sem extensão. Os 12 treinos com a perda de vários passos foram até o
+  máximo de 300 épocas. Na configuração escolhida do Mamba-3, a semente 3 foi até o máximo de \num{1000} épocas,
+  com o melhor ponto na época 980, e as outras quatro pararam pela validação; na da GRU, a semente 1 foi até o
+  máximo, com o melhor ponto na época 920, e as outras quatro pararam pela validação.
+  % fonte: status, melhor_epoca e epocas_executadas de cada semente (candidatos e etapa_2) e
+  % fonte: entrada_familia.escolha.taxa_na_borda em resultados/e008a-gru-v1/selecao-validacao.json e
+  % fonte: resultados/e008a-mamba3-v1/selecao-validacao.json
+  \item \textbf{Tradicionais no E008a.} Nenhuma família falhou. A escolha do ARX caiu na borda 16, a grade foi
+  estendida uma vez, e a escolha final ficou na borda da extensão: ARX(32,24). O NARX completo escolhido tem posto
+  incompleto (posto 291 em 325 colunas), como 15 das 21 estruturas da sua grade. Um dos 42 candidatos do NARX
+  completo foi descartado por divergência na validação. Na variante \texttt{janela}, 11 de \num{11445} origens dos
+  NARX completos voltaram à variante \texttt{medido}. Todas as escolhas usam a variante \texttt{medido}.
+  % fonte: resultados/e008a-tradicionais-v1/selecao-validacao.json: familias.arx.extensao_borda (motivo: escolha
+  % fonte: ARX(16,16) na borda 16), selecao (discarded, candidatos), estado_inicial_janela (origens_que_voltaram_a_medido,
+  % fonte: origens_avaliadas), falhou e candidatos[].diagnostico (rank, columns, rank_deficient)
+\end{itemize}
+
 \subsection{Escolhas na validação}\label{sec:res-escolhas}
 
 \begin{table}[ht]
@@ -1545,27 +1583,28 @@ a GRU, o Mamba-3 e o congelamento do E008a; por fim, o mesmo para o E008b. O E00
 das cinco sementes), em m no E005, no E006 e no E008 e em mV no E007. $^\dagger$: na borda da grade estendida;
 $^\ddagger$: taxa na borda da grade; $^\ast$: posto incompleto.}
 \label{tab:res-escolhas}
-\begin{tabularx}{\linewidth}{@{}p{3.1cm}YYYcc@{}}
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}YYYYY@{}}
 \toprule
 Família & E005 & E006 & E007 & E008a & E008b \\
 \midrule
 ARX (ordens, variante) & (32, 8)$^\dagger$, \texttt{medido}\newline\num{8,79e-2} &
 (32, 32)$^\dagger$, \texttt{medido}\newline\num{1,01e-1} & (16, 32)$^\dagger$, \texttt{medido}\newline\num{3,72} &
-\dots & \dots \\
+(32, 24)$^\dagger$, \texttt{medido}\newline\num{5,49e-2} & \dots \\
 NARX completo ($n$, $g$, variante) & (8, 3)$^\ast$, \texttt{medido}\newline\num{2,54e-10} &
-(10, 3)$^\ast$, \texttt{medido}\newline\num{2,74e-2} & (2, 4), \texttt{medido}\newline\num{3,17} & \dots & \dots \\
+(10, 3)$^\ast$, \texttt{medido}\newline\num{2,74e-2} & (2, 4), \texttt{medido}\newline\num{3,17} &
+(12, 2)$^\ast$, \texttt{medido}\newline\num{5,55e-2} & \dots \\
 FROLS (dicionário, termos, variante) & (6, 4), 15, \texttt{medido}\newline\num{1,16e-5} &
-(10, 3), 25, \texttt{medido}\newline\num{2,55e-2} & (10, 3), 30, \texttt{medido}\newline\num{0,472} & \dots &
-\dots \\
+(10, 3), 25, \texttt{medido}\newline\num{2,55e-2} & (10, 3), 30, \texttt{medido}\newline\num{0,472} &
+(10, 3), 25, \texttt{medido}\newline\num{4,65e-2} & \dots \\
 NARX-SE (termos, variante) & 15, \texttt{medido}\newline\num{8,63e-6} & 25, \texttt{janela}\newline\num{1,99e-2} &
-30, \texttt{medido}\newline\num{0,310} & \dots & \dots \\
-Melhor tradicional & NARX completo & NARX-SE & NARX-SE & \dots & \dots \\
+30, \texttt{medido}\newline\num{0,310} & 25, \texttt{medido}\newline\num{4,33e-2} & \dots \\
+Melhor tradicional & NARX completo & NARX-SE & NARX-SE & NARX-SE & \dots \\
 GRU (taxa, perda) & $3\times10^{-3}$, vários passos\newline\num{9,91e-4} &
-$10^{-3}{}^\ddagger$, um passo\newline\num{2,02e-2} & $3\times10^{-3}$, um passo\newline\num{0,361} & \dots &
-\dots \\
+$10^{-3}{}^\ddagger$, um passo\newline\num{2,02e-2} & $3\times10^{-3}$, um passo\newline\num{0,361} &
+$3\times10^{-3}$, um passo\newline\num{2,63e-2} & \dots \\
 Mamba-3 (taxa, perda) & $10^{-2}{}^\ddagger$, um passo\newline\num{1,75e-2} &
-$3\times10^{-3}$, um passo\newline\num{2,30e-2} & $10^{-2}{}^\ddagger$, vários passos\newline\num{1,51} & \dots &
-\dots \\
+$3\times10^{-3}$, um passo\newline\num{2,30e-2} & $10^{-2}{}^\ddagger$, vários passos\newline\num{1,51} &
+$10^{-3}{}^\ddagger$, um passo\newline\num{3,44e-2} & \dots \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1573,13 +1612,20 @@ $3\times10^{-3}$, um passo\newline\num{2,30e-2} & $10^{-2}{}^\ddagger$, vários 
 % fonte: redes: entrada_familia (escolha, nota_validacao, taxa_na_borda) de resultados/e005-gru-v1, e005-mamba3-v1,
 % fonte: e006-gru-v2, e006-mamba3-v1, e007-gru-v1 e e007-mamba3-v1 (selecao-validacao.json); tudo igual em
 % fonte: resultados/e00N-selecao-v1.json. Borda do ARX: familias.arx.extensao_borda; posto: candidatos[].diagnostico.
+% fonte: E008a: resultados/e008a-tradicionais-v1/selecao-validacao.json (familias_para_congelar, melhor_tradicional,
+% fonte: extensao_borda, diagnostico: posto 291 em 325 colunas no NARX(12,12) grau 2), resultados/e008a-gru-v1 e
+% fonte: e008a-mamba3-v1 (selecao-validacao.json, entrada_familia); tudo igual em resultados/e008a-selecao-v1.json
+% fonte: (5,4852e-2; 5,5510e-2; 4,6452e-2; 4,3343e-2; GRU 2,6343e-2; Mamba-3 3,4432e-2, taxa_na_borda true).
+% As colunas E008a e E008b passaram de c para Y em 29/11, para aceitar a quebra de linha das células.
 % fonte: Notas arredondadas para 3 algarismos significativos. E007: os arquivos gravam o RMSE em V com o rótulo fixo
 % fonte: _m do código; convertido para mV pelo fator de relato units.report_factor = 1000 de
 % fonte: experimentos/config-silverbox-v2.json (3,7188e-3 V = 3,72 mV etc.)
 As notas da tabela são as de validação, usadas na escolha; o teste final não entra nela. No E005, o melhor
 tradicional é o NARX completo, com nota de \SI{2,54e-10}{m}. No E006 e no E007, o melhor tradicional é o
-NARX-SE; no E006, ele é a única escolha na variante \texttt{janela}.
-% fonte: resultados/e005-selecao-v1.json e e006-selecao-v1.json e e007-selecao-v1.json (familias, melhor_tradicional)
+NARX-SE; no E006, ele é a única escolha na variante \texttt{janela}. No E008a, o melhor tradicional também é o
+NARX-SE, com \SI{4,33e-2}{m}, e as duas redes ficam abaixo dele (seção~\ref{sec:res-e008}).
+% fonte: resultados/e005-selecao-v1.json e e006-selecao-v1.json e e007-selecao-v1.json (familias, melhor_tradicional);
+% fonte: resultados/e008a-selecao-v1.json (familias, melhor_tradicional = narx_se)
 
 Nas redes, a configuração é escolhida pela nota da etapa 1 (sementes 1 e 2), e a nota da tabela é a das cinco
 sementes (seção~\ref{sec:sementes-redes}). No E006, as duas notas coincidem com três algarismos (GRU,
@@ -1587,19 +1633,19 @@ sementes (seção~\ref{sec:sementes-redes}). No E006, as duas notas coincidem co
 \SI{0,361}{mV} na GRU e de 1,45 e \SI{1,51}{mV} no Mamba-3. No E005, são de \num{8,77e-4} e \SI{9,91e-4}{m} na
 GRU e de \num{7,56e-3} e \SI{1,75e-2}{m} no Mamba-3. Nesse último caso, as sementes 1 e 2 ficaram em
 \num{9,14e-3} e \SI{5,98e-3}{m}, e as sementes 3, 4 e 5, em \num{1,40e-2}, \num{2,43e-2} e \SI{3,39e-2}{m}.
+No E008a, são de \num{2,62e-2} e \SI{2,63e-2}{m} na GRU e de \num{3,40e-2} e \SI{3,44e-2}{m} no Mamba-3.
 A Figura~\ref{fig:curvas} mostra as curvas de validação das duas redes no E006.
 % fonte: nota_validacao.nota_etapa_1_sementes_1_2, nota_validacao.rmse_trajetoria_m e nota_validacao.por_semente
-% fonte: das famílias gru e mamba3 em resultados/e005-selecao-v1.json, e006-selecao-v1.json e e007-selecao-v1.json
+% fonte: das famílias gru e mamba3 em resultados/e005-selecao-v1.json, e006-selecao-v1.json, e007-selecao-v1.json
+% fonte: e e008a-selecao-v1.json (E008a: GRU 2,6173e-2 e 2,6343e-2; Mamba-3 3,3963e-2 e 3,4432e-2)
 % fonte: (E007 em V nos arquivos, convertido para mV pelo fator 1000 de experimentos/config-silverbox-v2.json)
 % A tabela gerada por experimentos/figuras_relatorio_3.py (relatorio-3/tabelas/tabela-escolhas-validacao.tex) e as
 % figuras de notas dos tradicionais (relatorio-3/figuras/notas-validacao-tradicionais-E00N.pdf) não foram geradas
 % nesta passada; a tabela acima foi preenchida à mão a partir dos mesmos arquivos.
-\pendente{colunas E008a e E008b da Tabela~\ref{tab:res-escolhas}: tradicionais em
-\path{resultados/e008a-tradicionais-v1/selecao-validacao.json} e
+\pendente{coluna E008b da Tabela~\ref{tab:res-escolhas}: tradicionais em
 \path{resultados/e008b-tradicionais-v1/selecao-validacao.json} (\texttt{familias\_para\_congelar} e
-\texttt{melhor\_tradicional}); redes em \path{selecao-validacao.json} de \path{resultados/e008a-gru-v1/},
-\path{resultados/e008a-mamba3-v1/}, \path{resultados/e008b-gru-v1/} e \path{resultados/e008b-mamba3-v1/}
-(\texttt{entrada\_familia}); conferir tudo com \path{resultados/e008a-selecao-v1.json} e
+\texttt{melhor\_tradicional}); redes em \path{selecao-validacao.json} de \path{resultados/e008b-gru-v1/} e
+\path{resultados/e008b-mamba3-v1/} (\texttt{entrada\_familia}); conferir tudo com
 \path{resultados/e008b-selecao-v1.json}, depois do congelamento}
 
 \begin{figure}[ht]
@@ -1804,6 +1850,20 @@ O E008a tem as mesmas tabelas do E006, com H1 e H3 confirmatório. O E008b tem a
 descritivo: nele, o NRMSE de H1 é só relatado, e as diferenças de H3 não decidem. Cada um usa a seleção
 congelada do próprio cenário.
 % fonte: planejamento/pre-registro-a3.md, seções 3.2 e 8; Tabela tab:papeis
+
+Na validação do E008a, a persistência fica em \SI{0,499}{m}, relatada e fora da escolha. Entre os
+tradicionais, o NARX-SE de 25 termos tem a menor nota (\SI{4,33e-2}{m}), seguido do FROLS (\num{4,65e-2}), do
+ARX (\num{5,49e-2}) e do NARX completo (\SI{5,55e-2}{m}). As duas redes ficam abaixo do NARX-SE: a GRU, com
+\SI{2,63e-2}{m}, e o Mamba-3, com \SI{3,44e-2}{m}. Por semente, a GRU vai de \num{2,61e-2} a \SI{2,65e-2}{m}, e
+o Mamba-3, de \num{3,24e-2} a \SI{3,68e-2}{m}: as cinco sementes do Mamba-3 ficam abaixo do NARX-SE e acima das
+cinco da GRU. É o primeiro cenário em que as duas redes ficam abaixo do melhor tradicional na validação; no
+E005, no E006 e no E007, as duas ficaram acima (Tabela~\ref{tab:res-escolhas}). A seleção congelada fixa os
+competidores de H3: o NARX-SE, como melhor tradicional, e a GRU, com intervalos de 98,33\,\%. Essas notas
+serviram para escolher os modelos e não decidem H3, que, no E008a, só se lê no teste final.
+% fonte: resultados/e008a-selecao-v1.json: familias.<f>.nota_validacao (rmse_trajetoria_m: persistência 0,499087,
+% fonte: ARX 5,4852e-2, NARX completo 5,5510e-2, FROLS 4,6452e-2, NARX-SE 4,3343e-2, GRU 2,6343e-2, Mamba-3
+% fonte: 3,4432e-2; por_semente: GRU 2,6099e-2 a 2,6511e-2, Mamba-3 3,2354e-2 a 3,6844e-2), melhor_tradicional e h3
+% fonte: (competidores melhor_tradicional e gru, confianca 0,98333, confirmatorio true); E005 a E007: Tabela tab:res-escolhas
 \pendente{fontes: as pastas de leitura do teste do E008a e do E008b (nome a fixar, como
 \path{resultados/e00N-teste-final-v1/}), com os mesmos arquivos do E006 (\path{intervalos-bootstrap.json},
 \path{h1.json}, \path{metricas-teste-final.csv} e \path{metricas-teste-final-sem-ruido.csv}); seleções lidas:
@@ -1817,19 +1877,19 @@ congelada do próprio cenário.
 segundos, e tempo de simulação no teste final. Tradicionais na CPU, com 3 processos de 2 threads que atendem as
 quatro famílias na mesma fila de tarefas; redes na GPU, com até 3 treinos ao mesmo tempo e 15 treinos por
 família.}\label{tab:res-custo}
-\begin{tabularx}{\linewidth}{@{}llrrrY@{}}
+\begin{tabularx}{\linewidth}{@{}llrrrrY@{}}
 \toprule
-Família & Dispositivo & E005 [s] & E006 [s] & E007 [s] & Simulação no teste \\
+Família & Dispositivo & E005 & E006 & E007 & E008a & Simulação no teste \\
 \midrule
-ARX & CPU & 2,6 & 3,5 & 3,1 & \dots \\
-NARX completo & CPU & 63,8 & 70,7 & 39,6 & \dots \\
-FROLS & CPU & 42,7 & 50,5 & 32,9 & \dots \\
-NARX-SE & CPU & 0,6 & 1,2 & 2,3 & \dots \\
-Execução tradicional inteira & CPU & 69,5 & 75,3 & 44,1 & -- \\
-GRU & GPU & \num{1883} & \num{1263} & \num{1557} & \dots \\
-Mamba-3 & GPU & \num{11336} & \num{11372} & \num{14836} & \dots \\
+ARX & CPU & 2,6 & 3,5 & 3,1 & 3,6 & \dots \\
+NARX completo & CPU & 63,8 & 70,7 & 39,6 & 62,5 & \dots \\
+FROLS & CPU & 42,7 & 50,5 & 32,9 & 42,3 & \dots \\
+NARX-SE & CPU & 0,6 & 1,2 & 2,3 & 1,2 & \dots \\
+Execução tradicional inteira & CPU & 69,5 & 75,3 & 44,1 & 67,4 & -- \\
+GRU & GPU & \num{1883} & \num{1263} & \num{1557} & \num{1476} & \dots \\
+Mamba-3 & GPU & \num{11336} & \num{11372} & \num{14836} & \num{11051} & \dots \\
 \midrule
-\multicolumn{6}{@{}p{\linewidth}@{}}{E005, relógio do Mamba-3 sobre o dos tradicionais: 163,0 contra a execução
+\multicolumn{7}{@{}p{\linewidth}@{}}{E005, relógio do Mamba-3 sobre o dos tradicionais: 163,0 contra a execução
 tradicional inteira; 177,6 contra só a família do melhor tradicional (NARX completo).} \\
 \bottomrule
 \end{tabularx}
@@ -1838,7 +1898,10 @@ tradicional inteira; 177,6 contra só a família do melhor tradicional (NARX com
 % fonte: (custo_e010.py registros, 29/11/2026 06h31): tradicionais.familias.<f>.relogio_familia_s,
 % fonte: tradicionais.relogio_s (= total_relogio_s de execucao.json), redes.<rede>.relogio_s; razões em h2_custo
 % fonte: (contra_todas_as_tradicionais.razao = 163,03; contra_a_familia_do_melhor_tradicional.razao = 177,59).
-% fonte: Arredondado: tradicionais a 0,1 s, redes a 1 s.
+% fonte: E008a: resultados/e010-registros-e008a-v1/custo-registros.json (custo_e010.py registros, 29/11/2026 13h28),
+% fonte: mesmos campos (ARX 3,631 s, NARX completo 62,473 s, FROLS 42,297 s, NARX-SE 1,184 s, execução inteira
+% fonte: 67,436 s, GRU 1476,2 s, Mamba-3 11050,9 s). Arredondado: tradicionais a 0,1 s, redes a 1 s. A unidade
+% fonte: (s) saiu do cabeçalho em 29/11, ao entrar a coluna do E008a; está na legenda.
 Os relógios das famílias tradicionais vão do primeiro início ao último fim das suas tarefas; como as quatro
 famílias dividem os mesmos processos, esses intervalos se sobrepõem e não se somam. A linha da execução inteira
 vai do início ao fim da execução, com a carga dos dados. O relógio das redes é o de uma invocação do executor, da
@@ -1861,6 +1924,17 @@ passam de 100, e a escolha do denominador não muda essa parte. H2 também depen
 % fonte: resultados/e010-registros-e005-v1/custo-registros.json, h2_custo e razoes.mamba3.somado
 % fonte: (todas_as_tradicionais.completo = 174,42; narx_completo.completo = 211,65);
 % fonte: planejamento/pre-registro-a3.md, Emenda 3, item 6 (critério e Registro)
+
+No E008a, o custo é só descritivo: o critério de H2 vale só no E005 (Emenda 3, item 6). O relógio do Mamba-3 foi
+de \num{11051}~s (3,07~h), o da GRU, de \num{1476}~s (24,6~min), e o da execução tradicional inteira, de 67,4~s,
+com os mesmos 3 processos de 2 threads. A razão entre o Mamba-3 e a execução tradicional inteira é de 163,9 (com
+os tempos somados, 168,7).
+\pendente{coluna E008b da Tabela~\ref{tab:res-custo}: \path{resultados/e010-registros-e008b-v1/custo-registros.json}
+(\path{custo_e010.py}~\texttt{registros}), depois do congelamento do E008b}
+% fonte: resultados/e010-registros-e008a-v1/custo-registros.json: redes.<rede>.relogio_s, tradicionais.relogio_s,
+% fonte: h2_custo.contra_todas_as_tradicionais.razao = 163,87; razoes.mamba3.somado.todas_as_tradicionais.completo
+% fonte: = 168,74; 3 processos x 2 threads: resultados/e008a-tradicionais-v1/resumo.md;
+% fonte: planejamento/pre-registro-a3.md, Emenda 3, item 6
 
 Uma medição dedicada do E005 (\path{custo_e010.py}~\texttt{medir}, em 29/11 às 6h31, depois de a fila da GPU
 esvaziar, só com dados de desenvolvimento) dá a escala de cada etapa, de forma descritiva. Reajustar o candidato
@@ -1950,12 +2024,15 @@ custo de ajuste do custo de simulação}
 Na validação, antes de qualquer leitura de teste final, apareceram estas limitações, além das ameaças da
 seção~\ref{sec:ameacas} (detalhe na seção~\ref{sec:res-execucao} e na Tabela~\ref{tab:res-escolhas}):
 \begin{itemize}\itemsep1pt
-  \item O ARX ficou na borda da grade estendida (ordem 32) nos três cenários; a regra permite uma só extensão.
-  \item A taxa escolhida ficou na borda da grade no Mamba-3 do E005 e do E007 ($10^{-2}$) e na GRU do E006
-  ($10^{-3}$); pela regra, sem extensão.
-  \item Os NARX completos escolhidos no E005 e no E006 têm posto incompleto e usam a solução de norma mínima.
-  \item Dos 42 treinos com a perda de vários passos, nas duas redes e nos três cenários, 41 foram até o máximo de
-  300 épocas, e um parou por perda não finita: nessa perda, a parada pela validação não atuou nenhuma vez. No
+  \item O ARX ficou na borda da grade estendida (ordem 32) no E005, no E006, no E007 e no E008a; a regra permite
+  uma só extensão.
+  \item A taxa escolhida ficou na borda da grade no Mamba-3 do E005 e do E007 ($10^{-2}$, ponta de cima) e na GRU
+  do E006 e no Mamba-3 do E008a ($10^{-3}$, ponta de baixo); pela regra, sem extensão.
+  \item Os NARX completos escolhidos no E005, no E006 e no E008a têm posto incompleto e usam a solução de norma
+  mínima.
+  \item Dos 54 treinos com a perda de vários passos, nas duas redes, no E005, no E006, no E007 e no E008a, 53
+  foram até o máximo de 300 épocas, e um parou por perda não finita: nessa perda, a parada pela validação não
+  atuou nenhuma vez. No
   E007, a configuração escolhida do Mamba-3 é a de vários passos, com o melhor ponto entre as épocas 290 e 300
   nas cinco sementes. Continua em aberto, portanto, a questão da seção~\ref{sec:ameacas} sobre se 300 épocas
   bastam.
@@ -1965,7 +2042,8 @@ seção~\ref{sec:ameacas} (detalhe na seção~\ref{sec:res-execucao} e na Tabela
 Nenhum treino bateu no teto de tempo, e nenhuma configuração foi descartada.
 % fonte: status e melhor_epoca de cada semente em resultados/e00N-{gru,mamba3}-v*/selecao-validacao.json
 % fonte: (candidatos e etapa_2; perda multi_step: E005 GRU 9 e Mamba-3 6, E006 GRU 6 e Mamba-3 6, E007 GRU 6 e
-% fonte: Mamba-3 9, todos no máximo de épocas menos o Mamba-3 do E006, taxa 1e-2, semente 1, perda não finita);
+% fonte: Mamba-3 9, E008a GRU 6 e Mamba-3 6, todos no máximo de épocas menos o Mamba-3 do E006, taxa 1e-2,
+% fonte: semente 1, perda não finita; E008a em resultados/e008a-gru-v1 e e008a-mamba3-v1);
 % fonte: taxa_na_borda e nota_validacao.por_semente nas seleções congeladas; diagnostico.rank_deficient e
 % fonte: extensao_borda em resultados/e00N-tradicionais-v1/selecao-validacao.json
 \pendente{acrescentar o que o teste mostrar: divergências no teste e segunda leitura, se houver}
@@ -2241,10 +2319,17 @@ resultado), e os dois cabem antes do encerramento se a fila começar até por vo
 % fonte: planejamento/pre-registro-a3.md, Emenda 3, itens 1 a 3; resultados/fila-a3-v3/estado.jsonl
 % fonte: (fila_iniciada 2026-11-29T09:54:52); planejamento/proposta-emenda-3-2026-11-28.md, Atualização de 29/11,
 % fonte: 06h40 (cerca de 3 h 30 min a 4 h por cenário; os dois cabem se a fila começar até por volta das 16h)
-\pendente{registrar o que de fato rodou até o encerramento dos treinos (29/11, 23h59): fim de cada tarefa em
-\path{resultados/fila-a3-v3/estado.jsonl} e \emph{commit} de \path{resultados/e008a-selecao-v1.json} e
-\path{resultados/e008b-selecao-v1.json}; um cenário do E008 que não terminar sai inteiro, o E008b antes do
-E008a (Emenda 3, item 2)}
+O E008a terminou antes do encerramento: na fila v3, os tradicionais terminaram às 9h56, a GRU às 10h22, o
+Mamba-3 às 13h26 e o congelamento às 13h26, todos com código 0. Somadas as quatro tarefas, o E008a levou cerca
+de 3~h 30~min, dentro da estimativa. A seleção do E008a entrou no \emph{commit} \texttt{6c2e4f0}, em 29/11 às
+13h27. A GRU do E008b começou às 13h26, logo depois do congelamento do E008a.
+% fonte: resultados/fila-a3-v3/estado.jsonl (fim de e008a-tradicionais 09:56:00, e008a-gru 10:22:31, e008a-mamba3
+% fonte: 13:26:43 e congelar-e008a 13:26:44, codigo 0; duracao_s 67,9 + 1477,2 + 11052,0 + 0,6 = 12597,7 s; inicio de
+% fonte: e008b-gru 13:26:44); git log (6c2e4f0, 2026-11-29 13:27:53)
+\pendente{registrar o que de fato rodou do E008b até o encerramento dos treinos (29/11, 23h59): fim das tarefas
+\texttt{e008b-gru}, \texttt{e008b-mamba3} e \texttt{congelar-e008b} em \path{resultados/fila-a3-v3/estado.jsonl} e
+\emph{commit} de \path{resultados/e008b-selecao-v1.json}; se o E008b não terminar, ele sai inteiro (Emenda 3,
+item 2)}
 
 \subsection{Outros pontos de procedimento}
 

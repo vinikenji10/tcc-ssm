@@ -122,3 +122,23 @@ Com apoio do assistente.
 **Estimativa (não é resultado):** pelos tempos da noite anterior na GPU (cerca de 3 h 30 min a 4 h para os cenários simulados, E005 e E006, e 4 h 30 min no Silverbox), a fila v3 do E008, que é simulado, termina entre 17h e 18h de domingo.
 
 **Próximo passo:** acompanhar a fila v3; fazer o commit das seleções do E008 (portão G4); depois, a leitura única do teste de cada cenário (E005, E006, E007, E008a, E008b). Notas: [[E008 - Saturacao e atrito]], [[E009 - Varreduras]], [[Estado atual]], [[Tarefas]].
+
+## 29/11/2026 (tarde) - seleção do E008a congelada
+
+Com apoio do assistente. A fila v3 seguiu sem falha.
+
+**Observado:**
+- **09h57:** tradicionais do E008b concluídos (114 s, código 0). GRU do E008a iniciada.
+- **10h22:** GRU do E008a concluída (25 min, 1.477 s, código 0). Escolhida `lr3e-3-one_step`, com nota de validação (média das 5 sementes) de 2,6343 × 10⁻² m; sementes de 2,6099 a 2,6511 × 10⁻² m. Mamba-3 do E008a iniciado.
+- **13h26:** Mamba-3 do E008a concluído (3 h 04 min, 11.052 s, código 0). Escolhida `lr1e-3-one_step`, na ponta de baixo da grade de taxa (1e-3, 3e-3, 1e-2), com nota de 3,4432 × 10⁻² m (etapa 1, sementes 1 e 2: 3,3963 × 10⁻² m); sementes de 3,2354 a 3,6844 × 10⁻² m; a semente 3 foi até o máximo de épocas, as outras pararam pela validação.
+- **13h26:** seleção do E008a congelada (`resultados/e008a-selecao-v1.json`, criada às 13h26m44s): melhor tradicional NARX-SE 25 termos (10,3), `medido`, com 4,3343 × 10⁻² m; FROLS 4,6452 × 10⁻²; ARX(32,24) 5,4852 × 10⁻²; NARX(12,12) grau 2 5,5510 × 10⁻²; persistência 0,499 m (relatada, não compete). H3 confirmatório, com 98,33 %; competidores do Mamba-3: o melhor tradicional e a GRU.
+- **13h27:** commit local `6c2e4f0` "Seleção do E008a congelada; redes do E008a na validação" (sem push).
+- **13h26:** GRU do E008b iniciada; depois vêm o Mamba-3 e o congelamento do E008b.
+- Custo registrado do E010 no E008a (`resultados/e010-registros-e008a-v1`): tradicionais 67,44 s de relógio, GRU 24,6 min, Mamba-3 3,07 h; razão Mamba-3/tradicionais inteiros de 163,9. Só descritivo: o critério do H2 vale só no E005 (Emenda 3, item 6).
+- **Nenhum teste final foi lido.**
+
+**Leitura (validação):** no E008a, as duas redes ficam abaixo do melhor tradicional (GRU < Mamba-3 < NARX-SE), o que não aconteceu no E005, no E006 nem no E007. É número de validação: **não decide H3**, que só se lê no teste final.
+
+**Estimativa (não é resultado):** com os tempos do E008a, o E008b termina perto das 17h a 18h; o limite é 23h59 de domingo (se não terminar, o E008b sai inteiro).
+
+**Próximo passo:** acompanhar o E008b; commit da seleção do E008b (portão G4); depois, a leitura única do teste de cada cenário. Relatório 3 atualizado com a validação do E008a (sem commit). Notas: [[E008 - Saturacao e atrito]], [[Estado atual]].

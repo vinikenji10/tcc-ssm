@@ -1,0 +1,695 @@
+{
+  "formato": "tcc-ssm/custo-registros/v1",
+  "criado_em": "2026-11-29T13:28:11.139351-03:00",
+  "cenario": "E008a",
+  "entradas": {
+    "tradicionais": "resultados\\e008a-tradicionais-v1",
+    "mamba3": "resultados\\e008a-mamba3-v1",
+    "gru": "resultados\\e008a-gru-v1",
+    "selecao": "resultados\\e008a-selecao-v1.json"
+  },
+  "avisos": [],
+  "definicao_do_custo": {
+    "leitura_do_pre_registro": "relogio",
+    "relogio": "tempo de relógio do procedimento completo de escolha da família, do início ao fim da execução",
+    "somado": "soma dos tempos das tarefas (tradicionais: segundos de cada tarefa; redes: segundos_total de cada treino)",
+    "regra_dos_100": "razão rede/tradicional >= 100 (\"ao menos 100 vezes menor\")",
+    "h2": "este arquivo informa só o custo; H2 também exige o RMSE do teste, que não é lido aqui"
+  },
+  "melhor_tradicional": "narx_se",
+  "tradicionais": {
+    "pasta": "resultados\\e008a-tradicionais-v1",
+    "cenario": "E008a",
+    "modo": "completo",
+    "desenvolvimento_sha256": "378ef84ff7285057badae43ef0b234759abaa1388b0791b8f957b13b5e32b599",
+    "inicio": "2026-11-29T09:54:52.712277-03:00",
+    "fim": "2026-11-29T09:56:00.153327-03:00",
+    "relogio_s": 67.43581449997146,
+    "somado_s": 180.10838309966493,
+    "tarefas": 37,
+    "processos": 3,
+    "threads_blas_por_processo": 2,
+    "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "dispositivo": "cpu",
+    "melhor_tradicional_registrado": "narx_se",
+    "familias": {
+      "arx": {
+        "familia": "arx",
+        "tipo": "tradicional",
+        "dispositivo": "cpu",
+        "falhou": false,
+        "candidatos": 98,
+        "descartados": 0,
+        "tarefas": 12,
+        "relogio_familia_s": 3.631335496902466,
+        "somado_s": 3.27391180023551,
+        "maior_tarefa_s": 0.7288639000616968,
+        "paralelismo": {
+          "processos": 3,
+          "threads_blas_por_processo": 2,
+          "nota": "processos compartilhados por todas as famílias, na mesma fila de tarefas"
+        },
+        "escolhido": {
+          "modelo": "ARX(32,24) [medido]",
+          "variante": "medido",
+          "nota_validacao_m": 0.054852119304405075,
+          "parametros": 57
+        },
+        "origem": {
+          "relogio_familia_s": "selecao-validacao.json: familias.<f>.tempo.segundos_relogio_do_primeiro_inicio_ao_ultimo_fim",
+          "somado_s": "selecao-validacao.json: familias.<f>.tempo.segundos_somados"
+        }
+      },
+      "narx_completo": {
+        "familia": "narx_completo",
+        "tipo": "tradicional",
+        "dispositivo": "cpu",
+        "falhou": false,
+        "candidatos": 42,
+        "descartados": 1,
+        "tarefas": 21,
+        "relogio_familia_s": 62.472935914993286,
+        "somado_s": 138.377277099411,
+        "maior_tarefa_s": 49.95871819998138,
+        "paralelismo": {
+          "processos": 3,
+          "threads_blas_por_processo": 2,
+          "nota": "processos compartilhados por todas as famílias, na mesma fila de tarefas"
+        },
+        "escolhido": {
+          "modelo": "NARX(12,12) grau 2 [medido]",
+          "variante": "medido",
+          "nota_validacao_m": 0.05551011392519139,
+          "parametros": 325
+        },
+        "origem": {
+          "relogio_familia_s": "selecao-validacao.json: familias.<f>.tempo.segundos_relogio_do_primeiro_inicio_ao_ultimo_fim",
+          "somado_s": "selecao-validacao.json: familias.<f>.tempo.segundos_somados"
+        }
+      },
+      "frols": {
+        "familia": "frols",
+        "tipo": "tradicional",
+        "dispositivo": "cpu",
+        "falhou": false,
+        "candidatos": 90,
+        "descartados": 0,
+        "tarefas": 3,
+        "relogio_familia_s": 42.29703092575073,
+        "somado_s": 37.272992599988356,
+        "maior_tarefa_s": 15.946278600022197,
+        "paralelismo": {
+          "processos": 3,
+          "threads_blas_por_processo": 2,
+          "nota": "processos compartilhados por todas as famílias, na mesma fila de tarefas"
+        },
+        "escolhido": {
+          "modelo": "FROLS 25 termos (dic. 10,3) [medido]",
+          "variante": "medido",
+          "nota_validacao_m": 0.04645226705653816,
+          "parametros": 25
+        },
+        "origem": {
+          "relogio_familia_s": "selecao-validacao.json: familias.<f>.tempo.segundos_relogio_do_primeiro_inicio_ao_ultimo_fim",
+          "somado_s": "selecao-validacao.json: familias.<f>.tempo.segundos_somados"
+        }
+      },
+      "narx_se": {
+        "familia": "narx_se",
+        "tipo": "tradicional",
+        "dispositivo": "cpu",
+        "falhou": false,
+        "candidatos": 2,
+        "descartados": 0,
+        "tarefas": 1,
+        "relogio_familia_s": 1.1842067241668701,
+        "somado_s": 1.1842016000300646,
+        "maior_tarefa_s": 1.1842016000300646,
+        "paralelismo": {
+          "processos": 3,
+          "threads_blas_por_processo": 2,
+          "nota": "processos compartilhados por todas as famílias, na mesma fila de tarefas"
+        },
+        "escolhido": {
+          "modelo": "NARX-SE 25 termos (dic. 10,3) [medido]",
+          "variante": "medido",
+          "nota_validacao_m": 0.04334282229432429,
+          "parametros": 25
+        },
+        "origem": {
+          "relogio_familia_s": "selecao-validacao.json: familias.<f>.tempo.segundos_relogio_do_primeiro_inicio_ao_ultimo_fim",
+          "somado_s": "selecao-validacao.json: familias.<f>.tempo.segundos_somados"
+        }
+      }
+    },
+    "origem": {
+      "relogio_s": "execucao.json: total_relogio_s (do início ao fim da execução, todas as famílias, com carga dos dados, grade, borda e validação)",
+      "somado_s": "soma de selecao-validacao.json: familias.<f>.tempo.segundos_somados"
+    },
+    "melhor_tradicional_fonte": "resultados\\e008a-selecao-v1.json: melhor_tradicional"
+  },
+  "redes": {
+    "mamba3": {
+      "pasta": "resultados\\e008a-mamba3-v1",
+      "familia": "mamba3",
+      "tipo": "rede",
+      "modo": "busca",
+      "smoke": false,
+      "desenvolvimento_sha256": "378ef84ff7285057badae43ef0b234759abaa1388b0791b8f957b13b5e32b599",
+      "dispositivo": "cuda",
+      "gpu": "NVIDIA GeForce RTX 4060",
+      "torch": "2.14.1+cu132",
+      "cuda": "13.2",
+      "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+      "plataforma": "Windows-11-10.0.26300-SP0",
+      "invocacoes": 1,
+      "relogio_s": 11050.860477700015,
+      "relogio_primeiro_inicio_ao_ultimo_fim_s": 11050.860477685928,
+      "somado_s": 30391.34729789989,
+      "treinos": 15,
+      "treinos_etapa_1": 12,
+      "treinos_etapa_2": 3,
+      "candidatos": 6,
+      "etapa_1": {
+        "somado_s": 27497.40636459994,
+        "relogio_estimado_s": 9584.145370483398
+      },
+      "etapa_2": {
+        "somado_s": 2893.9409332999494
+      },
+      "etapas_1_2": {
+        "somado_s": 30391.34729789989,
+        "relogio_estimado_s": 11043.464055538177
+      },
+      "treino_mediano_s": 1455.6147039999487,
+      "treino_escolhida_mediano_s": 786.0119265000103,
+      "escolhida": "lr1e-3-one_step",
+      "paralelismo": {
+        "treinos_ao_mesmo_tempo": [
+          3
+        ],
+        "threads_por_treino": [
+          2
+        ]
+      },
+      "origem": {
+        "relogio_s": "execucao.json: soma de invocacoes[].segundos (relógio de cada invocação do executor, da leitura dos dados à gravação da seleção, sem pausas entre invocações)",
+        "relogio_primeiro_inicio_ao_ultimo_fim_s": "execucao.json: de (invocacoes[0].inicio_fim - segundos) até o maior invocacoes[].inicio_fim",
+        "somado_s": "execucao.json: segundos_gpu_somados (soma de segundos_total de todos os treinos; com treinos simultâneos, cada um em tempo de parede)",
+        "etapa_1.somado_s": "selecao-validacao.json: soma de candidatos[].sementes[].segundos_total",
+        "etapa_2.somado_s": "selecao-validacao.json: soma de etapa_2[].sementes[].segundos_total",
+        "relogio_estimado_s": "do início da invocação (inicio_fim - segundos) até o maior concluido_em de treinos/<config>/semente<k>/treino.json do conjunto de treinos da etapa; estimativa, só com uma invocação"
+      }
+    },
+    "gru": {
+      "pasta": "resultados\\e008a-gru-v1",
+      "familia": "gru",
+      "tipo": "rede",
+      "modo": "busca",
+      "smoke": false,
+      "desenvolvimento_sha256": "378ef84ff7285057badae43ef0b234759abaa1388b0791b8f957b13b5e32b599",
+      "dispositivo": "cuda",
+      "gpu": "NVIDIA GeForce RTX 4060",
+      "torch": "2.14.1+cu132",
+      "cuda": "13.2",
+      "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+      "plataforma": "Windows-11-10.0.26300-SP0",
+      "invocacoes": 1,
+      "relogio_s": 1476.171229999978,
+      "relogio_primeiro_inicio_ao_ultimo_fim_s": 1476.1712300777435,
+      "somado_s": 4294.624901899835,
+      "treinos": 15,
+      "treinos_etapa_1": 12,
+      "treinos_etapa_2": 3,
+      "candidatos": 6,
+      "etapa_1": {
+        "somado_s": 4005.249710799777,
+        "relogio_estimado_s": 1371.2083711624146
+      },
+      "etapa_2": {
+        "somado_s": 289.37519110005815
+      },
+      "etapas_1_2": {
+        "somado_s": 4294.624901899835,
+        "relogio_estimado_s": 1474.9992480278015
+      },
+      "treino_mediano_s": 165.28296990005765,
+      "treino_escolhida_mediano_s": 95.97890530002769,
+      "escolhida": "lr3e-3-one_step",
+      "paralelismo": {
+        "treinos_ao_mesmo_tempo": [
+          3
+        ],
+        "threads_por_treino": [
+          2
+        ]
+      },
+      "origem": {
+        "relogio_s": "execucao.json: soma de invocacoes[].segundos (relógio de cada invocação do executor, da leitura dos dados à gravação da seleção, sem pausas entre invocações)",
+        "relogio_primeiro_inicio_ao_ultimo_fim_s": "execucao.json: de (invocacoes[0].inicio_fim - segundos) até o maior invocacoes[].inicio_fim",
+        "somado_s": "execucao.json: segundos_gpu_somados (soma de segundos_total de todos os treinos; com treinos simultâneos, cada um em tempo de parede)",
+        "etapa_1.somado_s": "selecao-validacao.json: soma de candidatos[].sementes[].segundos_total",
+        "etapa_2.somado_s": "selecao-validacao.json: soma de etapa_2[].sementes[].segundos_total",
+        "relogio_estimado_s": "do início da invocação (inicio_fim - segundos) até o maior concluido_em de treinos/<config>/semente<k>/treino.json do conjunto de treinos da etapa; estimativa, só com uma invocação"
+      }
+    }
+  },
+  "razoes": {
+    "mamba3": {
+      "relogio": {
+        "todas_as_tradicionais": {
+          "completo": {
+            "numerador_s": 11050.860477700015,
+            "denominador_s": 67.43581449997146,
+            "razao": 163.87227706287572,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 11043.464055538177,
+            "denominador_s": 67.43581449997146,
+            "razao": 163.76259614307546,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 9584.145370483398,
+            "denominador_s": 67.43581449997146,
+            "razao": 142.1224825643272,
+            "atinge_100": true
+          }
+        },
+        "arx": {
+          "completo": {
+            "numerador_s": 11050.860477700015,
+            "denominador_s": 3.631335496902466,
+            "razao": 3043.194573215946,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 11043.464055538177,
+            "denominador_s": 3.631335496902466,
+            "razao": 3041.1577407150257,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 9584.145370483398,
+            "denominador_s": 3.631335496902466,
+            "razao": 2639.289423590491,
+            "atinge_100": true
+          }
+        },
+        "narx_completo": {
+          "completo": {
+            "numerador_s": 11050.860477700015,
+            "denominador_s": 62.472935914993286,
+            "razao": 176.8903656574886,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 11043.464055538177,
+            "denominador_s": 62.472935914993286,
+            "razao": 176.7719716352851,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 9584.145370483398,
+            "denominador_s": 62.472935914993286,
+            "razao": 153.4127575423142,
+            "atinge_100": true
+          }
+        },
+        "frols": {
+          "completo": {
+            "numerador_s": 11050.860477700015,
+            "denominador_s": 42.29703092575073,
+            "razao": 261.2679953138785,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 11043.464055538177,
+            "denominador_s": 42.29703092575073,
+            "razao": 261.0931267238155,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 9584.145370483398,
+            "denominador_s": 42.29703092575073,
+            "razao": 226.59144532644967,
+            "atinge_100": true
+          }
+        },
+        "narx_se": {
+          "completo": {
+            "numerador_s": 11050.860477700015,
+            "denominador_s": 1.1842067241668701,
+            "razao": 9331.867698585036,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 11043.464055538177,
+            "denominador_s": 1.1842067241668701,
+            "razao": 9325.621810928013,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 9584.145370483398,
+            "denominador_s": 1.1842067241668701,
+            "razao": 8093.304298053342,
+            "atinge_100": true
+          }
+        }
+      },
+      "somado": {
+        "todas_as_tradicionais": {
+          "completo": {
+            "numerador_s": 30391.34729789989,
+            "denominador_s": 180.10838309966493,
+            "razao": 168.73921565928725,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 30391.34729789989,
+            "denominador_s": 180.10838309966493,
+            "razao": 168.73921565928725,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 27497.40636459994,
+            "denominador_s": 180.10838309966493,
+            "razao": 152.67144089225403,
+            "atinge_100": true
+          }
+        },
+        "arx": {
+          "completo": {
+            "numerador_s": 30391.34729789989,
+            "denominador_s": 3.27391180023551,
+            "razao": 9282.885169879555,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 30391.34729789989,
+            "denominador_s": 3.27391180023551,
+            "razao": 9282.885169879555,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 27497.40636459994,
+            "denominador_s": 3.27391180023551,
+            "razao": 8398.94537251184,
+            "atinge_100": true
+          }
+        },
+        "narx_completo": {
+          "completo": {
+            "numerador_s": 30391.34729789989,
+            "denominador_s": 138.377277099411,
+            "razao": 219.6267185982174,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 30391.34729789989,
+            "denominador_s": 138.377277099411,
+            "razao": 219.6267185982174,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 27497.40636459994,
+            "denominador_s": 138.377277099411,
+            "razao": 198.71330713384143,
+            "atinge_100": true
+          }
+        },
+        "frols": {
+          "completo": {
+            "numerador_s": 30391.34729789989,
+            "denominador_s": 37.272992599988356,
+            "razao": 815.3718061776823,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 30391.34729789989,
+            "denominador_s": 37.272992599988356,
+            "razao": 815.3718061776823,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 27497.40636459994,
+            "denominador_s": 37.272992599988356,
+            "razao": 737.7300411507214,
+            "atinge_100": true
+          }
+        },
+        "narx_se": {
+          "completo": {
+            "numerador_s": 30391.34729789989,
+            "denominador_s": 1.1842016000300646,
+            "razao": 25663.997833754245,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 30391.34729789989,
+            "denominador_s": 1.1842016000300646,
+            "razao": 25663.997833754245,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 27497.40636459994,
+            "denominador_s": 1.1842016000300646,
+            "razao": 23220.20706938906,
+            "atinge_100": true
+          }
+        }
+      }
+    },
+    "gru": {
+      "relogio": {
+        "todas_as_tradicionais": {
+          "completo": {
+            "numerador_s": 1476.171229999978,
+            "denominador_s": 67.43581449997146,
+            "razao": 21.890018544976616,
+            "atinge_100": false
+          },
+          "etapas_1_2": {
+            "numerador_s": 1474.9992480278015,
+            "denominador_s": 67.43581449997146,
+            "razao": 21.872639323254944,
+            "atinge_100": false
+          },
+          "etapa_1": {
+            "numerador_s": 1371.2083711624146,
+            "denominador_s": 67.43581449997146,
+            "razao": 20.333533172688156,
+            "atinge_100": false
+          }
+        },
+        "arx": {
+          "completo": {
+            "numerador_s": 1476.171229999978,
+            "denominador_s": 3.631335496902466,
+            "razao": 406.50918408920194,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 1474.9992480278015,
+            "denominador_s": 3.631335496902466,
+            "razao": 406.1864427800675,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 1371.2083711624146,
+            "denominador_s": 3.631335496902466,
+            "razao": 377.6044301971154,
+            "atinge_100": true
+          }
+        },
+        "narx_completo": {
+          "completo": {
+            "numerador_s": 1476.171229999978,
+            "denominador_s": 62.472935914993286,
+            "razao": 23.628971623946075,
+            "atinge_100": false
+          },
+          "etapas_1_2": {
+            "numerador_s": 1474.9992480278015,
+            "denominador_s": 62.472935914993286,
+            "razao": 23.610211788906927,
+            "atinge_100": false
+          },
+          "etapa_1": {
+            "numerador_s": 1371.2083711624146,
+            "denominador_s": 62.472935914993286,
+            "razao": 21.948838342225713,
+            "atinge_100": false
+          }
+        },
+        "frols": {
+          "completo": {
+            "numerador_s": 1476.171229999978,
+            "denominador_s": 42.29703092575073,
+            "razao": 34.90011468160226,
+            "atinge_100": false
+          },
+          "etapas_1_2": {
+            "numerador_s": 1474.9992480278015,
+            "denominador_s": 42.29703092575073,
+            "razao": 34.87240630712478,
+            "atinge_100": false
+          },
+          "etapa_1": {
+            "numerador_s": 1371.2083711624146,
+            "denominador_s": 42.29703092575073,
+            "razao": 32.41854903644344,
+            "atinge_100": false
+          }
+        },
+        "narx_se": {
+          "completo": {
+            "numerador_s": 1476.171229999978,
+            "denominador_s": 1.1842067241668701,
+            "razao": 1246.5485965201854,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 1474.9992480278015,
+            "denominador_s": 1.1842067241668701,
+            "razao": 1245.5589196772328,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 1371.2083711624146,
+            "denominador_s": 1.1842067241668701,
+            "razao": 1157.913008919204,
+            "atinge_100": true
+          }
+        }
+      },
+      "somado": {
+        "todas_as_tradicionais": {
+          "completo": {
+            "numerador_s": 4294.624901899835,
+            "denominador_s": 180.10838309966493,
+            "razao": 23.844669681606977,
+            "atinge_100": false
+          },
+          "etapas_1_2": {
+            "numerador_s": 4294.624901899835,
+            "denominador_s": 180.10838309966493,
+            "razao": 23.844669681606977,
+            "atinge_100": false
+          },
+          "etapa_1": {
+            "numerador_s": 4005.249710799777,
+            "denominador_s": 180.10838309966493,
+            "razao": 22.23799715409931,
+            "atinge_100": false
+          }
+        },
+        "arx": {
+          "completo": {
+            "numerador_s": 4294.624901899835,
+            "denominador_s": 3.27391180023551,
+            "razao": 1311.7717165107808,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 4294.624901899835,
+            "denominador_s": 3.27391180023551,
+            "razao": 1311.7717165107808,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 4005.249710799777,
+            "denominador_s": 3.27391180023551,
+            "razao": 1223.3835103656909,
+            "atinge_100": true
+          }
+        },
+        "narx_completo": {
+          "completo": {
+            "numerador_s": 4294.624901899835,
+            "denominador_s": 138.377277099411,
+            "razao": 31.03562226343385,
+            "atinge_100": false
+          },
+          "etapas_1_2": {
+            "numerador_s": 4294.624901899835,
+            "denominador_s": 138.377277099411,
+            "razao": 31.03562226343385,
+            "atinge_100": false
+          },
+          "etapa_1": {
+            "numerador_s": 4005.249710799777,
+            "denominador_s": 138.377277099411,
+            "razao": 28.944417716229403,
+            "atinge_100": false
+          }
+        },
+        "frols": {
+          "completo": {
+            "numerador_s": 4294.624901899835,
+            "denominador_s": 37.272992599988356,
+            "razao": 115.22082350589625,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 4294.624901899835,
+            "denominador_s": 37.272992599988356,
+            "razao": 115.22082350589625,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 4005.249710799777,
+            "denominador_s": 37.272992599988356,
+            "razao": 107.45715413258843,
+            "atinge_100": true
+          }
+        },
+        "narx_se": {
+          "completo": {
+            "numerador_s": 4294.624901899835,
+            "denominador_s": 1.1842016000300646,
+            "razao": 3626.599475790949,
+            "atinge_100": true
+          },
+          "etapas_1_2": {
+            "numerador_s": 4294.624901899835,
+            "denominador_s": 1.1842016000300646,
+            "razao": 3626.599475790949,
+            "atinge_100": true
+          },
+          "etapa_1": {
+            "numerador_s": 4005.249710799777,
+            "denominador_s": 1.1842016000300646,
+            "razao": 3382.2363613578054,
+            "atinge_100": true
+          }
+        }
+      }
+    }
+  },
+  "h2_custo": {
+    "rede": "mamba3",
+    "leitura_do_pre_registro": "relogio",
+    "numerador": "relogio_s do Mamba-3 (procedimento completo: etapas 1 e 2)",
+    "contra_todas_as_tradicionais": {
+      "numerador_s": 11050.860477700015,
+      "denominador_s": 67.43581449997146,
+      "razao": 163.87227706287572,
+      "atinge_100": true
+    },
+    "contra_a_familia_do_melhor_tradicional": {
+      "numerador_s": 11050.860477700015,
+      "denominador_s": 1.1842067241668701,
+      "razao": 9331.867698585036,
+      "atinge_100": true
+    },
+    "melhor_tradicional": "narx_se",
+    "nota": "Parte do custo de H2. H2 também exige o RMSE do teste (rede − tradicional acima de zero), que este script não lê.",
+    "atinge_100_nas_duas_leituras_do_denominador": true,
+    "atinge_100_em_alguma": true
+  }
+}

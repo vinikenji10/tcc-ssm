@@ -1,0 +1,10 @@
+# Fila da A3, v4: Onda 5, leitura única do teste final em cada cenário (roteiro, seção 4; pré-registro, seção 9.4;
+# Emenda 3, item 5). Só é aberta DEPOIS do commit do portão G4 (todas as seleções congeladas e em commit, inclusive
+# E008a e E008b). Uma leitura por cenário; a fila não repete tarefa. Se uma leitura falhar, NÃO relançar: ler o log e
+# seguir a decisão 5 (segunda leitura só se a primeira caiu antes de gravar métricas ou o estado; senão --recalcular).
+# Lançar com OPENBLAS_NUM_THREADS=2 e OMP_NUM_THREADS=2 no ambiente e sem --lote (revisão de 28/11). Caminhos ABSOLUTOS.
+ler-e006 | -u experimentos/avaliar_teste_final.py --selecao C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e006-selecao-v1.json --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e006-teste-final-v1
+ler-e005 | -u experimentos/avaliar_teste_final.py --selecao C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e005-selecao-v1.json --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e005-teste-final-v1
+ler-e007 | -u experimentos/avaliar_teste_final.py --selecao C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e007-selecao-v1.json --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e007-teste-final-v1
+ler-e008a | -u experimentos/avaliar_teste_final.py --selecao C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e008a-selecao-v1.json --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e008a-teste-final-v1
+ler-e008b | -u experimentos/avaliar_teste_final.py --selecao C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e008b-selecao-v1.json --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e008b-teste-final-v1

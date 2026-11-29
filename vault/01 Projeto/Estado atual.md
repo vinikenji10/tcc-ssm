@@ -7,10 +7,10 @@ tags: [tcc, acompanhamento, a3]
 
 # Estado atual
 
-Atualização de **domingo, 29/11/2026, por volta das 10h** (a de sábado continua abaixo, como registro), a partir dos arquivos do repositório (ramo `a3-ensaios`) e das conferências do dia. O que foi **observado** vem separado do que é **estimativa** ou **proposta**. Tudo o que aparece como feito foi preparado com apoio do assistente; o grupo e o orientador ainda não revisaram o código, o pré-registro nem as emendas.
+Atualização de **domingo, 29/11/2026, por volta das 13h30** (a de sábado continua abaixo, como registro), a partir dos arquivos do repositório (ramo `a3-ensaios`) e das conferências do dia. O que foi **observado** vem separado do que é **estimativa** ou **proposta**. Tudo o que aparece como feito foi preparado com apoio do assistente; o grupo e o orientador ainda não revisaram o código, o pré-registro nem as emendas.
 
-> [!warning] Resumo (domingo 29/11, por volta das 10h)
-> **A Emenda 3 foi aprovada por Vinicius às 9h50, na opção A** (commit local `9c23ccf`, sem push): o [[E008 - Saturacao e atrito]] roda hoje, o [[E009 - Varreduras]] continua cortado. Os dados do E008a e do E008b foram gerados às 09h54, depois do commit, e a **fila v3** começou às 09h54. Antes disso, os treinos do E005, do E006 e do E007 tinham terminado (06h29) e as três seleções estavam congeladas (commit `0a5cde4`). **Nenhum teste final foi lido.** A leitura de cada cenário espera o congelamento do E008 em commit (portão G4) e pode ir até segunda 30/11. **Estimativa** (não é resultado): a fila v3 termina entre 17h e 18h de hoje. Veja [[Decisoes e propostas]].
+> [!warning] Resumo (domingo 29/11, por volta das 13h30)
+> **A Emenda 3 foi aprovada por Vinicius às 9h50, na opção A** (commit local `9c23ccf`, sem push): o [[E008 - Saturacao e atrito]] roda hoje, o [[E009 - Varreduras]] continua cortado. Os dados do E008a e do E008b foram gerados às 09h54, depois do commit, e a **fila v3** começou às 09h54. **A seleção do E008a foi congelada às 13h26** (commit local `6c2e4f0`, sem push); o **E008b está na fila** (GRU iniciada às 13h26, Mamba-3 em seguida). As seleções do E005, do E006 e do E007 estão congeladas desde a manhã (commit `0a5cde4`). **Nenhum teste final foi lido.** A leitura de cada cenário espera o congelamento do E008b em commit (portão G4) e pode ir até segunda 30/11. **Estimativa** (não é resultado): a fila v3 termina perto das 17h a 18h de hoje; limite às 23h59. Veja [[Decisoes e propostas]].
 
 ## Pronto (observado)
 
@@ -24,7 +24,7 @@ Atualização de **domingo, 29/11/2026, por volta das 10h** (a de sábado contin
 | Tradicionais fortes | ARX, NARX completo, FROLS e NARX por erro de simulação, com estado inicial `medido` ou `janela` | `planejamento/registro-tradicionais-v2-2026-11-21.md` |
 | GRU e Mamba-3 no mesmo laço | GRU com 35.087 parâmetros; busca em duas etapas de sementes; teto de tempo por treino | `planejamento/registro-neural-v2-2026-11-21.md` |
 | Silverbox (E007) | Baixado com autorização de Vinicius; índices oficiais conferem; 24 segmentos de treino, 4 de validação, 28 de teste; cenário montado fora do Git | `planejamento/registro-silverbox-2026-11-21.md` |
-| E008 | Planta com saturação e atrito e multisseno prontos; dados do E008a e do E008b gerados em 29/11 às 09h54; rodando na fila v3 | `planejamento/registro-plantas-v2-2026-11-21.md`; [[E008 - Saturacao e atrito]] |
+| E008 | Planta com saturação e atrito e multisseno prontos; dados do E008a e do E008b gerados em 29/11 às 09h54; E008a com seleção congelada às 13h26 (commit `6c2e4f0`); E008b rodando na fila v3 | `planejamento/registro-plantas-v2-2026-11-21.md`; `resultados/e008a-selecao-v1.json`; [[E008 - Saturacao e atrito]] |
 | E009 | Configurações prontas; nada gerado; **cortado** (data de 25/11, corte mantido pela Emenda 3) | [[E009 - Varreduras]] |
 | E011 (kernels oficiais) | **Concluído em 21/11**: diferença de 0,19 % a 0,38 % na saída, do tamanho da aritmética bfloat16 do kernel oficial | [[E011 - Kernels oficiais]] |
 | Verificação de hoje (G2) | Suíte completa com 162 testes OK (1 pulado, o de treino longo); ensaio curto de ponta a ponta pela linha de comando em dados temporários (semente 4242, fora do pré-registro) | commit local `fbc1d9a` ("Portão G2"), **ainda sem push** |
@@ -39,15 +39,18 @@ Nota de validação: RMSE da simulação de 50 passos contra a medição, média
 | E005 (sem ruído) | NARX completo, 2,5 × 10⁻¹⁰ | `lr3e-3-multi_step`, 9,91 × 10⁻⁴ | `lr1e-2-one_step`, 1,746 × 10⁻² | 3 h 09 min |
 | E006 (com ruído) | NARX-SE (`janela`), 1,99 × 10⁻² | `lr1e-3-one_step`, 2,016 × 10⁻² | `lr3e-3-one_step`, 2,301 × 10⁻² | 3 h 10 min |
 | E007 (Silverbox) | NARX-SE, 3,10 × 10⁻⁴ | `lr3e-3-one_step`, 3,61 × 10⁻⁴ | `lr1e-2-multi_step`, 1,511 × 10⁻³ | 4 h 07 min |
+| E008a (saturação e atrito, APRBS) | NARX-SE 25 termos (10,3), `medido`, 4,334 × 10⁻² | `lr3e-3-one_step`, 2,634 × 10⁻² | `lr1e-3-one_step` (ponta de baixo da grade de taxa), 3,443 × 10⁻² | 3 h 04 min |
 
-São números de **validação**: não decidem H1, H2 nem H3. No E005, as sementes 3 a 5 do Mamba-3 foram bem piores que as duas primeiras (sensibilidade à semente; descritivo). Custo registrado do E005 (`resultados/e010-registros-e005-v1`): a razão de relógio Mamba-3/tradicional passa de 100 com qualquer denominador (163 contra a execução tradicional inteira, 178 contra só o NARX completo); H2 ainda depende do RMSE do teste. Pela Emenda 3 (item 6), o critério do H2 usa a execução tradicional inteira do E005 (razão de 163,0, critério ≥ 100); a razão contra só o NARX completo (177,6) é descritiva. Essa definição foi aprovada quando os dois números já eram conhecidos. Detalhes e horários em `planejamento/roteiro-ondas-3-a-5-2026-11-28.md`.
+São números de **validação**: não decidem H1, H2 nem H3. No **E008a**, as duas redes ficam abaixo do melhor tradicional (GRU < Mamba-3 < NARX-SE): é o primeiro cenário em que isso acontece na validação, mas **não decide H3**, que só se lê no teste final (98,33 %, competidores do Mamba-3: NARX-SE e GRU). Demais tradicionais do E008a: FROLS 25 termos 4,645 × 10⁻², ARX(32,24) 5,485 × 10⁻², NARX(12,12) grau 2 5,551 × 10⁻²; persistência 0,499 m (relatada, não compete). Sementes: GRU de 2,610 a 2,651 × 10⁻²; Mamba-3 de 3,235 a 3,684 × 10⁻² (a semente 3 foi até o máximo de épocas; nota da etapa 1, 3,396 × 10⁻²). Custo do E008a (E010, só registros, `resultados/e010-registros-e008a-v1/custo-registros.md`): tradicionais 67,44 s de relógio (3 processos × 2 threads), GRU 24,6 min, Mamba-3 3,07 h, razão Mamba-3/tradicionais inteiros de 163,9; descritivo, porque o critério do H2 só vale no E005 (Emenda 3, item 6). No E005, as sementes 3 a 5 do Mamba-3 foram bem piores que as duas primeiras (sensibilidade à semente; descritivo). Custo registrado do E005 (`resultados/e010-registros-e005-v1`): a razão de relógio Mamba-3/tradicional passa de 100 com qualquer denominador (163 contra a execução tradicional inteira, 178 contra só o NARX completo); H2 ainda depende do RMSE do teste. Pela Emenda 3 (item 6), o critério do H2 usa a execução tradicional inteira do E005 (razão de 163,0, critério ≥ 100); a razão contra só o NARX completo (177,6) é descritiva. Essa definição foi aprovada quando os dois números já eram conhecidos. Detalhes e horários em `planejamento/roteiro-ondas-3-a-5-2026-11-28.md`.
 
 ## Rodando no domingo (fila v3; estimativas não são resultado)
 
 - **Fila v3 da GPU**, iniciada às 09h54 de 29/11 (`resultados/fila-a3-v3/fila.txt`, estado em `resultados/fila-a3-v3/estado.jsonl`). Ordem: tradicionais do E008a e do E008b (CPU); depois GRU, Mamba-3 e congelamento do E008a; depois o mesmo do E008b.
-- **Observado às 09h56:** tradicionais do E008a concluídos (68 s, código 0); os do E008b começaram em seguida.
-- **Estimativa:** pelos tempos da noite anterior na GPU (cerca de 3 h 30 min a 4 h para os cenários simulados, E005 e E006, e 4 h 30 min no Silverbox), a fila do E008, que é simulado, termina entre 17h e 18h de domingo. Encerramento dos treinos às 23h59 (Emenda 3, item 2); se não couber, o E008b sai antes do E008a.
-- **Depois da fila:** commit das seleções do E008 (portão G4) e leitura única do teste de cada cenário (E005, E006, E007, E008a, E008b).
+- **Observado às 09h56:** tradicionais do E008a concluídos (68 s, código 0); os do E008b começaram em seguida e terminaram às 09h57 (114 s, código 0).
+- **Observado às 10h22:** GRU do E008a concluída (25 min, 1.477 s, código 0).
+- **Observado às 13h26:** Mamba-3 do E008a concluído (3 h 04 min, 11.052 s, código 0) e seleção do E008a congelada (`resultados/e008a-selecao-v1.json`); commit local `6c2e4f0` às 13h27 (sem push). Logs em `resultados/fila-a3-v3/` (`e008a-gru.log`, `e008a-mamba3.log`, `congelar-e008a.log`). Em seguida, a GRU do E008b começou (13h26); depois vêm o Mamba-3 e o congelamento do E008b.
+- **Estimativa:** com os tempos do E008a, o E008b termina perto das 17h a 18h de domingo. Encerramento dos treinos às 23h59 (Emenda 3, item 2); se o E008b não terminar, ele sai inteiro.
+- **Depois da fila:** commit da seleção do E008b (portão G4) e leitura única do teste de cada cenário (E005, E006, E007, E008a, E008b).
 
 ## Rodou no sábado (registro de 28/11; estimativas não são resultado)
 
@@ -62,8 +65,8 @@ São números de **validação**: não decidem H1, H2 nem H3. No E005, as sement
 1. ~~Terminar os treinos e os tradicionais do E005, do E006 e do E007~~ (feito em 29/11, 06h29).
 2. ~~Congelar as seleções do E005, do E006 e do E007 e colocá-las em commit~~ (feito, `0a5cde4`).
 3. ~~Decidir a Emenda 3~~ (aprovada por Vinicius em 29/11, por volta das 9h50, na opção A; commit `9c23ccf`).
-4. Terminar a fila v3: tradicionais, GRU, Mamba-3 e congelamento do E008a, depois do E008b, até 23h59 de domingo (o E008b sai antes do E008a se não couber). **Estimativa:** fim entre 17h e 18h.
-5. Commit das seleções do E008a e do E008b (fecha o portão G4).
+4. Terminar a fila v3: ~~tradicionais, GRU, Mamba-3 e congelamento do E008a~~ (feito às 13h26, commit `6c2e4f0`); GRU, Mamba-3 e congelamento do E008b, até 23h59 de domingo (se não terminar, o E008b sai inteiro). **Estimativa:** fim perto das 17h a 18h.
+5. Commit da seleção do E008b (fecha o portão G4; a do E008a já está em `6c2e4f0`).
 6. **Só então** ler o teste final, uma vez por cenário (portão G5), até segunda 30/11: [[E005 - Duffing v2]], [[E006 - Duffing com ruido v2]], [[E007 - Silverbox]], [[E008 - Saturacao e atrito]] (E008a e E008b).
 7. ~~Registros e medição dedicada do custo ([[E010 - Custo computacional]]) no E005, no E006 e no E007~~ (feito em 29/11, `125f239`). Falta juntar o custo do E005 (163,0 pela Emenda 3, item 6) ao RMSE do teste no veredito de H2; a medição dedicada é descritiva.
 8. Figuras, tabelas e o veredito de H1, H2 e H3 a partir dos números, incluindo o caso de a tese ser refutada.
