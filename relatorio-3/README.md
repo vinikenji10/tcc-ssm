@@ -31,7 +31,7 @@ Para listar: procurar `\pendente` e `\figurapendente` no `.tex`, ou `PENDENTE` n
 - **Datas** (2): entrega (07/12) e apresentação (08/12), a confirmar no Moodle (capa).
 - **Decisões e informações do grupo** (5): atualizar a frase de que o pré-registro não tinha sido visto pelos outros integrantes e pelo orientador (seção 3.1); confirmar que o E011 entra (seção 8.3); dizer se e como o grupo revisou o código e os ensaios (seção 9); validar a declaração de uso de assistente de IA e dizer o que cada um revisou pessoalmente (apêndice B, 2 marcas).
 - **Referências a conferir** (7): GRU, AdamW, Levenberg-Marquardt e *bootstrap* (sem referência no relatório 2 nem no levantamento); prenomes dos autores de Champneys et al., Bonassi et al. e Beintema et al. (o levantamento só traz os sobrenomes). Ver `referencias-a-conferir.md`.
-- **Suíte de testes** (1): número de testes (162 aprovados e 1 pulado no portão G2, 28/11), a atualizar rodando a suíte antes da entrega (apêndice C).
+- ~~Suíte de testes~~: resolvida em 29/11 depois das leituras: 189 testes aprovados e 1 pulado (apêndice C). Ficam 14 marcas.
 
 Resolvidas nesta passada: **31 marcas `\pendente` e as 2 `\figurapendente`** (lista na seção seguinte). Conta: 46 − 31 = 15.
 
