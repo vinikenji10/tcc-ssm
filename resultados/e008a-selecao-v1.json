@@ -1,0 +1,390 @@
+{
+  "formato": "tcc-ssm/selecao-congelada/v1",
+  "congelada": true,
+  "cenario": "E008a",
+  "criada_em": "2026-11-29T13:26:44.144454-03:00",
+  "criterio": "RMSE da trajetória simulada no horizonte de escolha, na validação, contra a medição",
+  "dados": {
+    "diretorio": "e008a-dados-v1",
+    "desenvolvimento_sha256": "378ef84ff7285057badae43ef0b234759abaa1388b0791b8f957b13b5e32b599",
+    "teste_final_sha256": "63ddc76dd520d41b4f7b501f952c18334e4dde830454530fe135bfbe6d116526",
+    "configuracao_sha256": "10e53ab8455c465aacaff0cb9c1cdb40f7de475e470f2728351de189c75512b7"
+  },
+  "codigo_sha256": {
+    "experimentos/avaliar_teste_final.py": "0da7084b972d1d65d12c3273da76de2f8a05e1565b85028e917a64c461b51c84",
+    "experimentos/congelar_selecao_v2.py": "0b296fb31e992b1b5d3df87ade004fdb255578c0a6b052b41bcaeac9f63b03b5",
+    "experimentos/experimento_duffing.py": "3620466e153d40bb80534fab2c30e21e72fc54e6ffa04189c893f72a226a0b9b",
+    "experimentos/experimento_linear.py": "6b86d97eb62ef3fcaa50ef879df47740e65d92b66444ad2426f3c71ee10a9ef5",
+    "experimentos/experimento_mamba3.py": "56d1d8fb9c75fc667222b2520a0315db98b910a4583e6491d871a9acbcb7c198",
+    "experimentos/experimento_neural_v2.py": "4fdf0b14135dd8befd09ebad2723a5fed868d3cac6c7f9d25395f25f009c1339",
+    "experimentos/experimento_tradicionais_v2.py": "f21adca4122dbbcfcc74a465328d1a2b83a13b04d7863c256fb5361dde4049a8",
+    "experimentos/mamba3_referencia.py": "f969446987d251abdbd420a4914e9958649ca33420bca9933542ea923d0d2e0a",
+    "experimentos/plantas_v2.py": "c989978b5d408709cb3aacc8464e50667b5a694e639632e9d0528378635e5bf2",
+    "experimentos/protocolo_v2.py": "9a835f67f565e8cfff5febef8f3bb8a5c2ef49df312f31d4390e448cc433a93c",
+    "experimentos/tradicionais_v2.py": "262638b23ed4ae72477e7f634308989daafc4e9384cf3ecd08c1283dc2772e73",
+    "experimentos/treino_neural_v2.py": "50b8e5cd110714c27dffc39efae5dc2d593cd74815efef01d63240d5bbd6187d"
+  },
+  "familias": {
+    "persistencia": {
+      "adaptador": "persistencia",
+      "escolha": {},
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.49908731969103476,
+        "horizonte_passos": 50,
+        "criterio": "persistência; relatada, não compete"
+      },
+      "membros": [
+        {
+          "semente": null,
+          "artefatos": {}
+        }
+      ]
+    },
+    "arx": {
+      "adaptador": "tradicionais_v2:load_arx_medido",
+      "escolha": {
+        "familia": "arx",
+        "estrutura": {
+          "output_order": 32,
+          "input_order": 24
+        },
+        "variante": "medido",
+        "modelo": "ARX(32,24) [medido]",
+        "parametros": 57,
+        "estado_inicial": null
+      },
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.054852119304405075,
+        "horizonte_passos": 50,
+        "criterio": "RMSE da trajetória de 50 passos na validação, contra a medição"
+      },
+      "membros": [
+        {
+          "semente": null,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-tradicionais-v1/modelos/arx-ny32-nu24.json",
+              "sha256": "af45c52eb076b0125c46de3932a12d721cae0b8bcc3ea1ed0ee871b99984667e"
+            }
+          }
+        }
+      ]
+    },
+    "narx_completo": {
+      "adaptador": "tradicionais_v2:load_narx_completo_medido",
+      "escolha": {
+        "familia": "narx_completo",
+        "estrutura": {
+          "order": 12,
+          "degree": 2
+        },
+        "variante": "medido",
+        "modelo": "NARX(12,12) grau 2 [medido]",
+        "parametros": 325,
+        "estado_inicial": null
+      },
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.05551011392519139,
+        "horizonte_passos": 50,
+        "criterio": "RMSE da trajetória de 50 passos na validação, contra a medição"
+      },
+      "membros": [
+        {
+          "semente": null,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-tradicionais-v1/modelos/narx-n12-g2.json",
+              "sha256": "c9ae03115236d0b2b0ed44495f6a286ad99666818ea1563b23e42aca8072e04f"
+            }
+          }
+        }
+      ]
+    },
+    "frols": {
+      "adaptador": "tradicionais_v2:load_frols_medido",
+      "escolha": {
+        "familia": "frols",
+        "estrutura": {
+          "dictionary_order": 10,
+          "dictionary_degree": 3,
+          "n_terms": 25,
+          "output_lags": 10,
+          "input_lags": 10
+        },
+        "variante": "medido",
+        "modelo": "FROLS 25 termos (dic. 10,3) [medido]",
+        "parametros": 25,
+        "estado_inicial": null
+      },
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.04645226705653816,
+        "horizonte_passos": 50,
+        "criterio": "RMSE da trajetória de 50 passos na validação, contra a medição"
+      },
+      "membros": [
+        {
+          "semente": null,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-tradicionais-v1/modelos/frols-n10-g3-k25.json",
+              "sha256": "f7486ff4d2cc43353240e7c4d14c99335d59c8157abb68a8b5bd75f5d96bca53"
+            }
+          }
+        }
+      ]
+    },
+    "narx_se": {
+      "adaptador": "tradicionais_v2:load_narx_se_medido",
+      "escolha": {
+        "familia": "narx_se",
+        "estrutura": {
+          "start_model": "FROLS 25 termos (dic. 10,3)",
+          "start_artifact": "modelos/frols-n10-g3-k25.json",
+          "start_variant": "medido",
+          "dictionary_order": 10,
+          "dictionary_degree": 3,
+          "n_terms": 25
+        },
+        "variante": "medido",
+        "modelo": "NARX-SE 25 termos (dic. 10,3) [medido]",
+        "parametros": 25,
+        "estado_inicial": null
+      },
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.04334282229432429,
+        "horizonte_passos": 50,
+        "criterio": "RMSE da trajetória de 50 passos na validação, contra a medição"
+      },
+      "membros": [
+        {
+          "semente": null,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-tradicionais-v1/modelos/narx-se-n10-g3-k25.json",
+              "sha256": "4b09b06ed4229ec6dcd7b0397d199b24f9e1ff40afe8d57a2894310ec8f1fee5"
+            }
+          }
+        }
+      ]
+    },
+    "mamba3": {
+      "adaptador": "treino_neural_v2:load_member",
+      "escolha": {
+        "familia": "mamba3",
+        "rotulo": "lr1e-3-one_step",
+        "taxa": 0.001,
+        "perda": "one_step",
+        "arquitetura": {
+          "d_model": 64,
+          "n_layers": 1,
+          "d_state": 64,
+          "expand": 2,
+          "headdim": 64
+        },
+        "trajetorias_treino": 20,
+        "sementes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "modo": "busca",
+        "natureza": "confirmatória (pré-registro, seção 6.4)",
+        "max_epocas": 1000,
+        "taxa_na_borda": true
+      },
+      "membros": [
+        {
+          "semente": 1,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-mamba3-v1/treinos/lr1e-3-one_step/semente1/modelo.pt",
+              "sha256": "ae06fdcf185d0e5ce2e0b3c18e6bc2857b9ba4929cb9039b28286e8b19899a14"
+            }
+          }
+        },
+        {
+          "semente": 2,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-mamba3-v1/treinos/lr1e-3-one_step/semente2/modelo.pt",
+              "sha256": "cb2e0fe11a884bb4df9e42309d3a459af9c16e6083ee0ac1915c1067c7164dec"
+            }
+          }
+        },
+        {
+          "semente": 3,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-mamba3-v1/treinos/lr1e-3-one_step/semente3/modelo.pt",
+              "sha256": "e8bddcc8f9ab922e5f0991c7cfdd332e6c037b98948cff855380c215232aac22"
+            }
+          }
+        },
+        {
+          "semente": 4,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-mamba3-v1/treinos/lr1e-3-one_step/semente4/modelo.pt",
+              "sha256": "d0a89956c89b232914a9ca07038ca5ee786c284e2628762f3d58d9443db7817a"
+            }
+          }
+        },
+        {
+          "semente": 5,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-mamba3-v1/treinos/lr1e-3-one_step/semente5/modelo.pt",
+              "sha256": "63c28cb7f37dd6e10fed5c80c2b2c62f878d80d08927e82fa73876869c2e554d"
+            }
+          }
+        }
+      ],
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.03443215988352212,
+        "horizonte_passos": 50,
+        "criterio": "média, entre as sementes, do RMSE da trajetória de 50 passos na validação, no melhor ponto",
+        "por_semente": {
+          "1": 0.03557207894579613,
+          "2": 0.032353798889556605,
+          "3": 0.032939789611628426,
+          "4": 0.03684429053064589,
+          "5": 0.034450841439983546
+        },
+        "registrado_no_treino": {
+          "1": 0.03557207894579613,
+          "2": 0.032353798889556605,
+          "3": 0.032939789611628426,
+          "4": 0.03684429053064589,
+          "5": 0.034450841439983546
+        },
+        "maior_diferenca_relativa_treino_recalculo": 0.0,
+        "nota_etapa_1_sementes_1_2": 0.033962938917676364,
+        "descartada": false
+      }
+    },
+    "gru": {
+      "adaptador": "treino_neural_v2:load_member",
+      "escolha": {
+        "familia": "gru",
+        "rotulo": "lr3e-3-one_step",
+        "taxa": 0.003,
+        "perda": "one_step",
+        "arquitetura": {
+          "input_size": 2,
+          "hidden_size": 106
+        },
+        "trajetorias_treino": 20,
+        "sementes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "modo": "busca",
+        "natureza": "confirmatória (pré-registro, seção 6.4)",
+        "max_epocas": 1000,
+        "taxa_na_borda": false
+      },
+      "membros": [
+        {
+          "semente": 1,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-gru-v1/treinos/lr3e-3-one_step/semente1/modelo.pt",
+              "sha256": "f5b75b65bb0244366023f0a833062c9e613b95b66beef1b552f5a08e13ab94f4"
+            }
+          }
+        },
+        {
+          "semente": 2,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-gru-v1/treinos/lr3e-3-one_step/semente2/modelo.pt",
+              "sha256": "55e618d5d23d4256effb4ed0fbad627545d740158c7a76b3779d733f88d4c171"
+            }
+          }
+        },
+        {
+          "semente": 3,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-gru-v1/treinos/lr3e-3-one_step/semente3/modelo.pt",
+              "sha256": "d73e2771b7e7ab1cff1c531dd55066fbae35aa011417e470f9362166460564a2"
+            }
+          }
+        },
+        {
+          "semente": 4,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-gru-v1/treinos/lr3e-3-one_step/semente4/modelo.pt",
+              "sha256": "daab0fba046feaab8e1f0bfe2b442131940945f0aa69758d52ceae39b3614a94"
+            }
+          }
+        },
+        {
+          "semente": 5,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e008a-gru-v1/treinos/lr3e-3-one_step/semente5/modelo.pt",
+              "sha256": "4015d07d0455333cc01ca14fd3f5fef4f1e0fcbe685557698239756b6fa6b7e7"
+            }
+          }
+        }
+      ],
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.026342551909297213,
+        "horizonte_passos": 50,
+        "criterio": "média, entre as sementes, do RMSE da trajetória de 50 passos na validação, no melhor ponto",
+        "por_semente": {
+          "1": 0.02609940528234863,
+          "2": 0.026247353536896136,
+          "3": 0.026449783734667363,
+          "4": 0.026511037784027813,
+          "5": 0.026405179208546115
+        },
+        "registrado_no_treino": {
+          "1": 0.02609940528234863,
+          "2": 0.026247353536896136,
+          "3": 0.026449783734667363,
+          "4": 0.026511037784027813,
+          "5": 0.026405179208546115
+        },
+        "maior_diferenca_relativa_treino_recalculo": 0.0,
+        "nota_etapa_1_sementes_1_2": 0.02617337940962238,
+        "descartada": false
+      }
+    }
+  },
+  "melhor_tradicional": "narx_se",
+  "comparacoes": [
+    [
+      "mamba3",
+      "melhor_tradicional"
+    ],
+    [
+      "mamba3",
+      "gru"
+    ]
+  ],
+  "h3": {
+    "rede": "mamba3",
+    "competidores": [
+      "melhor_tradicional",
+      "gru"
+    ],
+    "confianca": 0.9833333333333333,
+    "confirmatorio": true,
+    "regra": "decisão 3: Bonferroni sobre E006, E007 (camada B) e E008a; 95 % nos descritivos"
+  },
+  "notas": {
+    "execucoes": {
+      "tradicionais": "e008a-tradicionais-v1",
+      "mamba3": "e008a-mamba3-v1",
+      "gru": "e008a-gru-v1"
+    }
+  }
+}
