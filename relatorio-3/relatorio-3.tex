@@ -1,6 +1,9 @@
 % relatorio-3.tex -- Relatório final (A3) do TCC.
 % Redigido em 28/11/2026, com apoio do assistente, antes de qualquer leitura de teste final.
 % Atualizado em 29/11/2026 (números da validação; Emenda 3), ainda antes de qualquer leitura de teste final.
+% Atualizado em 29/11/2026, depois da leitura única do teste final de cada cenário (fila v4, 16h51 a 17h02):
+% resultados de teste, veredito, discussão, conclusão e resumo. Nenhum arquivo de teste-final/ foi aberto nesta
+% passada; os números vêm das saídas das leituras, em resultados/e00N-teste-final-v1/.
 % Regra deste arquivo: todo número tem a fonte num comentário próximo (% fonte: arquivo, seção).
 % Trechos que dependem de resultado ou de decisão do grupo estão marcados com \pendente{...}.
 % A lista dos pendentes e a origem de cada número estão em relatorio-3/README.md.
@@ -54,10 +57,27 @@
 % fonte: planejamento/plano-a3-2026-11-21.md, cabeçalho e seção 6; orientador e semestre de relatorio-2/relatorio-2.tex, capa
 
 \begin{abstract}
-\noindent\pendente{resumo de um parágrafo, escrito depois do teste final: pergunta, protocolo (pré-registro,
-teste de uso único, \emph{bootstrap}), cenários que rodaram e veredito de H1, H2 e H3, com os números das
-tabelas da seção~\ref{sec:resultados}.}
+\noindent Este trabalho compara uma rede de espaço de estados estruturada e seletiva (Mamba-3, com cerca de 35
+mil parâmetros) com quatro famílias tradicionais de identificação (ARX e três formas de NARX polinomial) e com
+uma GRU de tamanho próximo, na simulação livre de 50 passos de sistemas com uma entrada e uma saída. O protocolo
+foi pré-registrado: grades e critérios fixados antes dos dados, escolha só na validação, teste final lido uma
+única vez por cenário e intervalos por \emph{bootstrap} pareado. Rodaram cinco cenários: o oscilador de Duffing
+sem e com ruído (E005 e E006), o \emph{benchmark} Silverbox, com dados reais (E007), e uma planta com saturação e
+atrito, excitada por patamares e por multisseno (E008a e E008b). H1 (viabilidade) foi sustentada: o NRMSE médio
+do Mamba-3 ficou entre 4,14 e 7,06\,\% nos quatro cenários em que decide, abaixo do limiar de 10\,\%, sem valor
+não finito. H2 (limite) foi sustentada: sem ruído, o NARX polinomial completo errou \SI{1,258e-9}{m} em 50 passos,
+contra \SI{1,693e-2}{m} do Mamba-3, com um custo de escolha 163 vezes menor. H3 (interesse), a hipótese principal,
+não foi sustentada em nenhum dos três cenários confirmatórios: com intervalos de 98,33\,\%, a GRU teve erro menor
+que o Mamba-3 nos três, e o melhor tradicional teve erro menor no E006 e no E007. Nos termos pré-registrados, a
+hipótese de que a SSM traz vantagem própria fica refutada para estes sistemas: a GRU ficou à frente do Mamba-3
+nos cinco cenários, e as redes só ficaram à frente dos polinômios na planta com saturação e atrito.
 \end{abstract}
+% fonte: H1: nrmse_medio de resultados/e00N-teste-final-v1/h1.json (E006 0,04144; E008a 0,07063; sem valores não
+% fonte: finitos); H2: resultados/e005-teste-final-v1/intervalos-bootstrap.json (medida/trajectory/50: narx_completo
+% fonte: 1,258e-9, mamba3 1,693e-2) e resultados/e010-registros-e005-v1/custo-registros.json (h2_custo, razão 163,03);
+% fonte: H3: chave h3 de resultados/e00{6,7,8a}-teste-final-v1/intervalos-bootstrap.json (confidence 0,98333);
+% fonte: GRU contra Mamba-3 nos cinco cenários: comparisons de medida/trajectory/50 dos cinco intervalos-bootstrap.json;
+% fonte: parâmetros: Tabela tab:arquiteturas
 
 \tableofcontents
 
@@ -100,8 +120,10 @@ As seções~\ref{sec:mudancas} a~\ref{sec:ameacas}, que descrevem o método, for
 com apoio do assistente, a partir do pré-registro e dos registros de implementação, antes de existir
 qualquer número de teste final. Foram atualizadas em 29/11/2026, depois da aprovação da Emenda 3, ainda antes
 de qualquer leitura de teste final. As seções~\ref{sec:resultados} a~\ref{sec:conclusao} trazem os resultados e
-a sua leitura.
-% fonte: data desta redação, registrada em relatorio-3/README.md
+a sua leitura. A parte que depende do teste foi escrita em 29/11/2026, com apoio do assistente, depois da leitura
+única do teste final de cada cenário, que terminou às 17h02 desse dia.
+% fonte: data desta redação, registrada em relatorio-3/README.md; fim da leitura: resultados/fila-a3-v4/estado.jsonl
+% fonte: (fila_vazia, 2026-11-29T17:02:38)
 
 \subsection{Trabalhos relacionados}
 
@@ -399,23 +421,36 @@ tolerância relativa de $10^{-6}$); a segunda leitura só é aceita se nenhuma l
 métricas ou simulações; e as simulações do teste são gravadas (\path{estado-apos-simulacao.pkl} e
 \path{previsoes-teste-final.npz}), para que as métricas possam ser refeitas sem abrir o teste de novo.
 % fonte: experimentos/avaliar_teste_final.py, docstring (cópia de trabalho de 28/11/2026, ainda sem commit)
-\pendente{conferir esses pontos na versão de \path{avaliar_teste_final.py} registrada nas seleções
-congeladas e usada na leitura}
+A versão usada na leitura é a registrada nas seleções congeladas: o SHA-256 de \path{avaliar_teste_final.py}
+gravado no \path{execucao.json} de cada leitura começa por \texttt{0da7084b972d}, o mesmo das cinco seleções, e é o
+da versão do \emph{commit} \texttt{719a8ad}, cuja docstring descreve os três pontos acima. Em cada cenário, o
+ensaio antes do teste reavaliou na validação inteira (545 origens; 436 no E007) os 15 membros (persistência,
+quatro tradicionais e cinco sementes de cada rede), e as 15 notas conferiram com as congeladas com diferença
+relativa nula. As simulações do teste foram gravadas nos dois arquivos citados. A regra da segunda leitura não
+chegou a ser usada: não houve segunda leitura.
+% fonte: code_sha256 de resultados/e00N-teste-final-v1/execucao.json (0da7084b972d1d65..., igual nos cinco);
+% fonte: experimentos/avaliar_teste_final.py, docstring (Ordem de uma leitura, itens 2, 4 e 6), SHA-256 LF do arquivo
+% fonte: atual igual, git log (último commit do arquivo: 719a8ad); resultados/e00N-teste-final-v1/ensaio-antes-do-teste.json
+% fonte: (origens_de_validacao 545 ou 436, tolerancia_relativa 1e-6, confere true, 15 membros, diferenca_relativa 0,0);
+% fonte: listagem de resultados/e00N-teste-final-v1/ (estado-apos-simulacao.pkl e previsoes-teste-final.npz; no E007,
+% fonte: fora do Git); uso-teste-final.json (uso 1, usos_anteriores vazio)
 % Conferência de 29/11/2026, só do hash: o codigo_sha256 de experimentos/avaliar_teste_final.py é o mesmo nas três
 % seleções congeladas (resultados/e005-selecao-v1.json, e006-selecao-v1.json e e007-selecao-v1.json):
 % 0da7084b972d1d65d12c3273da76de2f8a05e1565b85028e917a64c461b51c84. O SHA-256 do arquivo atual, com fins de linha
 % LF (sha256_file de experimentos/protocolo_v2.py), é igual. Essa versão entrou no commit 719a8ad (28/11/2026,
 % 19h37) e não mudou depois (git log; git status sem alteração no arquivo). Os pontos do parágrafo acima não foram
 % conferidos no código nesta passada, e a versão usada na leitura só existe depois da Onda 5; o pendente fica.
+% (Depois da leitura de 29/11, o pendente foi resolvido pelo parágrafo acima, com o hash gravado na própria leitura.)
 A proteção é de procedimento: o arquivo de teste pode ser aberto por fora, mas o registro de uso, os hashes
 e os \emph{commits} tornam o uso verificável. Segundo os registros de implementação, nenhuma sessão de
 desenvolvimento abriu ou resumiu um teste final; o carregador do Silverbox recortou e gravou os trechos de
 teste sem calcular nenhuma estatística da saída deles.
 % fonte: planejamento/pre-registro-a3.md, seção 9, item 8; cabeçalhos de registro-neural-v2, registro-plantas-v2,
 % fonte: registro-tradicionais-v2 (seção 1) e registro-silverbox-2026-11-21.md (cabeçalho)
-\pendente{confirmar, depois da Onda 5, que cada cenário teve uma única leitura (arquivo
-\path{resultados/e00N-teste-final-v1/uso-teste-final.json}) e citar aqui qualquer segunda leitura com a sua
-justificativa}
+Cada um dos cinco cenários teve uma única leitura: o registro de uso de cada leitura diz ``uso 1'', sem uso
+anterior e sem justificativa de segunda leitura (seção~\ref{sec:res-execucao}).
+% fonte: resultados/e00N-teste-final-v1/uso-teste-final.json (uso 1, justificativa null, usos_anteriores []), N = 5,
+% fonte: 6, 7, 8a e 8b; resumo.md de cada pasta ("Leitura 1 do teste final"; "Nenhum uso anterior do teste final")
 
 \subsection{Sementes}\label{sec:sementes}
 
@@ -1031,8 +1066,11 @@ as sete famílias do protocolo, e todas as execuções das redes em \path{result
 análise.
 % fonte: resultados/e006-selecao-v1.json (criada_em, familias); campo modo de resultados/e00N-gru-v*/plano.json e
 % fonte: resultados/e00N-mamba3-v1/plano.json (busca); resultados/fila-a3-v2/fila.txt (nenhuma tarefa da análise)
-\pendente{confirmar, na leitura do teste do E006, que a seleção lida é \path{resultados/e006-selecao-v1.json},
-sem famílias da análise de sensibilidade}
+A leitura do teste do E006 usou \path{resultados/e006-selecao-v1.json}, com as mesmas sete famílias e sem modelos
+da análise de sensibilidade.
+% fonte: resultados/e006-teste-final-v1/uso-teste-final.json (selecao e006-selecao-v1.json, selecao_sha256
+% fonte: 6253ae5260d3...); famílias avaliadas: chaves de resultados/e006-teste-final-v1/avaliacao-teste-final.json
+% fonte: (persistencia, arx, narx_completo, frols, narx_se, mamba3, gru)
 
 % ---------------------------------------------------------------------------
 \section{Incerteza e critérios de decisão}\label{sec:incerteza}
@@ -1416,7 +1454,12 @@ conclusões. As limitações que aparecerem nos resultados entram na seção~\re
 % do E006 (fig:curvas) e tempos de escolha (tab:res-custo). Por volta das 13h30 de 29/11, depois do congelamento
 % do E008a e ainda antes de qualquer leitura de teste final, entraram do mesmo modo os números de validação e de
 % tempo do E008a; o E008b continua pendente. As tabelas de teste continuam sem número. Cada \pendente
-% diz de qual arquivo de resultados/ vem o conteúdo. Pastas com os nomes de
+% diz de qual arquivo de resultados/ vem o conteúdo.
+% Depois da leitura única do teste final (29/11, 16h51 a 17h02, fila v4), entraram os números de teste, a validação
+% e o custo do E008b, o veredito, a discussão e a conclusão. As tabelas de teste foram preenchidas à mão a partir
+% dos JSON das leituras (os mesmos números das tabelas geradas em relatorio-3/tabelas/, que não são usadas por
+% \input: as do H1 e do H3 passam da largura da página, e as demais não têm as colunas nem os rótulos do texto).
+% As figuras geradas entram por \includegraphics. Pastas com os nomes de
 % planejamento/roteiro-ondas-3-a-5-2026-11-28.md, N = 5, 6 ou 7:
 %   resultados/e00N-dados-v1/          dados do cenário (no E007: dados-externos/silverbox/e007/)
 %   resultados/e00N-tradicionais-v1/   escolha dos tradicionais (experimento_tradicionais_v2.py)
@@ -1425,8 +1468,9 @@ conclusões. As limitações que aparecerem nos resultados entram na seção~\re
 %   resultados/e00N-selecao-v1.json    seleção congelada (congelar_selecao_v2.py)
 %   resultados/e00N-teste-final-v1/    leitura única do teste final (avaliar_teste_final.py)
 %   relatorio-3/figuras/, relatorio-3/tabelas/   saídas de experimentos/figuras_relatorio_3.py
-% E008: os mesmos nomes, com e008a e e008b no lugar de e00N (resultados/fila-a3-v3/fila.txt); a pasta de leitura do
-% teste do E008 ainda não tem nome fixado. E009: cortado (Emenda 3, item 3), sem pastas.
+% E008: os mesmos nomes, com e008a e e008b no lugar de e00N (resultados/fila-a3-v3/fila.txt); as pastas de leitura
+% do teste do E008 são resultados/e008a-teste-final-v1/ e e008b-teste-final-v1/ (resultados/fila-a3-v4/estado.jsonl).
+% E009: cortado (Emenda 3, item 3), sem pastas.
 % fonte: os valores de protocolo citados nas legendas do esqueleto (horizontes de 1, 10 e 50 passos, cinco
 % fonte: sementes, 95 % e 98,33 %, 28 segmentos, amostra 51) vêm de planejamento/pre-registro-a3.md, seções 1,
 % fonte: 3.3, 6.4 e 8, decisão 3 e Emenda 2, itens 6 e 7
@@ -1435,7 +1479,8 @@ conclusões. As limitações que aparecerem nos resultados entram na seção~\re
 
 Esta seção usa só números de arquivos de \path{resultados/}. O que vem apenas da validação (execução e
 congelamento, escolhas, curvas de validação e tempo de escolha) foi preenchido em 29/11, antes de qualquer
-leitura de teste final. O resto é preenchido depois da leitura única do teste final de cada cenário. As pastas
+leitura de teste final, menos a validação e o custo do E008b, que entraram depois da leitura, a partir da seleção
+congelada antes dela. O resto foi preenchido depois da leitura única do teste final de cada cenário. As pastas
 seguem os nomes do roteiro de execução de 28/11, com N igual a 5, 6 ou 7: \path{resultados/e00N-dados-v1/}
 (dados; no E007, \path{dados-externos/silverbox/e007/}), \path{resultados/e00N-tradicionais-v1/},
 \path{resultados/e00N-gru-v1/} e \path{resultados/e00N-mamba3-v1/} (escolhas na validação),
@@ -1445,14 +1490,15 @@ teste final). Há uma exceção: a GRU do E006 está em \path{resultados/e006-gr
 (seção~\ref{sec:res-execucao}). O E008 usa os mesmos nomes, com \path{e008a} e \path{e008b} no lugar de
 \path{e00N} (por exemplo, \path{resultados/e008a-selecao-v1.json}). O script
 \path{experimentos/figuras_relatorio_3.py} só relê esses arquivos e grava figuras em
-\path{relatorio-3/figuras/} e tabelas em \path{relatorio-3/tabelas/}. As tabelas de teste mostram só a ordem e
-o formato previstos.
+\path{relatorio-3/figuras/} e tabelas em \path{relatorio-3/tabelas/}. As leituras do teste estão em
+\path{resultados/e005-teste-final-v1/}, \path{e006-teste-final-v1/}, \path{e007-teste-final-v1/},
+\path{e008a-teste-final-v1/} e \path{e008b-teste-final-v1/}. As tabelas de teste desta seção foram preenchidas a
+partir dos mesmos arquivos que as tabelas geradas, com os números arredondados a quatro algarismos
+significativos; as figuras de teste são as geradas pelo script.
 % fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seções 1 a 4; experimentos/figuras_relatorio_3.py, docstring;
-% fonte: listagem de resultados/ em 29/11/2026 (pastas de validação conferidas; nenhuma e00N-teste-final-v1);
-% fonte: resultados/fila-a3-v3/fila.txt (pastas do E008a e do E008b)
-\pendente{conferir os nomes das pastas \path{resultados/e00N-teste-final-v1/}; trocar cada tabela de teste pela
-tabela gerada correspondente (ou preenchê-la) e apagar as células com reticências; ao usar
-\texttt{\textbackslash input} das tabelas geradas, apagar a tabela do esqueleto para não repetir rótulos}
+% fonte: listagem de resultados/ em 29/11/2026 (pastas de validação conferidas); resultados/fila-a3-v3/fila.txt
+% fonte: (pastas do E008a e do E008b); pastas de leitura: comando de cada tarefa em resultados/fila-a3-v4/estado.jsonl
+% fonte: (--saida) e listagem de resultados/ em 29/11/2026, depois da leitura
 
 \subsection{Execução dos ensaios e uso do teste final}\label{sec:res-execucao}
 
@@ -1464,19 +1510,19 @@ arquivo, com fins de linha LF. Ocorrências: só as da validação; o detalhe es
 \toprule
 Ensaio & Situação & Seleção congelada (SHA-256) & Leitura do teste (data, número) & Ocorrências \\
 \midrule
-E005 & validação concluída; seleção congelada em 29/11, 1h56 & \texttt{0c417dc01605} & \dots & ARX na borda da
-grade estendida; NARX completo com posto incompleto; taxa do Mamba-3 na borda \\
-E006 & validação concluída; seleção congelada em 28/11, 22h16 & \texttt{6253ae5260d3} & \dots & GRU refeita
-depois de uma largada que falhou; ARX na borda da grade estendida; NARX completo com posto incompleto; taxa da
-GRU na borda; um treino do Mamba-3 com perda não finita \\
-E007 & validação concluída; seleção congelada em 29/11, 6h29 & \texttt{bbd531e6f806} & \dots & ARX na borda da
-grade estendida; taxa do Mamba-3 na borda; descartes por divergência no ARX, no NARX completo e no FROLS \\
-E008a & validação concluída; seleção congelada em 29/11, 13h26 & \texttt{b332f0fe9183} & \dots & ARX na borda
-da grade estendida; NARX completo com posto incompleto; taxa do Mamba-3 na borda \\
-E008b & dados gerados em 29/11, 9h54; validação na fila v3, depois do E008a &
-\pendente{data e SHA-256 (LF) de \path{resultados/e008b-selecao-v1.json}} & \dots &
-\pendente{\path{selecao-validacao.json} de \path{resultados/e008b-tradicionais-v1/},
-\path{resultados/e008b-gru-v1/} e \path{resultados/e008b-mamba3-v1/}} \\
+E005 & validação concluída; seleção congelada em 29/11, 1h56 & \texttt{0c417dc01605} & 29/11, 16h51; uso 1
+& ARX na borda da grade estendida; NARX completo com posto incompleto; taxa do Mamba-3 na borda \\
+E006 & validação concluída; seleção congelada em 28/11, 22h16 & \texttt{6253ae5260d3} & 29/11, 16h51; uso 1 &
+GRU refeita depois de uma largada que falhou; ARX na borda da grade estendida; NARX completo com posto incompleto;
+taxa da GRU na borda; um treino do Mamba-3 com perda não finita \\
+E007 & validação concluída; seleção congelada em 29/11, 6h29 & \texttt{bbd531e6f806} & 29/11, 16h52; uso 1 & ARX
+na borda da grade estendida; taxa do Mamba-3 na borda; descartes por divergência no ARX, no NARX completo e no
+FROLS \\
+E008a & validação concluída; seleção congelada em 29/11, 13h26 & \texttt{b332f0fe9183} & 29/11, 17h01; uso 1 &
+ARX na borda da grade estendida; NARX completo com posto incompleto; taxa do Mamba-3 na borda \\
+E008b & validação concluída; seleção congelada em 29/11, 16h49 & \texttt{14a596bbc09a} & 29/11, 17h02; uso 1 &
+taxa da GRU na borda; FROLS e NARX-SE no teto de 50 termos; NARX completo com posto incompleto; um descarte por
+divergência no NARX completo \\
 E009 & cortado pela regra de 25/11, mantida pela Emenda 3; nenhum dado gerado & -- & -- & -- \\
 \bottomrule
 \end{tabularx}
@@ -1494,6 +1540,15 @@ E009 & cortado pela regra de 25/11, mantida pela Emenda 3; nenhum dado gerado & 
 % fonte: no disco); ocorrências: resultados/e008a-tradicionais-v1/selecao-validacao.json (familias.arx.extensao_borda,
 % fonte: candidatos[].diagnostico do NARX completo) e entrada_familia.escolha.taxa_na_borda de
 % fonte: resultados/e008a-mamba3-v1/selecao-validacao.json
+% fonte: E008b: criada_em de resultados/e008b-selecao-v1.json (2026-11-29T16:49:54); SHA-256 com fins de linha LF,
+% fonte: calculado em 29/11/2026 como acima e igual ao selection_sha256 de resultados/e008b-teste-final-v1/execucao.json:
+% fonte: 14a596bbc09ae217dfd7cc55bd84dee70d43aa186328b27023cef0426a78ef4c (CRLF no disco); ocorrências:
+% fonte: resultados/e008b-tradicionais-v1/selecao-validacao.json (extensao_borda null nas quatro famílias; FROLS e
+% fonte: NARX-SE com n_terms 50 e caminhos parados em max_termos; NARX(10,10) grau 3 com posto 1641 em 1771;
+% fonte: discarded do NARX completo: NARX(6,6) grau 3 [medido]) e entrada_familia.escolha.taxa_na_borda de
+% fonte: resultados/e008b-gru-v1/selecao-validacao.json (true)
+% fonte: Leitura do teste: campo data de resultados/e00N-teste-final-v1/uso-teste-final.json (E005 16:51:44, E006
+% fonte: 16:51:10, E007 16:52:26, E008a 17:01:41, E008b 17:02:14) e uso = 1 nos cinco
 As seleções do E005, do E006 e do E007 foram congeladas pela fila de execuções, cada uma logo depois do Mamba-3
 do seu cenário, e
 entraram juntas no \emph{commit} \texttt{0a5cde4}, em 29/11 às 6h31, antes de qualquer leitura de teste final.
@@ -1532,11 +1587,6 @@ execuções, o que o congelamento confere.
   % fonte: candidatos), estado_inicial_janela (origens_que_voltaram_a_medido, origens_avaliadas), falhou, e
   % fonte: candidatos[].diagnostico (rank, columns, rank_deficient)
 \end{itemize}
-\pendente{leitura do teste e situação final de cada cenário: \path{resultados/e00N-teste-final-v1/execucao.json}
-(\texttt{status}; \texttt{selection\_sha256}, que deve conferir com a coluna da seleção congelada),
-\path{resultados/e00N-teste-final-v1/uso-teste-final.json} (data, uso e usos anteriores, com a justificativa de
-qualquer segunda leitura) e \path{resultados/e00N-teste-final-v1/ensaio-antes-do-teste.json} (membros exercitados
-antes da leitura). Cenários cortados aparecem com o motivo (apêndice~\ref{sec:corte}).}
 
 O E008a e o E008b rodam pela Emenda 3 numa terceira fila de execuções (\path{resultados/fila-a3-v3/}), aberta
 em 29/11 às 9h54, logo depois da geração dos dados: primeiro os tradicionais dos dois cenários, na CPU; depois
@@ -1575,13 +1625,81 @@ executores conferem com a seleção congelada, e os hashes de código gravados n
   % fonte: origens_avaliadas), falhou e candidatos[].diagnostico (rank, columns, rank_deficient)
 \end{itemize}
 
+No E008b, as quatro tarefas da fila também terminaram com código 0: os tradicionais em 114~s, às 9h57; a GRU em
+30~min, das 13h26 às 13h56; o Mamba-3 em 2~h~53~min, até as 16h49; e o congelamento às 16h49, antes do
+encerramento dos treinos (23h59). A seleção entrou no \emph{commit} \texttt{4d8c7a7}, em 29/11 às 16h50; com ele,
+todas as seleções ficaram em \emph{commit} (portão G4). As escolhas gravadas pelos executores conferem com a seleção
+congelada, e os hashes de código gravados nela são os das execuções. Os números de validação do E008b foram lidos
+para este relatório só depois da leitura do teste; são os da seleção congelada antes dela.
+% fonte: resultados/fila-a3-v3/estado.jsonl (e008b-tradicionais: fim 09:57:54, 114,2 s; e008b-gru: 13:26:44 a
+% fonte: 13:56:37, 1793,1 s; e008b-mamba3: 13:56:37 a 16:49:54, 10396,7 s; congelar-e008b: 16:49:54; codigo 0 nas
+% fonte: quatro); git log (4d8c7a7, 2026-11-29 16:50:53, "Portão G4", com resultados/e008b-selecao-v1.json);
+% fonte: comparação, em 29/11/2026, de familias_para_congelar e melhor_tradicional
+% fonte: (resultados/e008b-tradicionais-v1/selecao-validacao.json) e de entrada_familia
+% fonte: (resultados/e008b-{gru,mamba3}-v1/selecao-validacao.json) com familias da seleção; code_sha256 de
+% fonte: resultados/e008b-{gru,mamba3}-v1/execucao.json e codigo_sha256 dos tradicionais iguais aos da seleção
+\begin{itemize}\itemsep1pt
+  \item \textbf{Redes no E008b.} Nenhum treino bateu no teto de tempo, nenhum teve perda não finita, e nenhuma
+  configuração foi descartada. A taxa escolhida da GRU ($10^{-2}$, com a perda de vários passos) ficou na ponta de
+  cima da grade; pela regra, isso fica registrado como limitação, sem extensão. Os 15 treinos com a perda de vários
+  passos (6 do Mamba-3 e 9 da GRU, contando as sementes 3 a 5 da configuração escolhida) foram até o máximo de 300
+  épocas. Na configuração escolhida do Mamba-3 (taxa de $3\times10^{-3}$, um passo), as cinco sementes pararam pela
+  validação.
+  % fonte: status, melhor_epoca e epocas_executadas de cada semente (candidatos e etapa_2) e
+  % fonte: entrada_familia.escolha (taxa, perda, taxa_na_borda) em resultados/e008b-gru-v1/selecao-validacao.json e
+  % fonte: resultados/e008b-mamba3-v1/selecao-validacao.json
+  \item \textbf{Tradicionais no E008b.} Nenhuma família falhou, e nenhuma escolha caiu na borda de ordem: o ARX
+  escolhido é o ARX(8,4), sem extensão da grade. O FROLS e o NARX-SE escolheram 50 termos, o maior prefixo da
+  grade; nos três dicionários, o caminho do FROLS parou no teto de 50 termos. O NARX completo escolhido tem posto
+  incompleto (posto \num{1641} em \num{1771} colunas), como 8 das 21 estruturas da sua grade. Um dos 42 candidatos
+  do NARX completo foi descartado por divergência na validação. Nenhuma origem da variante \texttt{janela} voltou à
+  variante \texttt{medido}, e todas as escolhas usam a variante \texttt{medido}. O refinamento do NARX-SE partiu de
+  um FROLS com custo de treino de \num{3,75e41} (simulações de treino muito grandes, mas finitas) e terminou em
+  \num{45,4}.
+  % fonte: resultados/e008b-tradicionais-v1/selecao-validacao.json: familias.<f>.extensao_borda (null), escolhido,
+  % fonte: familias.frols.extras (termos_no_caminho 50, parada max_termos nos dicionários (6,4), (10,3) e (16,2)),
+  % fonte: candidatos[].diagnostico (NARX(10,10) grau 3: rank 1641, columns 1771; 16 dos 42 candidatos com
+  % fonte: rank_deficient), selecao.discarded (NARX(6,6) grau 3 [medido]), estado_inicial_janela
+  % fonte: (origens_que_voltaram_a_medido 0), familias.narx_se.extras[0].refinamento (custo_inicial 3,7536e41,
+  % fonte: custo_final 45,416)
+\end{itemize}
+
+\paragraph{Leitura do teste final.} As cinco leituras rodaram numa quarta fila (\path{resultados/fila-a3-v4/}),
+aberta às 16h51 de 29/11, logo depois do \emph{commit} do portão G4, dentro do prazo da Emenda 3 (item 5). Todas
+terminaram com código 0: E006 em 35~s, E005 em 33~s, E007 em 9~min~24~s (com a camada A), E008a em 33~s e E008b em
+33~s. Cada leitura gravou ``Leitura 1 do teste final'' e ``Nenhum uso anterior''; o SHA-256 da seleção gravado na
+leitura confere com o da Tabela~\ref{tab:res-execucao}; e o ensaio antes de abrir o teste conferiu os 15 membros de
+cada cenário com as notas congeladas (seção~\ref{sec:teste-unico}). Não houve segunda leitura. As leituras entraram
+no \emph{commit} \texttt{82aab45} (portão G5), às 17h07, e os registros de uso, no \emph{commit} \texttt{8dc35bd}, logo
+depois. No teste, quatro modelos tradicionais divergiram: o NARX completo do E006 (3 das \num{2180} simulações, em
+duas trajetórias, com 53 valores não finitos) e, no E008b, o FROLS, o NARX completo e o NARX-SE (uma simulação cada,
+na mesma trajetória). Pela regra da seção~\ref{sec:divergencia}, cada um vale RMSE infinito, e nada foi removido.
+Nenhuma rede divergiu, e nenhum membro de rede teve valor não finito.
+% fonte: resultados/fila-a3-v4/estado.jsonl (fila_iniciada 16:51:00; ler-e006 34,7 s, ler-e005 33,4 s, ler-e007
+% fonte: 563,7 s, ler-e008a 32,7 s, ler-e008b 33,0 s; codigo 0 nos cinco; fila_vazia 17:02:38); git log (4d8c7a7,
+% fonte: 16:50:53; 82aab45, 17:07:36; 8dc35bd, 17:07:44); resumo.md e uso-teste-final.json de cada
+% fonte: resultados/e00N-teste-final-v1/; selection_sha256 de execucao.json (status concluido nos cinco);
+% fonte: ensaio-antes-do-teste.json (confere true); divergence de avaliacao-teste-final.json (E006 narx_completo:
+% fonte: divergent_rollouts 3, affected_trajectories [3, 4], nonfinite_values 53; E008b frols, narx_completo e
+% fonte: narx_se: divergent_rollouts 1, affected_trajectories [14], nonfinite_values 0, 0 e 4; redes sem divergência);
+% fonte: valores_nao_finitos_por_semente de h1.json (zeros); camada A do E007: execucao.json (layer_a true)
+
+\paragraph{Figuras e tabelas depois da leitura.} As figuras e as tabelas geradas de teste foram gravadas por
+\path{experimentos/figuras_relatorio_3.py} a partir das leituras. Depois da leitura, só rótulos mudaram nesse
+script, e nenhum número: o denominador de custo na tabela gerada do H2 passou a se chamar ``execução inteira, quatro
+famílias'' (o valor de 69,5~s já era esse); os rótulos dos \emph{ticks} menores do eixo logarítmico deixaram de se
+sobrepor; e a figura do H3 ganhou a nota ``divergiu no teste'' para a comparação sem intervalo desenhável. A mudança
+entrou no mesmo \emph{commit} das leituras (\texttt{82aab45}).
+% fonte: git show 82aab45 -- experimentos/figuras_relatorio_3.py (funções log_ticks, fig_h3_forest e table_h2: só
+% fonte: rótulos e formatação); relatorio-3/tabelas/tabela-h2.tex (69,5); mensagem do commit 82aab45
+
 \subsection{Escolhas na validação}\label{sec:res-escolhas}
 
 \begin{table}[ht]
 \centering\small
 \caption{Modelo escolhido em cada família e nota de validação (RMSE de 50 passos contra a medição; redes: média
 das cinco sementes), em m no E005, no E006 e no E008 e em mV no E007. $^\dagger$: na borda da grade estendida;
-$^\ddagger$: taxa na borda da grade; $^\ast$: posto incompleto.}
+$^\ddagger$: taxa na borda da grade; $^\ast$: posto incompleto; $^\S$: no teto de 50 termos.}
 \label{tab:res-escolhas}
 \begin{tabularx}{\linewidth}{@{}p{3.1cm}YYYYY@{}}
 \toprule
@@ -1589,22 +1707,28 @@ Família & E005 & E006 & E007 & E008a & E008b \\
 \midrule
 ARX (ordens, variante) & (32, 8)$^\dagger$, \texttt{medido}\newline\num{8,79e-2} &
 (32, 32)$^\dagger$, \texttt{medido}\newline\num{1,01e-1} & (16, 32)$^\dagger$, \texttt{medido}\newline\num{3,72} &
-(32, 24)$^\dagger$, \texttt{medido}\newline\num{5,49e-2} & \dots \\
+(32, 24)$^\dagger$, \texttt{medido}\newline\num{5,49e-2} &
+(8, 4), \texttt{medido}\newline\num{3,52e-2} \\
 NARX completo ($n$, $g$, variante) & (8, 3)$^\ast$, \texttt{medido}\newline\num{2,54e-10} &
 (10, 3)$^\ast$, \texttt{medido}\newline\num{2,74e-2} & (2, 4), \texttt{medido}\newline\num{3,17} &
-(12, 2)$^\ast$, \texttt{medido}\newline\num{5,55e-2} & \dots \\
+(12, 2)$^\ast$, \texttt{medido}\newline\num{5,55e-2} &
+(10, 3)$^\ast$, \texttt{medido}\newline\num{2,30e-2} \\
 FROLS (dicionário, termos, variante) & (6, 4), 15, \texttt{medido}\newline\num{1,16e-5} &
 (10, 3), 25, \texttt{medido}\newline\num{2,55e-2} & (10, 3), 30, \texttt{medido}\newline\num{0,472} &
-(10, 3), 25, \texttt{medido}\newline\num{4,65e-2} & \dots \\
+(10, 3), 25, \texttt{medido}\newline\num{4,65e-2} &
+(10, 3), 50$^\S$, \texttt{medido}\newline\num{2,24e-2} \\
 NARX-SE (termos, variante) & 15, \texttt{medido}\newline\num{8,63e-6} & 25, \texttt{janela}\newline\num{1,99e-2} &
-30, \texttt{medido}\newline\num{0,310} & 25, \texttt{medido}\newline\num{4,33e-2} & \dots \\
-Melhor tradicional & NARX completo & NARX-SE & NARX-SE & NARX-SE & \dots \\
+30, \texttt{medido}\newline\num{0,310} & 25, \texttt{medido}\newline\num{4,33e-2} &
+50$^\S$, \texttt{medido}\newline\num{2,05e-2} \\
+Melhor tradicional & NARX completo & NARX-SE & NARX-SE & NARX-SE & NARX-SE \\
 GRU (taxa, perda) & $3\times10^{-3}$, vários passos\newline\num{9,91e-4} &
 $10^{-3}{}^\ddagger$, um passo\newline\num{2,02e-2} & $3\times10^{-3}$, um passo\newline\num{0,361} &
-$3\times10^{-3}$, um passo\newline\num{2,63e-2} & \dots \\
+$3\times10^{-3}$, um passo\newline\num{2,63e-2} &
+$10^{-2}{}^\ddagger$, vários passos\newline\num{1,18e-2} \\
 Mamba-3 (taxa, perda) & $10^{-2}{}^\ddagger$, um passo\newline\num{1,75e-2} &
 $3\times10^{-3}$, um passo\newline\num{2,30e-2} & $10^{-2}{}^\ddagger$, vários passos\newline\num{1,51} &
-$10^{-3}{}^\ddagger$, um passo\newline\num{3,44e-2} & \dots \\
+$10^{-3}{}^\ddagger$, um passo\newline\num{3,44e-2} &
+$3\times10^{-3}$, um passo\newline\num{1,88e-2} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1616,6 +1740,13 @@ $10^{-3}{}^\ddagger$, um passo\newline\num{3,44e-2} & \dots \\
 % fonte: extensao_borda, diagnostico: posto 291 em 325 colunas no NARX(12,12) grau 2), resultados/e008a-gru-v1 e
 % fonte: e008a-mamba3-v1 (selecao-validacao.json, entrada_familia); tudo igual em resultados/e008a-selecao-v1.json
 % fonte: (5,4852e-2; 5,5510e-2; 4,6452e-2; 4,3343e-2; GRU 2,6343e-2; Mamba-3 3,4432e-2, taxa_na_borda true).
+% fonte: E008b: resultados/e008b-tradicionais-v1/selecao-validacao.json (familias_para_congelar, melhor_tradicional =
+% fonte: narx_se, extensao_borda null, diagnostico: posto 1641 em 1771 colunas no NARX(10,10) grau 3; FROLS com
+% fonte: n_terms 50 = maior prefixo da grade), resultados/e008b-gru-v1 e e008b-mamba3-v1 (selecao-validacao.json,
+% fonte: entrada_familia); tudo igual em resultados/e008b-selecao-v1.json (ARX(8,4) 3,5213e-2; NARX(10,10) grau 3
+% fonte: 2,3029e-2; FROLS 2,2422e-2; NARX-SE 2,0507e-2; GRU 1,1782e-2, taxa 1e-2, multi_step, taxa_na_borda true;
+% fonte: Mamba-3 1,8795e-2, taxa 3e-3, one_step, taxa_na_borda false). Conferido também com a tabela gerada
+% fonte: relatorio-3/tabelas/tabela-escolhas-validacao.tex (mesmos valores a três algarismos).
 % As colunas E008a e E008b passaram de c para Y em 29/11, para aceitar a quebra de linha das células.
 % fonte: Notas arredondadas para 3 algarismos significativos. E007: os arquivos gravam o RMSE em V com o rótulo fixo
 % fonte: _m do código; convertido para mV pelo fator de relato units.report_factor = 1000 de
@@ -1623,9 +1754,12 @@ $10^{-3}{}^\ddagger$, um passo\newline\num{3,44e-2} & \dots \\
 As notas da tabela são as de validação, usadas na escolha; o teste final não entra nela. No E005, o melhor
 tradicional é o NARX completo, com nota de \SI{2,54e-10}{m}. No E006 e no E007, o melhor tradicional é o
 NARX-SE; no E006, ele é a única escolha na variante \texttt{janela}. No E008a, o melhor tradicional também é o
-NARX-SE, com \SI{4,33e-2}{m}, e as duas redes ficam abaixo dele (seção~\ref{sec:res-e008}).
+NARX-SE, com \SI{4,33e-2}{m}, e as duas redes ficam abaixo dele (seção~\ref{sec:res-e008}). No E008b, o melhor
+tradicional é de novo o NARX-SE, com \SI{2,05e-2}{m}, e as duas redes ficam abaixo dele: a GRU, com
+\SI{1,18e-2}{m}, e o Mamba-3, com \SI{1,88e-2}{m}.
 % fonte: resultados/e005-selecao-v1.json e e006-selecao-v1.json e e007-selecao-v1.json (familias, melhor_tradicional);
-% fonte: resultados/e008a-selecao-v1.json (familias, melhor_tradicional = narx_se)
+% fonte: resultados/e008a-selecao-v1.json (familias, melhor_tradicional = narx_se);
+% fonte: resultados/e008b-selecao-v1.json (familias, melhor_tradicional = narx_se)
 
 Nas redes, a configuração é escolhida pela nota da etapa 1 (sementes 1 e 2), e a nota da tabela é a das cinco
 sementes (seção~\ref{sec:sementes-redes}). No E006, as duas notas coincidem com três algarismos (GRU,
@@ -1634,19 +1768,20 @@ sementes (seção~\ref{sec:sementes-redes}). No E006, as duas notas coincidem co
 GRU e de \num{7,56e-3} e \SI{1,75e-2}{m} no Mamba-3. Nesse último caso, as sementes 1 e 2 ficaram em
 \num{9,14e-3} e \SI{5,98e-3}{m}, e as sementes 3, 4 e 5, em \num{1,40e-2}, \num{2,43e-2} e \SI{3,39e-2}{m}.
 No E008a, são de \num{2,62e-2} e \SI{2,63e-2}{m} na GRU e de \num{3,40e-2} e \SI{3,44e-2}{m} no Mamba-3.
+No E008b, são de \num{1,18e-2} e \SI{1,18e-2}{m} na GRU e de \num{2,00e-2} e \SI{1,88e-2}{m} no Mamba-3; por
+semente, a GRU vai de \num{1,17e-2} a \SI{1,19e-2}{m}, e o Mamba-3, de \num{1,61e-2} a \SI{2,16e-2}{m}.
 A Figura~\ref{fig:curvas} mostra as curvas de validação das duas redes no E006.
 % fonte: nota_validacao.nota_etapa_1_sementes_1_2, nota_validacao.rmse_trajetoria_m e nota_validacao.por_semente
 % fonte: das famílias gru e mamba3 em resultados/e005-selecao-v1.json, e006-selecao-v1.json, e007-selecao-v1.json
 % fonte: e e008a-selecao-v1.json (E008a: GRU 2,6173e-2 e 2,6343e-2; Mamba-3 3,3963e-2 e 3,4432e-2)
+% fonte: e e008b-selecao-v1.json (E008b: GRU 1,1793e-2 e 1,1782e-2, por semente 1,1709e-2 a 1,1877e-2; Mamba-3
+% fonte: 1,9971e-2 e 1,8795e-2, por semente 1,6061e-2 a 2,1611e-2)
 % fonte: (E007 em V nos arquivos, convertido para mV pelo fator 1000 de experimentos/config-silverbox-v2.json)
 % A tabela gerada por experimentos/figuras_relatorio_3.py (relatorio-3/tabelas/tabela-escolhas-validacao.tex) e as
-% figuras de notas dos tradicionais (relatorio-3/figuras/notas-validacao-tradicionais-E00N.pdf) não foram geradas
-% nesta passada; a tabela acima foi preenchida à mão a partir dos mesmos arquivos.
-\pendente{coluna E008b da Tabela~\ref{tab:res-escolhas}: tradicionais em
-\path{resultados/e008b-tradicionais-v1/selecao-validacao.json} (\texttt{familias\_para\_congelar} e
-\texttt{melhor\_tradicional}); redes em \path{selecao-validacao.json} de \path{resultados/e008b-gru-v1/} e
-\path{resultados/e008b-mamba3-v1/} (\texttt{entrada\_familia}); conferir tudo com
-\path{resultados/e008b-selecao-v1.json}, depois do congelamento}
+% figuras de notas dos tradicionais (relatorio-3/figuras/notas-validacao-tradicionais-E00N.pdf) não tinham sido
+% geradas no preenchimento da validação; foram geradas depois (commit 82aab45) e conferem com a tabela acima, que
+% continua preenchida à mão. As curvas de validação dos outros cenários (curvas-validacao-E00N.pdf) e as figuras de
+% notas dos tradicionais existem em relatorio-3/figuras/, mas não entram no texto.
 
 \begin{figure}[ht]
 \centering
@@ -1673,52 +1808,96 @@ sementes. Intervalo de 95\,\% por \emph{bootstrap}.}\label{tab:res-e005}
 \toprule
 Família & Parâmetros & 1 passo & 10 passos & 50 passos & Intervalo (50 passos) \\
 \midrule
-Persistência & \dots & \dots & \dots & \dots & \dots \\
-ARX & \dots & \dots & \dots & \dots & \dots \\
-NARX completo & \dots & \dots & \dots & \dots & \dots \\
-FROLS & \dots & \dots & \dots & \dots & \dots \\
-NARX-SE & \dots & \dots & \dots & \dots & \dots \\
-GRU & \dots & \dots & \dots & \dots & \dots \\
-Mamba-3 & \dots & \dots & \dots & \dots & \dots \\
+Persistência & 0 & \num{3,291e-2} & \num{1,898e-1} & \num{3,691e-1} & [\num{3,602e-1}; \num{3,775e-1}] \\
+ARX & 41 & \num{9,557e-6} & \num{7,016e-3} & \num{7,958e-2} & [\num{7,442e-2}; \num{8,557e-2}] \\
+NARX completo & 969 & \num{4,865e-11} & \num{3,994e-10} & \num{1,258e-9} & [\num{1,384e-10}; \num{2,168e-9}] \\
+FROLS & 15 & \num{4,227e-7} & \num{4,456e-6} & \num{1,447e-5} & [\num{9,682e-6}; \num{2,065e-5}] \\
+NARX-SE & 15 & \num{7,911e-7} & \num{4,942e-6} & \num{1,054e-5} & [\num{6,270e-6}; \num{1,568e-5}] \\
+GRU & \num{35087} & \num{6,636e-4} & \num{7,793e-4} & \num{1,460e-3} & [\num{7,464e-4}; \num{2,366e-3}] \\
+Mamba-3 & \num{34949} & \num{1,056e-3} & \num{5,898e-3} & \num{1,693e-2} & [\num{8,284e-3}; \num{2,642e-2}] \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\noindent\pendente{RMSE, intervalo e desvio entre sementes: \path{resultados/e005-teste-final-v1/intervalos-bootstrap.json},
-chaves \path{medida/trajectory/1}, \path{medida/trajectory/10} e \path{medida/trajectory/50} de
-\texttt{intervals} (campos \texttt{point}, \texttt{interval} e \texttt{seed\_std}); parâmetros:
-\path{resultados/e005-teste-final-v1/avaliacao-teste-final.json} (\texttt{parameters}); valores por semente:
-\path{resultados/e005-teste-final-v1/metricas-teste-final.csv}. Tabela gerada:
-\path{relatorio-3/tabelas/tabela-rmse-teste-E005.tex}; comparação entre cenários:
-\path{relatorio-3/figuras/rmse-teste-por-familia.pdf}}
+% fonte: resultados/e005-teste-final-v1/intervalos-bootstrap.json, intervals/medida/trajectory/{1,10,50}/families
+% fonte: (point; interval só no horizonte de 50); parâmetros: parameters de
+% fonte: resultados/e005-teste-final-v1/avaliacao-teste-final.json; conferido com relatorio-3/tabelas/tabela-rmse-teste-E005.tex
+% fonte: e com resultados/e005-teste-final-v1/resumo.md. Arredondado a quatro algarismos significativos.
 
 \begin{table}[ht]
 \centering\small
 \caption{E005: diferenças pareadas de RMSE de 50 passos [m], com intervalo de 95\,\%. As duas primeiras
-linhas são as pré-registradas.}\label{tab:res-comp-e005}
+linhas são as pré-registradas ($^\ast$: melhor tradicional); as demais são relatadas, sem correção, e não decidem
+nada. Veredito: o lado com
+RMSE menor, quando o intervalo inteiro fica de um lado do zero. A lista completa está em
+\path{resultados/e005-teste-final-v1/resumo.md}.}\label{tab:res-comp-e005}
 \begin{tabularx}{\linewidth}{@{}llrYl@{}}
 \toprule
 a & b & a $-$ b & Intervalo & Veredito \\
 \midrule
-Mamba-3 & melhor tradicional & \dots & \dots & \dots \\
-Mamba-3 & GRU & \dots & \dots & \dots \\
-\dots & \dots & \dots & \dots & \dots \\
+Mamba-3 & NARX completo$^\ast$ & \num{1,693e-2} & [\num{8,284e-3}; \num{2,642e-2}] & b melhor \\
+Mamba-3 & GRU & \num{1,547e-2} & [\num{7,303e-3}; \num{2,455e-2}] & b melhor \\
+\midrule
+GRU & NARX completo & \num{1,460e-3} & [\num{7,464e-4}; \num{2,366e-3}] & b melhor \\
+GRU & NARX-SE & \num{1,450e-3} & [\num{7,399e-4}; \num{2,349e-3}] & b melhor \\
+NARX completo & NARX-SE & \num{-1,054e-5} & [\num{-1,568e-5}; \num{-6,270e-6}] & a melhor \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\noindent\pendente{\path{resultados/e005-teste-final-v1/intervalos-bootstrap.json}, lista \texttt{comparisons} da
-chave \path{medida/trajectory/50} (campos \texttt{difference}, \texttt{interval}, \texttt{verdict} e
-\texttt{pre\_registrada}); a primeira linha decide a parte de erro de H2 (intervalo acima de zero); o NRMSE do
-Mamba-3 para H1 vem de \path{resultados/e005-teste-final-v1/h1.json}. Tabela gerada para H2:
-\path{relatorio-3/tabelas/tabela-h2.tex}}
+% fonte: resultados/e005-teste-final-v1/intervalos-bootstrap.json, intervals/medida/trajectory/50/comparisons
+% fonte: (difference, interval, verdict, pre_registrada); resumo.md da mesma pasta
+
+No E005, o NARX completo escolhido, de grau 3 com 8 atrasos e 969 parâmetros, errou \SI{1,258e-9}{m} em 50
+passos (Tabela~\ref{tab:res-e005}). Seguem o NARX-SE e o FROLS, com 15 termos, na casa de \SI{1e-5}{m}; a GRU,
+com \SI{1,460e-3}{m}; o Mamba-3, com \SI{1,693e-2}{m}; o ARX, com \SI{7,958e-2}{m}; e a persistência, com
+\SI{0,3691}{m}. Entre as sementes, o Mamba-3 foi de \num{6,78e-3} a \SI{3,16e-2}{m} (desvio de \SI{1,01e-2}{m}),
+e a GRU, de \num{1,32e-3} a \SI{1,77e-3}{m} (desvio de \SI{1,94e-4}{m}): a melhor semente do Mamba-3 tem erro
+maior que a pior da GRU. Em 1 passo, o ARX (\SI{9,557e-6}{m}) erra menos que as duas redes; em 50, erra mais,
+como no E003.
+% fonte: resultados/e005-teste-final-v1/intervalos-bootstrap.json (point e seed_std de medida/trajectory/50 e
+% fonte: point de medida/trajectory/1); valores por semente: rmse_trajectory_m com horizon_steps 50 em
+% fonte: resultados/e005-teste-final-v1/metricas-teste-final.csv (Mamba-3 1,013e-2; 6,783e-3; 1,347e-2; 2,273e-2;
+% fonte: 3,156e-2; GRU 1,347e-3; 1,325e-3; 1,765e-3; 1,321e-3; 1,544e-3); estrutura: avaliacao-teste-final.json (name);
+% fonte: E003: relatorio-2/relatorio-2.tex, seção 3.3
+
+\paragraph{H2.} A diferença entre o Mamba-3 e o melhor tradicional, o NARX completo, é de \SI{1,693e-2}{m}, com
+intervalo de 95\,\% de \num{8,28e-3} a \SI{2,64e-2}{m}, inteiro acima de zero: a parte de erro do critério de H2 é
+atendida. A parte de custo também é (razão de 163,0, seção~\ref{sec:res-custo}). H2 é sustentada
+(Tabela~\ref{tab:res-veredito}).
+% fonte: resultados/e005-teste-final-v1/intervalos-bootstrap.json (comparisons de medida/trajectory/50, primeira
+% fonte: linha, pre_registrada true, verdict b_menor); resultados/e010-registros-e005-v1/custo-registros.json (h2_custo)
+
+\paragraph{H1 e comparações descritivas.} O NRMSE médio do Mamba-3, contra a saída sem ruído (igual à medição no
+E005), é de 6,12\,\%, sem valor não finito em nenhuma semente. Por semente, é de 3,66, 2,45, 4,86, 8,21 e
+11,40\,\%: a semente 5 passa de 10\,\%, mas o critério pré-registrado é a média entre as cinco. No E005, as
+comparações do H3 são descritivas: o Mamba-3 fica atrás do NARX completo e da GRU, com os dois intervalos de
+95\,\% acima de zero. A Figura~\ref{fig:rmse-familias} reúne os cinco cenários, e a Figura~\ref{fig:horizonte}
+mostra o erro em 1, 10 e 50 passos.
+% fonte: resultados/e005-teste-final-v1/h1.json (nrmse_medio 0,06117; nrmse_por_semente 0,03659, 0,02450, 0,04864,
+% fonte: 0,08210, 0,11400; valores_nao_finitos_por_semente zeros; referencia "medida (igual à saída sem ruído)");
+% fonte: chave h3 de resultados/e005-teste-final-v1/intervalos-bootstrap.json (confirmatory false, confidence 0,95)
 
 \begin{figure}[ht]
 \centering
-\figurapendente{RMSE no passo futuro $h$, de 1 a 50, por família, em escala logarítmica, com a faixa entre a
-menor e a maior semente das redes; fonte: \path{resultados/e005-teste-final-v1/avaliacao-teste-final.json}
-(\texttt{rmse\_curve} de cada membro); o mesmo formato para E006, E007 (camada B) e E008; figura gerada:
-\path{relatorio-3/figuras/rmse-por-horizonte.pdf}}
-\caption{E005: erro por passo do horizonte no teste final.}\label{fig:horizonte}
+\includegraphics[width=\linewidth]{figuras/rmse-teste-por-familia.pdf}
+\caption{RMSE da trajetória de 50 passos no teste final, contra a medição, nos cinco cenários (E007: camada B, em
+mV), em escala logarítmica. Ponto: estimativa (redes: média das cinco sementes); barra: intervalo de 95\,\%;
+traços: RMSE de cada semente. ``NARX'' é o NARX completo; ``divergiu'': RMSE infinito pela regra da
+seção~\ref{sec:divergencia}.}\label{fig:rmse-familias}
 \end{figure}
+% fonte: relatorio-3/figuras/rmse-teste-por-familia.pdf (e .png), gerada por experimentos/figuras_relatorio_3.py
+% fonte: --mapa relatorio-3/mapa-resultados.json a partir de intervalos-bootstrap.json de cada leitura (commit 82aab45)
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figuras/rmse-por-horizonte.pdf}
+\caption{RMSE da trajetória de 1, 10 e 50 passos no teste final, contra a medição, por família e cenário, em
+escala logarítmica; faixa: intervalo de 95\,\%; redes: média das cinco sementes. As famílias que divergiram no
+teste não aparecem (NARX completo no E006; NARX completo, FROLS e NARX-SE no E008b). ``NARX'' é o NARX
+completo.}\label{fig:horizonte}
+\end{figure}
+% fonte: relatorio-3/figuras/rmse-por-horizonte.pdf (e .png), gerada pelo mesmo script a partir de
+% fonte: intervals/medida/trajectory/{1,10,50} de cada intervalos-bootstrap.json. O esqueleto previa o erro em cada
+% fonte: passo de 1 a 50 (rmse_curve); a figura gerada usa só os três horizontes, e a legenda descreve o que ela mostra.
 
 \subsection{E006: Duffing com ruído}\label{sec:res-e006}
 
@@ -1730,52 +1909,85 @@ menor e a maior semente das redes; fonte: \path{resultados/e005-teste-final-v1/a
 \toprule
 Família & Medição & Intervalo & Sem ruído & Intervalo \\
 \midrule
-Persistência & \dots & \dots & \dots & \dots \\
-ARX & \dots & \dots & \dots & \dots \\
-NARX completo & \dots & \dots & \dots & \dots \\
-FROLS & \dots & \dots & \dots & \dots \\
-NARX-SE & \dots & \dots & \dots & \dots \\
-GRU & \dots & \dots & \dots & \dots \\
-Mamba-3 & \dots & \dots & \dots & \dots \\
+Persistência & \num{3,705e-1} & [\num{3,616e-1}; \num{3,786e-1}] & \num{3,699e-1} & [\num{3,611e-1}; \num{3,781e-1}] \\
+ARX & \num{9,624e-2} & [\num{8,936e-2}; \num{1,050e-1}] & \num{9,414e-2} & [\num{8,709e-2}; \num{1,030e-1}] \\
+NARX completo & diverge & -- & diverge & -- \\
+FROLS & \num{2,546e-2} & [\num{2,515e-2}; \num{2,578e-2}] & \num{1,573e-2} & [\num{1,529e-2}; \num{1,620e-2}] \\
+NARX-SE & \num{2,010e-2} & [\num{1,993e-2}; \num{2,027e-2}] & \num{2,132e-3} & [\num{1,941e-3}; \num{2,323e-3}] \\
+GRU & \num{2,053e-2} & [\num{2,015e-2}; \num{2,106e-2}] & \num{4,680e-3} & [\num{3,145e-3}; \num{6,571e-3}] \\
+Mamba-3 & \num{2,305e-2} & [\num{2,240e-2}; \num{2,409e-2}] & \num{1,147e-2} & [\num{1,017e-2}; \num{1,339e-2}] \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\noindent\pendente{\path{resultados/e006-teste-final-v1/intervalos-bootstrap.json}, chaves
-\path{medida/trajectory/50} e \path{sem_ruido/trajectory/50}; horizontes de 1 e 10 passos e valores por
-semente em \path{metricas-teste-final.csv} e \path{metricas-teste-final-sem-ruido.csv} da mesma pasta. Tabela
-gerada: \path{relatorio-3/tabelas/tabela-rmse-teste-E006.tex}; contra a saída sem ruído, entre cenários:
-\path{relatorio-3/figuras/rmse-teste-sem-ruido-por-familia.pdf}}
+% fonte: resultados/e006-teste-final-v1/intervalos-bootstrap.json, intervals/medida/trajectory/50 e
+% fonte: intervals/sem_ruido/trajectory/50 (point, interval; narx_completo com diverged true e point null);
+% fonte: conferido com relatorio-3/tabelas/tabela-rmse-teste-E006.tex e com resultados/e006-teste-final-v1/resumo.md
 
 \begin{table}[ht]
 \centering\small
-\caption{H3 no E006: diferenças de RMSE de 50 passos contra a medição [m], com intervalos de 98,33\,\%.}
+\caption{H3 no E006: diferenças de RMSE de 50 passos contra a medição [m], com intervalos de 98,33\,\%.
+$^\ast$: melhor tradicional.}
 \label{tab:res-h3-e006}
 \begin{tabularx}{\linewidth}{@{}llrYl@{}}
 \toprule
 a & b & a $-$ b & Intervalo de 98,33\,\% & Veredito \\
 \midrule
-Mamba-3 & melhor tradicional & \dots & \dots & \dots \\
-Mamba-3 & GRU & \dots & \dots & \dots \\
+Mamba-3 & NARX-SE$^\ast$ & \num{2,950e-3} & [\num{2,239e-3}; \num{4,301e-3}] & b melhor \\
+Mamba-3 & GRU & \num{2,525e-3} & [\num{1,859e-3}; \num{3,474e-3}] & b melhor \\
 \midrule
-\multicolumn{5}{@{}l}{H3 no E006: \dots} \\
+\multicolumn{5}{@{}l}{H3 no E006: não sustentada (os dois competidores têm RMSE menor que o Mamba-3).} \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\noindent\pendente{chave \texttt{h3} de \path{resultados/e006-teste-final-v1/intervalos-bootstrap.json} (campos
-\texttt{comparisons}, \texttt{verdicts}, \texttt{sustained} e \texttt{confidence}, que deve valer 0,98333);
-H1 do E006, contra a saída sem ruído: \path{resultados/e006-teste-final-v1/h1.json}. Tabela e figura geradas
-para H3 nos cenários confirmatórios: \path{relatorio-3/tabelas/tabela-h3.tex} e
-\path{relatorio-3/figuras/h3-diferencas-pareadas.pdf}}
+% fonte: chave h3 de resultados/e006-teste-final-v1/intervalos-bootstrap.json (confidence 0,98333, confirmatory true,
+% fonte: comparisons, verdicts narx_se e gru = b_menor, sustained false); conferido com relatorio-3/tabelas/tabela-h3.tex
+
+No E006, o NARX completo escolhido (grau 3, 10 atrasos, \num{1771} parâmetros) divergiu no teste: 3 das
+\num{2180} simulações, em duas das 20 trajetórias, passaram do limite de divergência, com 53 valores não finitos.
+Pela regra, o RMSE da família vale infinito (Tabela~\ref{tab:res-e006}). Entre as demais, contra a medição, o
+NARX-SE tem o menor RMSE (\SI{2,010e-2}{m}), seguido da GRU (\SI{2,053e-2}{m}), do Mamba-3 (\SI{2,305e-2}{m}), do
+FROLS (\SI{2,546e-2}{m}), do ARX e da persistência. Contra a medição, o RMSE tem um piso próximo do desvio do
+ruído (\SI{0,02}{m}), e as três primeiras famílias ficam perto dele. Contra a saída sem ruído, que não decide, as
+distâncias são maiores: \SI{2,132e-3}{m} no NARX-SE, \SI{4,680e-3}{m} na GRU, \SI{1,147e-2}{m} no Mamba-3 e
+\SI{1,573e-2}{m} no FROLS (Figura~\ref{fig:rmse-sem-ruido}). A Figura~\ref{fig:simulacao} mostra três simulações
+do teste. A diferença GRU $-$ NARX-SE, não pré-registrada, é de \SI{4,26e-4}{m}, com intervalo de
+95\,\% de \num{1,29e-4} a \SI{9,25e-4}{m}: de forma descritiva, o NARX-SE fica à frente da GRU. Por semente, o
+Mamba-3 foi de \num{2,232e-2} a \SI{2,404e-2}{m}, e a GRU, de \num{2,040e-2} a \SI{2,070e-2}{m}.
+% fonte: resultados/e006-teste-final-v1/avaliacao-teste-final.json (narx_completo: name NARX(10,10) grau 3,
+% fonte: parameters 1771, divergence: divergent_rollouts 3, affected_trajectories [3, 4], nonfinite_values 53,
+% fonte: rmse_infinite true); intervalos-bootstrap.json (medida e sem_ruido /trajectory/50; comparação gru − narx_se
+% fonte: de medida/trajectory/50: 4,257e-4 [1,290e-4; 9,251e-4], b_menor, pre_registrada false); por semente:
+% fonte: metricas-teste-final.csv (horizon_steps 50; Mamba-3 2,232e-2 a 2,404e-2; GRU 2,040e-2 a 2,070e-2)
+
+\paragraph{H3 e H1 no E006.} As duas diferenças pré-registradas têm intervalo de 98,33\,\% inteiro acima de zero
+(Tabela~\ref{tab:res-h3-e006}): o NARX-SE e a GRU têm RMSE menor que o Mamba-3, e H3 não é sustentada no E006. O
+NRMSE médio do Mamba-3 contra a saída sem ruído é de 4,14\,\% (de 3,58 a 4,86\,\% entre as sementes), sem valor
+não finito: H1 vale no E006.
+% fonte: chave h3 de resultados/e006-teste-final-v1/intervalos-bootstrap.json; resultados/e006-teste-final-v1/h1.json
+% fonte: (nrmse_medio 0,04144; nrmse_por_semente de 0,03584 a 0,04863; valores_nao_finitos_por_semente zeros)
 
 \begin{figure}[ht]
 \centering
-\figurapendente{exemplo de simulação de 50 passos de cada família, com medição e saída sem ruído; figura
-gerada: \path{relatorio-3/figuras/trajetorias-exemplo-E006.pdf}, a partir de
-\path{resultados/e006-teste-final-v1/previsoes-teste-final.npz}, gravado na própria leitura única. Se esse
-arquivo não existir, usar uma trajetória da validação (\path{resultados/e006-dados-v1/dados-desenvolvimento.npz}
-e os modelos de \path{resultados/e006-selecao-v1.json}): refazer as previsões no teste seria uma segunda leitura}
-\caption{E006: exemplo de simulação de 50 passos.}\label{fig:simulacao}
+\includegraphics[width=\linewidth]{figuras/trajetorias-exemplo-E006.pdf}
+\caption{E006: previsões de 50 passos em três origens do teste final, escolhidas pelo erro do Mamba-3 (origens
+nos quantis de 10, 50 e 90\,\% do RMSE médio entre as sementes: erro baixo, mediano e alto). Pontos: medição;
+linha escura: saída sem ruído; tracejado: melhor tradicional (NARX-SE); linhas cheias: GRU e Mamba-3 (média das
+sementes), com faixa entre a menor e a maior semente.}\label{fig:simulacao}
 \end{figure}
+% fonte: relatorio-3/figuras/trajetorias-exemplo-E006.pdf (e .png), gerada por experimentos/figuras_relatorio_3.py
+% fonte: (fig_examples) a partir de resultados/e006-teste-final-v1/previsoes-teste-final.npz, gravado na leitura única;
+% fonte: nenhuma previsão foi refeita. Há figuras do mesmo tipo para os outros cenários
+% fonte: (trajetorias-exemplo-E00N.pdf), que não entram no texto.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figuras/rmse-teste-sem-ruido-por-familia.pdf}
+\caption{RMSE da trajetória de 50 passos no teste final contra a saída sem ruído (relatado, não decide), nos
+cenários simulados com ruído (E006, E008a e E008b). Ponto: estimativa; barra: intervalo de 95\,\%; traços:
+sementes. ``NARX'' é o NARX completo.}\label{fig:rmse-sem-ruido}
+\end{figure}
+% fonte: relatorio-3/figuras/rmse-teste-sem-ruido-por-familia.pdf (e .png), gerada pelo mesmo script a partir de
+% fonte: intervals/sem_ruido/trajectory/50 dos intervalos-bootstrap.json do E006, do E008a e do E008b
 
 \subsection{E007: Silverbox}\label{sec:res-e007}
 
@@ -1788,20 +2000,33 @@ Tabela~\ref{tab:literatura}.}\label{tab:res-camada-a}
 \toprule
 Família & Multisseno & Flecha completa & Sem extrapolação \\
 \midrule
-Persistência & \dots & \dots & \dots \\
-ARX & \dots & \dots & \dots \\
-NARX completo & \dots & \dots & \dots \\
-FROLS & \dots & \dots & \dots \\
-NARX-SE & \dots & \dots & \dots \\
-GRU & \dots & \dots & \dots \\
-Mamba-3 & \dots & \dots & \dots \\
+Persistência & \num{99,286} & \num{53,525} & \num{43,064} \\
+ARX & \num{7,152} & \num{14,867} & \num{6,666} \\
+NARX completo & \num{4,345} & \num{4,666} & \num{3,357} \\
+FROLS & \num{0,612} & \num{0,940} & \num{0,520} \\
+NARX-SE & \num{0,337} & \num{0,640} & \num{0,375} \\
+GRU & \num{0,434} & \num{1,746} & \num{0,403} \\
+Mamba-3 & \num{2,976} & \num{6,920} & \num{3,450} \\
 \bottomrule
 \end{tabular}
 \end{table}
-\noindent\pendente{\path{resultados/e007-teste-final-v1/camada-a.json}, campo \texttt{familias}
-(\texttt{media\_entre\_membros} e, por semente, \texttt{membros}); a linha do ARX é a verificação do
-carregador contra os cerca de 6,95, 14,2 e 6,58~mV publicados (Emenda~1, item~1). Tabela gerada:
-\path{relatorio-3/tabelas/tabela-e007-camada-a.tex}}
+% fonte: resultados/e007-teste-final-v1/camada-a.json, familias.<f>.media_entre_membros (unidade mV; nenhum
+% fonte: divergente_por_teste); conferido com resultados/e007-teste-final-v1/resumo.md (Camada A) e com
+% fonte: relatorio-3/tabelas/tabela-e007-camada-a.tex
+
+Na camada A (Tabela~\ref{tab:res-camada-a}), o ARX escolhido, ARX(16,32), erra 7,152, 14,867 e \SI{6,666}{mV},
+contra 6,95, 14,2 e \SI{6,59}{mV} do ARX publicado (Tabela~\ref{tab:literatura}): de 1 a 5\,\% acima. É a mesma
+ordem de grandeza, o que confirma o carregador nessa verificação (Emenda~1, item~1), que não tem tolerância
+pré-registrada. O NARX-SE tem o menor erro nos três testes (0,337, 0,640 e \SI{0,375}{mV}). A GRU vem em
+seguida no multisseno e no trecho sem extrapolação (0,434 e \SI{0,403}{mV}); na flecha completa, o FROLS
+(\SI{0,940}{mV}) fica à frente da GRU (\SI{1,746}{mV}). O Mamba-3 erra 2,976, 6,920 e \SI{3,450}{mV}. Essa média
+é puxada pela semente 2 (7,63, 17,40 e \SI{10,94}{mV}); as outras quatro ficam entre 1,67 e 2,12, entre 3,72 e
+4,58 e entre 1,33 e \SI{1,98}{mV}, ainda acima das cinco sementes da GRU (0,36 a 0,50, 1,50 a 2,13 e 0,34 a
+\SI{0,47}{mV}). Nenhuma família divergiu na camada A, que é descritiva.
+% fonte: resultados/e007-teste-final-v1/camada-a.json: familias.<f>.media_entre_membros e membros[].rmse (Mamba-3
+% fonte: semente 2: 7,629, 17,404 e 10,942; sementes 1, 3, 4 e 5: multisseno 1,669 a 2,118, flecha completa 3,723 a
+% fonte: 4,583, sem extrapolação 1,327 a 1,984; GRU: 0,359 a 0,500, 1,498 a 2,125 e 0,340 a 0,472); divergencia
+% fonte: false em todos os membros; modelo do ARX: ARX(16,32) [medido]; publicados: Tabela tab:literatura (ARX)
 
 \begin{table}[ht]
 \centering\small
@@ -1811,19 +2036,42 @@ carregador contra os cerca de 6,95, 14,2 e 6,58~mV publicados (Emenda~1, item~1)
 \toprule
 Família ou comparação & RMSE ou diferença & Intervalo \\
 \midrule
-Famílias (sete linhas, como na Tabela~\ref{tab:res-e006}) & \dots & \dots \\
-Mamba-3 $-$ melhor tradicional (98,33\,\%) & \dots & \dots \\
-Mamba-3 $-$ GRU (98,33\,\%) & \dots & \dots \\
+Persistência & \num{75,10} & [\num{65,42}; \num{84,19}] \\
+ARX & \num{8,885} & [\num{5,614}; \num{11,76}] \\
+NARX completo & \num{3,333} & [\num{2,821}; \num{3,838}] \\
+FROLS & \num{0,6586} & [\num{0,4789}; \num{0,8367}] \\
+NARX-SE & \num{0,4736} & [\num{0,3474}; \num{0,6029}] \\
+GRU & \num{1,066} & [\num{0,3815}; \num{1,672}] \\
+Mamba-3 & \num{2,923} & [\num{1,641}; \num{4,095}] \\
 \midrule
-\multicolumn{3}{@{}l}{H3 no E007: \dots} \\
+Mamba-3 $-$ NARX-SE, melhor tradicional (98,33\,\%) & \num{2,450} & [\num{1,158}; \num{3,751}] \\
+Mamba-3 $-$ GRU (98,33\,\%) & \num{1,858} & [\num{1,127}; \num{2,661}] \\
+\midrule
+\multicolumn{3}{@{}l}{H3 no E007: não sustentada (os dois competidores têm RMSE menor que o Mamba-3).} \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\noindent\pendente{\path{resultados/e007-teste-final-v1/intervalos-bootstrap.json}, chave
-\path{medida/trajectory/50} e chave \texttt{h3}; valores em V nos arquivos, convertidos para mV pelo fator de
-relato da configuração (1.000); H1 do E007, contra a medição: \path{resultados/e007-teste-final-v1/h1.json}.
-Tabela gerada: \path{relatorio-3/tabelas/tabela-rmse-teste-E007.tex}}
-% fonte: experimentos/config-silverbox-v2.json (units.report_factor = 1000)
+% fonte: resultados/e007-teste-final-v1/intervalos-bootstrap.json, intervals/medida/trajectory/50 (point, interval)
+% fonte: e chave h3 (confidence 0,98333, confirmatory true, verdicts narx_se e gru = b_menor, sustained false); valores
+% fonte: em V nos arquivos (unit "V"), convertidos para mV pelo fator de relato units.report_factor = 1000 de
+% fonte: experimentos/config-silverbox-v2.json e de resultados/e007-teste-final-v1/execucao.json; conferido com
+% fonte: resumo.md da mesma pasta (em mV) e com relatorio-3/tabelas/tabela-rmse-teste-E007.tex e tabela-h3.tex
+
+Na camada B (Tabela~\ref{tab:res-camada-b}), o NARX-SE tem o menor RMSE de 50 passos (\SI{0,4736}{mV}), seguido
+do FROLS (\SI{0,6586}{mV}), da GRU (\SI{1,066}{mV}), do Mamba-3 (\SI{2,923}{mV}), do NARX completo
+(\SI{3,333}{mV}), do ARX e da persistência. Por semente, o Mamba-3 foi de 2,641 a \SI{3,167}{mV}, e a GRU, de
+0,913 a \SI{1,283}{mV}. As duas diferenças de H3 têm intervalo de 98,33\,\% inteiro acima de zero: H3 não é
+sustentada no E007. Entre os pares não pré-registrados, com 95\,\%: GRU $-$ NARX-SE vale \SI{0,592}{mV}, com
+intervalo de 0,033 a \SI{1,084}{mV} (o NARX-SE fica à frente da GRU); FROLS $-$ GRU, $-$\SI{0,407}{mV}, de
+$-$0,860 a \SI{0,094}{mV} (equivalentes); e Mamba-3 $-$ NARX completo, $-$\SI{0,410}{mV}, de $-$1,280 a
+\SI{0,375}{mV} (equivalentes). Esses intervalos vêm do \emph{bootstrap} de 28 segmentos de um mesmo registro e
+tendem a ser otimistas (seção~\ref{sec:ameacas}). O NRMSE médio do Mamba-3 contra a medição é de 5,49\,\% (de
+4,96 a 5,95\,\% entre as sementes), sem valor não finito: H1 vale no E007.
+% fonte: resultados/e007-teste-final-v1/intervalos-bootstrap.json (medida/trajectory/50: families e comparisons
+% fonte: gru − narx_se 0,5920 [0,03342; 1,084] b_menor; frols − gru −0,4070 [−0,8596; 0,09410] equivalentes;
+% fonte: mamba3 − narx_completo −0,4097 [−1,280; 0,3754] equivalentes; pre_registrada false; em mV pelo fator 1000);
+% fonte: por semente: metricas-teste-final.csv (horizon_steps 50; em V, x 1000); h1.json (nrmse_medio 0,05489;
+% fonte: nrmse_por_semente de 0,04958 a 0,05946; referencia medida; valores não finitos zero)
 
 \begin{table}[ht]
 \centering\small
@@ -1833,16 +2081,38 @@ janelas dentro e fora da faixa de $|y|$ do treino.}\label{tab:res-grupos}
 \toprule
 Família & Dentro & Fora \\
 \midrule
-Número de janelas & \dots & \dots \\
+Número de janelas & \num{2988} & 64 \\
 \midrule
-Persistência, tradicionais e redes (sete linhas) & \dots & \dots \\
+Persistência & \num{72,74} & \num{148,0} \\
+ARX & \num{5,842} & \num{46,60} \\
+NARX completo & \num{3,135} & \num{8,419} \\
+FROLS & \num{0,5127} & \num{2,901} \\
+NARX-SE & \num{0,3725} & \num{2,054} \\
+GRU & \num{0,4185} & \num{6,777} \\
+Mamba-3 & \num{1,914} & \num{15,35} \\
 \bottomrule
 \end{tabular}
 \end{table}
-\noindent\pendente{\path{resultados/e007-teste-final-v1/grupos-amplitude.json} (campos \texttt{janelas\_dentro},
-\texttt{janelas\_fora} e, por família, \texttt{media\_entre\_membros}). Tabela e figura geradas:
-\path{relatorio-3/tabelas/tabela-e007-grupos-amplitude.tex} e
-\path{relatorio-3/figuras/e007-grupos-amplitude.pdf}}
+% fonte: resultados/e007-teste-final-v1/grupos-amplitude.json (janelas_dentro 2988, janelas_fora 64, limite 0,2163 V,
+% fonte: familias.<f>.media_entre_membros em V, convertido para mV pelo fator 1000; nenhum grupo divergente);
+% fonte: conferido com resumo.md da mesma pasta e com relatorio-3/tabelas/tabela-e007-grupos-amplitude.tex
+
+Por grupo de amplitude (Tabela~\ref{tab:res-grupos} e Figura~\ref{fig:grupos}), todas as famílias erram mais
+nas 64 janelas fora da faixa do treino que nas \num{2988} de dentro. Dentro da faixa, o NARX-SE
+(\SI{0,3725}{mV}) e a GRU (\SI{0,4185}{mV}) ficam próximos; fora, a GRU erra \SI{6,777}{mV}, mais de três vezes
+o NARX-SE (\SI{2,054}{mV}). O Mamba-3 erra \SI{1,914}{mV} dentro e \SI{15,35}{mV} fora. Os números são
+descritivos, sem \emph{bootstrap}, e o grupo de fora tem só 64 janelas.
+% fonte: resultados/e007-teste-final-v1/grupos-amplitude.json (media_entre_membros; 6,777/2,054 = 3,30)
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\linewidth]{figuras/e007-grupos-amplitude.pdf}
+\caption{E007, camada B: RMSE de 50 passos por grupo de amplitude, em escala logarítmica, nas janelas dentro
+(\num{2988}) e fora (64) da faixa de $|y|$ do treino. Redes: média das cinco sementes. Descritivo, sem
+\emph{bootstrap}. ``NARX'' é o NARX completo.}\label{fig:grupos}
+\end{figure}
+% fonte: relatorio-3/figuras/e007-grupos-amplitude.pdf (e .png), gerada por experimentos/figuras_relatorio_3.py a
+% fonte: partir de resultados/e007-teste-final-v1/grupos-amplitude.json
 
 \subsection{E008: saturação e atrito}\label{sec:res-e008}
 
@@ -1864,32 +2134,145 @@ serviram para escolher os modelos e não decidem H3, que, no E008a, só se lê n
 % fonte: ARX 5,4852e-2, NARX completo 5,5510e-2, FROLS 4,6452e-2, NARX-SE 4,3343e-2, GRU 2,6343e-2, Mamba-3
 % fonte: 3,4432e-2; por_semente: GRU 2,6099e-2 a 2,6511e-2, Mamba-3 3,2354e-2 a 3,6844e-2), melhor_tradicional e h3
 % fonte: (competidores melhor_tradicional e gru, confianca 0,98333, confirmatorio true); E005 a E007: Tabela tab:res-escolhas
-\pendente{fontes: as pastas de leitura do teste do E008a e do E008b (nome a fixar, como
-\path{resultados/e00N-teste-final-v1/}), com os mesmos arquivos do E006 (\path{intervalos-bootstrap.json},
-\path{h1.json}, \path{metricas-teste-final.csv} e \path{metricas-teste-final-sem-ruido.csv}); seleções lidas:
-\path{resultados/e008a-selecao-v1.json} e \path{resultados/e008b-selecao-v1.json}}
+
+Na validação do E008b, a persistência fica em \SI{0,207}{m}. Entre os tradicionais, o NARX-SE de 50 termos tem a
+menor nota (\SI{2,05e-2}{m}), seguido do FROLS (\num{2,24e-2}), do NARX completo (\num{2,30e-2}) e do ARX
+(\SI{3,52e-2}{m}). As duas redes ficam abaixo do NARX-SE: a GRU, com \SI{1,18e-2}{m}, e o Mamba-3, com
+\SI{1,88e-2}{m}. A seleção congelada registra o E008b como descritivo, com intervalos de 95\,\%.
+% fonte: resultados/e008b-selecao-v1.json: familias.<f>.nota_validacao.rmse_trajetoria_m (persistência 0,206858,
+% fonte: ARX 3,5213e-2, NARX completo 2,3029e-2, FROLS 2,2422e-2, NARX-SE 2,0507e-2, GRU 1,1782e-2, Mamba-3
+% fonte: 1,8795e-2), melhor_tradicional e h3 (confianca 0,95, confirmatorio false)
+
+As leituras do teste estão em \path{resultados/e008a-teste-final-v1/} e \path{resultados/e008b-teste-final-v1/},
+com as seleções \path{resultados/e008a-selecao-v1.json} e \path{resultados/e008b-selecao-v1.json}.
+% fonte: selecao de resultados/e008a-teste-final-v1/uso-teste-final.json e de e008b-teste-final-v1/uso-teste-final.json
+
+\begin{table}[ht]
+\centering\small
+\caption{E008a: RMSE de 50 passos no teste final [m], contra a medição (decide H3) e contra a saída sem ruído
+(relatado). Redes: média das cinco sementes. Intervalos de 95\,\%.}\label{tab:res-e008a}
+\begin{tabularx}{\linewidth}{@{}lrYrY@{}}
+\toprule
+Família & Medição & Intervalo & Sem ruído & Intervalo \\
+\midrule
+Persistência & \num{4,940e-1} & [\num{4,688e-1}; \num{5,178e-1}] & \num{4,933e-1} & [\num{4,683e-1}; \num{5,171e-1}] \\
+ARX & \num{5,814e-2} & [\num{5,634e-2}; \num{6,006e-2}] & \num{5,232e-2} & [\num{5,040e-2}; \num{5,436e-2}] \\
+NARX completo & \num{5,920e-2} & [\num{5,717e-2}; \num{6,133e-2}] & \num{5,353e-2} & [\num{5,139e-2}; \num{5,576e-2}] \\
+FROLS & \num{4,741e-2} & [\num{4,642e-2}; \num{4,842e-2}] & \num{4,035e-2} & [\num{3,922e-2}; \num{4,157e-2}] \\
+NARX-SE & \num{4,564e-2} & [\num{4,457e-2}; \num{4,703e-2}] & \num{3,831e-2} & [\num{3,696e-2}; \num{4,005e-2}] \\
+GRU & \num{2,685e-2} & [\num{2,645e-2}; \num{2,728e-2}] & \num{1,002e-2} & [\num{9,133e-3}; \num{1,088e-2}] \\
+Mamba-3 & \num{3,578e-2} & [\num{3,397e-2}; \num{3,766e-2}] & \num{2,561e-2} & [\num{2,311e-2}; \num{2,816e-2}] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: resultados/e008a-teste-final-v1/intervalos-bootstrap.json, intervals/medida/trajectory/50 e
+% fonte: intervals/sem_ruido/trajectory/50 (point, interval); conferido com resumo.md da mesma pasta e com
+% fonte: relatorio-3/tabelas/tabela-rmse-teste-E008a.tex
+
+\begin{table}[ht]
+\centering\small
+\caption{E008b (descritivo): RMSE de 50 passos no teste final [m], contra a medição e contra a saída sem ruído.
+Redes: média das cinco sementes. Intervalos de 95\,\%. ``Diverge'': RMSE infinito pela regra da
+seção~\ref{sec:divergencia}.}\label{tab:res-e008b}
+\begin{tabularx}{\linewidth}{@{}lrYrY@{}}
+\toprule
+Família & Medição & Intervalo & Sem ruído & Intervalo \\
+\midrule
+Persistência & \num{2,120e-1} & [\num{2,061e-1}; \num{2,183e-1}] & \num{2,118e-1} & [\num{2,059e-1}; \num{2,181e-1}] \\
+ARX & \num{3,633e-2} & [\num{3,526e-2}; \num{3,750e-2}] & \num{3,477e-2} & [\num{3,370e-2}; \num{3,595e-2}] \\
+NARX completo & diverge & -- & diverge & -- \\
+FROLS & diverge & -- & diverge & -- \\
+NARX-SE & diverge & -- & diverge & -- \\
+GRU & \num{1,207e-2} & [\num{1,185e-2}; \num{1,238e-2}] & \num{5,032e-3} & [\num{4,565e-3}; \num{5,689e-3}] \\
+Mamba-3 & \num{1,962e-2} & [\num{1,766e-2}; \num{2,180e-2}] & \num{1,624e-2} & [\num{1,387e-2}; \num{1,882e-2}] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: resultados/e008b-teste-final-v1/intervalos-bootstrap.json, intervals/medida/trajectory/50 e
+% fonte: intervals/sem_ruido/trajectory/50 (point, interval; frols, narx_completo e narx_se com diverged true);
+% fonte: conferido com resumo.md da mesma pasta e com relatorio-3/tabelas/tabela-rmse-teste-E008b.tex
+
+\begin{table}[ht]
+\centering\small
+\caption{E008: diferenças pré-registradas de RMSE de 50 passos contra a medição [m]. No E008a (confirmatório),
+intervalos de 98,33\,\%; no E008b (descritivo), de 95\,\%.}\label{tab:res-h3-e008}
+\begin{tabularx}{\linewidth}{@{}llrYl@{}}
+\toprule
+Cenário & Comparação (a $-$ b) & Diferença & Intervalo & Veredito \\
+\midrule
+E008a & Mamba-3 $-$ NARX-SE & \num{-9,861e-3} & [\num{-1,228e-2}; \num{-7,611e-3}] & a melhor \\
+E008a & Mamba-3 $-$ GRU & \num{8,939e-3} & [\num{6,826e-3}; \num{1,108e-2}] & b melhor \\
+\multicolumn{5}{@{}l}{H3 no E008a: não sustentada (o Mamba-3 vence o NARX-SE, mas a GRU vence o Mamba-3).} \\
+\midrule
+E008b & Mamba-3 $-$ NARX-SE & $-\infty$ & -- (NARX-SE divergiu) & a melhor \\
+E008b & Mamba-3 $-$ GRU & \num{7,557e-3} & [\num{5,626e-3}; \num{9,694e-3}] & b melhor \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% fonte: chave h3 de resultados/e008a-teste-final-v1/intervalos-bootstrap.json (confidence 0,98333, confirmatory true,
+% fonte: verdicts narx_se = a_menor e gru = b_menor, sustained false) e de resultados/e008b-teste-final-v1/
+% fonte: intervalos-bootstrap.json (confidence 0,95, confirmatory false; narx_se: difference e interval null,
+% fonte: verdict a_menor; resumo.md: "−infinito"); conferido com relatorio-3/tabelas/tabela-h3.tex
+
+\paragraph{E008a.} No teste (Tabela~\ref{tab:res-e008a}), nenhuma família divergiu. A GRU tem o menor RMSE contra
+a medição (\SI{2,685e-2}{m}), seguida do Mamba-3 (\SI{3,578e-2}{m}), do NARX-SE (\SI{4,564e-2}{m}), do FROLS, do
+ARX e do NARX completo (\SI{5,920e-2}{m}). As duas redes ficam à frente de todas as famílias tradicionais; a
+diferença GRU $-$ NARX-SE, não pré-registrada, é de $-$\SI{1,880e-2}{m}, com intervalo de 95\,\% de $-$\num{1,992e-2}
+a $-$\SI{1,784e-2}{m}. Contra a saída sem ruído, a GRU erra \SI{1,002e-2}{m}, o Mamba-3, \SI{2,561e-2}{m}, e o
+NARX-SE, \SI{3,831e-2}{m}. Por semente, o Mamba-3 foi de \num{3,313e-2} a \SI{3,812e-2}{m}, e a GRU, de
+\num{2,649e-2} a \SI{2,712e-2}{m}.
+% fonte: resultados/e008a-teste-final-v1/intervalos-bootstrap.json (medida e sem_ruido /trajectory/50; comparação
+% fonte: gru − narx_se de medida/trajectory/50: −1,880e-2 [−1,992e-2; −1,784e-2], a_menor, pre_registrada false);
+% fonte: divergence de avaliacao-teste-final.json (nenhuma); por semente: metricas-teste-final.csv (horizon_steps 50)
+
+\paragraph{H3 e H1 no E008a.} A diferença Mamba-3 $-$ NARX-SE é de $-$\SI{9,861e-3}{m}, com intervalo de 98,33\,\%
+de $-$\num{1,228e-2} a $-$\SI{7,611e-3}{m}, inteiro abaixo de zero: o Mamba-3 tem RMSE menor que o melhor
+tradicional. A diferença Mamba-3 $-$ GRU é de \SI{8,939e-3}{m}, com intervalo de \num{6,826e-3} a
+\SI{1,108e-2}{m}, inteiro acima de zero: a GRU tem RMSE menor que o Mamba-3 (Tabela~\ref{tab:res-h3-e008}). O
+critério exige as duas diferenças abaixo de zero, e H3 não é sustentada no E008a. O NRMSE médio do Mamba-3 contra
+a saída sem ruído é de 7,06\,\% (de 6,02 a 7,96\,\% entre as sementes), sem valor não finito: H1 vale no E008a.
+% fonte: chave h3 de resultados/e008a-teste-final-v1/intervalos-bootstrap.json; resultados/e008a-teste-final-v1/h1.json
+% fonte: (nrmse_medio 0,07063; nrmse_por_semente de 0,06025 a 0,07963; valores não finitos zero)
+
+\paragraph{E008b.} No teste (Tabela~\ref{tab:res-e008b}), o FROLS, o NARX completo e o NARX-SE divergiram, cada um
+numa única das \num{2180} simulações, na mesma trajetória de teste: o NARX-SE com 4 valores não finitos, e os outros
+dois com valores finitos acima do limite de divergência (\SI{6,37}{m}). Pela regra, uma simulação divergente basta
+para o RMSE infinito, e nada é removido. O ARX, linear, não divergiu (\SI{3,633e-2}{m}). A GRU tem o menor RMSE
+(\SI{1,207e-2}{m}), seguida do Mamba-3 (\SI{1,962e-2}{m}); contra a saída sem ruído, \SI{5,032e-3}{m} e
+\SI{1,624e-2}{m}. As comparações do E008b são descritivas, com 95\,\%. A diferença Mamba-3 $-$ NARX-SE vale
+$-\infty$: o veredito ``Mamba-3 melhor'' vem da divergência do NARX-SE, e não de um erro menor medido. A diferença
+Mamba-3 $-$ GRU é de \SI{7,557e-3}{m}, com intervalo de \num{5,626e-3} a \SI{9,694e-3}{m}: a GRU fica à frente. A
+GRU também fica à frente do ARX (ARX $-$ GRU de \SI{2,426e-2}{m}, com intervalo de \num{2,329e-2} a
+\SI{2,534e-2}{m}). Por semente, o Mamba-3 foi de \num{1,639e-2} a \SI{2,340e-2}{m}, e a GRU, de \num{1,200e-2} a
+\SI{1,219e-2}{m}. O NRMSE médio do Mamba-3 contra a saída sem ruído é de 10,49\,\% (de 7,91 a 13,38\,\% entre as
+sementes), acima de 10\,\%; no E008b ele é só relatado e não entra em H1.
+% fonte: resultados/e008b-teste-final-v1/avaliacao-teste-final.json (divergence: frols, narx_completo e narx_se com
+% fonte: divergent_rollouts 1, affected_trajectories [14], nonfinite_values 0, 0 e 4, limit_m 6,3697; arx sem
+% fonte: divergência); intervalos-bootstrap.json (medida e sem_ruido /trajectory/50; comparisons: arx − gru 2,426e-2
+% fonte: [2,329e-2; 2,534e-2] b_menor; chave h3); metricas-teste-final.csv (horizon_steps 50); h1.json (aplicavel
+% fonte: false, nrmse_medio 0,10488, nrmse_por_semente de 0,07907 a 0,13380)
 
 \subsection{Custo computacional (E010)}\label{sec:res-custo}
 
 \begin{table}[ht]
 \centering\small
 \caption{E010: tempo de relógio do procedimento completo de escolha de cada família (grade e validação), em
-segundos, e tempo de simulação no teste final. Tradicionais na CPU, com 3 processos de 2 threads que atendem as
-quatro famílias na mesma fila de tarefas; redes na GPU, com até 3 treinos ao mesmo tempo e 15 treinos por
-família.}\label{tab:res-custo}
-\begin{tabularx}{\linewidth}{@{}llrrrrY@{}}
+segundos, e tempo de simulação de todas as origens do teste final por membro, em segundos (menor e maior valor
+entre os cinco cenários). Tradicionais na CPU, com 3 processos de 2 threads que atendem as quatro famílias na mesma
+fila de tarefas; redes na GPU, com até 3 treinos ao mesmo tempo e 15 treinos por família.}\label{tab:res-custo}
+\begin{tabularx}{\linewidth}{@{}p{2.5cm}lrrrrrY@{}}
 \toprule
-Família & Dispositivo & E005 & E006 & E007 & E008a & Simulação no teste \\
+Família & Dispositivo & E005 & E006 & E007 & E008a & E008b & Simulação no teste, por membro \\
 \midrule
-ARX & CPU & 2,6 & 3,5 & 3,1 & 3,6 & \dots \\
-NARX completo & CPU & 63,8 & 70,7 & 39,6 & 62,5 & \dots \\
-FROLS & CPU & 42,7 & 50,5 & 32,9 & 42,3 & \dots \\
-NARX-SE & CPU & 0,6 & 1,2 & 2,3 & 1,2 & \dots \\
-Execução tradicional inteira & CPU & 69,5 & 75,3 & 44,1 & 67,4 & -- \\
-GRU & GPU & \num{1883} & \num{1263} & \num{1557} & \num{1476} & \dots \\
-Mamba-3 & GPU & \num{11336} & \num{11372} & \num{14836} & \num{11051} & \dots \\
+ARX & CPU & 2,6 & 3,5 & 3,1 & 3,6 & 1,0 & 0,0057 a 0,029 \\
+NARX completo & CPU & 63,8 & 70,7 & 39,6 & 62,5 & 81,0 & 0,011 a 0,68 \\
+FROLS & CPU & 42,7 & 50,5 & 32,9 & 42,3 & 56,8 & 0,0055 a 0,033 \\
+NARX-SE & CPU & 0,6 & 1,2 & 2,3 & 1,2 & 30,4 & 0,0055 a 0,79 \\
+Execução tradicional inteira & CPU & 69,5 & 75,3 & 44,1 & 67,4 & 113,7 & -- \\
+GRU & GPU & \num{1883} & \num{1263} & \num{1557} & \num{1476} & \num{1792} & 0,18 a 0,28 \\
+Mamba-3 & GPU & \num{11336} & \num{11372} & \num{14836} & \num{11051} & \num{10396} & 4,09 a 5,60 \\
 \midrule
-\multicolumn{7}{@{}p{\linewidth}@{}}{E005, relógio do Mamba-3 sobre o dos tradicionais: 163,0 contra a execução
+\multicolumn{8}{@{}p{\linewidth}@{}}{E005, relógio do Mamba-3 sobre o dos tradicionais: 163,0 contra a execução
 tradicional inteira; 177,6 contra só a família do melhor tradicional (NARX completo).} \\
 \bottomrule
 \end{tabularx}
@@ -1902,6 +2285,14 @@ tradicional inteira; 177,6 contra só a família do melhor tradicional (NARX com
 % fonte: mesmos campos (ARX 3,631 s, NARX completo 62,473 s, FROLS 42,297 s, NARX-SE 1,184 s, execução inteira
 % fonte: 67,436 s, GRU 1476,2 s, Mamba-3 11050,9 s). Arredondado: tradicionais a 0,1 s, redes a 1 s. A unidade
 % fonte: (s) saiu do cabeçalho em 29/11, ao entrar a coluna do E008a; está na legenda.
+% fonte: E008b: resultados/e010-registros-e008b-v1/custo-registros.json (custo_e010.py registros, 29/11/2026 16h50),
+% fonte: mesmos campos (ARX 1,034 s, NARX completo 81,012 s, FROLS 56,792 s, NARX-SE 30,444 s, execução inteira
+% fonte: 113,658 s, GRU 1792,0 s, Mamba-3 10395,7 s).
+% fonte: Simulação no teste: simulation_seconds de cada membro em resultados/e00N-teste-final-v1/avaliacao-teste-final.json,
+% fonte: menor e maior entre os cinco cenários (ARX 0,005732 no E008b a 0,02872 no E006; NARX completo 0,01061 no E007
+% fonte: a 0,682 no E006; FROLS 0,005487 no E005 a 0,03328 no E008b; NARX-SE 0,005504 no E005 a 0,7875 no E006,
+% fonte: variante janela; GRU 0,181 no E008a a 0,2767 no E007; Mamba-3 4,090 no E008b a 5,604 no E007); origens:
+% fonte: 2180 nos simulados e 3052 no E007 (rollouts de rows; trajectories x origins_per_trajectory de execucao.json)
 Os relógios das famílias tradicionais vão do primeiro início ao último fim das suas tarefas; como as quatro
 famílias dividem os mesmos processos, esses intervalos se sobrepõem e não se somam. A linha da execução inteira
 vai do início ao fim da execução, com a carga dos dados. O relógio das redes é o de uma invocação do executor, da
@@ -1929,12 +2320,22 @@ No E008a, o custo é só descritivo: o critério de H2 vale só no E005 (Emenda 
 de \num{11051}~s (3,07~h), o da GRU, de \num{1476}~s (24,6~min), e o da execução tradicional inteira, de 67,4~s,
 com os mesmos 3 processos de 2 threads. A razão entre o Mamba-3 e a execução tradicional inteira é de 163,9 (com
 os tempos somados, 168,7).
-\pendente{coluna E008b da Tabela~\ref{tab:res-custo}: \path{resultados/e010-registros-e008b-v1/custo-registros.json}
-(\path{custo_e010.py}~\texttt{registros}), depois do congelamento do E008b}
 % fonte: resultados/e010-registros-e008a-v1/custo-registros.json: redes.<rede>.relogio_s, tradicionais.relogio_s,
 % fonte: h2_custo.contra_todas_as_tradicionais.razao = 163,87; razoes.mamba3.somado.todas_as_tradicionais.completo
 % fonte: = 168,74; 3 processos x 2 threads: resultados/e008a-tradicionais-v1/resumo.md;
 % fonte: planejamento/pre-registro-a3.md, Emenda 3, item 6
+No E008b, também descritivo, o relógio do Mamba-3 foi de \num{10396}~s (2,89~h), o da GRU, de \num{1792}~s
+(29,9~min), e o da execução tradicional inteira, de 113,7~s; o NARX-SE, com 50 termos, levou 30,4~s, contra 0,6 a
+2,3~s nos outros cenários. A razão entre o Mamba-3 e a execução tradicional inteira é de 91,5, abaixo de 100 (com
+os tempos somados, 112,4; contra só a família do melhor tradicional, o NARX-SE, 341,5). Essa razão não entra em H2,
+que vale só no E005. Nos cinco cenários, a razão contra a execução tradicional inteira vai de 91,5 (E008b) a 336,6
+(E007), e o relógio do Mamba-3 fica de 5,8 a 9,5 vezes o da GRU.
+% fonte: resultados/e010-registros-e008b-v1/custo-registros.json: redes.<rede>.relogio_s, tradicionais.relogio_s,
+% fonte: tradicionais.familias.narx_se.relogio_familia_s, h2_custo (contra_todas_as_tradicionais.razao = 91,46;
+% fonte: contra_a_familia_do_melhor_tradicional.razao = 341,47) e razoes.mamba3.somado.todas_as_tradicionais.completo
+% fonte: (112,42); razões contra a execução inteira nos outros cenários: h2_custo de e010-registros-e00N-v1 (E005
+% fonte: 163,03; E006 151,00; E007 336,62; E008a 163,87); Mamba-3/GRU: redes.<rede>.relogio_s (E005 6,02; E006 9,01;
+% fonte: E007 9,53; E008a 7,49; E008b 5,80)
 
 Uma medição dedicada do E005 (\path{custo_e010.py}~\texttt{medir}, em 29/11 às 6h31, depois de a fila da GPU
 esvaziar, só com dados de desenvolvimento) dá a escala de cada etapa, de forma descritiva. Reajustar o candidato
@@ -1946,8 +2347,18 @@ mediana de 5 repetições, de 1,75 a 54,7~ms nos tradicionais; com um membro de 
 % fonte: tradicionais.<f>.ajuste.total_mediana_s e simulacao.mediana_s; redes.<rede>.simulacao.{cpu,cuda}.mediana_s).
 % fonte: As medições dedicadas do E006 e do E007 (resultados/e010-medicoes-e006-v1 e -e007-v1) foram gravadas às
 % fonte: 6h33 e 6h35 de 29/11, durante esta passada de preenchimento, e não foram usadas aqui.
-\pendente{simulação no teste: \texttt{simulation\_seconds} em
-\path{resultados/e00N-teste-final-v1/avaliacao-teste-final.json}}
+A medição dedicada começou com a GPU não totalmente livre: 14\,\% de utilização e \num{1845}~MiB de memória
+ocupados, de \num{8188}~MiB; a CPU estava em 2,7\,\%. Os tempos dela são descritivos e não entram em H2.
+% fonte: resultados/e010-medicoes-e005-v1/custo-medicoes.json, carga_inicial (gpu: utilizacao_percentual 14,0,
+% fonte: memoria_usada_MiB 1845, memoria_total_MiB 8188; cpu_percentual 2,65)
+
+Na leitura do teste, simular todas as origens (\num{2180} nos cenários simulados; \num{3052} na camada B do E007)
+levou, por membro, de 4,09 a 5,60~s no Mamba-3 e de 0,18 a 0,28~s na GRU, na GPU, e no máximo 0,79~s nos
+tradicionais, na CPU; o maior valor dos tradicionais é o do NARX-SE do E006, na variante \texttt{janela}, que
+estima o estado inicial em cada origem (Tabela~\ref{tab:res-custo}). Os tempos maiores das redes são os do E007,
+que tem mais origens.
+% fonte: simulation_seconds em resultados/e00N-teste-final-v1/avaliacao-teste-final.json (ver comentário da
+% fonte: Tabela tab:res-custo); dispositivos: determinismo.dispositivos de execucao.json (gru e mamba3 em cuda);
 % fonte: experimentos/custo_e010.py, docstring
 
 \subsection{Veredito das hipóteses}\label{sec:res-veredito}
@@ -1960,27 +2371,56 @@ mediana de 5 repetições, de 1,75 a 54,7~ms nos tradicionais; com um membro de 
 \toprule
 Hipótese & Cenário & Valor que decide & Veredito \\
 \midrule
-H1 & E005 & NRMSE médio do Mamba-3: \dots & \dots \\
-H1 & E006 & NRMSE médio do Mamba-3: \dots & \dots \\
-H1 & E007 & NRMSE médio do Mamba-3: \dots & \dots \\
-H1 & E008a & NRMSE médio do Mamba-3: \dots & \dots \\
-H2 & E005 & diferença de RMSE: \dots; fator de custo: 163,0 ($\ge100$, Emenda 3) & \dots \\
-H3 & E006 & duas diferenças com 98,33\,\%: \dots & \dots \\
-H3 & E007 (camada B) & duas diferenças com 98,33\,\%: \dots & \dots \\
-H3 & E008a & duas diferenças com 98,33\,\%: \dots & \dots \\
+H1 & E005 & NRMSE médio do Mamba-3: 6,12\,\% ($\le10\,\%$); nenhum valor não finito & sustentada \\
+H1 & E006 & NRMSE médio do Mamba-3: 4,14\,\%; nenhum valor não finito & sustentada \\
+H1 & E007 & NRMSE médio do Mamba-3: 5,49\,\%; nenhum valor não finito & sustentada \\
+H1 & E008a & NRMSE médio do Mamba-3: 7,06\,\%; nenhum valor não finito & sustentada \\
+H1 & E008b & NRMSE médio do Mamba-3: 10,49\,\% (só relatado) & não decide \\
 \midrule
-H3 & no trabalho & sustentada em pelo menos um cenário? & \dots \\
+H2 & E005 & Mamba-3 $-$ NARX completo: \SI{1,693e-2}{m}, intervalo de 95\,\% [\num{8,28e-3}; \num{2,64e-2}],
+acima de zero; fator de custo: 163,0 ($\ge100$, Emenda 3) & sustentada \\
+\midrule
+H3 & E006 & Mamba-3 $-$ NARX-SE: [\num{2,24e-3}; \num{4,30e-3}]~m; Mamba-3 $-$ GRU: [\num{1,86e-3};
+\num{3,47e-3}]~m; as duas acima de zero & não sustentada \\
+H3 & E007 (camada B) & Mamba-3 $-$ NARX-SE: [1,16; 3,75]~mV; Mamba-3 $-$ GRU: [1,13; 2,66]~mV; as duas acima de
+zero & não sustentada \\
+H3 & E008a & Mamba-3 $-$ NARX-SE: [\num{-1,228e-2}; \num{-7,61e-3}]~m, abaixo de zero; Mamba-3 $-$ GRU:
+[\num{6,83e-3}; \num{1,108e-2}]~m, acima de zero & não sustentada \\
+\midrule
+H3 & no trabalho & sustentada em pelo menos um cenário confirmatório? Não: em nenhum dos três & não sustentada \\
 \bottomrule
 \end{tabularx}
 \end{table}
-% fonte: fator de custo: resultados/e010-registros-e005-v1/custo-registros.json, h2_custo
-% fonte: (contra_todas_as_tradicionais.razao = 163,03); critério: planejamento/pre-registro-a3.md, Emenda 3, item 6
-\noindent\pendente{H1: \texttt{nrmse\_medio}, \texttt{valores\_nao\_finitos\_por\_semente} e
-\texttt{sustentada} em \path{resultados/e00N-teste-final-v1/h1.json}; H2: primeira linha da
-Tabela~\ref{tab:res-comp-e005} (o fator de custo já está na tabela); H3: chave \texttt{h3} de
-\path{resultados/e00N-teste-final-v1/intervalos-bootstrap.json}; no E008a, os mesmos arquivos na pasta de
-leitura do seu teste. Tabelas geradas: \path{relatorio-3/tabelas/tabela-h1.tex}, \path{tabela-h2.tex} e
-\path{tabela-h3.tex}}
+% fonte: H1: nrmse_medio, valores_nao_finitos_por_semente, aplicavel e sustentada de resultados/e00N-teste-final-v1/h1.json
+% fonte: (E005 0,06117; E006 0,04144; E007 0,05489; E008a 0,07063; E008b 0,10488, aplicavel false); H2: primeira linha
+% fonte: de comparisons de medida/trajectory/50 em resultados/e005-teste-final-v1/intervalos-bootstrap.json; fator de
+% fonte: custo: resultados/e010-registros-e005-v1/custo-registros.json, h2_custo (contra_todas_as_tradicionais.razao =
+% fonte: 163,03); critério: planejamento/pre-registro-a3.md, seção 8 e Emenda 3, item 6; H3: chave h3 de
+% fonte: resultados/e00{6,7,8a}-teste-final-v1/intervalos-bootstrap.json (confidence 0,98333; E007 em V, x 1000);
+% fonte: conferido com relatorio-3/tabelas/tabela-h1.tex, tabela-h2.tex e tabela-h3.tex
+
+H1 é sustentada: nos quatro cenários em que decide, o NRMSE médio do Mamba-3 fica entre 4,14 e 7,06\,\%, sem
+valor não finito. H2 é sustentada: no E005, o NARX completo tem RMSE menor que o Mamba-3, com intervalo acima de
+zero, e o custo de escolha dos tradicionais é 163 vezes menor. H3 não é sustentada em nenhum dos três cenários
+confirmatórios. Nos três, a GRU tem RMSE menor que o Mamba-3, com intervalo de 98,33\,\% inteiro acima de zero; no
+E006 e no E007, o melhor tradicional, o NARX-SE, também tem RMSE menor que o Mamba-3. Só no E008a o Mamba-3 fica à frente do melhor
+tradicional, e mesmo ali fica atrás da GRU. Pela regra pré-registrada, H3 não é sustentada no trabalho: a hipótese
+principal é refutada nos termos do pré-registro. Nos dois cenários descritivos, o Mamba-3 também fica atrás da GRU
+(E005 e E008b) e do melhor tradicional (E005); no E008b, o melhor tradicional divergiu
+(Figura~\ref{fig:h3}).
+% fonte: Tabela tab:res-veredito e as tabelas tab:res-comp-e005, tab:res-h3-e006, tab:res-camada-b e tab:res-h3-e008
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figuras/h3-diferencas-pareadas.pdf}
+\caption{Diferenças pareadas de RMSE de 50 passos no teste final, contra a medição: Mamba-3 menos o melhor
+tradicional e Mamba-3 menos a GRU, em cada cenário. Ponto: diferença; barra: intervalo de 98,33\,\% nos cenários
+confirmatórios (E006, E007 camada B e E008a) e de 95\,\% nos descritivos (E005 e E008b). Negativo: Mamba-3 melhor;
+cor: veredito pela regra de equivalência. No E008b, o NARX-SE divergiu no teste, e a diferença é infinita, sem
+intervalo. ``NARX'' é o NARX completo, melhor tradicional do E005.}\label{fig:h3}
+\end{figure}
+% fonte: relatorio-3/figuras/h3-diferencas-pareadas.pdf (e .png), gerada por experimentos/figuras_relatorio_3.py a
+% fonte: partir da chave h3 de cada intervalos-bootstrap.json (commit 82aab45)
 
 A análise de sensibilidade ao tempo de treino (seção~\ref{sec:sensibilidade}) não rodou (Emenda 3, item 7):
 não há resultado com 600 épocas.
@@ -1990,49 +2430,174 @@ não há resultado com 600 épocas.
 \section{Discussão}\label{sec:discussao}
 
 \subsection{A tese diante dos resultados}
-\pendente{ler H1, H2 e H3 a partir da Tabela~\ref{tab:res-veredito}, sem números novos; se H3 não for
-sustentada, dizer isso com a mesma clareza e tirar a conclusão já prevista na seção~\ref{sec:tese}}
+
+A tese tem três partes (seção~\ref{sec:tese}). A primeira, de viabilidade, vale: treinada só com entrada e saída,
+a rede Mamba-3 identificou os quatro cenários de H1 sem divergir, com NRMSE de 50 passos abaixo de 10\,\%. A
+segunda, de limite, também vale: quando a classe polinomial representa bem o sistema e não há ruído (E005), o NARX
+completo erra sete ordens de grandeza menos que a rede, a um custo de escolha 163 vezes menor. A terceira, que
+tornaria a rede interessante, não vale: em nenhum cenário confirmatório o Mamba-3 teve erro menor que o do melhor
+tradicional e que o da GRU ao mesmo tempo. Nos três, a GRU, uma rede recorrente comum com número de parâmetros
+próximo e o mesmo protocolo, teve erro menor; no E006 e no E007, o NARX ajustado pelo erro de simulação também.
+H3 é refutada nos termos pré-registrados (Tabela~\ref{tab:res-veredito}).
+% fonte: Tabela tab:res-veredito; razão 1,693e-2/1,258e-9 = 1,3e7 (Tabela tab:res-e005)
+
+Para esse caso, a seção~\ref{sec:tese} já previa a conclusão, e ela se aplica: para sistemas pequenos com uma
+entrada e uma saída, nestes ensaios, a SSM seletiva não trouxe vantagem que justifique o seu custo. O que se
+observou vai além da ausência de vantagem sobre a GRU: a GRU ficou à frente do Mamba-3 nos cinco cenários,
+inclusive nos dois descritivos, e, em todos eles, a melhor semente do Mamba-3 teve erro maior que a pior semente da
+GRU.
+% fonte: comparisons mamba3 − gru de medida/trajectory/50 (95 %) e chave h3 (98,33 %) dos cinco
+% fonte: resultados/e00N-teste-final-v1/intervalos-bootstrap.json (todas b_menor); rmse_trajectory_m com horizon_steps 50
+% fonte: em metricas-teste-final.csv de cada leitura (menor Mamba-3 contra maior GRU: E005 6,783e-3 e 1,765e-3 m;
+% fonte: E006 2,232e-2 e 2,070e-2 m; E007 2,641 e 1,283 mV; E008a 3,313e-2 e 2,712e-2 m; E008b 1,639e-2 e 1,219e-2 m)
 
 \subsection{O que mudou em relação ao relatório 2}
-\pendente{comparar a leitura do E005 e do E006 com a do E003 e do E004: efeito da estimação do estado inicial,
-do FROLS, do NARX-SE e das grades maiores sobre os tradicionais; efeito da perda de vários passos sobre as
-redes; se o empate do NARX de ordem alta com a rede, visto só no diagnóstico do E004, se repete num teste
-lido uma única vez. Fontes: Tabelas~\ref{tab:res-escolhas}, \ref{tab:res-e005} e \ref{tab:res-e006}}
+
+No relatório 2, o E003 (Duffing sem ruído) mostrou o NARX polinomial quase exato e a rede na casa do centímetro. O
+E005 repete esse quadro num teste lido uma única vez: \SI{1,258e-9}{m} no NARX completo e \SI{1,693e-2}{m} no
+Mamba-3, contra \SI{5,5e-9}{m} e \SI{1,53e-2}{m} no E003. O NRMSE do Mamba-3 foi de 6,12\,\% no E005 e de
+4,14\,\% no E006, contra 5,4 e 5,5\,\% no E003 e no E004. Os números não são diretamente comparáveis: os dados, a
+semente e o teste são outros.
+% fonte: relatorio-2/relatorio-2.tex, Tabela tab:duffing (NARX(4,4) grau 3: 5,5e-9 m; Mamba-3: 1,53e-2 m) e seção
+% fonte: 1.1 deste relatório (5,4 e 5,5 %); Tabelas tab:res-e005 e tab:res-e006; h1.json do E005 e do E006
+
+No E004 (com ruído), a vantagem aparente da rede sobre o NARX de quatro atrasos desapareceu num diagnóstico feito
+depois do teste: o NARX de grau 3 com 10 atrasos ficou dentro da faixa das sementes da rede, e o de 12 atrasos
+divergiu no teste. No E006, com as grades fixadas antes, o NARX completo escolhido na validação foi justamente o de
+grau 3 com 10 atrasos, e ele divergiu no teste, em 3 das \num{2180} simulações. O empate do diagnóstico do E004 não
+se repete: pela regra de divergência, o NARX completo perde todas as comparações no E006. O que mudou o quadro dos
+tradicionais foi o NARX-SE. Com os mesmos 25 termos do FROLS escolhido e coeficientes ajustados pelo erro de
+simulação, ele teve o menor RMSE contra a medição (\SI{2,010e-2}{m}) e, contra a saída sem ruído,
+\SI{2,132e-3}{m}, 5,4 vezes menos que o Mamba-3 (\SI{1,147e-2}{m}). O FROLS, com os mesmos termos e os
+coeficientes do erro de equação, errou \SI{1,573e-2}{m} contra a saída sem ruído, mais que o Mamba-3.
+% fonte: relatorio-2/relatorio-2.tex, seção 3.4 e Tabela tab:sensibilidade (n = 10: 0,019 m; n = 12: diverge no
+% fonte: teste); resultados/e006-selecao-v1.json (narx_completo: NARX(10,10) grau 3); avaliacao-teste-final.json do E006
+% fonte: (divergence do narx_completo); Tabela tab:res-e006 (2,132e-3 e 1,147e-2: razão 5,38)
+
+A estimação do estado inicial entrou numa só escolha final: a do NARX-SE do E006, cuja nota de validação caiu de
+\SI{2,38e-2}{m}, na variante \texttt{medido}, para \SI{1,99e-2}{m}, na \texttt{janela}. Nas demais famílias e
+cenários, a validação escolheu a variante \texttt{medido}. Nas redes, a perda de vários passos foi escolhida em 3
+das 10 configurações (a GRU no E005 e no E008b e o Mamba-3 no E007); no E006, as duas redes ficaram com a perda de
+um passo.
+% fonte: resultados/e006-tradicionais-v1/selecao-validacao.json (familias.narx_se.candidatos: medido 2,3829e-2,
+% fonte: janela 1,9880e-2); Tabela tab:res-escolhas (variantes e perdas escolhidas)
 
 \subsection{Mamba-3 contra GRU}
-\pendente{a vantagem ou desvantagem do Mamba-3 é própria das SSMs ou de qualquer rede recorrente do mesmo
-tamanho? Usar as comparações Mamba-3 contra GRU de cada cenário e o custo por época da
-Tabela~\ref{tab:tempo-redes}}
+
+A GRU entrou no protocolo para separar o que seria próprio das SSMs do que qualquer rede recorrente do mesmo
+tamanho faria (seção~\ref{sec:tese}). Nos cinco cenários, a diferença Mamba-3 $-$ GRU ficou com intervalo inteiro
+acima de zero: de 98,33\,\% nos três confirmatórios e de 95\,\% nos dois descritivos (Figura~\ref{fig:h3}). Em
+nenhum cenário uma semente do Mamba-3 teve erro menor que alguma semente da GRU. A desvantagem observada, portanto,
+não é de redes recorrentes em geral: a GRU, com o mesmo protocolo e 0,4\,\% mais parâmetros, fez melhor. A
+dispersão entre sementes também foi maior no Mamba-3 em todos os cenários; no E005, por exemplo, o desvio foi de
+\SI{1,01e-2}{m}, contra \SI{1,94e-4}{m} na GRU.
+% fonte: chave h3 e comparisons de medida/trajectory/50 dos cinco intervalos-bootstrap.json; metricas-teste-final.csv
+% fonte: (ver a seção anterior); Tabela tab:arquiteturas (34949 e 35087); seed_std de medida/trajectory/50 (Mamba-3
+% fonte: contra GRU: E005 1,01e-2 e 1,94e-4 m; E006 6,74e-4 e 1,15e-4 m; E007 0,192 e 0,154 mV; E008a 2,13e-3 e
+% fonte: 2,56e-4 m; E008b 2,56e-3 e 7,50e-5 m)
+
+O custo vai no mesmo sentido. Por época, o Mamba-3 custou cerca de 7 vezes a GRU na perda de vários passos e cerca
+de 25 vezes na de um passo (Tabela~\ref{tab:tempo-redes}); o procedimento completo de escolha levou de 5,8 a 9,5
+vezes o relógio da GRU, e a simulação do teste, cerca de 21 a 22 vezes o tempo da GRU por membro
+(Tabela~\ref{tab:res-custo}).
+% fonte: Tabela tab:tempo-redes (1 processo: 6,72/0,950 = 7,1; 1,235/0,050 = 24,7); resultados/e010-registros-e00N-v1/
+% fonte: custo-registros.json (redes.<rede>.relogio_s: razões de 5,80 a 9,53); simulation_seconds somado por família
+% fonte: em avaliacao-teste-final.json (Mamba-3/GRU: E005 22,0; E006 20,8; E007 21,7; E008a 21,5; E008b 21,5)
+
+O protocolo não permite dizer por que o Mamba-3 ficou atrás. Há hipóteses, nenhuma testada: a taxa de aprendizado
+escolhida do Mamba-3 ficou na borda da grade em três dos cinco cenários (E005, E007 e E008a), e a regra não
+estendia a grade das redes; há uma só arquitetura e um só tamanho (uma camada, cerca de 35 mil parâmetros), que
+podem favorecer uma rede ou a outra; os treinos de vários passos foram até o máximo de 300 épocas, e a análise de
+sensibilidade com 600 épocas não rodou; e o bloco é uma reimplementação, que difere do \emph{kernel} oficial em 0,2
+a 0,4\,\% na saída (seção~\ref{sec:e011}). Verificar qualquer uma delas exigiria novos ensaios, com dados e teste
+novos; a leitura deste teste não pode ser refeita.
+% fonte: Tabela tab:res-escolhas (taxa na borda); seções sec:sensibilidade, sec:arquiteturas e sec:e011;
+% fonte: planejamento/pre-registro-a3.md, seção 9 e decisão 5
 
 \subsection{Silverbox e a literatura}
-\pendente{situar a camada A (Tabela~\ref{tab:res-camada-a}) entre os números publicados
-(Tabela~\ref{tab:literatura}), com as ressalvas de versão e de divisão; ler os grupos de amplitude
-(Tabela~\ref{tab:res-grupos}) como evidência sobre extrapolação; lembrar que o \emph{bootstrap} de segmentos é
-otimista}
+
+Na camada A (Tabela~\ref{tab:res-camada-a}), o NARX-SE do grupo erra 0,337, 0,640 e \SI{0,375}{mV}: abaixo do
+NARX polinomial publicado por Champneys et al.~\cite{champneys2024} (0,640, 2,25 e \SI{0,571}{mV}) e perto do
+GP-NARX (0,301, 0,60 e \SI{0,259}{mV}) e do SUBNET (0,36, 1,4 e \SI{0,32}{mV}): entre os dois no multisseno e na
+flecha completa, acima dos dois no trecho sem extrapolação (Tabela~\ref{tab:literatura}). A GRU do grupo (0,434,
+1,746 e \SI{0,403}{mV}) fica abaixo da GRU publicada (1,49, 2,80 e \SI{0,947}{mV}). O Mamba-3 (2,976, 6,920 e
+\SI{3,450}{mV}) fica acima das três redes recorrentes publicadas (RNN, GRU e LSTM) nos três testes e acima da GRU do
+grupo; na flecha completa, fica acima também da faixa de 3,56 a \SI{4,73}{mV} das SSMs profundas S4, S5 e LRU em
+Bonassi et al.~\cite{bonassi2024}, que usam outra definição do teste sem extrapolação e não são diretamente
+comparáveis. Há três ressalvas: o RMSE do grupo começa na amostra 51, e não na 50; os números publicados mudam entre
+versões (na planilha oficial de 2025, o NARX polinomial tem 0,505, 1,41 e \SI{0,455}{mV}, e a GRU, 1,07, 4,37 e
+\SI{1,17}{mV}); e as ordens, as grades e o ajuste dos modelos publicados não são os do grupo. Nas fontes que
+consultamos, não há outro resultado de Mamba no Silverbox (seção~\ref{sec:introducao}), e não há com que comparar o
+Mamba-3 diretamente.
+% fonte: Tabela tab:res-camada-a (resultados/e007-teste-final-v1/camada-a.json); Tabela tab:literatura e seção 4.2
+% fonte: (planejamento/levantamento-silverbox-2026-11-21.md, seções 4.1, 4.2 e 5)
+
+Os grupos de amplitude da camada B são evidência fraca, mas vão no sentido da ameaça prevista
+(seção~\ref{sec:ameacas}): fora da faixa do treino, os modelos polinomiais erram menos que as redes (NARX-SE
+\SI{2,054}{mV} e FROLS \SI{2,901}{mV}, contra \SI{6,777}{mV} da GRU e \SI{15,35}{mV} do Mamba-3), embora, dentro
+da faixa, o NARX-SE e a GRU fiquem próximos. Na flecha completa da camada A, que inclui a extrapolação, a GRU fica
+atrás do FROLS, o que não acontece nos outros dois testes. Os grupos não têm \emph{bootstrap}, e o de fora tem só
+64 janelas.
+% fonte: Tabela tab:res-grupos (resultados/e007-teste-final-v1/grupos-amplitude.json); Tabela tab:res-camada-a
+
+Os intervalos do E007 vêm do \emph{bootstrap} de 28 segmentos de um mesmo registro e tendem a ser otimistas
+(Emenda~2, item~9): subestimam a incerteza. Com intervalos mais largos, as diferenças de H3 no E007 poderiam passar
+a conter o zero, o que levaria a ``equivalentes'', e não a uma vantagem do Mamba-3, porque as duas diferenças
+estimadas são positivas (Tabela~\ref{tab:res-camada-b}). O veredito de H3 no trabalho não muda com isso.
+% fonte: planejamento/pre-registro-a3.md, Emenda 2, item 9; Tabela tab:res-camada-b (2,450 e 1,858 mV)
 
 \subsection{Não linearidade não polinomial}
-\pendente{ler o E008a (H3 confirmatório) e o E008b (descritivo) a partir da seção~\ref{sec:res-e008}: é o
-cenário em que a classe polinomial não tem a estrutura da planta; comparar as duas excitações (patamares e
-multisseno)}
+
+O E008 é o único cenário em que as redes ficaram à frente dos polinômios. No E008a, com patamares, as duas redes
+tiveram RMSE menor que todas as famílias tradicionais, e o Mamba-3 venceu o melhor tradicional com intervalo de
+98,33\,\% abaixo de zero; mas a GRU venceu o Mamba-3, e H3 não é sustentada. No E008b, com multisseno, as três
+famílias NARX divergiram no teste, cada uma numa simulação da mesma trajetória, e a GRU e o Mamba-3 ficaram à frente
+do ARX, a única família tradicional que não divergiu; de novo, a GRU ficou à frente do Mamba-3. Nos cenários em que
+a não linearidade é polinomial (o Duffing do E005 e do E006 e o Silverbox, um oscilador do tipo Duffing), um
+modelo polinomial ficou em primeiro: o NARX completo no E005 e o NARX-SE no E006 e no E007, à frente das duas redes.
+% fonte: seção sec:res-e008 (Tabelas tab:res-e008a, tab:res-e008b e tab:res-h3-e008); Tabelas tab:res-e005,
+% fonte: tab:res-e006 e tab:res-camada-b; Silverbox como oscilador do tipo Duffing: seção 1.2
+
+Entre as duas excitações, o NRMSE do Mamba-3 foi de 7,06\,\% com patamares e de 10,49\,\% com multisseno, este
+acima do limiar, mas só relatado; a GRU errou menos que o Mamba-3 nas duas. Nos tradicionais, o multisseno levou o
+FROLS e o NARX-SE ao teto de 50 termos; na validação, o NARX-SE de 50 termos era finito e tinha a menor nota entre
+os tradicionais, e a divergência só apareceu no teste, numa das \num{2180} simulações. Com patamares, nenhum
+tradicional divergiu. Pela regra pré-registrada, uma simulação divergente basta para o RMSE infinito; o trabalho não
+examina por que ela ocorreu, porque isso exigiria reabrir o teste.
+% fonte: h1.json do E008a e do E008b; Tabela tab:res-escolhas (E008b: 50 termos); resultados/e008b-selecao-v1.json
+% fonte: (nota do NARX-SE 2,0507e-2); avaliacao-teste-final.json do E008a (sem divergência) e do E008b (divergence)
 As curvas de ruído e de quantidade de dados não existem, porque o E009 foi cortado (seção~\ref{sec:e009}).
 
 \subsection{Custo}
-\pendente{H2 e o custo das redes em todos os cenários, a partir da Tabela~\ref{tab:res-custo}; separar o
-custo de ajuste do custo de simulação}
+
+A parte de custo de H2 foi atendida no E005, com razão de 163,0 contra a execução tradicional inteira, acima do
+critério de 100 (seção~\ref{sec:res-custo}). Nos outros cenários, a razão é descritiva e vai de 91,5, no E008b, em
+que o NARX-SE de 50 termos levou 30,4~s, a 336,6, no E007. Separando as duas etapas: escolher o Mamba-3 levou de
+2,89 a 4,12~h de relógio por cenário, na GPU; a GRU, de 21,0 a 31,4~min; e a execução tradicional inteira, de 44,1
+a 113,7~s, na CPU. Na simulação do teste, a diferença absoluta é menor: um membro do Mamba-3 simula as origens do
+teste em 4,09 a 5,60~s, um da GRU em 0,18 a 0,28~s, e os tradicionais levam no máximo 0,79~s. Para um preditor de
+MPC, que motiva o trabalho, o que conta a cada passo é a simulação; estes tempos são de lote, com milhares de origens
+de uma vez, e não medem a latência de um passo de controle.
+% fonte: Tabela tab:res-custo e texto da seção sec:res-custo (resultados/e010-registros-e00N-v1/custo-registros.json;
+% fonte: simulation_seconds de avaliacao-teste-final.json); relógios do Mamba-3: 10395,7 a 14836,3 s; GRU: 1262,5 a
+% fonte: 1883,1 s; tradicionais: 44,07 a 113,66 s
 
 \subsection{Limitações observadas nos resultados}
 Na validação, antes de qualquer leitura de teste final, apareceram estas limitações, além das ameaças da
-seção~\ref{sec:ameacas} (detalhe na seção~\ref{sec:res-execucao} e na Tabela~\ref{tab:res-escolhas}):
+seção~\ref{sec:ameacas} (detalhe na seção~\ref{sec:res-execucao} e na Tabela~\ref{tab:res-escolhas}); as do E008b
+foram lidas depois do teste, na seleção congelada antes dele:
 \begin{itemize}\itemsep1pt
   \item O ARX ficou na borda da grade estendida (ordem 32) no E005, no E006, no E007 e no E008a; a regra permite
-  uma só extensão.
-  \item A taxa escolhida ficou na borda da grade no Mamba-3 do E005 e do E007 ($10^{-2}$, ponta de cima) e na GRU
-  do E006 e no Mamba-3 do E008a ($10^{-3}$, ponta de baixo); pela regra, sem extensão.
-  \item Os NARX completos escolhidos no E005, no E006 e no E008a têm posto incompleto e usam a solução de norma
-  mínima.
-  \item Dos 54 treinos com a perda de vários passos, nas duas redes, no E005, no E006, no E007 e no E008a, 53
-  foram até o máximo de 300 épocas, e um parou por perda não finita: nessa perda, a parada pela validação não
-  atuou nenhuma vez. No
+  uma só extensão. No E008b, o ARX escolhido não ficou na borda.
+  \item A taxa escolhida ficou na borda da grade no Mamba-3 do E005 e do E007 ($10^{-2}$, ponta de cima), na GRU
+  do E006 e no Mamba-3 do E008a ($10^{-3}$, ponta de baixo) e na GRU do E008b ($10^{-2}$, ponta de cima); pela
+  regra, sem extensão.
+  \item Os NARX completos escolhidos no E005, no E006, no E008a e no E008b têm posto incompleto e usam a solução de
+  norma mínima.
+  \item No E008b, o FROLS e o NARX-SE escolheram 50 termos, o teto do caminho do FROLS; a grade não tinha prefixos
+  maiores.
+  \item Dos 69 treinos com a perda de vários passos, nas duas redes e nos cinco cenários, 68 foram até o máximo de
+  300 épocas, e um parou por perda não finita: nessa perda, a parada pela validação não atuou nenhuma vez. No
   E007, a configuração escolhida do Mamba-3 é a de vários passos, com o melhor ponto entre as épocas 290 e 300
   nas cinco sementes. Continua em aberto, portanto, a questão da seção~\ref{sec:ameacas} sobre se 300 épocas
   bastam.
@@ -2042,18 +2607,58 @@ seção~\ref{sec:ameacas} (detalhe na seção~\ref{sec:res-execucao} e na Tabela
 Nenhum treino bateu no teto de tempo, e nenhuma configuração foi descartada.
 % fonte: status e melhor_epoca de cada semente em resultados/e00N-{gru,mamba3}-v*/selecao-validacao.json
 % fonte: (candidatos e etapa_2; perda multi_step: E005 GRU 9 e Mamba-3 6, E006 GRU 6 e Mamba-3 6, E007 GRU 6 e
-% fonte: Mamba-3 9, E008a GRU 6 e Mamba-3 6, todos no máximo de épocas menos o Mamba-3 do E006, taxa 1e-2,
-% fonte: semente 1, perda não finita; E008a em resultados/e008a-gru-v1 e e008a-mamba3-v1);
-% fonte: taxa_na_borda e nota_validacao.por_semente nas seleções congeladas; diagnostico.rank_deficient e
-% fonte: extensao_borda em resultados/e00N-tradicionais-v1/selecao-validacao.json
-\pendente{acrescentar o que o teste mostrar: divergências no teste e segunda leitura, se houver}
+% fonte: Mamba-3 9, E008a GRU 6 e Mamba-3 6, E008b GRU 9 e Mamba-3 6, todos no máximo de épocas menos o Mamba-3 do
+% fonte: E006, taxa 1e-2, semente 1, perda não finita; E008a e E008b em resultados/e008{a,b}-gru-v1 e
+% fonte: e008{a,b}-mamba3-v1); taxa_na_borda e nota_validacao.por_semente nas seleções congeladas;
+% fonte: diagnostico.rank_deficient e extensao_borda em resultados/e00N-tradicionais-v1/selecao-validacao.json
+% fonte: (E008b: NARX(10,10) grau 3 com posto 1641 em 1771; ARX(8,4) sem extensão; FROLS n_terms 50, parada max_termos)
+
+No teste, apareceram ainda:
+\begin{itemize}\itemsep1pt
+  \item Divergências de tradicionais: o NARX completo no E006 e o FROLS, o NARX completo e o NARX-SE no E008b. Cada
+  uma vale RMSE infinito, pela regra pré-registrada. No E008b, uma única simulação, das \num{2180}, decidiu o RMSE
+  das três famílias NARX. Nenhuma rede divergiu.
+  \item No E005, a semente 5 do Mamba-3 teve NRMSE de 11,40\,\%, acima do limiar de 10\,\%; H1 usa a média das
+  cinco sementes, de 6,12\,\%. No E008b, só relatado, a média ficou em 10,49\,\%.
+  \item Na camada A do E007, a semente 2 do Mamba-3 teve erro muito maior que as outras quatro (7,63, 17,40 e
+  \SI{10,94}{mV}), o que puxa a média da família.
+  \item Não houve segunda leitura do teste em nenhum cenário.
+  \item A medição dedicada de custo do E005 começou com a GPU não totalmente livre (14\,\% de utilização,
+  \num{1845}~MiB ocupados); os seus tempos são descritivos.
+  \item Todos os ensaios da A3 rodaram num único PC, compartilhado com outras sessões; a reprodução em outra máquina
+  não foi feita.
+\end{itemize}
+% fonte: avaliacao-teste-final.json (divergence) do E006 e do E008b; h1.json do E005 (nrmse_por_semente[4] = 0,11400)
+% fonte: e do E008b; camada-a.json (membros do Mamba-3); uso-teste-final.json das cinco leituras (uso 1);
+% fonte: resultados/e010-medicoes-e005-v1/custo-medicoes.json (carga_inicial); Tabela tab:pc e seção 8.2
 
 % ---------------------------------------------------------------------------
 \section{Conclusão}\label{sec:conclusao}
 
 \subsection{Respostas às hipóteses}
-\pendente{um parágrafo por hipótese, com o veredito da Tabela~\ref{tab:res-veredito} e o alcance da
-conclusão (sistemas pequenos, com uma entrada e uma saída)}
+
+\paragraph{H1, viabilidade: sustentada.} Nos quatro cenários em que decide (E005, E006, E007 e E008a), o NRMSE
+médio de 50 passos do Mamba-3 ficou entre 4,14 e 7,06\,\%, abaixo de 10\,\%, sem valor não finito em nenhuma
+semente. Treinado só com entrada e saída, o Mamba-3 é uma estratégia viável de identificação caixa-preta para esses
+sistemas. No E008b, onde é só relatado, o NRMSE foi de 10,49\,\%.
+
+\paragraph{H2, limite: sustentada.} Sem ruído e com uma classe polinomial adequada (E005), o NARX completo errou
+\SI{1,258e-9}{m} em 50 passos, contra \SI{1,693e-2}{m} do Mamba-3, com intervalo da diferença acima de zero, e o
+procedimento de escolha dos tradicionais levou 163 vezes menos tempo de relógio.
+
+\paragraph{H3, interesse: não sustentada.} Em nenhum dos três cenários confirmatórios o Mamba-3 teve erro menor que
+o do melhor tradicional e que o da GRU ao mesmo tempo, e, portanto, H3 não é sustentada no trabalho. A GRU teve
+erro menor que o Mamba-3 no E006, no E007 e no E008a, e o NARX-SE teve erro menor no E006 e no E007. A hipótese
+principal é refutada nos termos pré-registrados. Vale a conclusão prevista desde o relatório 2: para sistemas
+pequenos, com uma entrada e uma saída, nestes ensaios, a SSM seletiva não trouxe vantagem que justifique o seu
+custo. Uma rede recorrente comum, do mesmo tamanho, fez melhor nos cinco cenários, e, quando a não linearidade é
+polinomial, um NARX bem ajustado fez melhor que as duas redes.
+
+\paragraph{Alcance.} Os resultados valem para cinco cenários de baixa ordem, com uma entrada e uma saída: quatro
+simulados, em duas plantas, e um real; ruído só de medição, num só nível confirmatório; uma arquitetura e um tamanho
+de cada rede; horizonte de 50 passos; um único PC. A refutação vale para esse recorte e para este protocolo, e não
+diz nada sobre sistemas com várias entradas e saídas, sobre outras SSMs ou sobre redes de outro tamanho.
+% fonte: Tabela tab:res-veredito e as fontes citadas nela; seções sec:tese, sec:cenarios e sec:ameacas
 
 \subsection{O que o trabalho entrega}
 
@@ -2066,12 +2671,15 @@ Independentemente do veredito, o trabalho entrega:
   número de parâmetros próximo e quatro famílias tradicionais com estimação do estado inicial
   (seções~\ref{sec:protocolo} a~\ref{sec:incerteza});
   \item o código, as configurações e os registros de execução, públicos no repositório do
-  grupo\footnote{\url{https://github.com/vinikenji10/tcc-ssm}}.
+  grupo\footnote{\url{https://github.com/vinikenji10/tcc-ssm}};
+  \item uma avaliação de um Mamba-3 no Silverbox, a primeira nas fontes que consultamos (camada A: 2,976, 6,920 e
+  \SI{3,450}{mV}; camada B: \SI{2,923}{mV}), o que não quer dizer que não exista outra;
+  \item um resultado negativo obtido com teste de uso único: as hipóteses e os critérios foram fixados antes dos
+  dados, e o veredito, inclusive a refutação de H3, saiu deles.
 \end{itemize}
 % fonte: resultados/mamba3-kernels-oficiais-v1/resumo.md; planejamento/pre-registro-a3.md;
-% fonte: relatorio-2/relatorio-2.tex, seção 3 (endereço do repositório)
-\pendente{se o E007 tiver rodado: a primeira avaliação de um Mamba-3 no Silverbox nas fontes que consultamos,
-dita assim, sem afirmar que não existe outra}
+% fonte: relatorio-2/relatorio-2.tex, seção 3 (endereço do repositório); Silverbox: Tabelas tab:res-camada-a e
+% fonte: tab:res-camada-b; planejamento/levantamento-silverbox-2026-11-21.md, seções 4.2 e 4.3 (busca limitada)
 
 \subsection{Trabalhos futuros}
 
@@ -2081,7 +2689,13 @@ e saídas; e um modelo de ruído completo (NARMAX) para os tradicionais. Do lado
 verificar o \texttt{step()} oficial e o treino com o \emph{kernel} oficial.
 % fonte: planejamento/plano-a3-2026-11-21.md, seção 3 (Fora do escopo); relatorio-2/relatorio-2.tex, seção 5;
 % fonte: planejamento/registro-kernels-oficiais-2026-11-21.md, Pendências e limites
-\pendente{acrescentar os trabalhos futuros que os resultados sugerirem}
+Os resultados sugerem outros, que seriam hipóteses a testar, com dados e teste novos: estender a grade de taxas de
+aprendizado do Mamba-3, que caiu na borda em três cenários, e dar mais épocas à perda de vários passos, que foi ao
+máximo em 68 dos 69 treinos (a análise de sensibilidade prevista não rodou); variar o tamanho e o número de camadas
+das duas redes; comparar, no mesmo protocolo, outras redes recorrentes e SSMs lineares por camada (S4, S5 e LRU);
+rodar as varreduras de ruído e de quantidade de dados do E009, que foi cortado; e estudar a estabilidade dos NARX
+em simulação livre, que divergiram no teste do E006 e do E008b.
+% fonte: seções sec:res-execucao, sec:sensibilidade, sec:e009 e Limitações observadas nos resultados (seção 11.7)
 
 % ---------------------------------------------------------------------------
 \begin{thebibliography}{99}\small\itemsep0pt
@@ -2326,10 +2940,16 @@ de 3~h 30~min, dentro da estimativa. A seleção do E008a entrou no \emph{commit
 % fonte: resultados/fila-a3-v3/estado.jsonl (fim de e008a-tradicionais 09:56:00, e008a-gru 10:22:31, e008a-mamba3
 % fonte: 13:26:43 e congelar-e008a 13:26:44, codigo 0; duracao_s 67,9 + 1477,2 + 11052,0 + 0,6 = 12597,7 s; inicio de
 % fonte: e008b-gru 13:26:44); git log (6c2e4f0, 2026-11-29 13:27:53)
-\pendente{registrar o que de fato rodou do E008b até o encerramento dos treinos (29/11, 23h59): fim das tarefas
-\texttt{e008b-gru}, \texttt{e008b-mamba3} e \texttt{congelar-e008b} em \path{resultados/fila-a3-v3/estado.jsonl} e
-\emph{commit} de \path{resultados/e008b-selecao-v1.json}; se o E008b não terminar, ele sai inteiro (Emenda 3,
-item 2)}
+O E008b também terminou antes do encerramento dos treinos (29/11, 23h59): os tradicionais às 9h57, a GRU às 13h56,
+o Mamba-3 às 16h49 e o congelamento às 16h49, todos com código 0. Somadas as quatro tarefas, o E008b levou cerca de
+3~h 25~min. A seleção do E008b entrou no \emph{commit} \texttt{4d8c7a7}, em 29/11 às 16h50 (portão G4), e nenhum
+cenário saiu pela regra de encerramento. As leituras do teste final dos cinco cenários rodaram em seguida, das 16h51
+às 17h02 de 29/11, dentro do prazo da Emenda 3 (item 5), e entraram no \emph{commit} \texttt{82aab45}, às 17h07
+(portão G5).
+% fonte: resultados/fila-a3-v3/estado.jsonl (fim de e008b-tradicionais 09:57:54, e008b-gru 13:56:37, e008b-mamba3
+% fonte: 16:49:54 e congelar-e008b 16:49:54, codigo 0; duracao_s 114,2 + 1793,1 + 10396,7 + 0,5 = 12304,5 s);
+% fonte: git log (4d8c7a7, 2026-11-29 16:50:53; 82aab45, 17:07:36); resultados/fila-a3-v4/estado.jsonl
+% fonte: (fila_iniciada 16:51:00, fila_vazia 17:02:38); planejamento/pre-registro-a3.md, Emenda 3, itens 2 e 5
 
 \subsection{Outros pontos de procedimento}
 
