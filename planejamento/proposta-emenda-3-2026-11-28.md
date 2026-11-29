@@ -28,6 +28,22 @@ Das medidas da Emenda 2, item 3 (Mamba-3: 23 min no um passo e 34,6 min no de v�
 
 A parada pela validação pode encurtar os treinos; carga da máquina pode alongá-los. A conta é refeita com os tempos reais do E006 antes da decisão final.
 
+## Atualização de 29/11, 06h40: a conta com os tempos reais (observado)
+
+A fila v2 esvaziou às 06h29 de domingo, sem falha. Tempos de relógio de cada cenário na GPU (GRU + Mamba-3, 3 treinos ao mesmo tempo):
+
+| Cenário | GRU | Mamba-3 | Total |
+|---|---:|---:|---:|
+| E006 | 21 min | 3 h 10 min | 3 h 31 min |
+| E005 | 31 min | 3 h 09 min | 3 h 40 min |
+| E007 | 26 min | 4 h 07 min | 4 h 33 min |
+
+O E008a e o E008b têm o mesmo tamanho de dado do E005 e do E006 (45 trajetórias simuladas). **Estimativa** (não é resultado): cerca de 3 h 30 min a 4 h cada, mais uns 5 min de geração de dados e tradicionais. Os dois juntos cabem até 23h59 de domingo se a fila do E008 começar até por volta das 16h; só o E008a cabe se começar até por volta das 20h.
+
+Sobre o item 6 (custo do H2): os tempos agora são conhecidos. No E005, a razão de relógio Mamba-3/tradicional é de 163,0 contra a execução tradicional inteira e de 177,6 contra só a família do melhor tradicional (NARX completo), em `resultados/e010-registros-e005-v1/custo-registros.md`. As duas leituras passam de 100, então a escolha do denominador já não muda o veredito do custo. Como a escolha agora seria feita com os tempos à vista, o relatório deve dizer isso; a proposta do item 6 continua a mesma, escrita às 18h45 de 28/11. H2 ainda depende do RMSE do teste.
+
+Nenhum teste final foi lido. Com a opção A ou B, a primeira leitura espera o congelamento do E008a (e do E008b) em commit.
+
 ## Opções
 
 | | O que roda | Efeito em H3 | Risco |

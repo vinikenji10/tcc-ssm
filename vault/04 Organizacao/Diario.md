@@ -89,3 +89,18 @@ Com apoio do assistente. Desde 21/11 nada tinha rodado: a semana de 23 a 27/11 p
 **Decisão pendente de Vinicius:** escrever ou não a Emenda 3 para rodar o E008a e o E008b no domingo, quando a GPU ficar livre. Veja [[Decisoes e propostas]].
 
 **Próximo passo:** acompanhar a fila, congelar as seleções e, só depois do commit, ler o teste uma vez por cenário. Notas dos ensaios: [[E005 - Duffing v2]], [[E006 - Duffing com ruido v2]], [[E007 - Silverbox]]. Estado: [[Estado atual]]; tarefas: [[Tarefas]].
+
+## 29/11/2026 - fim dos treinos e seleções congeladas
+
+Com apoio do assistente. A fila v2 rodou a noite inteira sem falha.
+
+**Observado:**
+- **22h16 de 28/11:** Mamba-3 do E006 concluído (3 h 10 min) e seleção do E006 congelada (`resultados/e006-selecao-v1.json`). Melhor tradicional: NARX-SE.
+- **22h47:** GRU do E005 concluída (31 min).
+- **01h56:** Mamba-3 do E005 concluído (3 h 09 min) e seleção do E005 congelada. Melhor tradicional: NARX completo, com nota de validação de 2,5 × 10⁻¹⁰ m, muito abaixo das redes (GRU 9,9 × 10⁻⁴ m, Mamba-3 1,7 × 10⁻² m). No Mamba-3, as sementes 3 a 5 foram bem piores que as duas primeiras.
+- **02h22:** GRU do E007 concluída (26 min), com 3,61 × 10⁻⁴ V, perto do NARX-SE (3,10 × 10⁻⁴ V).
+- **06h29:** Mamba-3 do E007 concluído (4 h 07 min), com 1,51 × 10⁻³ V, e seleção do E007 congelada. **Fila vazia.**
+- **06h30:** commit local `0a5cde4` com as três seleções, as pastas das redes e os registros da fila (sem push). Custo registrado do E010 para os três cenários (`resultados/e010-registros-e00N-v1`): no E005, a razão de relógio Mamba-3/tradicional é de 163 contra a execução tradicional inteira e de 178 contra só o NARX completo. Medição dedicada do custo iniciada com a GPU livre.
+- **Nenhum teste final foi lido.** Todos os números acima são de validação e não decidem as hipóteses.
+
+**Decisão pendente de Vinicius:** a Emenda 3. Com a opção A, o E008a e o E008b ainda cabem no domingo (cerca de 4 h de GPU cada, pelos tempos desta noite; encerramento às 23h59), e a leitura dos testes fica para depois do congelamento do E008. Sem o E008, os testes do E005, do E006 e do E007 podem ser lidos já. Veja [[Decisoes e propostas]].

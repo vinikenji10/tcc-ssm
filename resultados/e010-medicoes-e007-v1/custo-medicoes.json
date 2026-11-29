@@ -1,0 +1,398 @@
+{
+  "formato": "tcc-ssm/custo-medicoes/v1",
+  "criado_em": "2026-11-29T06:33:44.428459-03:00",
+  "dados": "dados-externos\\silverbox\\e007",
+  "dispositivos": [
+    "cpu",
+    "cuda"
+  ],
+  "repeticoes_ajuste": 3,
+  "repeticoes_simulacao": 5,
+  "aquecimentos": 1,
+  "lote": {
+    "origens_por_trajetoria": 109,
+    "trajetorias": 4,
+    "historico": 256,
+    "horizonte_passos": 50
+  },
+  "ambiente": {
+    "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "processador": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "cpus_logicas": 12,
+    "numpy": "2.5.4",
+    "variaveis_de_threads": {
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": "2",
+      "CUDA_VISIBLE_DEVICES": null
+    },
+    "scipy": "1.18.1",
+    "torch": "2.14.1+cu132",
+    "torch_threads": 2,
+    "cuda_disponivel": true,
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 4060"
+  },
+  "carga_inicial": {
+    "quando": "2026-11-29T06:33:44.469231-03:00",
+    "cpu_percentual": 7.219251336898392,
+    "gpu": [
+      {
+        "gpu": "NVIDIA GeForce RTX 4060",
+        "utilizacao_percentual": 6.0,
+        "memoria_usada_MiB": 1849.0,
+        "memoria_total_MiB": 8188.0
+      }
+    ]
+  },
+  "tradicionais": {
+    "arx": {
+      "familia": "arx",
+      "modelo": "ARX(16,32) [medido]",
+      "variante": "medido",
+      "parametros": 49,
+      "dispositivo": "cpu",
+      "ajuste": {
+        "ajuste": {
+          "repeticoes": 3,
+          "aquecimentos_descartados": 0,
+          "mediana_s": 0.038112100097350776,
+          "minimo_s": 0.03795989998616278,
+          "maximo_s": 0.03833919996395707,
+          "segundos": [
+            0.03833919996395707,
+            0.038112100097350776,
+            0.03795989998616278
+          ]
+        },
+        "total_mediana_s": 0.038112100097350776
+      },
+      "diferenca_max_coeficientes_contra_o_gravado": 0.0,
+      "simulacao": {
+        "repeticoes": 5,
+        "aquecimentos_descartados": 1,
+        "mediana_s": 0.001540499972179532,
+        "minimo_s": 0.0014105000300332904,
+        "maximo_s": 0.0020812000147998333,
+        "segundos": [
+          0.001540499972179532,
+          0.0020812000147998333,
+          0.0014800000935792923,
+          0.001553499954752624,
+          0.0014105000300332904
+        ],
+        "origens_por_chamada": 436,
+        "horizonte_passos": 50,
+        "mediana_por_origem_s": 3.5332568169255323e-06
+      }
+    },
+    "narx_completo": {
+      "familia": "narx_completo",
+      "modelo": "NARX(2,2) grau 4 [medido]",
+      "variante": "medido",
+      "parametros": 70,
+      "dispositivo": "cpu",
+      "ajuste": {
+        "ajuste": {
+          "repeticoes": 3,
+          "aquecimentos_descartados": 0,
+          "mediana_s": 0.08696019998751581,
+          "minimo_s": 0.08598700002767146,
+          "maximo_s": 0.08932969998568296,
+          "segundos": [
+            0.08696019998751581,
+            0.08932969998568296,
+            0.08598700002767146
+          ]
+        },
+        "total_mediana_s": 0.08696019998751581
+      },
+      "diferenca_max_coeficientes_contra_o_gravado": 0.0,
+      "simulacao": {
+        "repeticoes": 5,
+        "aquecimentos_descartados": 1,
+        "mediana_s": 0.0015921000158414245,
+        "minimo_s": 0.001578599913045764,
+        "maximo_s": 0.001609400031156838,
+        "segundos": [
+          0.001585699967108667,
+          0.0015939000295475125,
+          0.001609400031156838,
+          0.001578599913045764,
+          0.0015921000158414245
+        ],
+        "origens_por_chamada": 436,
+        "horizonte_passos": 50,
+        "mediana_por_origem_s": 3.6516055409206982e-06
+      }
+    },
+    "frols": {
+      "familia": "frols",
+      "modelo": "FROLS 30 termos (dic. 10,3) [medido]",
+      "variante": "medido",
+      "parametros": 30,
+      "dispositivo": "cpu",
+      "ajuste": {
+        "ajuste": {
+          "repeticoes": 3,
+          "aquecimentos_descartados": 0,
+          "mediana_s": 7.837172199971974,
+          "minimo_s": 7.755950800026767,
+          "maximo_s": 7.849458999931812,
+          "segundos": [
+            7.837172199971974,
+            7.755950800026767,
+            7.849458999931812
+          ]
+        },
+        "total_mediana_s": 7.837172199971974
+      },
+      "diferenca_max_coeficientes_contra_o_gravado": 0.0,
+      "simulacao": {
+        "repeticoes": 5,
+        "aquecimentos_descartados": 1,
+        "mediana_s": 0.0014851000159978867,
+        "minimo_s": 0.0014724000357091427,
+        "maximo_s": 0.001586899976246059,
+        "segundos": [
+          0.0015388999599963427,
+          0.001586899976246059,
+          0.001478400081396103,
+          0.0014851000159978867,
+          0.0014724000357091427
+        ],
+        "origens_por_chamada": 436,
+        "horizonte_passos": 50,
+        "mediana_por_origem_s": 3.4061926972428594e-06
+      }
+    },
+    "narx_se": {
+      "familia": "narx_se",
+      "modelo": "NARX-SE 30 termos (dic. 10,3) [medido]",
+      "variante": "medido",
+      "parametros": 30,
+      "dispositivo": "cpu",
+      "ajuste": {
+        "ponto_de_partida_frols": {
+          "repeticoes": 3,
+          "aquecimentos_descartados": 0,
+          "mediana_s": 7.736495699966326,
+          "minimo_s": 7.731096100062132,
+          "maximo_s": 7.740338400006294,
+          "segundos": [
+            7.736495699966326,
+            7.740338400006294,
+            7.731096100062132
+          ]
+        },
+        "refinamento_erro_de_simulacao": {
+          "repeticoes": 3,
+          "aquecimentos_descartados": 0,
+          "mediana_s": 0.9496224999893457,
+          "minimo_s": 0.9463260000338778,
+          "maximo_s": 0.9500524000031874,
+          "segundos": [
+            0.9500524000031874,
+            0.9463260000338778,
+            0.9496224999893457
+          ]
+        },
+        "total_mediana_s": 8.686118199955672
+      },
+      "diferenca_max_coeficientes_contra_o_gravado": 0.0,
+      "simulacao": {
+        "repeticoes": 5,
+        "aquecimentos_descartados": 1,
+        "mediana_s": 0.0015420999843627214,
+        "minimo_s": 0.0014792999718338251,
+        "maximo_s": 0.0016747000627219677,
+        "segundos": [
+          0.0016747000627219677,
+          0.0015420999843627214,
+          0.0015948000364005566,
+          0.001518599921837449,
+          0.0014792999718338251
+        ],
+        "origens_por_chamada": 436,
+        "horizonte_passos": 50,
+        "mediana_por_origem_s": 3.5369265696392694e-06
+      }
+    }
+  },
+  "redes": {
+    "mamba3": {
+      "familia": "mamba3",
+      "escolhida": "lr1e-2-multi_step",
+      "semente": 1,
+      "modelo": "treinos/lr1e-2-multi_step/semente1/modelo.pt",
+      "simulacao": {
+        "cpu": {
+          "repeticoes": 5,
+          "aquecimentos_descartados": 1,
+          "mediana_s": 1.2325315999332815,
+          "minimo_s": 1.2074069998925552,
+          "maximo_s": 1.2762978000100702,
+          "segundos": [
+            1.2074069998925552,
+            1.234707900090143,
+            1.2250447999686003,
+            1.2762978000100702,
+            1.2325315999332815
+          ],
+          "dispositivo": "cpu",
+          "parametros": 34949,
+          "origens_por_chamada": 436,
+          "horizonte_passos": 50,
+          "mediana_por_origem_s": 0.002826907339296517,
+          "carga_antes": {
+            "quando": "2026-11-29T06:34:34.994844-03:00",
+            "cpu_percentual": 6.068601583113454
+          },
+          "carga_depois": {
+            "quando": "2026-11-29T06:34:42.890569-03:00",
+            "cpu_percentual": 22.020725388601036
+          }
+        },
+        "cuda": {
+          "repeticoes": 5,
+          "aquecimentos_descartados": 1,
+          "mediana_s": 0.9304874000372365,
+          "minimo_s": 0.8803206000011414,
+          "maximo_s": 1.1010494999354705,
+          "segundos": [
+            0.9020432999823242,
+            0.8803206000011414,
+            0.9304874000372365,
+            1.1010494999354705,
+            0.9566557001089677
+          ],
+          "dispositivo": "cuda",
+          "parametros": 34949,
+          "origens_por_chamada": 436,
+          "horizonte_passos": 50,
+          "mediana_por_origem_s": 0.0021341454129294416,
+          "carga_antes": {
+            "quando": "2026-11-29T06:34:43.465316-03:00",
+            "cpu_percentual": 14.0625,
+            "gpu": [
+              {
+                "gpu": "NVIDIA GeForce RTX 4060",
+                "utilizacao_percentual": 1.0,
+                "memoria_usada_MiB": 1921.0,
+                "memoria_total_MiB": 8188.0
+              }
+            ]
+          },
+          "carga_depois": {
+            "quando": "2026-11-29T06:34:49.895627-03:00",
+            "cpu_percentual": 3.581267217630857,
+            "gpu": [
+              {
+                "gpu": "NVIDIA GeForce RTX 4060",
+                "utilizacao_percentual": 23.0,
+                "memoria_usada_MiB": 2117.0,
+                "memoria_total_MiB": 8188.0
+              }
+            ]
+          }
+        }
+      }
+    },
+    "gru": {
+      "familia": "gru",
+      "escolhida": "lr3e-3-one_step",
+      "semente": 1,
+      "modelo": "treinos/lr3e-3-one_step/semente1/modelo.pt",
+      "simulacao": {
+        "cpu": {
+          "repeticoes": 5,
+          "aquecimentos_descartados": 1,
+          "mediana_s": 0.2226780999917537,
+          "minimo_s": 0.21936989994719625,
+          "maximo_s": 0.2240349999628961,
+          "segundos": [
+            0.21995150006841868,
+            0.21936989994719625,
+            0.2226780999917537,
+            0.22347490000538528,
+            0.2240349999628961
+          ],
+          "dispositivo": "cpu",
+          "parametros": 35087,
+          "origens_por_chamada": 436,
+          "horizonte_passos": 50,
+          "mediana_por_origem_s": 0.0005107295871370497,
+          "carga_antes": {
+            "quando": "2026-11-29T06:34:50.442112-03:00",
+            "cpu_percentual": 8.923884514435699
+          },
+          "carga_depois": {
+            "quando": "2026-11-29T06:34:52.283893-03:00",
+            "cpu_percentual": 6.30372492836676
+          }
+        },
+        "cuda": {
+          "repeticoes": 5,
+          "aquecimentos_descartados": 1,
+          "mediana_s": 0.031139699975028634,
+          "minimo_s": 0.030426900018937886,
+          "maximo_s": 0.10396039998158813,
+          "segundos": [
+            0.10396039998158813,
+            0.05334069998934865,
+            0.030656200018711388,
+            0.031139699975028634,
+            0.030426900018937886
+          ],
+          "dispositivo": "cuda",
+          "parametros": 35087,
+          "origens_por_chamada": 436,
+          "horizonte_passos": 50,
+          "mediana_por_origem_s": 7.142133021795558e-05,
+          "carga_antes": {
+            "quando": "2026-11-29T06:34:52.792424-03:00",
+            "cpu_percentual": 5.7291666666666625,
+            "gpu": [
+              {
+                "gpu": "NVIDIA GeForce RTX 4060",
+                "utilizacao_percentual": 6.0,
+                "memoria_usada_MiB": 2117.0,
+                "memoria_total_MiB": 8188.0
+              }
+            ]
+          },
+          "carga_depois": {
+            "quando": "2026-11-29T06:34:53.808406-03:00",
+            "cpu_percentual": 9.635416666666663,
+            "gpu": [
+              {
+                "gpu": "NVIDIA GeForce RTX 4060",
+                "utilizacao_percentual": 15.0,
+                "memoria_usada_MiB": 2339.0,
+                "memoria_total_MiB": 8188.0
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "carga_final": {
+    "quando": "2026-11-29T06:34:54.354317-03:00",
+    "cpu_percentual": 10.416666666666663,
+    "gpu": [
+      {
+        "gpu": "NVIDIA GeForce RTX 4060",
+        "utilizacao_percentual": 1.0,
+        "memoria_usada_MiB": 2339.0,
+        "memoria_total_MiB": 8188.0
+      }
+    ]
+  },
+  "definicao": {
+    "ajuste_tradicional": "tempo de relógio (perf_counter) do reajuste do candidato escolhido, na CPU, com os dados de treino do desenvolvimento; FROLS inclui o caminho de termos; NARX-SE soma o FROLS do ponto de partida e o refinamento",
+    "simulacao": "tempo de relógio de uma chamada `simulate_checked` com todas as origens de validação em um só lote (50 passos por origem, histórico de medições do protocolo), mediana das repetições",
+    "redes_na_gpu": "inclui a cópia dos dados para a GPU e de volta, com sincronização"
+  }
+}

@@ -1,16 +1,16 @@
 ---
 tipo: acompanhamento
 status: atualizado
-atualizado: 2026-11-28
+atualizado: 2026-11-29
 tags: [tcc, acompanhamento, a3]
 ---
 
 # Estado atual
 
-Atualização de **sábado, 28/11/2026, no fim da tarde**, a partir dos arquivos do repositório (ramo `a3-ensaios`) e das conferências do dia. O que foi **observado** vem separado do que é **estimativa** ou **proposta**. Tudo o que aparece como feito foi preparado com apoio do assistente; o grupo e o orientador ainda não revisaram o código, o pré-registro nem as emendas.
+Atualização de **domingo, 29/11/2026, 06h30** (a de sábado à tarde continua abaixo), a partir dos arquivos do repositório (ramo `a3-ensaios`) e das conferências do dia. O que foi **observado** vem separado do que é **estimativa** ou **proposta**. Tudo o que aparece como feito foi preparado com apoio do assistente; o grupo e o orientador ainda não revisaram o código, o pré-registro nem as emendas.
 
-> [!warning] Resumo
-> Estamos **uma semana atrás** do plano da A3: o código e a Emenda 2 ficaram prontos em 21/11, mas nada rodou até 28/11. A fila da GPU começou às 18h11 de hoje. **Nenhum resultado de cenário existe e nenhum teste final foi lido.** Pela letra do pré-registro, o E008 e o E009 estão cortados; Vinicius ainda precisa decidir se escreve a Emenda 3 (veja [[Decisoes e propostas]]).
+> [!warning] Resumo (domingo 29/11, 06h30)
+> **Os treinos do E005, do E006 e do E007 terminaram e as três seleções estão congeladas** (fila vazia às 06h29, todas as tarefas com código 0; commit local `0a5cde4`, sem push). **Nenhum teste final foi lido.** A leitura espera Vinicius decidir a Emenda 3: se o E008 rodar, as seleções dele também precisam estar congeladas antes da primeira leitura. Pela letra do pré-registro, o E008 e o E009 estão cortados (veja [[Decisoes e propostas]]).
 
 ## Pronto (observado)
 
@@ -28,7 +28,19 @@ Atualização de **sábado, 28/11/2026, no fim da tarde**, a partir dos arquivos
 | Verificação de hoje (G2) | Suíte completa com 162 testes OK (1 pulado, o de treino longo); ensaio curto de ponta a ponta pela linha de comando em dados temporários (semente 4242, fora do pré-registro) | commit local `fbc1d9a` ("Portão G2"), **ainda sem push** |
 | Dados dos cenários | E005 e E006 gerados **uma única vez** às 18h10 (semente 20261121); E007 já montado | `resultados/e005-dados-v1`, `resultados/e006-dados-v1`, `dados-externos/silverbox/e007` |
 
-## Rodando agora (observado: iniciado; estimativas não são resultado)
+## Escolhas na validação (observado, 29/11)
+
+Nota de validação: RMSE da simulação de 50 passos contra a medição, média das 5 sementes nas redes. Volts no E007, metros nos outros.
+
+| Cenário | Melhor tradicional | GRU | Mamba-3 | Tempo do Mamba-3 |
+|---|---|---|---|---:|
+| E005 (sem ruído) | NARX completo, 2,5 × 10⁻¹⁰ | `lr3e-3-multi_step`, 9,91 × 10⁻⁴ | `lr1e-2-one_step`, 1,746 × 10⁻² | 3 h 09 min |
+| E006 (com ruído) | NARX-SE (`janela`), 1,99 × 10⁻² | `lr1e-3-one_step`, 2,016 × 10⁻² | `lr3e-3-one_step`, 2,301 × 10⁻² | 3 h 10 min |
+| E007 (Silverbox) | NARX-SE, 3,10 × 10⁻⁴ | `lr3e-3-one_step`, 3,61 × 10⁻⁴ | `lr1e-2-multi_step`, 1,511 × 10⁻³ | 4 h 07 min |
+
+São números de **validação**: não decidem H1, H2 nem H3. No E005, as sementes 3 a 5 do Mamba-3 foram bem piores que as duas primeiras (sensibilidade à semente; descritivo). Custo registrado do E005 (`resultados/e010-registros-e005-v1`): a razão de relógio Mamba-3/tradicional passa de 100 com qualquer denominador (163 contra a execução tradicional inteira, 178 contra só o NARX completo); H2 ainda depende do RMSE do teste. Detalhes e horários em `planejamento/roteiro-ondas-3-a-5-2026-11-28.md`.
+
+## Rodando no sábado (registro de 28/11; estimativas não são resultado)
 
 - **Fila da GPU**, iniciada às 18h11 (`experimentos/fila_execucoes.py`, registros em `resultados/fila-a3-v2/`; a v1 caiu na largada, veja o [[Diario]]): uma tarefa por vez, até 3 treinos ao mesmo tempo dentro de cada tarefa. Ordem: E006 GRU, E006 Mamba-3, E005 GRU, E005 Mamba-3, E007 GRU, E007 Mamba-3.
 - **Tradicionais na CPU**: concluídos para E006, E005 e E007 em 44 a 75 s cada, só na validação (escolhas em `planejamento/roteiro-ondas-3-a-5-2026-11-28.md`).
@@ -38,8 +50,8 @@ Atualização de **sábado, 28/11/2026, no fim da tarde**, a partir dos arquivos
 
 ## O que falta
 
-1. Terminar os treinos e os tradicionais dos três cenários e conferir `estado.jsonl` e os `execucao.json`.
-2. **Congelar as seleções** (só validação) e colocá-las em commit: portão G4.
+1. ~~Terminar os treinos e os tradicionais dos três cenários~~ (feito em 29/11, 06h29).
+2. ~~Congelar as seleções do E005, do E006 e do E007 e colocá-las em commit~~ (feito, `0a5cde4`). O portão G4 fecha quando a Emenda 3 for decidida (com o E008, as seleções dele entram antes).
 3. **Só então** ler o teste final, uma vez por cenário (portão G5): [[E005 - Duffing v2]], [[E006 - Duffing com ruido v2]], [[E007 - Silverbox]].
 4. Medir o custo ([[E010 - Custo computacional]]).
 5. Figuras, tabelas e o veredito de H1, H2 e H3 a partir dos números, incluindo o caso de a tese ser refutada.

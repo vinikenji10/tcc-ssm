@@ -391,6 +391,12 @@ métricas ou simulações; e as simulações do teste são gravadas (\path{estad
 % fonte: experimentos/avaliar_teste_final.py, docstring (cópia de trabalho de 28/11/2026, ainda sem commit)
 \pendente{conferir esses pontos na versão de \path{avaliar_teste_final.py} registrada nas seleções
 congeladas e usada na leitura}
+% Conferência de 29/11/2026, só do hash: o codigo_sha256 de experimentos/avaliar_teste_final.py é o mesmo nas três
+% seleções congeladas (resultados/e005-selecao-v1.json, e006-selecao-v1.json e e007-selecao-v1.json):
+% 0da7084b972d1d65d12c3273da76de2f8a05e1565b85028e917a64c461b51c84. O SHA-256 do arquivo atual, com fins de linha
+% LF (sha256_file de experimentos/protocolo_v2.py), é igual. Essa versão entrou no commit 719a8ad (28/11/2026,
+% 19h37) e não mudou depois (git log; git status sem alteração no arquivo). Os pontos do parágrafo acima não foram
+% conferidos no código nesta passada, e a versão usada na leitura só existe depois da Onda 5; o pendente fica.
 A proteção é de procedimento: o arquivo de teste pode ser aberto por fora, mas o registro de uso, os hashes
 e os \emph{commits} tornam o uso verificável. Segundo os registros de implementação, nenhuma sessão de
 desenvolvimento abriu ou resumiu um teste final; o carregador do Silverbox recortou e gravou os trechos de
@@ -1058,8 +1064,13 @@ perto do teto de 120 min.
 A proposta de Emenda 3 prevê que a análise não rode, a não ser que sobre janela de GPU depois de todos os
 cenários.
 % fonte: planejamento/proposta-emenda-3-2026-11-28.md, Em todas as opções
-\pendente{registrar se a análise de sensibilidade rodou e, se rodou, se os modelos entraram na seleção do
-E006 antes da leitura do teste}
+Até o congelamento da seleção do E006, em 28/11 às 22h16, a análise não tinha rodado: a seleção congelada tem só
+as sete famílias do protocolo, e todas as execuções das redes em \path{resultados/} estão no modo de busca, sem a
+análise.
+% fonte: resultados/e006-selecao-v1.json (criada_em, familias); campo modo de resultados/e00N-gru-v*/plano.json e
+% fonte: resultados/e00N-mamba3-v1/plano.json (busca); resultados/fila-a3-v2/fila.txt (nenhuma tarefa da análise)
+\pendente{confirmar, na leitura do teste do E006, que a seleção lida é \path{resultados/e006-selecao-v1.json},
+sem famílias da análise de sensibilidade}
 
 % ---------------------------------------------------------------------------
 \section{Incerteza e critérios de decisão}\label{sec:incerteza}
@@ -1427,11 +1438,15 @@ conclusões. As limitações que aparecerem nos resultados entram na seção~\re
 \end{itemize}
 
 % ---------------------------------------------------------------------------
-% ESQUELETO A PARTIR DAQUI: nenhuma célula tem número. Cada \pendente diz de qual arquivo de resultados/ vem o
-% conteúdo. Pastas com os nomes de planejamento/roteiro-ondas-3-a-5-2026-11-28.md, N = 5, 6 ou 7:
+% ESQUELETO A PARTIR DAQUI. Em 29/11/2026, antes de qualquer leitura de teste final, entraram os números que vêm só
+% da validação: execução e congelamento (Tabela tab:res-execucao), escolhas (tab:res-escolhas), curvas de validação
+% do E006 (fig:curvas) e tempos de escolha (tab:res-custo). As tabelas de teste continuam sem número. Cada \pendente
+% diz de qual arquivo de resultados/ vem o conteúdo. Pastas com os nomes de
+% planejamento/roteiro-ondas-3-a-5-2026-11-28.md, N = 5, 6 ou 7:
 %   resultados/e00N-dados-v1/          dados do cenário (no E007: dados-externos/silverbox/e007/)
 %   resultados/e00N-tradicionais-v1/   escolha dos tradicionais (experimento_tradicionais_v2.py)
-%   resultados/e00N-gru-v1/, e00N-mamba3-v1/   escolha das redes (experimento_neural_v2.py)
+%   resultados/e00N-gru-v1/, e00N-mamba3-v1/   escolha das redes (experimento_neural_v2.py); a GRU do E006 está
+%                                      em resultados/e006-gru-v2/ (a v1 só registra uma largada que falhou)
 %   resultados/e00N-selecao-v1.json    seleção congelada (congelar_selecao_v2.py)
 %   resultados/e00N-teste-final-v1/    leitura única do teste final (avaliar_teste_final.py)
 %   relatorio-3/figuras/, relatorio-3/tabelas/   saídas de experimentos/figuras_relatorio_3.py
@@ -1442,86 +1457,167 @@ conclusões. As limitações que aparecerem nos resultados entram na seção~\re
 % ---------------------------------------------------------------------------
 \section{Resultados}\label{sec:resultados}
 
-Esta seção é preenchida depois da leitura única do teste final de cada cenário, só com números de arquivos de
-\path{resultados/}. As pastas seguem os nomes do roteiro de execução de 28/11, com N igual a 5, 6 ou 7:
-\path{resultados/e00N-dados-v1/} (dados; no E007, \path{dados-externos/silverbox/e007/}),
-\path{resultados/e00N-tradicionais-v1/}, \path{resultados/e00N-gru-v1/} e \path{resultados/e00N-mamba3-v1/}
-(escolhas na validação), \path{resultados/e00N-selecao-v1.json} (seleção congelada) e
-\path{resultados/e00N-teste-final-v1/} (leitura do teste final). O script \path{experimentos/figuras_relatorio_3.py}
-só relê esses arquivos e grava figuras em \path{relatorio-3/figuras/} e tabelas em \path{relatorio-3/tabelas/}.
-As tabelas abaixo mostram só a ordem e o formato previstos.
-% fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seções 2 a 4; experimentos/figuras_relatorio_3.py, docstring
-\pendente{conferir que as pastas reais têm esses nomes; trocar cada tabela pela tabela gerada correspondente
-(ou preenchê-la) e apagar as células com reticências; ao usar \texttt{\textbackslash input} das tabelas geradas,
-apagar a tabela do esqueleto para não repetir rótulos}
+Esta seção usa só números de arquivos de \path{resultados/}. O que vem apenas da validação (execução e
+congelamento, escolhas, curvas de validação e tempo de escolha) foi preenchido em 29/11, antes de qualquer
+leitura de teste final. O resto é preenchido depois da leitura única do teste final de cada cenário. As pastas
+seguem os nomes do roteiro de execução de 28/11, com N igual a 5, 6 ou 7: \path{resultados/e00N-dados-v1/}
+(dados; no E007, \path{dados-externos/silverbox/e007/}), \path{resultados/e00N-tradicionais-v1/},
+\path{resultados/e00N-gru-v1/} e \path{resultados/e00N-mamba3-v1/} (escolhas na validação),
+\path{resultados/e00N-selecao-v1.json} (seleção congelada) e \path{resultados/e00N-teste-final-v1/} (leitura do
+teste final). Há uma exceção: a GRU do E006 está em \path{resultados/e006-gru-v2/}, porque
+\path{resultados/e006-gru-v1/} só registra uma largada que falhou antes de qualquer treino
+(seção~\ref{sec:res-execucao}). O script \path{experimentos/figuras_relatorio_3.py} só relê esses arquivos e
+grava figuras em \path{relatorio-3/figuras/} e tabelas em \path{relatorio-3/tabelas/}. As tabelas de teste
+mostram só a ordem e o formato previstos.
+% fonte: planejamento/roteiro-ondas-3-a-5-2026-11-28.md, seções 1 a 4; experimentos/figuras_relatorio_3.py, docstring;
+% fonte: listagem de resultados/ em 29/11/2026 (pastas de validação conferidas; nenhuma e00N-teste-final-v1)
+\pendente{conferir os nomes das pastas \path{resultados/e00N-teste-final-v1/}; trocar cada tabela de teste pela
+tabela gerada correspondente (ou preenchê-la) e apagar as células com reticências; ao usar
+\texttt{\textbackslash input} das tabelas geradas, apagar a tabela do esqueleto para não repetir rótulos}
 
 \subsection{Execução dos ensaios e uso do teste final}\label{sec:res-execucao}
 
 \begin{table}[ht]
 \centering\small
-\caption{Execução de cada ensaio e uso do teste final.}\label{tab:res-execucao}
+\caption{Execução de cada ensaio e uso do teste final. Seleção congelada: 12 primeiros caracteres do SHA-256 do
+arquivo, com fins de linha LF. Ocorrências: só as da validação; o detalhe está no texto.}\label{tab:res-execucao}
 \begin{tabularx}{\linewidth}{@{}lYYYY@{}}
 \toprule
 Ensaio & Situação & Seleção congelada (SHA-256) & Leitura do teste (data, número) & Ocorrências \\
 \midrule
-E005 & \dots & \dots & \dots & \dots \\
-E006 & \dots & \dots & \dots & \dots \\
-E007 & \dots & \dots & \dots & \dots \\
+E005 & validação concluída; seleção congelada em 29/11, 1h56 & \texttt{0c417dc01605} & \dots & ARX na borda da
+grade estendida; NARX completo com posto incompleto; taxa do Mamba-3 na borda \\
+E006 & validação concluída; seleção congelada em 28/11, 22h16 & \texttt{6253ae5260d3} & \dots & GRU refeita
+depois de uma largada que falhou; ARX na borda da grade estendida; NARX completo com posto incompleto; taxa da
+GRU na borda; um treino do Mamba-3 com perda não finita \\
+E007 & validação concluída; seleção congelada em 29/11, 6h29 & \texttt{bbd531e6f806} & \dots & ARX na borda da
+grade estendida; taxa do Mamba-3 na borda; descartes por divergência no ARX, no NARX completo e no FROLS \\
 E008a & \dots & \dots & \dots & \dots \\
 E008b & \dots & \dots & \dots & \dots \\
 E009 & \dots & \dots & \dots & \dots \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\noindent\pendente{Situação: \path{resultados/e00N-teste-final-v1/execucao.json} (\texttt{status}); seleção e
-hash: \path{resultados/e00N-selecao-v1.json} e \texttt{selection\_sha256} em \path{resultados/e00N-teste-final-v1/execucao.json};
-leitura: \path{resultados/e00N-teste-final-v1/uso-teste-final.json} (data, uso e usos anteriores, com a
-justificativa de qualquer segunda leitura); membros exercitados antes da leitura:
-\path{resultados/e00N-teste-final-v1/ensaio-antes-do-teste.json}. Ocorrências das redes (treinos no teto de tempo,
-perda não finita, configurações descartadas): \path{resultados/e00N-mamba3-v1/selecao-validacao.json},
-\path{resultados/e00N-gru-v1/selecao-validacao.json} e os \path{treino.json} de cada treino. Ocorrências dos
-tradicionais (descartes por divergência, voltas à variante medido, posto incompleto, falhas):
-\path{resultados/e00N-tradicionais-v1/selecao-validacao.json}. Cenários cortados aparecem com o motivo
-(apêndice~\ref{sec:corte}).}
+% fonte: criada_em de resultados/e005-selecao-v1.json, e006-selecao-v1.json e e007-selecao-v1.json; SHA-256 calculado
+% fonte: em 29/11/2026 sobre esses arquivos com fins de linha LF (sha256_file de experimentos/protocolo_v2.py, o
+% fonte: mesmo que avaliar_teste_final.py grava em selecao_sha256): 0c417dc01605a7052e1f562bf5c4b94f28674acfeaef76a412182451c46a112d,
+% fonte: 6253ae5260d363ad8fe606a598bde0ae5fa2b1bc5faef952cf761c7b206fc2d6 e
+% fonte: bbd531e6f8062bb8eb2523a318b0f43895695c9e0b9d951ebc8296d95a47a933 (os arquivos no disco têm CRLF)
+As três seleções foram congeladas pela fila de execuções, cada uma logo depois do Mamba-3 do seu cenário, e
+entraram juntas no \emph{commit} \texttt{0a5cde4}, em 29/11 às 6h31, antes de qualquer leitura de teste final.
+As escolhas gravadas pelos executores conferem com as seleções congeladas: estruturas, variantes, configurações,
+notas de validação e membros são os mesmos nos dois arquivos. As três seleções registram que, depois das
+execuções, só o programa de leitura (\path{avaliar_teste_final.py}) mudou; o código dos modelos é o das
+execuções, o que o congelamento confere.
+% fonte: git log (0a5cde4, 2026-11-29 06:31, com os três arquivos de seleção, sem mudança depois); comparação, em
+% fonte: 29/11/2026, de familias_para_congelar e melhor_tradicional (resultados/e00N-tradicionais-v1/selecao-validacao.json)
+% fonte: e de entrada_familia (resultados/e00N-{gru,mamba3}-v*/selecao-validacao.json) com familias de cada seleção;
+% fonte: notas.codigo_de_avaliacao_alterado_depois_da_execucao das seleções; roteiro-ondas-3-a-5-2026-11-28.md, seção 5
+\begin{itemize}\itemsep1pt
+  \item \textbf{Redes.} Nenhum treino bateu no teto de tempo, e nenhuma configuração foi descartada. A taxa
+  escolhida ficou na borda da grade no Mamba-3 do E005 e do E007 ($10^{-2}$) e na GRU do E006 ($10^{-3}$); pela
+  regra, isso fica registrado como limitação, sem extensão. No E006, um treino do Mamba-3 (taxa de $10^{-2}$,
+  vários passos, semente 1) parou na época 124 por perda não finita, com o melhor ponto na época 40; a
+  configuração tinha ponto válido e não foi a escolhida. Ainda no E006, a primeira largada da GRU
+  (\path{resultados/e006-gru-v1/}) caiu antes de qualquer treino, por um caminho relativo na linha de comando; a
+  GRU rodou de novo, inteira, em \path{resultados/e006-gru-v2/}.
+  % fonte: status, melhor_epoca e epocas_executadas de cada semente e taxa_na_borda em
+  % fonte: resultados/e00N-{gru,mamba3}-v*/selecao-validacao.json (candidatos, etapa_2, entrada_familia), conferidos
+  % fonte: com os treino.json; roteiro-ondas-3-a-5-2026-11-28.md, seção 1 (18h11 e 18h45 de 28/11)
+  \item \textbf{Tradicionais.} Nenhuma família falhou. Nos três cenários, a escolha do ARX caiu na borda 16, a
+  grade foi estendida uma vez, e a escolha final ficou na borda da extensão, na ordem 32: ARX(32,8) no E005,
+  ARX(32,32) no E006 e ARX(16,32) no E007. Os NARX completos escolhidos no E005 e no E006 têm posto incompleto
+  (posto 556 em 969 colunas e \num{1323} em \num{1771}); nesses dois cenários, 15 das 21 estruturas da grade do
+  NARX completo têm posto incompleto, e, no E007, 3. Descartes por divergência na validação: no E005, 14 dos 42
+  candidatos do NARX completo; no E006, 1 dos 42; no E007, 4 dos 70 do ARX, 16 dos 42 do NARX completo e 14 dos
+  90 do FROLS. Na variante \texttt{janela}, houve origens que voltaram à variante \texttt{medido} só nos NARX
+  completos do E005 (\num{3815} de \num{11445} origens) e nos NARX completos e no FROLS do E007 (\num{3489} de
+  \num{9156} e \num{3488} de \num{19620}). Todas as escolhas dos tradicionais, menos a do NARX-SE do E006, usam a
+  variante \texttt{medido}.
+  % fonte: resultados/e00N-tradicionais-v1/selecao-validacao.json: familias.<f>.extensao_borda, selecao (discarded,
+  % fonte: candidatos), estado_inicial_janela (origens_que_voltaram_a_medido, origens_avaliadas), falhou, e
+  % fonte: candidatos[].diagnostico (rank, columns, rank_deficient)
+\end{itemize}
+\pendente{leitura do teste e situação final de cada cenário: \path{resultados/e00N-teste-final-v1/execucao.json}
+(\texttt{status}; \texttt{selection\_sha256}, que deve conferir com a coluna da seleção congelada),
+\path{resultados/e00N-teste-final-v1/uso-teste-final.json} (data, uso e usos anteriores, com a justificativa de
+qualquer segunda leitura) e \path{resultados/e00N-teste-final-v1/ensaio-antes-do-teste.json} (membros exercitados
+antes da leitura). Cenários cortados aparecem com o motivo (apêndice~\ref{sec:corte}).}
 \pendente{depende da decisão de corte do E008/E009}
 
 \subsection{Escolhas na validação}\label{sec:res-escolhas}
 
 \begin{table}[ht]
 \centering\small
-\caption{Modelo escolhido em cada família e nota de validação (RMSE de 50 passos contra a medição).}
+\caption{Modelo escolhido em cada família e nota de validação (RMSE de 50 passos contra a medição; redes: média
+das cinco sementes), em m no E005 e no E006 e em mV no E007. $^\dagger$: na borda da grade estendida;
+$^\ddagger$: taxa na borda da grade; $^\ast$: posto incompleto.}
 \label{tab:res-escolhas}
-\begin{tabularx}{\linewidth}{@{}lYYYYY@{}}
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}YYYcc@{}}
 \toprule
 Família & E005 & E006 & E007 & E008a & E008b \\
 \midrule
-ARX (ordens, variante) & \dots & \dots & \dots & \dots & \dots \\
-NARX completo ($n$, $g$, variante) & \dots & \dots & \dots & \dots & \dots \\
-FROLS (dicionário, termos, variante) & \dots & \dots & \dots & \dots & \dots \\
-NARX-SE (termos, variante) & \dots & \dots & \dots & \dots & \dots \\
-Melhor tradicional & \dots & \dots & \dots & \dots & \dots \\
-GRU (taxa, perda) & \dots & \dots & \dots & \dots & \dots \\
-Mamba-3 (taxa, perda) & \dots & \dots & \dots & \dots & \dots \\
+ARX (ordens, variante) & (32, 8)$^\dagger$, \texttt{medido}\newline\num{8,79e-2} &
+(32, 32)$^\dagger$, \texttt{medido}\newline\num{1,01e-1} & (16, 32)$^\dagger$, \texttt{medido}\newline\num{3,72} &
+\dots & \dots \\
+NARX completo ($n$, $g$, variante) & (8, 3)$^\ast$, \texttt{medido}\newline\num{2,54e-10} &
+(10, 3)$^\ast$, \texttt{medido}\newline\num{2,74e-2} & (2, 4), \texttt{medido}\newline\num{3,17} & \dots & \dots \\
+FROLS (dicionário, termos, variante) & (6, 4), 15, \texttt{medido}\newline\num{1,16e-5} &
+(10, 3), 25, \texttt{medido}\newline\num{2,55e-2} & (10, 3), 30, \texttt{medido}\newline\num{0,472} & \dots &
+\dots \\
+NARX-SE (termos, variante) & 15, \texttt{medido}\newline\num{8,63e-6} & 25, \texttt{janela}\newline\num{1,99e-2} &
+30, \texttt{medido}\newline\num{0,310} & \dots & \dots \\
+Melhor tradicional & NARX completo & NARX-SE & NARX-SE & \dots & \dots \\
+GRU (taxa, perda) & $3\times10^{-3}$, vários passos\newline\num{9,91e-4} &
+$10^{-3}{}^\ddagger$, um passo\newline\num{2,02e-2} & $3\times10^{-3}$, um passo\newline\num{0,361} & \dots &
+\dots \\
+Mamba-3 (taxa, perda) & $10^{-2}{}^\ddagger$, um passo\newline\num{1,75e-2} &
+$3\times10^{-3}$, um passo\newline\num{2,30e-2} & $10^{-2}{}^\ddagger$, vários passos\newline\num{1,51} & \dots &
+\dots \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\noindent\pendente{tradicionais: \path{resultados/e00N-tradicionais-v1/selecao-validacao.json}
-(\texttt{familias\_para\_congelar} e \texttt{melhor\_tradicional}); redes:
-\path{resultados/e00N-mamba3-v1/selecao-validacao.json} e \path{resultados/e00N-gru-v1/selecao-validacao.json}
-(escolha, nota de validação das cinco sementes e nota da etapa 1); conferir tudo contra
-\path{resultados/e00N-selecao-v1.json}. Marcar as escolhas na borda (extensão do ARX, taxa na borda da grade) e os
-candidatos com posto incompleto. Tabela gerada: \path{relatorio-3/tabelas/tabela-escolhas-validacao.tex}; notas
-de todos os candidatos tradicionais: \path{relatorio-3/figuras/notas-validacao-tradicionais-E00N.pdf}}
+% fonte: tradicionais: familias_para_congelar e melhor_tradicional de resultados/e00N-tradicionais-v1/selecao-validacao.json;
+% fonte: redes: entrada_familia (escolha, nota_validacao, taxa_na_borda) de resultados/e005-gru-v1, e005-mamba3-v1,
+% fonte: e006-gru-v2, e006-mamba3-v1, e007-gru-v1 e e007-mamba3-v1 (selecao-validacao.json); tudo igual em
+% fonte: resultados/e00N-selecao-v1.json. Borda do ARX: familias.arx.extensao_borda; posto: candidatos[].diagnostico.
+% fonte: Notas arredondadas para 3 algarismos significativos. E007: os arquivos gravam o RMSE em V com o rótulo fixo
+% fonte: _m do código; convertido para mV pelo fator de relato units.report_factor = 1000 de
+% fonte: experimentos/config-silverbox-v2.json (3,7188e-3 V = 3,72 mV etc.)
+As notas da tabela são as de validação, usadas na escolha; o teste final não entra nela. No E005, o melhor
+tradicional é o NARX completo, com nota de \SI{2,54e-10}{m}. No E006 e no E007, o melhor tradicional é o
+NARX-SE; no E006, ele é a única escolha na variante \texttt{janela}.
+% fonte: resultados/e005-selecao-v1.json e e006-selecao-v1.json e e007-selecao-v1.json (familias, melhor_tradicional)
+
+Nas redes, a configuração é escolhida pela nota da etapa 1 (sementes 1 e 2), e a nota da tabela é a das cinco
+sementes (seção~\ref{sec:sementes-redes}). No E006, as duas notas coincidem com três algarismos (GRU,
+\SI{2,02e-2}{m}; Mamba-3, \SI{2,30e-2}{m}). No E007, a nota da etapa 1 e a das cinco sementes são de 0,392 e
+\SI{0,361}{mV} na GRU e de 1,45 e \SI{1,51}{mV} no Mamba-3. No E005, são de \num{8,77e-4} e \SI{9,91e-4}{m} na
+GRU e de \num{7,56e-3} e \SI{1,75e-2}{m} no Mamba-3. Nesse último caso, as sementes 1 e 2 ficaram em
+\num{9,14e-3} e \SI{5,98e-3}{m}, e as sementes 3, 4 e 5, em \num{1,40e-2}, \num{2,43e-2} e \SI{3,39e-2}{m}.
+A Figura~\ref{fig:curvas} mostra as curvas de validação das duas redes no E006.
+% fonte: nota_validacao.nota_etapa_1_sementes_1_2, nota_validacao.rmse_trajetoria_m e nota_validacao.por_semente
+% fonte: das famílias gru e mamba3 em resultados/e005-selecao-v1.json, e006-selecao-v1.json e e007-selecao-v1.json
+% fonte: (E007 em V nos arquivos, convertido para mV pelo fator 1000 de experimentos/config-silverbox-v2.json)
+% A tabela gerada por experimentos/figuras_relatorio_3.py (relatorio-3/tabelas/tabela-escolhas-validacao.tex) e as
+% figuras de notas dos tradicionais (relatorio-3/figuras/notas-validacao-tradicionais-E00N.pdf) não foram geradas
+% nesta passada; a tabela acima foi preenchida à mão a partir dos mesmos arquivos.
 \pendente{depende da decisão de corte do E008/E009}
 
 \begin{figure}[ht]
 \centering
-\figurapendente{curvas de validação (RMSE de 50 passos por época) das duas redes no E006, uma curva por
-configuração e semente; fonte: \path{resultados/e006-mamba3-v1/treinos/<config>/semente<k>/curvas.csv} e
-o mesmo caminho em \path{resultados/e006-gru-v2}; figura gerada:
-\path{relatorio-3/figuras/curvas-validacao-E006.pdf}}
-\caption{Curvas de validação das redes no E006.}\label{fig:curvas}
+\includegraphics[width=\linewidth]{figuras/curvas-validacao-E006.pdf}
+\caption{Curvas de validação das redes no E006: RMSE de 50 passos na validação, contra a medição, avaliado a cada
+10 épocas, com uma linha por configuração e semente (15 treinos por rede). Linha cheia: perda de um passo;
+tracejada: vários passos; cor: taxa de aprendizado. Estrela: melhor ponto de cada semente da configuração
+escolhida; círculo: melhor ponto das demais. A linha tracejada que termina perto da época 120, no Mamba-3, é o
+treino com perda não finita (taxa de $10^{-2}$, semente 1).}\label{fig:curvas}
 \end{figure}
+% fonte: relatorio-3/figuras/curvas-validacao-E006.pdf (e .png), gerada em 29/11/2026 por
+% fonte: experimentos/figuras_relatorio_3.py --cenario E006 gru=resultados/e006-gru-v2 mamba3=resultados/e006-mamba3-v1
+% fonte: (tabelas desviadas para uma pasta temporária), só a partir de treinos/<config>/semente<k>/curvas.csv e
+% fonte: treino.json dessas duas pastas; avaliação a cada 10 épocas: treino.json (eval_every = 10); treino com perda
+% fonte: não finita: resultados/e006-mamba3-v1/selecao-validacao.json (lr1e-2-multi_step, semente 1, 124 épocas)
 
 \subsection{E005: Duffing sem ruído}\label{sec:res-e005}
 
@@ -1741,31 +1837,67 @@ fonte: \path{resultados/e006-teste-final-v1/intervalos-bootstrap.json}, família
 
 \begin{table}[ht]
 \centering\small
-\caption{E010: tempo de relógio do procedimento completo de escolha de cada família e tempo de simulação no
-teste final.}\label{tab:res-custo}
-\begin{tabularx}{\linewidth}{@{}llYY@{}}
+\caption{E010: tempo de relógio do procedimento completo de escolha de cada família (grade e validação), em
+segundos, e tempo de simulação no teste final. Tradicionais na CPU, com 3 processos de 2 threads que atendem as
+quatro famílias na mesma fila de tarefas; redes na GPU, com até 3 treinos ao mesmo tempo e 15 treinos por
+família.}\label{tab:res-custo}
+\begin{tabularx}{\linewidth}{@{}llrrrY@{}}
 \toprule
-Família & Dispositivo & Escolha (grade e validação) & Simulação no teste \\
+Família & Dispositivo & E005 [s] & E006 [s] & E007 [s] & Simulação no teste \\
 \midrule
-ARX & CPU & \dots & \dots \\
-NARX completo & CPU & \dots & \dots \\
-FROLS & CPU & \dots & \dots \\
-NARX-SE & CPU & \dots & \dots \\
-GRU & GPU & \dots & \dots \\
-Mamba-3 & GPU & \dots & \dots \\
+ARX & CPU & 2,6 & 3,5 & 3,1 & \dots \\
+NARX completo & CPU & 63,8 & 70,7 & 39,6 & \dots \\
+FROLS & CPU & 42,7 & 50,5 & 32,9 & \dots \\
+NARX-SE & CPU & 0,6 & 1,2 & 2,3 & \dots \\
+Execução tradicional inteira & CPU & 69,5 & 75,3 & 44,1 & -- \\
+GRU & GPU & \num{1883} & \num{1263} & \num{1557} & \dots \\
+Mamba-3 & GPU & \num{11336} & \num{11372} & \num{14836} & \dots \\
 \midrule
-\multicolumn{4}{@{}l}{Fator de custo do E005 para H2 (rede sobre melhor tradicional): \dots} \\
+\multicolumn{6}{@{}p{\linewidth}@{}}{E005, relógio do Mamba-3 sobre o dos tradicionais: 163,0 contra a execução
+tradicional inteira; 177,6 contra só a família do melhor tradicional (NARX completo).} \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\noindent\pendente{tempos e razões de custo: \path{custo-registros.json} da saída de
-\path{experimentos/custo_e010.py}~\texttt{registros} (no exemplo do script, \path{resultados/e010-registros-e005-v1/}),
-que lê \path{execucao.json} e \path{selecao-validacao.json} de \path{resultados/e00N-tradicionais-v1/} e os
-\path{treino.json} de \path{resultados/e00N-mamba3-v1/} e \path{resultados/e00N-gru-v1/}; para H2, os campos
-\texttt{relogio\_s} (Mamba-3) e \texttt{total\_relogio\_s} (tradicionais), se a Emenda 3 for aprovada
-(seção~\ref{sec:incerteza}); simulação no teste: \texttt{simulation\_seconds} em
-\path{resultados/e00N-teste-final-v1/avaliacao-teste-final.json}; medida dedicada, se rodar:
-\path{custo_e010.py}~\texttt{medir} (no exemplo, \path{resultados/e010-medicoes-e005-v1/})}
+% fonte: resultados/e010-registros-e005-v1/custo-registros.json, e010-registros-e006-v1 e e010-registros-e007-v1
+% fonte: (custo_e010.py registros, 29/11/2026 06h31): tradicionais.familias.<f>.relogio_familia_s,
+% fonte: tradicionais.relogio_s (= total_relogio_s de execucao.json), redes.<rede>.relogio_s; razões em h2_custo
+% fonte: (contra_todas_as_tradicionais.razao = 163,03; contra_a_familia_do_melhor_tradicional.razao = 177,59).
+% fonte: Arredondado: tradicionais a 0,1 s, redes a 1 s.
+Os relógios das famílias tradicionais vão do primeiro início ao último fim das suas tarefas; como as quatro
+famílias dividem os mesmos processos, esses intervalos se sobrepõem e não se somam. A linha da execução inteira
+vai do início ao fim da execução, com a carga dos dados. O relógio das redes é o de uma invocação do executor, da
+leitura dos dados à gravação da seleção, com as duas etapas de sementes: no E005, no E006 e no E007, foram
+\num{11336}~s (3,15~h), \num{11372}~s (3,16~h) e \num{14836}~s (4,12~h) no Mamba-3, e \num{1883}~s (31,4~min),
+\num{1263}~s (21,0~min) e \num{1557}~s (25,9~min) na GRU. Somando o tempo de cada tarefa ou de cada treino, em vez
+do relógio, os tradicionais do E005 levaram 184,8~s, e o Mamba-3 do E005, \num{32241}~s (8,96~h).
+% fonte: resultados/e010-registros-e00N-v1/custo-registros.json: tradicionais.origem, redes.<rede>.origem (definições),
+% fonte: redes.<rede>.relogio_s, tradicionais.somado_s (E005: 184,84 s) e redes.mamba3.somado_s (E005: 32240,8 s)
+
+No E005, o cenário de H2, a razão entre o relógio do Mamba-3 e o dos tradicionais é de 163,0 contra a execução
+tradicional inteira (\num{11336}~s sobre 69,5~s) e de 177,6 contra só a família do melhor tradicional, o NARX
+completo (\num{11336}~s sobre 63,8~s). Com os tempos somados, as duas razões são de 174,4 e 211,6. A leitura
+que vale para H2 depende da Emenda 3, não aprovada até esta redação (seção~\ref{sec:incerteza}). A proposta de
+leitura (item 6) foi escrita às 18h45 de 28/11, antes de qualquer tempo do Mamba-3 em dado de cenário; quando a
+proposta foi atualizada, em 29/11, esses tempos já eram conhecidos, e uma leitura fixada agora será fixada com eles
+à vista. H2 também depende do RMSE do teste (Tabela~\ref{tab:res-comp-e005}); esta tabela, sozinha, não decide
+a hipótese.
+% fonte: resultados/e010-registros-e005-v1/custo-registros.json, h2_custo e razoes.mamba3.somado
+% fonte: (todas_as_tradicionais.completo = 174,42; narx_completo.completo = 211,65);
+% fonte: planejamento/proposta-emenda-3-2026-11-28.md, cabeçalho (Situação), atualização de 29/11 e item 6
+
+Uma medição dedicada do E005 (\path{custo_e010.py}~\texttt{medir}, em 29/11 às 6h31, depois de a fila da GPU
+esvaziar, só com dados de desenvolvimento) dá a escala de cada etapa, de forma descritiva. Reajustar o candidato
+escolhido levou, em mediana de 3 repetições, 24~ms no ARX, 1,96~s no NARX completo, 3,04~s no FROLS e 3,28~s no
+NARX-SE (o FROLS de partida mais o refinamento). Simular as 545 origens da validação num só lote levou, em
+mediana de 5 repetições, de 1,75 a 54,7~ms nos tradicionais; com um membro de cada rede (semente 1), 41~ms na GPU e
+283~ms na CPU na GRU, e 1,18~s na GPU e 1,56~s na CPU no Mamba-3.
+% fonte: resultados/e010-medicoes-e005-v1/custo-medicoes.json (criado_em 2026-11-29T06:31:26; carga_inicial;
+% fonte: tradicionais.<f>.ajuste.total_mediana_s e simulacao.mediana_s; redes.<rede>.simulacao.{cpu,cuda}.mediana_s).
+% fonte: As medições dedicadas do E006 e do E007 (resultados/e010-medicoes-e006-v1 e -e007-v1) foram gravadas às
+% fonte: 6h33 e 6h35 de 29/11, durante esta passada de preenchimento, e não foram usadas aqui.
+\pendente{simulação no teste: \texttt{simulation\_seconds} em
+\path{resultados/e00N-teste-final-v1/avaliacao-teste-final.json}; a leitura do custo de H2 depende da Emenda 3
+(seção~\ref{sec:incerteza})}
 % fonte: experimentos/custo_e010.py, docstring; planejamento/proposta-emenda-3-2026-11-28.md (item do custo de H2)
 
 \subsection{Veredito das hipóteses}\label{sec:res-veredito}
@@ -1837,8 +1969,28 @@ otimista}
 custo de ajuste do custo de simulação}
 
 \subsection{Limitações observadas nos resultados}
-\pendente{acrescentar às ameaças da seção~\ref{sec:ameacas} o que os resultados mostrarem: escolhas na borda,
-divergências no teste, treinos no teto de tempo, posto incompleto, segunda leitura, se houver}
+Na validação, antes de qualquer leitura de teste final, apareceram estas limitações, além das ameaças da
+seção~\ref{sec:ameacas} (detalhe na seção~\ref{sec:res-execucao} e na Tabela~\ref{tab:res-escolhas}):
+\begin{itemize}\itemsep1pt
+  \item O ARX ficou na borda da grade estendida (ordem 32) nos três cenários; a regra permite uma só extensão.
+  \item A taxa escolhida ficou na borda da grade no Mamba-3 do E005 e do E007 ($10^{-2}$) e na GRU do E006
+  ($10^{-3}$); pela regra, sem extensão.
+  \item Os NARX completos escolhidos no E005 e no E006 têm posto incompleto e usam a solução de norma mínima.
+  \item Dos 42 treinos com a perda de vários passos, nas duas redes e nos três cenários, 41 foram até o máximo de
+  300 épocas, e um parou por perda não finita: nessa perda, a parada pela validação não atuou nenhuma vez. No
+  E007, a configuração escolhida do Mamba-3 é a de vários passos, com o melhor ponto entre as épocas 290 e 300
+  nas cinco sementes. Continua em aberto, portanto, a questão da seção~\ref{sec:ameacas} sobre se 300 épocas
+  bastam.
+  \item No E005, as sementes 3 a 5 do Mamba-3 escolhido tiveram notas de validação maiores que as das sementes 1
+  e 2, que decidiram a escolha da configuração.
+\end{itemize}
+Nenhum treino bateu no teto de tempo, e nenhuma configuração foi descartada.
+% fonte: status e melhor_epoca de cada semente em resultados/e00N-{gru,mamba3}-v*/selecao-validacao.json
+% fonte: (candidatos e etapa_2; perda multi_step: E005 GRU 9 e Mamba-3 6, E006 GRU 6 e Mamba-3 6, E007 GRU 6 e
+% fonte: Mamba-3 9, todos no máximo de épocas menos o Mamba-3 do E006, taxa 1e-2, semente 1, perda não finita);
+% fonte: taxa_na_borda e nota_validacao.por_semente nas seleções congeladas; diagnostico.rank_deficient e
+% fonte: extensao_borda em resultados/e00N-tradicionais-v1/selecao-validacao.json
+\pendente{acrescentar o que o teste mostrar: divergências no teste e segunda leitura, se houver}
 
 % ---------------------------------------------------------------------------
 \section{Conclusão}\label{sec:conclusao}
