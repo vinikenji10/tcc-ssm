@@ -1,6 +1,6 @@
 # Proposta de Emenda 3 ao pré-registro - 28/11/2026
 
-**Situação:** proposta do orquestrador, com apoio do assistente. **Não aplicada.** Só entra em `planejamento/pre-registro-a3.md` se Vinicius aprovar, e precisa estar em commit antes de gerar qualquer dado do E008.
+**Situação:** **aprovada por Vinicius em 29/11/2026, por volta das 9h50, na opção A, e aplicada em `planejamento/pre-registro-a3.md` (Emenda 3).** O texto abaixo é a proposta como foi escrita; o texto que vale é o do pré-registro.
 **Quando foi escrita:** sábado 28/11/2026, por volta das 18h30. Nenhum teste final tinha sido lido. Nenhum treino de cenário tinha terminado: os primeiros (E006, GRU) começaram às 18h11. Nenhum dado do E008 ou do E009 existia.
 
 ## O problema
