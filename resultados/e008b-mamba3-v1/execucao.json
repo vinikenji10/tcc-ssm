@@ -1,0 +1,239 @@
+{
+  "formato": "tcc-ssm/execucao-neural/v1",
+  "status": "concluido",
+  "familia": "mamba3",
+  "modo": "busca",
+  "natureza": "confirmatória (pré-registro, seção 6.4)",
+  "smoke": false,
+  "ambiente": {
+    "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.14.1+cu132",
+    "numpy": "2.5.4",
+    "cuda": "13.2",
+    "cudnn": 92400,
+    "dispositivo": "cuda",
+    "precisao": "float32 no treino e na simulação; float64 na interface do contrato",
+    "deterministico": {
+      "use_deterministic_algorithms": true,
+      "cudnn.deterministic": true,
+      "cudnn.benchmark": false,
+      "tf32": false,
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    },
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "gpu_memoria_bytes": 8585216000
+  },
+  "codigo_sha256": {
+    "experimentos/avaliar_teste_final.py": "0da7084b972d1d65d12c3273da76de2f8a05e1565b85028e917a64c461b51c84",
+    "experimentos/experimento_duffing.py": "3620466e153d40bb80534fab2c30e21e72fc54e6ffa04189c893f72a226a0b9b",
+    "experimentos/experimento_linear.py": "6b86d97eb62ef3fcaa50ef879df47740e65d92b66444ad2426f3c71ee10a9ef5",
+    "experimentos/experimento_mamba3.py": "56d1d8fb9c75fc667222b2520a0315db98b910a4583e6491d871a9acbcb7c198",
+    "experimentos/experimento_neural_v2.py": "4fdf0b14135dd8befd09ebad2723a5fed868d3cac6c7f9d25395f25f009c1339",
+    "experimentos/mamba3_referencia.py": "f969446987d251abdbd420a4914e9958649ca33420bca9933542ea923d0d2e0a",
+    "experimentos/protocolo_v2.py": "9a835f67f565e8cfff5febef8f3bb8a5c2ef49df312f31d4390e448cc433a93c",
+    "experimentos/treino_neural_v2.py": "50b8e5cd110714c27dffc39efae5dc2d593cd74815efef01d63240d5bbd6187d"
+  },
+  "dados": {
+    "diretorio": "C:\\Users\\Vinicius\\Projetos\\TCC_SSM\\tcc-ssm\\resultados\\e008b-dados-v1",
+    "desenvolvimento_sha256": "3fe4f87f6be915bc5d187a209a9185e937787d598203cc54cc2d2e0c194f22f0",
+    "configuracao_sha256": "2ebce6eec70360943e8d1a90f5470c984e5f60b0c66a730c3cfae0537e9add60"
+  },
+  "invocacoes": [
+    {
+      "inicio_fim": "2026-11-29T16:49:53.484114-03:00",
+      "segundos": 10395.72828359995,
+      "treinos_rodados": [
+        "lr1e-3-multi_step/semente1",
+        "lr1e-3-multi_step/semente2",
+        "lr3e-3-multi_step/semente1",
+        "lr3e-3-multi_step/semente2",
+        "lr1e-2-multi_step/semente1",
+        "lr1e-2-multi_step/semente2",
+        "lr1e-3-one_step/semente1",
+        "lr3e-3-one_step/semente2",
+        "lr1e-2-one_step/semente1",
+        "lr1e-3-one_step/semente2",
+        "lr3e-3-one_step/semente1",
+        "lr1e-2-one_step/semente2",
+        "lr3e-3-one_step/semente4",
+        "lr3e-3-one_step/semente5",
+        "lr3e-3-one_step/semente3"
+      ],
+      "paralelo": 3,
+      "threads": 2
+    }
+  ],
+  "treinos": [
+    {
+      "pasta": "treinos/lr1e-2-multi_step/semente1",
+      "status": "máximo de épocas",
+      "epocas": 300,
+      "melhor_epoca": 290,
+      "segundos_total": 3450.4505877000047,
+      "segundos_treino": 3394.5192172003444,
+      "segundos_avaliacao": 55.91218419978395,
+      "memoria_cuda_pico_bytes": 428809728,
+      "concluido_em": "2026-11-29T15:51:41.558112-03:00"
+    },
+    {
+      "pasta": "treinos/lr1e-2-multi_step/semente2",
+      "status": "máximo de épocas",
+      "epocas": 300,
+      "melhor_epoca": 290,
+      "segundos_total": 3451.3177657000488,
+      "segundos_treino": 3395.0449160984717,
+      "segundos_avaliacao": 56.25480519980192,
+      "memoria_cuda_pico_bytes": 428809728,
+      "concluido_em": "2026-11-29T15:51:46.599037-03:00"
+    },
+    {
+      "pasta": "treinos/lr1e-2-one_step/semente1",
+      "status": "parada pela validação",
+      "epocas": 170,
+      "melhor_epoca": 70,
+      "segundos_total": 386.6756955999881,
+      "segundos_treino": 345.7633521009702,
+      "segundos_avaliacao": 40.902313800062984,
+      "memoria_cuda_pico_bytes": 467843584,
+      "concluido_em": "2026-11-29T16:16:48.280449-03:00"
+    },
+    {
+      "pasta": "treinos/lr1e-2-one_step/semente2",
+      "status": "parada pela validação",
+      "epocas": 270,
+      "melhor_epoca": 170,
+      "segundos_total": 405.0487621000502,
+      "segundos_treino": 361.3100160988979,
+      "segundos_avaliacao": 43.724235399859026,
+      "memoria_cuda_pico_bytes": 467843584,
+      "concluido_em": "2026-11-29T16:23:37.784265-03:00"
+    },
+    {
+      "pasta": "treinos/lr1e-3-multi_step/semente1",
+      "status": "máximo de épocas",
+      "epocas": 300,
+      "melhor_epoca": 280,
+      "segundos_total": 3442.5387729000067,
+      "segundos_treino": 3385.7421550981235,
+      "segundos_avaliacao": 56.777590200072154,
+      "memoria_cuda_pico_bytes": 428809728,
+      "concluido_em": "2026-11-29T14:54:05.753818-03:00"
+    },
+    {
+      "pasta": "treinos/lr1e-3-multi_step/semente2",
+      "status": "máximo de épocas",
+      "epocas": 300,
+      "melhor_epoca": 290,
+      "segundos_total": 3443.200499700033,
+      "segundos_treino": 3386.275083899265,
+      "segundos_avaliacao": 56.90742890001275,
+      "memoria_cuda_pico_bytes": 428809728,
+      "concluido_em": "2026-11-29T14:54:06.419293-03:00"
+    },
+    {
+      "pasta": "treinos/lr1e-3-one_step/semente1",
+      "status": "parada pela validação",
+      "epocas": 230,
+      "melhor_epoca": 130,
+      "segundos_total": 517.4563168999739,
+      "segundos_treino": 456.35497729911003,
+      "segundos_avaliacao": 61.087926099891774,
+      "memoria_cuda_pico_bytes": 467843584,
+      "concluido_em": "2026-11-29T16:00:21.137161-03:00"
+    },
+    {
+      "pasta": "treinos/lr1e-3-one_step/semente2",
+      "status": "parada pela validação",
+      "epocas": 750,
+      "melhor_epoca": 650,
+      "segundos_total": 1689.3597925000358,
+      "segundos_treino": 1493.3019839008339,
+      "segundos_avaliacao": 196.01503289944958,
+      "memoria_cuda_pico_bytes": 467843584,
+      "concluido_em": "2026-11-29T16:19:55.194832-03:00"
+    },
+    {
+      "pasta": "treinos/lr3e-3-multi_step/semente1",
+      "status": "máximo de épocas",
+      "epocas": 300,
+      "melhor_epoca": 290,
+      "segundos_total": 3447.593852699967,
+      "segundos_treino": 3391.6240668005776,
+      "segundos_avaliacao": 55.950729400035925,
+      "memoria_cuda_pico_bytes": 428809728,
+      "concluido_em": "2026-11-29T14:54:10.805069-03:00"
+    },
+    {
+      "pasta": "treinos/lr3e-3-multi_step/semente2",
+      "status": "máximo de épocas",
+      "epocas": 300,
+      "melhor_epoca": 300,
+      "segundos_total": 3449.2462038999656,
+      "segundos_treino": 3393.288832299877,
+      "segundos_avaliacao": 55.93886269989889,
+      "memoria_cuda_pico_bytes": 428809728,
+      "concluido_em": "2026-11-29T15:51:39.337381-03:00"
+    },
+    {
+      "pasta": "treinos/lr3e-3-one_step/semente1",
+      "status": "parada pela validação",
+      "epocas": 780,
+      "melhor_epoca": 680,
+      "segundos_total": 1740.5526695000008,
+      "segundos_treino": 1541.793859398109,
+      "segundos_avaliacao": 198.7129584007198,
+      "memoria_cuda_pico_bytes": 467843584,
+      "concluido_em": "2026-11-29T16:20:51.793296-03:00"
+    },
+    {
+      "pasta": "treinos/lr3e-3-one_step/semente2",
+      "status": "parada pela validação",
+      "epocas": 260,
+      "melhor_epoca": 160,
+      "segundos_total": 591.9248828000855,
+      "segundos_treino": 522.8412219000747,
+      "segundos_avaliacao": 69.06842409970704,
+      "memoria_cuda_pico_bytes": 467843584,
+      "concluido_em": "2026-11-29T16:10:17.341382-03:00"
+    },
+    {
+      "pasta": "treinos/lr3e-3-one_step/semente3",
+      "status": "parada pela validação",
+      "epocas": 990,
+      "melhor_epoca": 890,
+      "segundos_total": 1564.9116516000358,
+      "segundos_treino": 1401.475812799763,
+      "segundos_avaliacao": 163.38321270025335,
+      "memoria_cuda_pico_bytes": 467843584,
+      "concluido_em": "2026-11-29T16:49:46.427885-03:00"
+    },
+    {
+      "pasta": "treinos/lr3e-3-one_step/semente4",
+      "status": "parada pela validação",
+      "epocas": 400,
+      "melhor_epoca": 300,
+      "segundos_total": 908.5295572999166,
+      "segundos_treino": 811.255206399248,
+      "segundos_avaliacao": 97.24955269985367,
+      "memoria_cuda_pico_bytes": 467843584,
+      "concluido_em": "2026-11-29T16:38:50.048494-03:00"
+    },
+    {
+      "pasta": "treinos/lr3e-3-one_step/semente5",
+      "status": "parada pela validação",
+      "epocas": 440,
+      "melhor_epoca": 340,
+      "segundos_total": 967.9916269000387,
+      "segundos_treino": 871.4732206995832,
+      "segundos_avaliacao": 96.4909051998984,
+      "memoria_cuda_pico_bytes": 467843584,
+      "concluido_em": "2026-11-29T16:39:49.415791-03:00"
+    }
+  ],
+  "segundos_gpu_somados": 29456.79863780015,
+  "maximos": {
+    "one_step": 1000,
+    "multi_step": 300
+  }
+}
