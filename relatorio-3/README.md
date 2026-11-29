@@ -26,7 +26,7 @@ Não entram no texto, mas existem em `figuras/`: `curvas-validacao-E005/E007/E00
 
 ## O que está pendente
 
-Para listar: procurar `\pendente` e `\figurapendente` no `.tex`, ou `PENDENTE` no PDF. Em 29/11, depois da leitura do teste final, são **15 marcas `\pendente` no texto e nenhuma figura pendente** (eram 46 e 2 depois do congelamento do E008a, 47 e 2 depois da Emenda 3, 61 e 4 depois do preenchimento com a validação, e 62 e 5 em 28/11). O verificador de sintaxe conta 16 `\pendente`, porque inclui o que fica dentro da definição de `\figurapendente`. Nenhuma das 15 depende do teste:
+Para listar: procurar `\pendente` e `\figurapendente` no `.tex`, ou `PENDENTE` no PDF. Em 29/11, depois da leitura do teste final, são **14 marcas `\pendente` no texto e nenhuma figura pendente** (15 até a suíte de testes rodar, às 17h45) (eram 46 e 2 depois do congelamento do E008a, 47 e 2 depois da Emenda 3, 61 e 4 depois do preenchimento com a validação, e 62 e 5 em 28/11). O verificador de sintaxe conta 16 `\pendente`, porque inclui o que fica dentro da definição de `\figurapendente`. Nenhuma das 15 depende do teste:
 
 - **Datas** (2): entrega (07/12) e apresentação (08/12), a confirmar no Moodle (capa).
 - **Decisões e informações do grupo** (5): atualizar a frase de que o pré-registro não tinha sido visto pelos outros integrantes e pelo orientador (seção 3.1); confirmar que o E011 entra (seção 8.3); dizer se e como o grupo revisou o código e os ensaios (seção 9); validar a declaração de uso de assistente de IA e dizer o que cada um revisou pessoalmente (apêndice B, 2 marcas).
