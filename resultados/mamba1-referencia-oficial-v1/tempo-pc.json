@@ -1,0 +1,312 @@
+{
+  "status": "concluido",
+  "criado_em": "2026-12-02T17:31:17-03:00",
+  "escopo": "tempo por época do laço de treino real (treino_neural_v2.train_run), só treino, sem avaliação",
+  "dados": "aleatórios na memória (random_development, semente 4242): 20 trajetórias de treino de 2.048",
+  "condicoes": {
+    "processos": 1,
+    "threads": 2,
+    "determinismo": true,
+    "dispositivo": "cuda",
+    "taxa": 0.003,
+    "semente": 1,
+    "epocas": 6,
+    "estatistica": "mediana das épocas 2 em diante"
+  },
+  "referencia_mamba3_s_por_epoca": {
+    "one_step": 1.235,
+    "multi_step": 6.72
+  },
+  "versoes": {
+    "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.14.1+cu132",
+    "torch_cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 4060"
+  },
+  "fontes_sha256": {
+    "comparar_mamba1_oficial.py": {
+      "disk": "68533fd11c776bee99dad44e942b735da82ad1f491ab247f592c75ccd74e9fe3",
+      "lf": "68533fd11c776bee99dad44e942b735da82ad1f491ab247f592c75ccd74e9fe3"
+    },
+    "mamba1_referencia.py": {
+      "disk": "4b7edab8cb4a4eab3841df6b7228dd83c5275063447cf0da500555dbdb75dc07",
+      "lf": "4b7edab8cb4a4eab3841df6b7228dd83c5275063447cf0da500555dbdb75dc07"
+    },
+    "test_mamba1_referencia.py": {
+      "disk": "e156463b31c4cca5f57b4e97b8421e437c595bbe1d3687c5df7d4bafd88e1ff9",
+      "lf": "e156463b31c4cca5f57b4e97b8421e437c595bbe1d3687c5df7d4bafd88e1ff9"
+    }
+  },
+  "medidas": [
+    {
+      "familia": "mamba1",
+      "arquitetura": {
+        "d_model": 64,
+        "n_layers": 1,
+        "d_state": 21,
+        "d_conv": 4,
+        "expand": 2
+      },
+      "perda": "one_step",
+      "parametros": 34945,
+      "exemplos": 260,
+      "atualizacoes_por_epoca": 9,
+      "segundos_por_epoca": [
+        1.574760100000276,
+        1.3346028999994815,
+        1.4688403999998627,
+        1.4730117999997674,
+        1.383680999999342,
+        1.4795677000001888
+      ],
+      "mediana_s_por_epoca": 1.4688403999998627,
+      "perdas_treino": [
+        0.6053647564517127,
+        0.08262496482994822,
+        0.02356305118236277,
+        0.014195239274866052,
+        0.011306578396923013,
+        0.010200507317980131
+      ],
+      "memoria_cuda_pico_mib": 1171.826171875,
+      "memoria_cuda_reservada_pico_mib": 1688.0,
+      "antes": {
+        "gpu": {
+          "gpu": "NVIDIA GeForce RTX 4060, 610.88, 29 %, 1221 MiB, 8188 MiB",
+          "processos_python": [],
+          "processos_python_alheios": [],
+          "outros_processos": 31
+        },
+        "cpu": {
+          "carga_cpu_pct": 23.0,
+          "processos_python": 4
+        }
+      },
+      "depois": {
+        "gpu": {
+          "gpu": "NVIDIA GeForce RTX 4060, 610.88, 36 %, 3452 MiB, 8188 MiB",
+          "processos_python": [
+            "22556, C:\\Python313\\python.exe, [N/A]",
+            "3248, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "processos_python_alheios": [
+            "3248, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "outros_processos": 31
+        },
+        "cpu": {
+          "carga_cpu_pct": 26.0,
+          "processos_python": 12
+        }
+      }
+    },
+    {
+      "familia": "mamba1",
+      "arquitetura": {
+        "d_model": 64,
+        "n_layers": 1,
+        "d_state": 21,
+        "d_conv": 4,
+        "expand": 2
+      },
+      "perda": "multi_step",
+      "parametros": 34945,
+      "exemplos": 560,
+      "atualizacoes_por_epoca": 18,
+      "segundos_por_epoca": [
+        3.8550259999992704,
+        4.2076882999999725,
+        3.721224599999914,
+        4.573051200000009,
+        3.8130543999996007,
+        4.119161099999474
+      ],
+      "mediana_s_por_epoca": 4.119161099999474,
+      "perdas_treino": [
+        0.5533135674066014,
+        0.19019357363382974,
+        0.06709388374454445,
+        0.03888792058246003,
+        0.024874542736344867,
+        0.0218432131740782
+      ],
+      "memoria_cuda_pico_mib": 618.8193359375,
+      "memoria_cuda_reservada_pico_mib": 902.0,
+      "antes": {
+        "gpu": {
+          "gpu": "NVIDIA GeForce RTX 4060, 610.88, 30 %, 4008 MiB, 8188 MiB",
+          "processos_python": [
+            "22556, C:\\Python313\\python.exe, [N/A]",
+            "3248, C:\\Python313\\python.exe, [N/A]",
+            "2476, C:\\Python313\\python.exe, [N/A]",
+            "30644, C:\\Python313\\python.exe, [N/A]",
+            "31688, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "processos_python_alheios": [
+            "3248, C:\\Python313\\python.exe, [N/A]",
+            "2476, C:\\Python313\\python.exe, [N/A]",
+            "30644, C:\\Python313\\python.exe, [N/A]",
+            "31688, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "outros_processos": 31
+        },
+        "cpu": {
+          "carga_cpu_pct": 100.0,
+          "processos_python": 12
+        }
+      },
+      "depois": {
+        "gpu": {
+          "gpu": "NVIDIA GeForce RTX 4060, 610.88, 23 %, 3722 MiB, 8188 MiB",
+          "processos_python": [
+            "22556, C:\\Python313\\python.exe, [N/A]",
+            "3248, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "processos_python_alheios": [
+            "3248, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "outros_processos": 31
+        },
+        "cpu": {
+          "carga_cpu_pct": 76.0,
+          "processos_python": 12
+        }
+      }
+    },
+    {
+      "familia": "mamba3",
+      "arquitetura": {
+        "d_model": 64,
+        "n_layers": 1,
+        "d_state": 64,
+        "expand": 2,
+        "headdim": 64
+      },
+      "perda": "one_step",
+      "parametros": 34949,
+      "exemplos": 260,
+      "atualizacoes_por_epoca": 9,
+      "segundos_por_epoca": [
+        1.448520500000086,
+        1.2779668000002857,
+        1.3864291999998386,
+        1.3631480000003648,
+        1.369886000000406,
+        1.2995842999998786
+      ],
+      "mediana_s_por_epoca": 1.3631480000003648,
+      "perdas_treino": [
+        0.32763343759708935,
+        0.030607863639791805,
+        0.010706375146077739,
+        0.0067791859101918005,
+        0.005528017412871122,
+        0.00505289388820529
+      ],
+      "memoria_cuda_pico_mib": 444.56103515625,
+      "memoria_cuda_reservada_pico_mib": 502.0,
+      "antes": {
+        "gpu": {
+          "gpu": "NVIDIA GeForce RTX 4060, 610.88, 5 %, 3722 MiB, 8188 MiB",
+          "processos_python": [
+            "22556, C:\\Python313\\python.exe, [N/A]",
+            "3248, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "processos_python_alheios": [
+            "3248, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "outros_processos": 31
+        },
+        "cpu": {
+          "carga_cpu_pct": 69.0,
+          "processos_python": 12
+        }
+      },
+      "depois": {
+        "gpu": {
+          "gpu": "NVIDIA GeForce RTX 4060, 610.88, 33 %, 3324 MiB, 8188 MiB",
+          "processos_python": [
+            "22556, C:\\Python313\\python.exe, [N/A]",
+            "3248, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "processos_python_alheios": [
+            "3248, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "outros_processos": 31
+        },
+        "cpu": {
+          "carga_cpu_pct": 27.0,
+          "processos_python": 12
+        }
+      }
+    },
+    {
+      "familia": "mamba3",
+      "arquitetura": {
+        "d_model": 64,
+        "n_layers": 1,
+        "d_state": 64,
+        "expand": 2,
+        "headdim": 64
+      },
+      "perda": "multi_step",
+      "parametros": 34949,
+      "exemplos": 560,
+      "atualizacoes_por_epoca": 18,
+      "segundos_por_epoca": [
+        9.196672000000035,
+        9.700796800000717,
+        8.467584400000305,
+        7.995699199999763,
+        8.241838900000403,
+        7.770387199999277
+      ],
+      "mediana_s_por_epoca": 8.241838900000403,
+      "perdas_treino": [
+        1.0990142623583476,
+        0.19053697379099,
+        0.058169556160767875,
+        0.02057284799714883,
+        0.010826503857970238,
+        0.008252479989702502
+      ],
+      "memoria_cuda_pico_mib": 408.72607421875,
+      "memoria_cuda_reservada_pico_mib": 516.0,
+      "antes": {
+        "gpu": {
+          "gpu": "NVIDIA GeForce RTX 4060, 610.88, 0 %, 3324 MiB, 8188 MiB",
+          "processos_python": [
+            "22556, C:\\Python313\\python.exe, [N/A]",
+            "3248, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "processos_python_alheios": [
+            "3248, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "outros_processos": 31
+        },
+        "cpu": {
+          "carga_cpu_pct": 18.0,
+          "processos_python": 12
+        }
+      },
+      "depois": {
+        "gpu": {
+          "gpu": "NVIDIA GeForce RTX 4060, 610.88, 19 %, 3340 MiB, 8188 MiB",
+          "processos_python": [
+            "22556, C:\\Python313\\python.exe, [N/A]",
+            "3248, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "processos_python_alheios": [
+            "3248, C:\\Python313\\python.exe, [N/A]"
+          ],
+          "outros_processos": 31
+        },
+        "cpu": {
+          "carga_cpu_pct": 21.0,
+          "processos_python": 10
+        }
+      }
+    }
+  ]
+}
