@@ -1,0 +1,151 @@
+{
+  "formato": "tcc-ssm/execucao-neural-pos-teste/v1",
+  "status": "concluido",
+  "familia": "gru",
+  "modo": "longo",
+  "natureza": "exploratória pós-teste (adendo de 02/12/2026); não muda H1–H3",
+  "smoke": false,
+  "ambiente": {
+    "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.14.1+cu132",
+    "numpy": "2.5.4",
+    "cuda": "13.2",
+    "cudnn": 92400,
+    "dispositivo": "cuda",
+    "precisao": "float32 no treino e na simulação; float64 na interface do contrato",
+    "deterministico": {
+      "use_deterministic_algorithms": true,
+      "cudnn.deterministic": true,
+      "cudnn.benchmark": false,
+      "tf32": false,
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    },
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "gpu_memoria_bytes": 8585216000
+  },
+  "maquina": {
+    "hostname": "DESKTOP-PGQBDRU",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.5",
+    "torch": "2.14.1+cu132",
+    "cuda": "13.2",
+    "cudnn": 92400,
+    "cpu_count": 12,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "gpu_memoria_bytes": 8585216000
+  },
+  "codigo_sha256": {
+    "experimentos/avaliar_teste_final.py": "0da7084b972d1d65d12c3273da76de2f8a05e1565b85028e917a64c461b51c84",
+    "experimentos/experimento_duffing.py": "3620466e153d40bb80534fab2c30e21e72fc54e6ffa04189c893f72a226a0b9b",
+    "experimentos/experimento_linear.py": "6b86d97eb62ef3fcaa50ef879df47740e65d92b66444ad2426f3c71ee10a9ef5",
+    "experimentos/experimento_mamba3.py": "56d1d8fb9c75fc667222b2520a0315db98b910a4583e6491d871a9acbcb7c198",
+    "experimentos/experimento_neural_v2.py": "4fdf0b14135dd8befd09ebad2723a5fed868d3cac6c7f9d25395f25f009c1339",
+    "experimentos/experimento_pos_teste.py": "4742347287f59a63cf6133e129029b4b84fa9a6ca508a66af23380c79c316680",
+    "experimentos/mamba3_referencia.py": "f969446987d251abdbd420a4914e9958649ca33420bca9933542ea923d0d2e0a",
+    "experimentos/protocolo_v2.py": "9a835f67f565e8cfff5febef8f3bb8a5c2ef49df312f31d4390e448cc433a93c",
+    "experimentos/redes_pos_teste.py": "a5c953ba1952612fcd694d06c1015a84f38bccf2226aa6455390b68bf0b45a10",
+    "experimentos/treino_neural_v2.py": "50b8e5cd110714c27dffc39efae5dc2d593cd74815efef01d63240d5bbd6187d"
+  },
+  "dados": {
+    "diretorio": "C:\\Users\\Vinicius\\Projetos\\TCC_SSM\\tcc-ssm\\dados-externos\\silverbox\\e007",
+    "desenvolvimento_sha256": "fbe8152014d36ce1766041ab37f90b582564f63019b63570113bc7f7f23aa8e4",
+    "configuracao_sha256": "cc334f3b1a018a3e8113851d3bb78f4034a17c1a2d6c552e59e3152001dbcf61"
+  },
+  "invocacoes": [
+    {
+      "inicio_fim": "2026-12-03T10:26:23.357937-03:00",
+      "segundos": 1938.9535105999967,
+      "treinos_rodados": [
+        "longo-600ep-lr1e-2-multi_step/semente2",
+        "longo-600ep-lr1e-2-multi_step/semente1",
+        "longo-600ep-lr1e-2-multi_step/semente3",
+        "longo-600ep-lr1e-2-multi_step/semente4",
+        "longo-600ep-lr1e-2-multi_step/semente5"
+      ],
+      "treinos_sem_concluir": [],
+      "paralelo": 3,
+      "threads": 2,
+      "tentativas": 2,
+      "maquina": {
+        "hostname": "DESKTOP-PGQBDRU",
+        "plataforma": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.5",
+        "torch": "2.14.1+cu132",
+        "cuda": "13.2",
+        "cudnn": 92400,
+        "cpu_count": 12,
+        "gpu": "NVIDIA GeForce RTX 4060",
+        "gpu_memoria_bytes": 8585216000
+      }
+    }
+  ],
+  "falhas": null,
+  "treinos": [
+    {
+      "pasta": "treinos/longo-600ep-lr1e-2-multi_step/semente1",
+      "status": "máximo de épocas",
+      "epocas": 600,
+      "melhor_epoca": 570,
+      "segundos_total": 1219.5737284999923,
+      "segundos_treino": 1211.5486754997837,
+      "segundos_avaliacao": 7.969045999983791,
+      "memoria_cuda_pico_bytes": 315339776,
+      "concluido_em": "2026-12-03T10:14:28.145763-03:00",
+      "maquina": "DESKTOP-PGQBDRU"
+    },
+    {
+      "pasta": "treinos/longo-600ep-lr1e-2-multi_step/semente2",
+      "status": "parada pela validação",
+      "epocas": 510,
+      "melhor_epoca": 410,
+      "segundos_total": 1041.5607009000087,
+      "segundos_treino": 1034.6988220001222,
+      "segundos_avaliacao": 6.813987300003646,
+      "memoria_cuda_pico_bytes": 315339776,
+      "concluido_em": "2026-12-03T10:11:30.123878-03:00",
+      "maquina": "DESKTOP-PGQBDRU"
+    },
+    {
+      "pasta": "treinos/longo-600ep-lr1e-2-multi_step/semente3",
+      "status": "máximo de épocas",
+      "epocas": 600,
+      "melhor_epoca": 600,
+      "segundos_total": 1220.6935902999976,
+      "segundos_treino": 1212.6843049002782,
+      "segundos_avaliacao": 7.951081399995019,
+      "memoria_cuda_pico_bytes": 315339776,
+      "concluido_em": "2026-12-03T10:14:29.263601-03:00",
+      "maquina": "DESKTOP-PGQBDRU"
+    },
+    {
+      "pasta": "treinos/longo-600ep-lr1e-2-multi_step/semente4",
+      "status": "máximo de épocas",
+      "epocas": 600,
+      "melhor_epoca": 600,
+      "segundos_total": 807.8357269999979,
+      "segundos_treino": 802.0988139001565,
+      "segundos_avaliacao": 5.675066899973899,
+      "memoria_cuda_pico_bytes": 315339776,
+      "concluido_em": "2026-12-03T10:25:02.472221-03:00",
+      "maquina": "DESKTOP-PGQBDRU"
+    },
+    {
+      "pasta": "treinos/longo-600ep-lr1e-2-multi_step/semente5",
+      "status": "máximo de épocas",
+      "epocas": 600,
+      "melhor_epoca": 600,
+      "segundos_total": 709.8448767000082,
+      "segundos_treino": 704.7170527000562,
+      "segundos_avaliacao": 5.080986599961761,
+      "memoria_cuda_pico_bytes": 315339776,
+      "concluido_em": "2026-12-03T10:26:22.242209-03:00",
+      "maquina": "DESKTOP-PGQBDRU"
+    }
+  ],
+  "segundos_gpu_somados": 4999.508623400005,
+  "maximos": {
+    "one_step": 1000,
+    "multi_step": 600
+  }
+}

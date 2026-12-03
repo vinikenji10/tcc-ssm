@@ -1,0 +1,191 @@
+{
+  "formato": "tcc-ssm/execucao-neural-pos-teste/v1",
+  "familia": "gru",
+  "modo": "longo",
+  "natureza": "exploratória pós-teste (adendo de 02/12/2026); não muda H1–H3",
+  "smoke": false,
+  "dispositivo": "cuda",
+  "trajetorias_treino": null,
+  "arquitetura": {
+    "input_size": 2,
+    "hidden_size": 106
+  },
+  "parametros_esperados": 35087,
+  "dados": {
+    "diretorio": "C:\\Users\\Vinicius\\Projetos\\TCC_SSM\\tcc-ssm\\resultados\\e006-dados-v1",
+    "desenvolvimento_sha256": "19a76de4dbe1fe55a61c66a3ad268011fa2136c7384bcb78b101cb081a035a03",
+    "configuracao_sha256": "ff747e5fb4a5b4798011100cba5d61ea020279b4d921b4b9d6857c3b35b21d86"
+  },
+  "codigo_sha256": {
+    "experimentos/avaliar_teste_final.py": "0da7084b972d1d65d12c3273da76de2f8a05e1565b85028e917a64c461b51c84",
+    "experimentos/experimento_duffing.py": "3620466e153d40bb80534fab2c30e21e72fc54e6ffa04189c893f72a226a0b9b",
+    "experimentos/experimento_linear.py": "6b86d97eb62ef3fcaa50ef879df47740e65d92b66444ad2426f3c71ee10a9ef5",
+    "experimentos/experimento_mamba3.py": "56d1d8fb9c75fc667222b2520a0315db98b910a4583e6491d871a9acbcb7c198",
+    "experimentos/experimento_neural_v2.py": "4fdf0b14135dd8befd09ebad2723a5fed868d3cac6c7f9d25395f25f009c1339",
+    "experimentos/experimento_pos_teste.py": "4742347287f59a63cf6133e129029b4b84fa9a6ca508a66af23380c79c316680",
+    "experimentos/mamba3_referencia.py": "f969446987d251abdbd420a4914e9958649ca33420bca9933542ea923d0d2e0a",
+    "experimentos/protocolo_v2.py": "9a835f67f565e8cfff5febef8f3bb8a5c2ef49df312f31d4390e448cc433a93c",
+    "experimentos/redes_pos_teste.py": "a5c953ba1952612fcd694d06c1015a84f38bccf2226aa6455390b68bf0b45a10",
+    "experimentos/treino_neural_v2.py": "50b8e5cd110714c27dffc39efae5dc2d593cd74815efef01d63240d5bbd6187d"
+  },
+  "redes": {
+    "families": {
+      "mamba3": {
+        "d_model": 64,
+        "n_layers": 1,
+        "d_state": 64,
+        "expand": 2,
+        "headdim": 64
+      },
+      "gru": {
+        "input_size": 2,
+        "hidden_size": 106
+      }
+    },
+    "expected_parameters": {
+      "mamba3": 34949,
+      "gru": 35087
+    },
+    "learning_rates": [
+      0.001,
+      0.003,
+      0.01
+    ],
+    "losses": {
+      "one_step": {
+        "window": 512,
+        "window_stride": 128,
+        "loss_skip": 128,
+        "max_epochs": 1000,
+        "max_minutes": 90
+      },
+      "multi_step": {
+        "warmup": 256,
+        "horizon": 50,
+        "origin_stride": 64,
+        "max_epochs": 600,
+        "max_minutes": 240
+      }
+    },
+    "batch_size": 32,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "lr_schedule": "cosine",
+    "eval_every": 10,
+    "patience_evaluations": 10,
+    "selection_seeds": [
+      1,
+      2
+    ],
+    "final_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "sweep_seeds": [
+      1,
+      2,
+      3
+    ],
+    "sensitivity": {
+      "loss": "multi_step",
+      "max_epochs": 600,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "avaliacao": {
+    "history": 256,
+    "warmup": 256,
+    "origin_stride": 16,
+    "horizons": [
+      1,
+      10,
+      50
+    ],
+    "selection_horizon": 50,
+    "divergence_factor": 10,
+    "tie_tolerance_m": 1e-12
+  },
+  "valores_do_adendo": {
+    "taxas_base": [
+      0.001,
+      0.003,
+      0.01
+    ],
+    "extensao_borda": {
+      "abaixo": 0.0003,
+      "acima": 0.03
+    },
+    "treino_longo": {
+      "loss": "multi_step",
+      "max_epochs": 600,
+      "max_minutes": 240,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "arquiteturas": {
+      "mamba3": {
+        "d_model": 64,
+        "n_layers": 1,
+        "d_state": 64,
+        "expand": 2,
+        "headdim": 64
+      },
+      "gru": {
+        "input_size": 2,
+        "hidden_size": 106
+      },
+      "mamba1": {
+        "d_model": 64,
+        "n_layers": 1,
+        "d_state": 21,
+        "d_conv": 4,
+        "expand": 2
+      }
+    },
+    "parametros_esperados": {
+      "mamba3": 34949,
+      "gru": 35087,
+      "mamba1": 34945
+    },
+    "demais_valores": "treino_neural_v2.PRE_REGISTERED (campo `redes` deste plano)"
+  },
+  "maquina": {
+    "hostname": "DESKTOP-PGQBDRU",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.5",
+    "torch": "2.14.1+cu132",
+    "cuda": "13.2",
+    "cudnn": 92400,
+    "cpu_count": 12,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "gpu_memoria_bytes": 8585216000
+  },
+  "longo": {
+    "taxa": 0.003,
+    "perda": "multi_step",
+    "max_epocas": 600,
+    "max_minutos": 240,
+    "sementes": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+}

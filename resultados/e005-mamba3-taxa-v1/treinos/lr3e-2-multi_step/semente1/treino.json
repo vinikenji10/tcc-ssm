@@ -1,0 +1,139 @@
+{
+  "familia": "mamba3",
+  "arquitetura": {
+    "d_model": 64,
+    "n_layers": 1,
+    "d_state": 64,
+    "expand": 2,
+    "headdim": 64
+  },
+  "treino": {
+    "loss": "multi_step",
+    "learning_rate": 0.03,
+    "loss_settings": {
+      "warmup": 256,
+      "horizon": 50,
+      "origin_stride": 64,
+      "max_epochs": 300,
+      "max_minutes": 120
+    },
+    "max_epochs": 300,
+    "max_minutes": 120,
+    "batch_size": 32,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "eval_every": 10,
+    "patience_evaluations": 10
+  },
+  "semente": 1,
+  "trajetorias_treino": 20,
+  "normalizacao": {
+    "u": {
+      "mean": -0.0026282316140095684,
+      "std": 1.142536828179118
+    },
+    "y": {
+      "mean": 0.00036083933890158573,
+      "std": 0.27055601712353494
+    }
+  },
+  "status": "perda não finita",
+  "ponto_valido": false,
+  "melhor_epoca": null,
+  "melhor_rmse_validacao_m": null,
+  "epocas_executadas": 6,
+  "exemplos_treino": 560,
+  "atualizacoes_por_epoca": 18,
+  "parametros": 34949,
+  "segundos_total": 76.27655790000063,
+  "segundos_treino": 76.27629810000144,
+  "segundos_avaliacao": 0.0,
+  "dispositivo": "cuda",
+  "memoria_cuda_pico_bytes": 428809728,
+  "memoria_cuda_reservada_pico_bytes": 461373440,
+  "epocas": [
+    {
+      "epoca": 1,
+      "perda_treino": 3.5184044672383203,
+      "segundos_treino": 14.216936500000884
+    },
+    {
+      "epoca": 2,
+      "perda_treino": 15.529379490349028,
+      "segundos_treino": 13.438057100000151
+    },
+    {
+      "epoca": 3,
+      "perda_treino": 101.81778971354167,
+      "segundos_treino": 13.61736849999943
+    },
+    {
+      "epoca": 4,
+      "perda_treino": 38.33083205752902,
+      "segundos_treino": 13.54432050000105
+    },
+    {
+      "epoca": 5,
+      "perda_treino": 14.147572755813599,
+      "segundos_treino": 14.248216300000422
+    },
+    {
+      "epoca": 6,
+      "perda_treino": null,
+      "segundos_treino": 7.211399199999505
+    }
+  ],
+  "avaliacoes": [],
+  "formato": "tcc-ssm/treino-neural/v1",
+  "trabalho": {
+    "familia": "mamba3",
+    "arquitetura": {
+      "d_model": 64,
+      "n_layers": 1,
+      "d_state": 64,
+      "expand": 2,
+      "headdim": 64
+    },
+    "rotulo": "lr3e-2-multi_step",
+    "perda": "multi_step",
+    "taxa": 0.03,
+    "semente": 1,
+    "treino": {
+      "loss": "multi_step",
+      "learning_rate": 0.03,
+      "loss_settings": {
+        "warmup": 256,
+        "horizon": 50,
+        "origin_stride": 64,
+        "max_epochs": 300,
+        "max_minutes": 120
+      },
+      "max_epochs": 300,
+      "max_minutes": 120,
+      "batch_size": 32,
+      "weight_decay": 0.0,
+      "grad_clip": 1.0,
+      "eval_every": 10,
+      "patience_evaluations": 10
+    },
+    "trajetorias_treino": null,
+    "dados": "C:\\Users\\Vinicius\\Projetos\\TCC_SSM\\tcc-ssm\\resultados\\e005-dados-v1",
+    "dispositivo": "cuda",
+    "pasta": "treinos/lr3e-2-multi_step/semente1"
+  },
+  "modelo": null,
+  "modelo_sha256": null,
+  "threads": 2,
+  "concluido_em": "2026-12-02T19:50:21.517677-03:00",
+  "maquina": {
+    "hostname": "DESKTOP-PGQBDRU",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.5",
+    "torch": "2.14.1+cu132",
+    "cuda": "13.2",
+    "cudnn": 92400,
+    "cpu_count": 12,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "gpu_memoria_bytes": 8585216000
+  }
+}

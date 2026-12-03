@@ -1,0 +1,208 @@
+{
+  "familia": "mamba3",
+  "arquitetura": {
+    "d_model": 64,
+    "n_layers": 1,
+    "d_state": 64,
+    "expand": 2,
+    "headdim": 64
+  },
+  "treino": {
+    "loss": "multi_step",
+    "learning_rate": 0.03,
+    "loss_settings": {
+      "warmup": 256,
+      "horizon": 50,
+      "origin_stride": 64,
+      "max_epochs": 300,
+      "max_minutes": 120
+    },
+    "max_epochs": 300,
+    "max_minutes": 120,
+    "batch_size": 32,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "eval_every": 10,
+    "patience_evaluations": 10
+  },
+  "semente": 1,
+  "trajetorias_treino": 24,
+  "normalizacao": {
+    "u": {
+      "mean": 0.006187938336827774,
+      "std": 0.022336391118132577
+    },
+    "y": {
+      "mean": 0.0008372085457279554,
+      "std": 0.05481982447894392
+    }
+  },
+  "status": "perda não finita",
+  "ponto_valido": true,
+  "melhor_epoca": 10,
+  "melhor_rmse_validacao_m": 0.044430930708285306,
+  "epocas_executadas": 18,
+  "exemplos_treino": 672,
+  "atualizacoes_por_epoca": 21,
+  "parametros": 34949,
+  "segundos_total": 275.84384769999997,
+  "segundos_treino": 273.95869329999914,
+  "segundos_avaliacao": 1.884015099998578,
+  "dispositivo": "cuda",
+  "memoria_cuda_pico_bytes": 428854272,
+  "memoria_cuda_reservada_pico_bytes": 532676608,
+  "epocas": [
+    {
+      "epoca": 1,
+      "perda_treino": 2.200791293666476,
+      "segundos_treino": 15.421657500000947
+    },
+    {
+      "epoca": 2,
+      "perda_treino": 0.8558858462742397,
+      "segundos_treino": 14.88598169999932
+    },
+    {
+      "epoca": 3,
+      "perda_treino": 1.986573270389012,
+      "segundos_treino": 16.088921600001413
+    },
+    {
+      "epoca": 4,
+      "perda_treino": 9.199984516416277,
+      "segundos_treino": 16.49271999999837
+    },
+    {
+      "epoca": 5,
+      "perda_treino": 8.894199076152983,
+      "segundos_treino": 15.838971499999388
+    },
+    {
+      "epoca": 6,
+      "perda_treino": 1.0957676370938618,
+      "segundos_treino": 15.985195100000055
+    },
+    {
+      "epoca": 7,
+      "perda_treino": 0.853115663641975,
+      "segundos_treino": 15.38117240000065
+    },
+    {
+      "epoca": 8,
+      "perda_treino": 0.7873752628053937,
+      "segundos_treino": 14.745439300000726
+    },
+    {
+      "epoca": 9,
+      "perda_treino": 0.7546430428822836,
+      "segundos_treino": 15.56578239999908
+    },
+    {
+      "epoca": 10,
+      "perda_treino": 0.7123475216683888,
+      "segundos_treino": 15.106445199999143
+    },
+    {
+      "epoca": 11,
+      "perda_treino": 4.50717567546027,
+      "segundos_treino": 16.23149999999987
+    },
+    {
+      "epoca": 12,
+      "perda_treino": 3.0325542943818227,
+      "segundos_treino": 16.022516900000483
+    },
+    {
+      "epoca": 13,
+      "perda_treino": 1.0405786718641008,
+      "segundos_treino": 16.102328699998907
+    },
+    {
+      "epoca": 14,
+      "perda_treino": 9.566307544708252,
+      "segundos_treino": 16.094716999999946
+    },
+    {
+      "epoca": 15,
+      "perda_treino": 40.88357444036575,
+      "segundos_treino": 16.082032700000127
+    },
+    {
+      "epoca": 16,
+      "perda_treino": 65.53323509579613,
+      "segundos_treino": 16.21825910000007
+    },
+    {
+      "epoca": 17,
+      "perda_treino": 57.67927642095657,
+      "segundos_treino": 16.15627880000102
+    },
+    {
+      "epoca": 18,
+      "perda_treino": null,
+      "segundos_treino": 5.538773399999627
+    }
+  ],
+  "avaliacoes": [
+    {
+      "epoca": 10,
+      "rmse_validacao_m": 0.044430930708285306,
+      "nota": 0.044430930708285306,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 1.884015099998578
+    }
+  ],
+  "formato": "tcc-ssm/treino-neural/v1",
+  "trabalho": {
+    "familia": "mamba3",
+    "arquitetura": {
+      "d_model": 64,
+      "n_layers": 1,
+      "d_state": 64,
+      "expand": 2,
+      "headdim": 64
+    },
+    "rotulo": "lr3e-2-multi_step",
+    "perda": "multi_step",
+    "taxa": 0.03,
+    "semente": 1,
+    "treino": {
+      "loss": "multi_step",
+      "learning_rate": 0.03,
+      "loss_settings": {
+        "warmup": 256,
+        "horizon": 50,
+        "origin_stride": 64,
+        "max_epochs": 300,
+        "max_minutes": 120
+      },
+      "max_epochs": 300,
+      "max_minutes": 120,
+      "batch_size": 32,
+      "weight_decay": 0.0,
+      "grad_clip": 1.0,
+      "eval_every": 10,
+      "patience_evaluations": 10
+    },
+    "trajetorias_treino": null,
+    "dados": "C:\\Users\\Vinicius\\Projetos\\TCC_SSM\\tcc-ssm\\dados-externos\\silverbox\\e007",
+    "dispositivo": "cuda",
+    "pasta": "treinos/lr3e-2-multi_step/semente1"
+  },
+  "modelo": "modelo.pt",
+  "modelo_sha256": "7df265f69b13a0dc0d341d593105d5f051ec56eac9fd2d649a5ced7cfd563558",
+  "threads": 2,
+  "concluido_em": "2026-12-02T19:04:21.630312-03:00",
+  "maquina": {
+    "hostname": "DESKTOP-PGQBDRU",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.5",
+    "torch": "2.14.1+cu132",
+    "cuda": "13.2",
+    "cudnn": 92400,
+    "cpu_count": 12,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "gpu_memoria_bytes": 8585216000
+  }
+}

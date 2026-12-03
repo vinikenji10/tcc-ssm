@@ -1,0 +1,191 @@
+{
+  "formato": "tcc-ssm/selecao-validacao-neural/v1",
+  "familia": "mamba3",
+  "modo": "longo",
+  "natureza": "exploratória pós-teste (adendo de 02/12/2026); não muda H1–H3",
+  "smoke": false,
+  "criado_em": "2026-12-03T05:35:49.097627-03:00",
+  "criterio": "RMSE da trajetória de 50 passos na validação, contra a medição; nota da configuração: média entre as sementes do melhor ponto de cada uma (pré-registro, seção 6.4)",
+  "candidatos": [
+    {
+      "rotulo": "lr1e-3-multi_step",
+      "taxa": 0.001,
+      "perda": "multi_step",
+      "etapa": 1,
+      "sementes": [
+        {
+          "semente": 1,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 560,
+          "melhor_rmse_validacao_m": 0.022570398789537968,
+          "epocas_executadas": 600,
+          "segundos_total": 7138.343715200004,
+          "modelo": "treinos/longo-600ep-lr1e-3-multi_step/semente1/modelo.pt",
+          "modelo_sha256": "002b6a19663530cf5bf336916f6a96fc69ed46894a554d19f61f167148098277"
+        },
+        {
+          "semente": 2,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 590,
+          "melhor_rmse_validacao_m": 0.024898747148033407,
+          "epocas_executadas": 600,
+          "segundos_total": 7181.899480299995,
+          "modelo": "treinos/longo-600ep-lr1e-3-multi_step/semente2/modelo.pt",
+          "modelo_sha256": "3675f567bbc871d33ddec1e34b264040dac52e0799f02098666f49294a66090c"
+        },
+        {
+          "semente": 3,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 540,
+          "melhor_rmse_validacao_m": 0.023485054633316772,
+          "epocas_executadas": 600,
+          "segundos_total": 7202.561104100001,
+          "modelo": "treinos/longo-600ep-lr1e-3-multi_step/semente3/modelo.pt",
+          "modelo_sha256": "d0235f7630dec6bab106d3d79244ca21901777a012030686f6e2e02056dc4ecb"
+        },
+        {
+          "semente": 4,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 570,
+          "melhor_rmse_validacao_m": 0.02398206350085516,
+          "epocas_executadas": 600,
+          "segundos_total": 5158.5891529,
+          "modelo": "treinos/longo-600ep-lr1e-3-multi_step/semente4/modelo.pt",
+          "modelo_sha256": "d06fb5514ca550eaa41d51ad1feb24d5ca4a5203492d79014a93b709e45f6d5f"
+        },
+        {
+          "semente": 5,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 600,
+          "melhor_rmse_validacao_m": 0.022525830528555044,
+          "epocas_executadas": 600,
+          "segundos_total": 5154.809673700001,
+          "modelo": "treinos/longo-600ep-lr1e-3-multi_step/semente5/modelo.pt",
+          "modelo_sha256": "a9f6e9ab5b588794fb81003f08c6aa45f24250c65cbdb0ba4f2767b7ad4989f2"
+        }
+      ],
+      "nota": 0.02349241892005967,
+      "descartada": false,
+      "motivo": null,
+      "parameters": 34949,
+      "origem": "esta execução"
+    }
+  ],
+  "etapa_2": [],
+  "escolhida": "lr1e-3-multi_step",
+  "entrada_familia": {
+    "adaptador": "redes_pos_teste:load_member",
+    "escolha": {
+      "familia": "mamba3",
+      "rotulo": "lr1e-3-multi_step",
+      "taxa": 0.001,
+      "perda": "multi_step",
+      "arquitetura": {
+        "d_model": 64,
+        "n_layers": 1,
+        "d_state": 64,
+        "expand": 2,
+        "headdim": 64
+      },
+      "trajetorias_treino": 20,
+      "sementes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "modo": "longo",
+      "natureza": "exploratória pós-teste (adendo de 02/12/2026); não muda H1–H3",
+      "max_epocas": 600,
+      "max_minutos": 240,
+      "grade_de_taxas": [
+        0.001,
+        0.003,
+        0.01
+      ],
+      "taxa_na_borda": true,
+      "origem_dos_membros": {
+        "1": "esta execução",
+        "2": "esta execução",
+        "3": "esta execução",
+        "4": "esta execução",
+        "5": "esta execução"
+      }
+    },
+    "membros": [
+      {
+        "semente": 1,
+        "artefatos": {
+          "modelo": "treinos/longo-600ep-lr1e-3-multi_step/semente1/modelo.pt"
+        }
+      },
+      {
+        "semente": 2,
+        "artefatos": {
+          "modelo": "treinos/longo-600ep-lr1e-3-multi_step/semente2/modelo.pt"
+        }
+      },
+      {
+        "semente": 3,
+        "artefatos": {
+          "modelo": "treinos/longo-600ep-lr1e-3-multi_step/semente3/modelo.pt"
+        }
+      },
+      {
+        "semente": 4,
+        "artefatos": {
+          "modelo": "treinos/longo-600ep-lr1e-3-multi_step/semente4/modelo.pt"
+        }
+      },
+      {
+        "semente": 5,
+        "artefatos": {
+          "modelo": "treinos/longo-600ep-lr1e-3-multi_step/semente5/modelo.pt"
+        }
+      }
+    ],
+    "nota_validacao": {
+      "rmse_trajetoria_m": 0.02349241892005967,
+      "horizonte_passos": 50,
+      "criterio": "média, entre as sementes, do RMSE da trajetória de 50 passos na validação, no melhor ponto",
+      "por_semente": {
+        "1": 0.022570398789537968,
+        "2": 0.024898747148033407,
+        "3": 0.023485054633316772,
+        "4": 0.02398206350085516,
+        "5": 0.022525830528555044
+      },
+      "registrado_no_treino": {
+        "1": 0.022570398789537968,
+        "2": 0.024898747148033407,
+        "3": 0.023485054633316772,
+        "4": 0.02398206350085516,
+        "5": 0.022525830528555044
+      },
+      "maior_diferenca_relativa_treino_recalculo": 0.0,
+      "nota_etapa_1_sementes_1_2": 0.02349241892005967,
+      "descartada": false
+    }
+  },
+  "extensao": null,
+  "base_dos_caminhos": "a pasta deste arquivo; use experimento_neural_v2.family_entry para outra pasta",
+  "codigo_para_congelar": [
+    "experimentos/avaliar_teste_final.py",
+    "experimentos/experimento_duffing.py",
+    "experimentos/experimento_linear.py",
+    "experimentos/experimento_mamba3.py",
+    "experimentos/experimento_neural_v2.py",
+    "experimentos/experimento_pos_teste.py",
+    "experimentos/mamba3_referencia.py",
+    "experimentos/protocolo_v2.py",
+    "experimentos/redes_pos_teste.py",
+    "experimentos/treino_neural_v2.py"
+  ],
+  "aviso": "Exploratória pós-teste: não muda H1–H3 e não entra nas seleções confirmatórias."
+}

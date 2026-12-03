@@ -1,0 +1,492 @@
+{
+  "formato": "tcc-ssm/selecao-validacao-neural/v1",
+  "familia": "mamba1",
+  "modo": "busca",
+  "natureza": "exploratória pós-teste (adendo de 02/12/2026); não muda H1–H3",
+  "smoke": false,
+  "criado_em": "2026-12-03T16:43:52.777705-03:00",
+  "criterio": "RMSE da trajetória de 50 passos na validação, contra a medição; nota da configuração: média entre as sementes do melhor ponto de cada uma (pré-registro, seção 6.4)",
+  "candidatos": [
+    {
+      "rotulo": "lr1e-3-one_step",
+      "taxa": 0.001,
+      "perda": "one_step",
+      "etapa": 1,
+      "sementes": [
+        {
+          "semente": 1,
+          "status": "parada pela validação",
+          "ponto_valido": true,
+          "melhor_epoca": 500,
+          "melhor_rmse_validacao_m": 0.023091469595311657,
+          "epocas_executadas": 600,
+          "segundos_total": 2888.2242377660004,
+          "modelo": "treinos/lr1e-3-one_step/semente1/modelo.pt",
+          "modelo_sha256": "a7b5611301432bf6f850b582c016e5d4114a802394dcb4b4babea732f9d544e1"
+        },
+        {
+          "semente": 2,
+          "status": "parada pela validação",
+          "ponto_valido": true,
+          "melhor_epoca": 720,
+          "melhor_rmse_validacao_m": 0.02234120849824595,
+          "epocas_executadas": 820,
+          "segundos_total": 3971.2843601719997,
+          "modelo": "treinos/lr1e-3-one_step/semente2/modelo.pt",
+          "modelo_sha256": "8288af6e2d7fabaa391b6a3e2bab05b8a379d1b978a98cd56f82ad07c74e803a"
+        }
+      ],
+      "nota": 0.022716339046778805,
+      "descartada": false,
+      "motivo": null,
+      "parameters": 34945,
+      "origem": "esta execução"
+    },
+    {
+      "rotulo": "lr1e-3-multi_step",
+      "taxa": 0.001,
+      "perda": "multi_step",
+      "etapa": 1,
+      "sementes": [
+        {
+          "semente": 1,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 290,
+          "melhor_rmse_validacao_m": 0.02357321236859963,
+          "epocas_executadas": 300,
+          "segundos_total": 2053.5128799139998,
+          "modelo": "treinos/lr1e-3-multi_step/semente1/modelo.pt",
+          "modelo_sha256": "dbb8f4f53c6e2d121a9d4650847d82868f8f33258797a5a28d2589cd7a80b235"
+        },
+        {
+          "semente": 2,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 300,
+          "melhor_rmse_validacao_m": 0.023706549695941406,
+          "epocas_executadas": 300,
+          "segundos_total": 2051.48730102,
+          "modelo": "treinos/lr1e-3-multi_step/semente2/modelo.pt",
+          "modelo_sha256": "3888f18160fb2e3b88e93c0e673543494d0b1d30a249f171329ac5e11f851f8b"
+        }
+      ],
+      "nota": 0.023639881032270518,
+      "descartada": false,
+      "motivo": null,
+      "parameters": 34945,
+      "origem": "esta execução"
+    },
+    {
+      "rotulo": "lr3e-3-one_step",
+      "taxa": 0.003,
+      "perda": "one_step",
+      "etapa": 1,
+      "sementes": [
+        {
+          "semente": 1,
+          "status": "parada pela validação",
+          "ponto_valido": true,
+          "melhor_epoca": 590,
+          "melhor_rmse_validacao_m": 0.022772292420331713,
+          "epocas_executadas": 690,
+          "segundos_total": 3287.191604587,
+          "modelo": "treinos/lr3e-3-one_step/semente1/modelo.pt",
+          "modelo_sha256": "16b865f106b424cf2c7075068a49e3743298974af6063967f71bb489632cb5fe"
+        },
+        {
+          "semente": 2,
+          "status": "parada pela validação",
+          "ponto_valido": true,
+          "melhor_epoca": 210,
+          "melhor_rmse_validacao_m": 0.023098625711209127,
+          "epocas_executadas": 310,
+          "segundos_total": 1499.3311935110005,
+          "modelo": "treinos/lr3e-3-one_step/semente2/modelo.pt",
+          "modelo_sha256": "f0a219d5b6d6582489ff37078aaf63feb56780011bee9a042784d350f4af9a68"
+        }
+      ],
+      "nota": 0.022935459065770422,
+      "descartada": false,
+      "motivo": null,
+      "parameters": 34945,
+      "origem": "esta execução"
+    },
+    {
+      "rotulo": "lr3e-3-multi_step",
+      "taxa": 0.003,
+      "perda": "multi_step",
+      "etapa": 1,
+      "sementes": [
+        {
+          "semente": 1,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 300,
+          "melhor_rmse_validacao_m": 0.023135079835326273,
+          "epocas_executadas": 300,
+          "segundos_total": 2041.7898026760001,
+          "modelo": "treinos/lr3e-3-multi_step/semente1/modelo.pt",
+          "modelo_sha256": "4a5853a5e69926432ed4a0f3021f84d4cde11435d5f714de8fd09dd3617d7fd3"
+        },
+        {
+          "semente": 2,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 290,
+          "melhor_rmse_validacao_m": 0.022881682353162517,
+          "epocas_executadas": 300,
+          "segundos_total": 2047.920133526,
+          "modelo": "treinos/lr3e-3-multi_step/semente2/modelo.pt",
+          "modelo_sha256": "ebef517390f3bc7b187c1e7d762ad0f1df3bfe286d4b6d9e923600bc638375db"
+        }
+      ],
+      "nota": 0.023008381094244395,
+      "descartada": false,
+      "motivo": null,
+      "parameters": 34945,
+      "origem": "esta execução"
+    },
+    {
+      "rotulo": "lr1e-2-one_step",
+      "taxa": 0.01,
+      "perda": "one_step",
+      "etapa": 1,
+      "sementes": [
+        {
+          "semente": 1,
+          "status": "parada pela validação",
+          "ponto_valido": true,
+          "melhor_epoca": 250,
+          "melhor_rmse_validacao_m": 0.023658922475548568,
+          "epocas_executadas": 350,
+          "segundos_total": 1635.8850607639997,
+          "modelo": "treinos/lr1e-2-one_step/semente1/modelo.pt",
+          "modelo_sha256": "5e9204bb5c4a852d7c2df2837af6b6886fc664bd6ace24315b3a14fb37493cfc"
+        },
+        {
+          "semente": 2,
+          "status": "parada pela validação",
+          "ponto_valido": true,
+          "melhor_epoca": 130,
+          "melhor_rmse_validacao_m": 0.024983765708111828,
+          "epocas_executadas": 230,
+          "segundos_total": 1022.3802537599995,
+          "modelo": "treinos/lr1e-2-one_step/semente2/modelo.pt",
+          "modelo_sha256": "37ce53c2e39e71b44c78a8084748ea8f92f21654af864db570e8aa402d120974"
+        }
+      ],
+      "nota": 0.024321344091830198,
+      "descartada": false,
+      "motivo": null,
+      "parameters": 34945,
+      "origem": "esta execução"
+    },
+    {
+      "rotulo": "lr1e-2-multi_step",
+      "taxa": 0.01,
+      "perda": "multi_step",
+      "etapa": 1,
+      "sementes": [
+        {
+          "semente": 1,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 300,
+          "melhor_rmse_validacao_m": 0.021665020606334705,
+          "epocas_executadas": 300,
+          "segundos_total": 2064.2417571220003,
+          "modelo": "treinos/lr1e-2-multi_step/semente1/modelo.pt",
+          "modelo_sha256": "24fba90a858ddd6e34a7274a651cd6400273f22b1b66004666525c164e809d41"
+        },
+        {
+          "semente": 2,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 280,
+          "melhor_rmse_validacao_m": 0.022424914524672074,
+          "epocas_executadas": 300,
+          "segundos_total": 2060.9961671060005,
+          "modelo": "treinos/lr1e-2-multi_step/semente2/modelo.pt",
+          "modelo_sha256": "f29ec820f26fe5e3cc261695160703f2e026939c9bec2ee5b956d64e33696e1b"
+        }
+      ],
+      "nota": 0.02204496756550339,
+      "descartada": false,
+      "motivo": null,
+      "parameters": 34945,
+      "origem": "esta execução"
+    },
+    {
+      "rotulo": "lr3e-2-one_step",
+      "taxa": 0.03,
+      "perda": "one_step",
+      "etapa": 1,
+      "sementes": [
+        {
+          "semente": 1,
+          "status": "parada pela validação",
+          "ponto_valido": true,
+          "melhor_epoca": 240,
+          "melhor_rmse_validacao_m": 0.023376983940012086,
+          "epocas_executadas": 340,
+          "segundos_total": 1531.7292761299996,
+          "modelo": "treinos/lr3e-2-one_step/semente1/modelo.pt",
+          "modelo_sha256": "a8d86da91238592c0be90313d1b7827cf4f8a5c8f6945edbc2174ac3c4ee194b"
+        },
+        {
+          "semente": 2,
+          "status": "parada pela validação",
+          "ponto_valido": true,
+          "melhor_epoca": 120,
+          "melhor_rmse_validacao_m": 0.13904972541145422,
+          "epocas_executadas": 220,
+          "segundos_total": 828.6770463470002,
+          "modelo": "treinos/lr3e-2-one_step/semente2/modelo.pt",
+          "modelo_sha256": "e8397e5f79dbee82a96e83d16e455db9676ec5ed3dd80f6e2aeeb4afff8dfcf2"
+        }
+      ],
+      "nota": 0.08121335467573315,
+      "descartada": false,
+      "motivo": null,
+      "parameters": 34945,
+      "origem": "esta execução"
+    },
+    {
+      "rotulo": "lr3e-2-multi_step",
+      "taxa": 0.03,
+      "perda": "multi_step",
+      "etapa": 1,
+      "sementes": [
+        {
+          "semente": 1,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 290,
+          "melhor_rmse_validacao_m": 0.14777184585377312,
+          "epocas_executadas": 300,
+          "segundos_total": 2424.3495939639997,
+          "modelo": "treinos/lr3e-2-multi_step/semente1/modelo.pt",
+          "modelo_sha256": "e5e8cdb4867bb8fa2e519580581f909ef695edfe21b86ce69e356ef8c20de8f2"
+        },
+        {
+          "semente": 2,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 290,
+          "melhor_rmse_validacao_m": 0.17631687605819596,
+          "epocas_executadas": 300,
+          "segundos_total": 2404.3437498139992,
+          "modelo": "treinos/lr3e-2-multi_step/semente2/modelo.pt",
+          "modelo_sha256": "89a66fbde2b5749458368684394b94eaee4bed360a414c3982844a08d451398e"
+        }
+      ],
+      "nota": 0.16204436095598454,
+      "descartada": false,
+      "motivo": null,
+      "parameters": 34945,
+      "origem": "esta execução"
+    }
+  ],
+  "etapa_2": [
+    {
+      "rotulo": "lr1e-2-multi_step",
+      "taxa": 0.01,
+      "perda": "multi_step",
+      "etapa": 2,
+      "sementes": [
+        {
+          "semente": 3,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 290,
+          "melhor_rmse_validacao_m": 0.022256590046146104,
+          "epocas_executadas": 300,
+          "segundos_total": 2532.2407251529994,
+          "modelo": "treinos/lr1e-2-multi_step/semente3/modelo.pt",
+          "modelo_sha256": "962e7404d80da7a5f7766fc778029225960eae8ca6c3e6dbdc223ba895b4053c"
+        },
+        {
+          "semente": 4,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 300,
+          "melhor_rmse_validacao_m": 0.022067709916944764,
+          "epocas_executadas": 300,
+          "segundos_total": 2569.0793883239994,
+          "modelo": "treinos/lr1e-2-multi_step/semente4/modelo.pt",
+          "modelo_sha256": "31671bea542f83f4e57b6675ba8f3777a6a662d4cbc965cb8a539407d9453b0c"
+        },
+        {
+          "semente": 5,
+          "status": "máximo de épocas",
+          "ponto_valido": true,
+          "melhor_epoca": 270,
+          "melhor_rmse_validacao_m": 0.022132862591750437,
+          "epocas_executadas": 300,
+          "segundos_total": 2548.329680594,
+          "modelo": "treinos/lr1e-2-multi_step/semente5/modelo.pt",
+          "modelo_sha256": "e8b6062e51560407748b613dfca20405855e9b87ced406475287111cf2e43c59"
+        }
+      ],
+      "nota": 0.02215238751828043,
+      "descartada": false,
+      "motivo": null,
+      "parameters": 34945,
+      "origem": "esta execução",
+      "escolha_etapa_1": {
+        "selected": 5,
+        "best_score": 0.02204496756550339,
+        "tied": [
+          5
+        ],
+        "discarded": []
+      }
+    }
+  ],
+  "escolhida": "lr1e-2-multi_step",
+  "entrada_familia": {
+    "adaptador": "redes_pos_teste:load_member",
+    "escolha": {
+      "familia": "mamba1",
+      "rotulo": "lr1e-2-multi_step",
+      "taxa": 0.01,
+      "perda": "multi_step",
+      "arquitetura": {
+        "d_model": 64,
+        "n_layers": 1,
+        "d_state": 21,
+        "d_conv": 4,
+        "expand": 2
+      },
+      "trajetorias_treino": 20,
+      "sementes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "modo": "busca",
+      "natureza": "exploratória pós-teste (adendo de 02/12/2026); não muda H1–H3",
+      "max_epocas": 300,
+      "max_minutos": 120,
+      "grade_de_taxas": [
+        0.001,
+        0.003,
+        0.01,
+        0.03
+      ],
+      "taxa_na_borda": false,
+      "origem_dos_membros": {
+        "1": "esta execução",
+        "2": "esta execução",
+        "3": "esta execução",
+        "4": "esta execução",
+        "5": "esta execução"
+      },
+      "extensao": {
+        "feita": true,
+        "borda": "acima",
+        "taxa_extra": 0.03,
+        "mudou": false,
+        "escolhida_antes": "lr1e-2-multi_step",
+        "escolhida_depois": "lr1e-2-multi_step"
+      }
+    },
+    "membros": [
+      {
+        "semente": 1,
+        "artefatos": {
+          "modelo": "treinos/lr1e-2-multi_step/semente1/modelo.pt"
+        }
+      },
+      {
+        "semente": 2,
+        "artefatos": {
+          "modelo": "treinos/lr1e-2-multi_step/semente2/modelo.pt"
+        }
+      },
+      {
+        "semente": 3,
+        "artefatos": {
+          "modelo": "treinos/lr1e-2-multi_step/semente3/modelo.pt"
+        }
+      },
+      {
+        "semente": 4,
+        "artefatos": {
+          "modelo": "treinos/lr1e-2-multi_step/semente4/modelo.pt"
+        }
+      },
+      {
+        "semente": 5,
+        "artefatos": {
+          "modelo": "treinos/lr1e-2-multi_step/semente5/modelo.pt"
+        }
+      }
+    ],
+    "nota_validacao": {
+      "rmse_trajetoria_m": 0.02210941918062257,
+      "horizonte_passos": 50,
+      "criterio": "média, entre as sementes, do RMSE da trajetória de 50 passos na validação, no melhor ponto",
+      "por_semente": {
+        "1": 0.02166501971387768,
+        "2": 0.02242491363439386,
+        "3": 0.022256590046146104,
+        "4": 0.022067709916944764,
+        "5": 0.022132862591750437
+      },
+      "registrado_no_treino": {
+        "1": 0.021665020606334705,
+        "2": 0.022424914524672074,
+        "3": 0.022256590046146104,
+        "4": 0.022067709916944764,
+        "5": 0.022132862591750437
+      },
+      "maior_diferenca_relativa_treino_recalculo": 4.119345377807085e-08,
+      "nota_etapa_1_sementes_1_2": 0.02204496756550339,
+      "descartada": false
+    }
+  },
+  "extensao": {
+    "feita": true,
+    "regra": "extensão única de borda (adendo pós-teste, seção 4.1): taxa nova com as duas perdas e as sementes 1 e 2; nova escolha entre as 8 configurações pela nota da etapa 1, com as novas no fim da ordem da grade (empate favorece a grade original); se a escolha mudar, a nova ganha as sementes 3, 4 e 5 (mesma regra de descarte); nunca uma segunda extensão",
+    "borda": "acima",
+    "taxa_escolhida_antes": 0.01,
+    "taxa_extra": 0.03,
+    "configuracoes_novas": [
+      "lr3e-2-one_step",
+      "lr3e-2-multi_step"
+    ],
+    "escolhida_antes": "lr1e-2-multi_step",
+    "escolhida_depois": "lr1e-2-multi_step",
+    "mudou": false,
+    "escolha_entre_8": {
+      "selected": 5,
+      "best_score": 0.02204496756550339,
+      "tied": [
+        5
+      ],
+      "discarded": []
+    },
+    "etapa_2_da_extensao": [],
+    "taxa_final_na_borda_da_grade_estendida": false,
+    "segunda_extensao": "não há (regra do adendo); borda da grade estendida fica registrada como limitação"
+  },
+  "base_dos_caminhos": "a pasta deste arquivo; use experimento_neural_v2.family_entry para outra pasta",
+  "codigo_para_congelar": [
+    "experimentos/avaliar_teste_final.py",
+    "experimentos/experimento_duffing.py",
+    "experimentos/experimento_linear.py",
+    "experimentos/experimento_mamba3.py",
+    "experimentos/experimento_neural_v2.py",
+    "experimentos/experimento_pos_teste.py",
+    "experimentos/mamba1_referencia.py",
+    "experimentos/mamba3_referencia.py",
+    "experimentos/protocolo_v2.py",
+    "experimentos/redes_pos_teste.py",
+    "experimentos/treino_neural_v2.py"
+  ],
+  "aviso": "Exploratória pós-teste: não muda H1–H3 e não entra nas seleções confirmatórias."
+}
