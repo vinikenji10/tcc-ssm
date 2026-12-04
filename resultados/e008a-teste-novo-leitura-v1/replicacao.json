@@ -1,0 +1,189 @@
+{
+  "natureza": "exploratória pós-teste; não muda H1–H3",
+  "descritiva": true,
+  "cenario": "E008a",
+  "familias_originais": [
+    "persistencia",
+    "arx",
+    "narx_completo",
+    "frols",
+    "narx_se",
+    "mamba3",
+    "gru"
+  ],
+  "familias_originais_ausentes": [],
+  "melhor_tradicional_congelado": "narx_se",
+  "bootstrap": {
+    "familias": [
+      "persistencia",
+      "arx",
+      "narx_completo",
+      "frols",
+      "narx_se",
+      "mamba3",
+      "gru"
+    ],
+    "reamostragens": 10000,
+    "semente": 20261129,
+    "observacao": "só as famílias originais entram neste bootstrap, como na leitura original do teste final, para que o resultado não dependa das famílias extras"
+  },
+  "h1": {
+    "rede": "mamba3",
+    "aplicavel": true,
+    "referencia": "sem_ruido",
+    "horizonte_passos": 50,
+    "limiar": 0.1,
+    "nrmse_por_semente": [
+      0.0754685669535402,
+      0.059545767281670034,
+      0.061138152865386305,
+      0.0769962112771833,
+      0.06966791493041269
+    ],
+    "nrmse_medio": 0.06856332266163852,
+    "valores_nao_finitos_por_semente": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "divergencia_por_semente": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "sustentada": true,
+    "conta": "avaliar_teste_final.h1_check (NRMSE da trajetória de 50 passos, média entre as sementes, sem valor não finito nem divergência)"
+  },
+  "h3": {
+    "network": "mamba3",
+    "verdicts": {
+      "narx_se": "a_menor",
+      "gru": "b_menor"
+    },
+    "sustained": false,
+    "regra_do_h3_satisfeita": false,
+    "confidence": 0.9833333333333333,
+    "comparisons": [
+      {
+        "a": "mamba3",
+        "b": "narx_se",
+        "difference": -0.008521630245937849,
+        "interval": [
+          -0.01105750010284079,
+          -0.006154176032463779
+        ],
+        "verdict": "a_menor"
+      },
+      {
+        "a": "mamba3",
+        "b": "gru",
+        "difference": 0.008645396240026759,
+        "interval": [
+          0.0065036804721165485,
+          0.010728399411995524
+        ],
+        "verdict": "b_menor"
+      }
+    ],
+    "families": {
+      "arx": {
+        "point": 0.05465086348362556,
+        "members": [
+          0.05465086348362556
+        ],
+        "diverged": false,
+        "seed_std": null,
+        "interval": [
+          0.052664993656409344,
+          0.056541645698671227
+        ]
+      },
+      "frols": {
+        "point": 0.0464193625250014,
+        "members": [
+          0.0464193625250014
+        ],
+        "diverged": false,
+        "seed_std": null,
+        "interval": [
+          0.04476678161584681,
+          0.04807606441526105
+        ]
+      },
+      "gru": {
+        "point": 0.026831381518149355,
+        "members": [
+          0.026420374565298756,
+          0.026717591812968237,
+          0.026932175578908705,
+          0.02703782610945079,
+          0.02704893952412029
+        ],
+        "diverged": false,
+        "seed_std": 0.00026551135108539417,
+        "interval": [
+          0.026427305706887966,
+          0.02724903647351059
+        ]
+      },
+      "mamba3": {
+        "point": 0.03547677775817611,
+        "members": [
+          0.03724017402131174,
+          0.03315537291962369,
+          0.033572879375305106,
+          0.03771507507379805,
+          0.03570038740084197
+        ],
+        "diverged": false,
+        "seed_std": 0.0020726367266725517,
+        "interval": [
+          0.033319791701997184,
+          0.037618883818439086
+        ]
+      },
+      "narx_completo": {
+        "point": 0.05558333652015345,
+        "members": [
+          0.05558333652015345
+        ],
+        "diverged": false,
+        "seed_std": null,
+        "interval": [
+          0.053536553582791184,
+          0.05755232206728808
+        ]
+      },
+      "narx_se": {
+        "point": 0.04399840800411396,
+        "members": [
+          0.04399840800411396
+        ],
+        "diverged": false,
+        "seed_std": null,
+        "interval": [
+          0.042138689130110374,
+          0.04607179474015933
+        ]
+      },
+      "persistencia": {
+        "point": 0.4996413305156949,
+        "members": [
+          0.4996413305156949
+        ],
+        "diverged": false,
+        "seed_std": null,
+        "interval": [
+          0.46994059165115876,
+          0.5279171131029651
+        ]
+      }
+    },
+    "metric": "RMSE da trajetória no horizonte de escolha, contra a medição"
+  },
+  "h2": null
+}

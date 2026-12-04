@@ -1,0 +1,3158 @@
+{
+  "natureza": "exploratória pós-teste; não muda H1–H3",
+  "cenario": "E005",
+  "unidade": "m",
+  "pares": [
+    [
+      "mamba3",
+      "narx_completo"
+    ],
+    [
+      "gru",
+      "narx_completo"
+    ],
+    [
+      "mamba1",
+      "narx_completo"
+    ],
+    [
+      "mamba3",
+      "gru"
+    ],
+    [
+      "mamba3",
+      "mamba1"
+    ],
+    [
+      "gru",
+      "mamba1"
+    ]
+  ],
+  "confianca": 0.95,
+  "reamostragens": 10000,
+  "semente": 20261129,
+  "intervals": {
+    "protocolo/medida/trajectory/1": {
+      "families": {
+        "arx": {
+          "point": 1.029718429589226e-05,
+          "members": [
+            1.029718429589226e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            9.048596637883242e-06,
+            1.1585993925926566e-05
+          ]
+        },
+        "frols": {
+          "point": 4.0042098729087266e-07,
+          "members": [
+            4.0042098729087266e-07
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            3.4245908017746485e-07,
+            4.5990820907106216e-07
+          ]
+        },
+        "gru": {
+          "point": 0.0005229203560785023,
+          "members": [
+            0.0004915996402428659,
+            0.0004789017797580645,
+            0.0006062148594169462,
+            0.0005366233203718677,
+            0.0005012621806027668
+          ],
+          "diverged": false,
+          "seed_std": 5.1267544273877455e-05,
+          "interval": [
+            0.0004314508339463119,
+            0.0006256943680641617
+          ]
+        },
+        "mamba1": {
+          "point": 0.008840625706731503,
+          "members": [
+            0.0021466282005805585,
+            0.002215153195610161,
+            0.0019873688067912204,
+            0.001905876987622954,
+            0.03594810134305262
+          ],
+          "diverged": false,
+          "seed_std": 0.015154039015353952,
+          "interval": [
+            0.0018933695647156915,
+            0.022531388963217703
+          ]
+        },
+        "mamba3": {
+          "point": 0.0010293728212627798,
+          "members": [
+            0.00040229973118866865,
+            0.00035152554998975274,
+            0.0008333039648451076,
+            0.0016084453931581855,
+            0.0019512894671321844
+          ],
+          "diverged": false,
+          "seed_std": 0.0007204852401987443,
+          "interval": [
+            0.0004754672454226859,
+            0.001634561768370904
+          ]
+        },
+        "narx_completo": {
+          "point": 6.225247022760728e-11,
+          "members": [
+            6.225247022760728e-11
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            4.219340481477311e-11,
+            8.254363232252034e-11
+          ]
+        },
+        "narx_se": {
+          "point": 7.727634307411454e-07,
+          "members": [
+            7.727634307411454e-07
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            6.853862104451879e-07,
+            8.603974592274506e-07
+          ]
+        },
+        "persistencia": {
+          "point": 0.032763432441163136,
+          "members": [
+            0.032763432441163136
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.03139744040587921,
+            0.03414109663660279
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.0010293727590103094,
+          "interval": [
+            0.00047546720448970797,
+            0.001634561703487186
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.000522920293826032,
+          "interval": [
+            0.000431450779449325,
+            0.0006256942976923194
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.008840625644479032,
+          "interval": [
+            0.0018933695111629806,
+            0.022531388902864276
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.0005064524651842775,
+          "interval": [
+            -4.3799581894358075e-05,
+            0.0010929038240489433
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": -0.007811252885468723,
+          "interval": [
+            -0.021552255174380586,
+            -0.0006084942593752338
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.008317705350653001,
+          "interval": [
+            -0.02199771637557603,
+            -0.0014041930015164102
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 1,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "protocolo/medida/trajectory/10": {
+      "families": {
+        "arx": {
+          "point": 0.0075321283199517525,
+          "members": [
+            0.0075321283199517525
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.006883925894571049,
+            0.008181952222896933
+          ]
+        },
+        "frols": {
+          "point": 4.370312683360611e-06,
+          "members": [
+            4.370312683360611e-06
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            3.7655630269898566e-06,
+            5.01567524910527e-06
+          ]
+        },
+        "gru": {
+          "point": 0.0007351474126061745,
+          "members": [
+            0.0006998979014714238,
+            0.0006652468390870754,
+            0.0008104040797018632,
+            0.0007609183572037657,
+            0.000739269885566744
+          ],
+          "diverged": false,
+          "seed_std": 5.584201045058269e-05,
+          "interval": [
+            0.0006089893663681159,
+            0.0008711746240110452
+          ]
+        },
+        "mamba1": {
+          "point": 0.009658149200541697,
+          "members": [
+            0.0019449268373103834,
+            0.0018852899208402038,
+            0.0018626857035314284,
+            0.0019612970573478403,
+            0.040636546483678634
+          ],
+          "diverged": false,
+          "seed_std": 0.01731749854111418,
+          "interval": [
+            0.0017755768685999436,
+            0.02526090962861282
+          ]
+        },
+        "mamba3": {
+          "point": 0.006291424298753743,
+          "members": [
+            0.0027001634142022977,
+            0.002122462669339619,
+            0.005016224865953007,
+            0.008887606292852734,
+            0.012730664251421058
+          ],
+          "diverged": false,
+          "seed_std": 0.004475139704980242,
+          "interval": [
+            0.0029956478420909245,
+            0.010022209233918363
+          ]
+        },
+        "narx_completo": {
+          "point": 1.6335110821090188e-10,
+          "members": [
+            1.6335110821090188e-10
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            8.739350311742295e-11,
+            2.446224224860987e-10
+          ]
+        },
+        "narx_se": {
+          "point": 4.854712296601687e-06,
+          "members": [
+            4.854712296601687e-06
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            4.299092892066357e-06,
+            5.4059078247350685e-06
+          ]
+        },
+        "persistencia": {
+          "point": 0.19362585070390326,
+          "members": [
+            0.19362585070390326
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.18517939053946436,
+            0.20213858332038792
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.006291424135402636,
+          "interval": [
+            0.0029956476436261035,
+            0.010022209072499984
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.0007351472492550663,
+          "interval": [
+            0.0006089892830644978,
+            0.0008711744090790944
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.009658149037190589,
+          "interval": [
+            0.0017755767859758973,
+            0.025260909467104107
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.005556276886147569,
+          "interval": [
+            0.0022472298769227366,
+            0.009271097461133913
+          ],
+          "verdict": "b_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": -0.003366724901787954,
+          "interval": [
+            -0.019788340789674754,
+            0.006996519403880865
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.008923001787935522,
+          "interval": [
+            -0.024516811053111154,
+            -0.001077223323744559
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 10,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "protocolo/medida/trajectory/50": {
+      "families": {
+        "arx": {
+          "point": 0.0828962864265555,
+          "members": [
+            0.0828962864265555
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.07775785874004604,
+            0.0881746466190593
+          ]
+        },
+        "frols": {
+          "point": 1.2064893534509053e-05,
+          "members": [
+            1.2064893534509053e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.0504886539221237e-05,
+            1.3817472650645592e-05
+          ]
+        },
+        "gru": {
+          "point": 0.0010547887721514214,
+          "members": [
+            0.0010120354240969365,
+            0.0009361313881079051,
+            0.0012161348196063904,
+            0.0009941061252692488,
+            0.0011155361036766266
+          ],
+          "diverged": false,
+          "seed_std": 0.0001110321941007643,
+          "interval": [
+            0.0008132230720195591,
+            0.0013475378613686377
+          ]
+        },
+        "mamba1": {
+          "point": 0.012283197491766944,
+          "members": [
+            0.0028950685252637767,
+            0.0025933552826149188,
+            0.0027845393158703103,
+            0.002956396718166306,
+            0.05018662761691941
+          ],
+          "diverged": false,
+          "seed_std": 0.021189111251980586,
+          "interval": [
+            0.0024170264350284213,
+            0.03140516544702364
+          ]
+        },
+        "mamba3": {
+          "point": 0.017084707323946395,
+          "members": [
+            0.008716762693582214,
+            0.005711246224443823,
+            0.01429766922302516,
+            0.021903037656621594,
+            0.034794820822059196
+          ],
+          "diverged": false,
+          "seed_std": 0.011662012298543729,
+          "interval": [
+            0.008679346447637256,
+            0.02712392777459633
+          ]
+        },
+        "narx_completo": {
+          "point": 4.841101613680284e-10,
+          "members": [
+            4.841101613680284e-10
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.599273245613673e-10,
+            7.989453442113046e-10
+          ]
+        },
+        "narx_se": {
+          "point": 8.488365992938251e-06,
+          "members": [
+            8.488365992938251e-06
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            7.017314093405885e-06,
+            1.0059431002820984e-05
+          ]
+        },
+        "persistencia": {
+          "point": 0.3733663579834595,
+          "members": [
+            0.3733663579834595
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.36349105609549304,
+            0.38331729451906754
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.017084706839836233,
+          "interval": [
+            0.008679345958211007,
+            0.027123927119558553
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.00105478828804126,
+          "interval": [
+            0.0008132229004298848,
+            0.0013475370647049862
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.012283197007656782,
+          "interval": [
+            0.0024170262573044374,
+            0.03140516479085978
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.016029918551794975,
+          "interval": [
+            0.007686396620730295,
+            0.025999767442998742
+          ],
+          "verdict": "b_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": 0.004801509832179451,
+          "interval": [
+            -0.01668420966262769,
+            0.02113955913859355
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.011228408719615522,
+          "interval": [
+            -0.03034609045084343,
+            -0.0015122123478096313
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 50,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "protocolo/medida/endpoint/1": {
+      "families": {
+        "arx": {
+          "point": 1.029718429589226e-05,
+          "members": [
+            1.029718429589226e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            9.048596637883242e-06,
+            1.1585993925926566e-05
+          ]
+        },
+        "frols": {
+          "point": 4.0042098729087266e-07,
+          "members": [
+            4.0042098729087266e-07
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            3.4245908017746485e-07,
+            4.5990820907106216e-07
+          ]
+        },
+        "gru": {
+          "point": 0.0005229203560785023,
+          "members": [
+            0.0004915996402428659,
+            0.0004789017797580645,
+            0.0006062148594169462,
+            0.0005366233203718677,
+            0.0005012621806027668
+          ],
+          "diverged": false,
+          "seed_std": 5.1267544273877455e-05,
+          "interval": [
+            0.0004314508339463119,
+            0.0006256943680641617
+          ]
+        },
+        "mamba1": {
+          "point": 0.008840625706731503,
+          "members": [
+            0.0021466282005805585,
+            0.002215153195610161,
+            0.0019873688067912204,
+            0.001905876987622954,
+            0.03594810134305262
+          ],
+          "diverged": false,
+          "seed_std": 0.015154039015353952,
+          "interval": [
+            0.0018933695647156915,
+            0.022531388963217703
+          ]
+        },
+        "mamba3": {
+          "point": 0.0010293728212627798,
+          "members": [
+            0.00040229973118866865,
+            0.00035152554998975274,
+            0.0008333039648451076,
+            0.0016084453931581855,
+            0.0019512894671321844
+          ],
+          "diverged": false,
+          "seed_std": 0.0007204852401987443,
+          "interval": [
+            0.0004754672454226859,
+            0.001634561768370904
+          ]
+        },
+        "narx_completo": {
+          "point": 6.225247022760728e-11,
+          "members": [
+            6.225247022760728e-11
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            4.219340481477311e-11,
+            8.254363232252034e-11
+          ]
+        },
+        "narx_se": {
+          "point": 7.727634307411454e-07,
+          "members": [
+            7.727634307411454e-07
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            6.853862104451879e-07,
+            8.603974592274506e-07
+          ]
+        },
+        "persistencia": {
+          "point": 0.032763432441163136,
+          "members": [
+            0.032763432441163136
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.03139744040587921,
+            0.03414109663660279
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.0010293727590103094,
+          "interval": [
+            0.00047546720448970797,
+            0.001634561703487186
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.000522920293826032,
+          "interval": [
+            0.000431450779449325,
+            0.0006256942976923194
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.008840625644479032,
+          "interval": [
+            0.0018933695111629806,
+            0.022531388902864276
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.0005064524651842775,
+          "interval": [
+            -4.3799581894358075e-05,
+            0.0010929038240489433
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": -0.007811252885468723,
+          "interval": [
+            -0.021552255174380586,
+            -0.0006084942593752338
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.008317705350653001,
+          "interval": [
+            -0.02199771637557603,
+            -0.0014041930015164102
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 1,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "protocolo/medida/endpoint/10": {
+      "families": {
+        "arx": {
+          "point": 0.017432154478659458,
+          "members": [
+            0.017432154478659458
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.015961204660947928,
+            0.018876450186115334
+          ]
+        },
+        "frols": {
+          "point": 6.928620012163365e-06,
+          "members": [
+            6.928620012163365e-06
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            6.081879440953831e-06,
+            7.812291737659281e-06
+          ]
+        },
+        "gru": {
+          "point": 0.0008289258286477096,
+          "members": [
+            0.0007849356925809267,
+            0.000739628674822273,
+            0.0009280251678714038,
+            0.0008193602791679522,
+            0.0008726793287959926
+          ],
+          "diverged": false,
+          "seed_std": 7.371509563709808e-05,
+          "interval": [
+            0.000694656828848774,
+            0.0009819572345936968
+          ]
+        },
+        "mamba1": {
+          "point": 0.011857041351677786,
+          "members": [
+            0.0023135930547733127,
+            0.0020602730282875373,
+            0.0023308901389912373,
+            0.0023893300161260678,
+            0.050191120520210776
+          ],
+          "diverged": false,
+          "seed_std": 0.021429773771189993,
+          "interval": [
+            0.0020744500983699166,
+            0.03113285565774603
+          ]
+        },
+        "mamba3": {
+          "point": 0.009798793574891624,
+          "members": [
+            0.004261611145098013,
+            0.0032747150565273714,
+            0.007781947293567521,
+            0.013570962749849197,
+            0.02010473162941601
+          ],
+          "diverged": false,
+          "seed_std": 0.0070308832689300466,
+          "interval": [
+            0.004683168507889879,
+            0.015686548319880655
+          ]
+        },
+        "narx_completo": {
+          "point": 1.6182778930399558e-10,
+          "members": [
+            1.6182778930399558e-10
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.1211460124988604e-10,
+            2.1256497699878695e-10
+          ]
+        },
+        "narx_se": {
+          "point": 6.9055958423896745e-06,
+          "members": [
+            6.9055958423896745e-06
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            6.057158166380066e-06,
+            7.800241371202947e-06
+          ]
+        },
+        "persistencia": {
+          "point": 0.30305433651734853,
+          "members": [
+            0.30305433651734853
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.29014499946345584,
+            0.3161510397835078
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.009798793413063835,
+          "interval": [
+            0.004683168366115392,
+            0.015686548200361212
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.0008289256668199202,
+          "interval": [
+            0.0006946566888256301,
+            0.000981957033909188
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.011857041189849997,
+          "interval": [
+            0.002074449974880164,
+            0.03113285546486447
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.008969867746243915,
+          "interval": [
+            0.0038368465956932305,
+            0.01485293608114168
+          ],
+          "verdict": "b_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": -0.0020582477767861623,
+          "interval": [
+            -0.022694294249346485,
+            0.011652141830623871
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.011028115523030077,
+          "interval": [
+            -0.030297499557096194,
+            -0.0012710558876157883
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 10,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "protocolo/medida/endpoint/50": {
+      "families": {
+        "arx": {
+          "point": 0.1184709485403598,
+          "members": [
+            0.1184709485403598
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.10947178352700701,
+            0.12802522482524098
+          ]
+        },
+        "frols": {
+          "point": 1.7717193778028417e-05,
+          "members": [
+            1.7717193778028417e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.5022808813049584e-05,
+            2.0794214030267543e-05
+          ]
+        },
+        "gru": {
+          "point": 0.0013415062538713965,
+          "members": [
+            0.0012749908975731503,
+            0.0011933033084710325,
+            0.0015620502717684762,
+            0.0012175059716254821,
+            0.0014596808199188406
+          ],
+          "diverged": false,
+          "seed_std": 0.00016153124120164917,
+          "interval": [
+            0.0009577491644224972,
+            0.0018116849754422227
+          ]
+        },
+        "mamba1": {
+          "point": 0.01455466963661623,
+          "members": [
+            0.0038257643439215928,
+            0.003370947195534776,
+            0.003550097688923905,
+            0.0037075875865963015,
+            0.058318951368104575
+          ],
+          "diverged": false,
+          "seed_std": 0.024465573795864903,
+          "interval": [
+            0.0029000796801271415,
+            0.03668814651182635
+          ]
+        },
+        "mamba3": {
+          "point": 0.024503857515653704,
+          "members": [
+            0.013045863942088414,
+            0.008341525665171481,
+            0.02130875856338037,
+            0.030138194189214183,
+            0.04968494521841407
+          ],
+          "diverged": false,
+          "seed_std": 0.016344327552219238,
+          "interval": [
+            0.012555353911923556,
+            0.039035607012416304
+          ]
+        },
+        "narx_completo": {
+          "point": 7.128947655713122e-10,
+          "members": [
+            7.128947655713122e-10
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            2.1218818945050864e-10,
+            1.1868240920278288e-09
+          ]
+        },
+        "narx_se": {
+          "point": 1.1436334904898124e-05,
+          "members": [
+            1.1436334904898124e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            9.275681097673083e-06,
+            1.3821115917753618e-05
+          ]
+        },
+        "persistencia": {
+          "point": 0.3251932748586376,
+          "members": [
+            0.3251932748586376
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.3135329882928963,
+            0.3358350158237917
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.02450385680275894,
+          "interval": [
+            0.012555353206687245,
+            0.039035606784809176
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.001341505540976631,
+          "interval": [
+            0.0009577489307920678,
+            0.0018116839853885634
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.014554668923721464,
+          "interval": [
+            0.0029000794312812493,
+            0.03668814625645186
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.02316235126178231,
+          "interval": [
+            0.011295863373968497,
+            0.03754380453666314
+          ],
+          "verdict": "b_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": 0.009949187879037475,
+          "interval": [
+            -0.015573742711591381,
+            0.030771345933567496
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.013213163382744832,
+          "interval": [
+            -0.035366111866892674,
+            -0.0018180751647834802
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 50,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 109
+      }
+    },
+    "longo/medida/trajectory/1": {
+      "families": {
+        "arx": {
+          "point": 9.793340453175301e-06,
+          "members": [
+            9.793340453175301e-06
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            8.406602237720705e-06,
+            1.1158040014295165e-05
+          ]
+        },
+        "frols": {
+          "point": 3.805276534017748e-07,
+          "members": [
+            3.805276534017748e-07
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            3.201712586082298e-07,
+            4.4398132164428133e-07
+          ]
+        },
+        "gru": {
+          "point": 0.00047011348605701655,
+          "members": [
+            0.0004265026721437122,
+            0.00043424630288396504,
+            0.000551611711171298,
+            0.0004910381383811182,
+            0.00044716860570498927
+          ],
+          "diverged": false,
+          "seed_std": 5.194859773127077e-05,
+          "interval": [
+            0.00041056493123002667,
+            0.0005426252361572075
+          ]
+        },
+        "mamba1": {
+          "point": 0.008785054671950728,
+          "members": [
+            0.002113115883914687,
+            0.002092025345492434,
+            0.001835045825679417,
+            0.0018119836498121096,
+            0.036073102654855
+          ],
+          "diverged": false,
+          "seed_std": 0.015255124662850639,
+          "interval": [
+            0.001799219671065588,
+            0.02256118151785482
+          ]
+        },
+        "mamba3": {
+          "point": 0.0009489833247229133,
+          "members": [
+            0.0003700495284794228,
+            0.000344892068449703,
+            0.0006951810927498936,
+            0.0015314078335880164,
+            0.0018033861003475306
+          ],
+          "diverged": false,
+          "seed_std": 0.0006770761720100143,
+          "interval": [
+            0.00043389064409443,
+            0.0015051632729998687
+          ]
+        },
+        "narx_completo": {
+          "point": 6.112860016807005e-11,
+          "members": [
+            6.112860016807005e-11
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            4.031322179812427e-11,
+            8.181246588434449e-11
+          ]
+        },
+        "narx_se": {
+          "point": 7.539489844491968e-07,
+          "members": [
+            7.539489844491968e-07
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            6.540350802222138e-07,
+            8.518929544797343e-07
+          ]
+        },
+        "persistencia": {
+          "point": 0.032337033441984284,
+          "members": [
+            0.032337033441984284
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.031008312263579533,
+            0.03363974024224131
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.0009489832635943132,
+          "interval": [
+            0.0004338905781338492,
+            0.0015051632056351384
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.0004701134249284164,
+          "interval": [
+            0.0004105648773843578,
+            0.0005426251801213069
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.008785054610822128,
+          "interval": [
+            0.0017992196155034931,
+            0.022561181460523317
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.00047886983866589675,
+          "interval": [
+            -3.644442752114257e-05,
+            0.0010286621149425664
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": -0.007836071347227814,
+          "interval": [
+            -0.02165765653617986,
+            -0.0006014407913808842
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.008314941185893711,
+          "interval": [
+            -0.022088993645386527,
+            -0.001343428073945799
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 1,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 100
+      }
+    },
+    "longo/medida/trajectory/10": {
+      "families": {
+        "arx": {
+          "point": 0.007255161234538789,
+          "members": [
+            0.007255161234538789
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.006525608414577826,
+            0.007966821114890024
+          ]
+        },
+        "frols": {
+          "point": 4.044418507733416e-06,
+          "members": [
+            4.044418507733416e-06
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            3.596174011570588e-06,
+            4.521666935779544e-06
+          ]
+        },
+        "gru": {
+          "point": 0.0006661791099671537,
+          "members": [
+            0.0006423457790927788,
+            0.0005947212736510289,
+            0.0007408318776130821,
+            0.0006767486195937338,
+            0.0006762479998851449
+          ],
+          "diverged": false,
+          "seed_std": 5.3526588782289974e-05,
+          "interval": [
+            0.0005716653105878299,
+            0.0007697291098562899
+          ]
+        },
+        "mamba1": {
+          "point": 0.009582773700529795,
+          "members": [
+            0.0018609111722367943,
+            0.001784920830398524,
+            0.0017248147637655934,
+            0.001828447187510636,
+            0.04071477454873743
+          ],
+          "diverged": false,
+          "seed_std": 0.01740339223704143,
+          "interval": [
+            0.0016802404012533207,
+            0.025272461696026777
+          ]
+        },
+        "mamba3": {
+          "point": 0.006090516635255387,
+          "members": [
+            0.002613852796606019,
+            0.0020505067820119887,
+            0.004856844265893686,
+            0.00877581860524847,
+            0.012155560726516773
+          ],
+          "diverged": false,
+          "seed_std": 0.004299023873950801,
+          "interval": [
+            0.002895281814715351,
+            0.009603411874946118
+          ]
+        },
+        "narx_completo": {
+          "point": 1.0462265605826831e-10,
+          "members": [
+            1.0462265605826831e-10
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            8.126427058968474e-11,
+            1.2783805882317003e-10
+          ]
+        },
+        "narx_se": {
+          "point": 4.540351008606595e-06,
+          "members": [
+            4.540351008606595e-06
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            4.028233050242486e-06,
+            5.0703848773519725e-06
+          ]
+        },
+        "persistencia": {
+          "point": 0.19195742154707776,
+          "members": [
+            0.19195742154707776
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.18355733891028383,
+            0.20024370918957424
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.006090516530632731,
+          "interval": [
+            0.0028952817026693116,
+            0.00960341175101769
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.0006661790053444977,
+          "interval": [
+            0.0005716652214539978,
+            0.0007697289900389423
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.009582773595907139,
+          "interval": [
+            0.0016802403034790177,
+            0.0252724615994772
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.0054243375252882335,
+          "interval": [
+            0.002227341106618352,
+            0.008943483848510193
+          ],
+          "verdict": "b_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": -0.0034922570652744078,
+          "interval": [
+            -0.019927510458239782,
+            0.00680845450380589
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.00891659459056264,
+          "interval": [
+            -0.02459964950411073,
+            -0.0010305783893437455
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 10,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 100
+      }
+    },
+    "longo/medida/trajectory/50": {
+      "families": {
+        "arx": {
+          "point": 0.08040047705898436,
+          "members": [
+            0.08040047705898436
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.07478633399435097,
+            0.08614755419236445
+          ]
+        },
+        "frols": {
+          "point": 1.103365231817292e-05,
+          "members": [
+            1.103365231817292e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.0015073062399777e-05,
+            1.203190464110667e-05
+          ]
+        },
+        "gru": {
+          "point": 0.0008956928966406909,
+          "members": [
+            0.000852390787782591,
+            0.0008067119936761752,
+            0.0010225643131927273,
+            0.000860511768041056,
+            0.0009362856205109044
+          ],
+          "diverged": false,
+          "seed_std": 8.481525673870103e-05,
+          "interval": [
+            0.000760105164802525,
+            0.0010425990974160205
+          ]
+        },
+        "mamba1": {
+          "point": 0.01196047034591267,
+          "members": [
+            0.0025563720699994215,
+            0.002301574988382241,
+            0.0025146656694967785,
+            0.0024325552847446236,
+            0.04999718371694029
+          ],
+          "diverged": false,
+          "seed_std": 0.021263391541439847,
+          "interval": [
+            0.002256671690200349,
+            0.03115064408736982
+          ]
+        },
+        "mamba3": {
+          "point": 0.015815400259711232,
+          "members": [
+            0.00770094167043233,
+            0.005098913004199263,
+            0.013035400201626413,
+            0.020876739992450707,
+            0.03236500642984745
+          ],
+          "diverged": false,
+          "seed_std": 0.011044484617835753,
+          "interval": [
+            0.007917260213648799,
+            0.02502048949992458
+          ]
+        },
+        "narx_completo": {
+          "point": 1.832499452536479e-10,
+          "members": [
+            1.832499452536479e-10
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.4752367828054424e-10,
+            2.2042058353054838e-10
+          ]
+        },
+        "narx_se": {
+          "point": 7.5274560265195114e-06,
+          "members": [
+            7.5274560265195114e-06
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            6.483301492781902e-06,
+            8.560695493625208e-06
+          ]
+        },
+        "persistencia": {
+          "point": 0.37155061065483497,
+          "members": [
+            0.37155061065483497
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.36102745838372313,
+            0.38224916705166967
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.015815400076461286,
+          "interval": [
+            0.00791726001262563,
+            0.02502048928481174
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.0008956927133907456,
+          "interval": [
+            0.0007601049718532113,
+            0.001042598910376869
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.011960470162662726,
+          "interval": [
+            0.0022566715118447055,
+            0.031150643898990648
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.014919707363070541,
+          "interval": [
+            0.007028029406956192,
+            0.0241205698640346
+          ],
+          "verdict": "b_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": 0.003854929913798561,
+          "interval": [
+            -0.017552982358732445,
+            0.019808355082258127
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.01106477744927198,
+          "interval": [
+            -0.03025314577503624,
+            -0.0013953641413293814
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 50,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 100
+      }
+    },
+    "longo/medida/trajectory/100": {
+      "families": {
+        "arx": {
+          "point": 0.10513279319509669,
+          "members": [
+            0.10513279319509669
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.09658145242237347,
+            0.11413360747810221
+          ]
+        },
+        "frols": {
+          "point": 1.508276455173651e-05,
+          "members": [
+            1.508276455173651e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.3649943372940408e-05,
+            1.6506121529571455e-05
+          ]
+        },
+        "gru": {
+          "point": 0.0010897238617322998,
+          "members": [
+            0.0010282247828898956,
+            0.0010017516649356896,
+            0.0012393443203354412,
+            0.0010381403321193267,
+            0.0011411582083811459
+          ],
+          "diverged": false,
+          "seed_std": 9.901247179374202e-05,
+          "interval": [
+            0.0008960435671534877,
+            0.0012919323246061234
+          ]
+        },
+        "mamba1": {
+          "point": 0.013525645476901476,
+          "members": [
+            0.0030704411346938352,
+            0.0028254481084257475,
+            0.0031477418280367554,
+            0.0028864596901969327,
+            0.05569813662315412
+          ],
+          "diverged": false,
+          "seed_std": 0.02357550471035321,
+          "interval": [
+            0.0027242125469923066,
+            0.03485975093783951
+          ]
+        },
+        "mamba3": {
+          "point": 0.021538584842799923,
+          "members": [
+            0.010963613264945266,
+            0.00691905910938458,
+            0.018282123569475398,
+            0.027532124813687348,
+            0.04399600345650703
+          ],
+          "diverged": false,
+          "seed_std": 0.014802223386547318,
+          "interval": [
+            0.010980729990165302,
+            0.03404086680283758
+          ]
+        },
+        "narx_completo": {
+          "point": 2.4077753388200145e-10,
+          "members": [
+            2.4077753388200145e-10
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.9273089600535128e-10,
+            2.900991242626835e-10
+          ]
+        },
+        "narx_se": {
+          "point": 8.969959162676484e-06,
+          "members": [
+            8.969959162676484e-06
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            7.7075974049774e-06,
+            1.0209406754001344e-05
+          ]
+        },
+        "persistencia": {
+          "point": 0.38242638111760324,
+          "members": [
+            0.38242638111760324
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.3731998822368104,
+            0.39200138771386767
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.02153858460202239,
+          "interval": [
+            0.010980729759254525,
+            0.03404086654915652
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.0010897236209547658,
+          "interval": [
+            0.000896043322519902,
+            0.0012919320391867378
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.013525645236123943,
+          "interval": [
+            0.0027242123285244066,
+            0.03485975069943993
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.020448860981067622,
+          "interval": [
+            0.009873180722859688,
+            0.032935998021841065
+          ],
+          "verdict": "b_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": 0.008012939365898447,
+          "interval": [
+            -0.016198293093327945,
+            0.02729581431724296
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.012435921615169177,
+          "interval": [
+            -0.03373479529754957,
+            -0.0016748936111826815
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 100,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 100
+      }
+    },
+    "longo/medida/trajectory/200": {
+      "families": {
+        "arx": {
+          "point": 0.12419726088957138,
+          "members": [
+            0.12419726088957138
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.11349768611953946,
+            0.1355985444488941
+          ]
+        },
+        "frols": {
+          "point": 1.933810553482261e-05,
+          "members": [
+            1.933810553482261e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.7402988051839748e-05,
+            2.1236708955275018e-05
+          ]
+        },
+        "gru": {
+          "point": 0.001367025373912188,
+          "members": [
+            0.001291084934847464,
+            0.0012667142829774236,
+            0.001542861510450943,
+            0.0012693990628633808,
+            0.0014650670784217277
+          ],
+          "diverged": false,
+          "seed_std": 0.0001283459042927312,
+          "interval": [
+            0.0011048458590642066,
+            0.0016356844946855287
+          ]
+        },
+        "mamba1": {
+          "point": 0.015011399404593753,
+          "members": [
+            0.0039056139338004823,
+            0.003830903878830883,
+            0.004174445278781155,
+            0.0037608076133345656,
+            0.05938522631822168
+          ],
+          "diverged": false,
+          "seed_std": 0.02480621825502636,
+          "interval": [
+            0.0035407963239868466,
+            0.03744152587944656
+          ]
+        },
+        "mamba3": {
+          "point": 0.02816361009766235,
+          "members": [
+            0.014915534478640002,
+            0.009077605676744703,
+            0.024032883599028172,
+            0.03550589919825724,
+            0.05728612753564164
+          ],
+          "diverged": false,
+          "seed_std": 0.019097645175068463,
+          "interval": [
+            0.014520978328850711,
+            0.04451949908252833
+          ]
+        },
+        "narx_completo": {
+          "point": 4.6011315206395423e-10,
+          "members": [
+            4.6011315206395423e-10
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            2.5023953544237e-10,
+            6.880080018811546e-10
+          ]
+        },
+        "narx_se": {
+          "point": 1.102871716047541e-05,
+          "members": [
+            1.102871716047541e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            9.52958945563655e-06,
+            1.2504684085200564e-05
+          ]
+        },
+        "persistencia": {
+          "point": 0.3878367815798071,
+          "members": [
+            0.3878367815798071
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.3785524911881088,
+            0.3975524623945557
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.028163609637549197,
+          "interval": [
+            0.014520978040509957,
+            0.04451949883932756
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.001367024913799036,
+          "interval": [
+            0.001104845592206041,
+            0.0016356838963257692
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.0150113989444806,
+          "interval": [
+            0.0035407960166699936,
+            0.03744152531083286
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.026796584723750162,
+          "interval": [
+            0.01321127479551873,
+            0.04320072784186876
+          ],
+          "verdict": "b_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": 0.013152210693068597,
+          "interval": [
+            -0.01350148808730186,
+            0.03551282695336354
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.013644374030681564,
+          "interval": [
+            -0.03611090944723179,
+            -0.0022465212193632012
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 200,
+        "kind": "trajectory",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 100
+      }
+    },
+    "longo/medida/endpoint/1": {
+      "families": {
+        "arx": {
+          "point": 9.793340453175301e-06,
+          "members": [
+            9.793340453175301e-06
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            8.406602237720705e-06,
+            1.1158040014295165e-05
+          ]
+        },
+        "frols": {
+          "point": 3.805276534017748e-07,
+          "members": [
+            3.805276534017748e-07
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            3.201712586082298e-07,
+            4.4398132164428133e-07
+          ]
+        },
+        "gru": {
+          "point": 0.00047011348605701655,
+          "members": [
+            0.0004265026721437122,
+            0.00043424630288396504,
+            0.000551611711171298,
+            0.0004910381383811182,
+            0.00044716860570498927
+          ],
+          "diverged": false,
+          "seed_std": 5.194859773127077e-05,
+          "interval": [
+            0.00041056493123002667,
+            0.0005426252361572075
+          ]
+        },
+        "mamba1": {
+          "point": 0.008785054671950728,
+          "members": [
+            0.002113115883914687,
+            0.002092025345492434,
+            0.001835045825679417,
+            0.0018119836498121096,
+            0.036073102654855
+          ],
+          "diverged": false,
+          "seed_std": 0.015255124662850639,
+          "interval": [
+            0.001799219671065588,
+            0.02256118151785482
+          ]
+        },
+        "mamba3": {
+          "point": 0.0009489833247229133,
+          "members": [
+            0.0003700495284794228,
+            0.000344892068449703,
+            0.0006951810927498936,
+            0.0015314078335880164,
+            0.0018033861003475306
+          ],
+          "diverged": false,
+          "seed_std": 0.0006770761720100143,
+          "interval": [
+            0.00043389064409443,
+            0.0015051632729998687
+          ]
+        },
+        "narx_completo": {
+          "point": 6.112860016807005e-11,
+          "members": [
+            6.112860016807005e-11
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            4.031322179812427e-11,
+            8.181246588434449e-11
+          ]
+        },
+        "narx_se": {
+          "point": 7.539489844491968e-07,
+          "members": [
+            7.539489844491968e-07
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            6.540350802222138e-07,
+            8.518929544797343e-07
+          ]
+        },
+        "persistencia": {
+          "point": 0.032337033441984284,
+          "members": [
+            0.032337033441984284
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.031008312263579533,
+            0.03363974024224131
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.0009489832635943132,
+          "interval": [
+            0.0004338905781338492,
+            0.0015051632056351384
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.0004701134249284164,
+          "interval": [
+            0.0004105648773843578,
+            0.0005426251801213069
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.008785054610822128,
+          "interval": [
+            0.0017992196155034931,
+            0.022561181460523317
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.00047886983866589675,
+          "interval": [
+            -3.644442752114257e-05,
+            0.0010286621149425664
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": -0.007836071347227814,
+          "interval": [
+            -0.02165765653617986,
+            -0.0006014407913808842
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.008314941185893711,
+          "interval": [
+            -0.022088993645386527,
+            -0.001343428073945799
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 1,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 100
+      }
+    },
+    "longo/medida/endpoint/10": {
+      "families": {
+        "arx": {
+          "point": 0.016826197782211255,
+          "members": [
+            0.016826197782211255
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.015170136906686034,
+            0.018414091463544918
+          ]
+        },
+        "frols": {
+          "point": 6.4944765096558005e-06,
+          "members": [
+            6.4944765096558005e-06
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            5.844678791263658e-06,
+            7.183229555245033e-06
+          ]
+        },
+        "gru": {
+          "point": 0.0007997049785156245,
+          "members": [
+            0.0007652101895833599,
+            0.0007116428466827381,
+            0.0009010395474369021,
+            0.0007859537355568873,
+            0.0008346785733182347
+          ],
+          "diverged": false,
+          "seed_std": 7.180837938782405e-05,
+          "interval": [
+            0.0006600341821306055,
+            0.0009603165863623011
+          ]
+        },
+        "mamba1": {
+          "point": 0.011805245660447527,
+          "members": [
+            0.002167652065488953,
+            0.001956789783569627,
+            0.002091395724169983,
+            0.002208874342374187,
+            0.05060151638663489
+          ],
+          "diverged": false,
+          "seed_std": 0.021687987105647216,
+          "interval": [
+            0.001959729667014202,
+            0.03131425779681929
+          ]
+        },
+        "mamba3": {
+          "point": 0.009508472850144997,
+          "members": [
+            0.004149972155817745,
+            0.003174810985184869,
+            0.007579401942396615,
+            0.013458026779030824,
+            0.019180152388294933
+          ],
+          "diverged": false,
+          "seed_std": 0.0067396305203572295,
+          "interval": [
+            0.0045382849260762765,
+            0.015074651331716251
+          ]
+        },
+        "narx_completo": {
+          "point": 1.5362905369362122e-10,
+          "members": [
+            1.5362905369362122e-10
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.0582267779843424e-10,
+            2.0770081938943889e-10
+          ]
+        },
+        "narx_se": {
+          "point": 6.397148651198443e-06,
+          "members": [
+            6.397148651198443e-06
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            5.719740817089002e-06,
+            7.132994168586921e-06
+          ]
+        },
+        "persistencia": {
+          "point": 0.3006069017510076,
+          "members": [
+            0.3006069017510076
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.2876733228079462,
+            0.3135708099111779
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.009508472696515943,
+          "interval": [
+            0.004538284804824376,
+            0.015074651150629323
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.0007997048248865708,
+          "interval": [
+            0.0006600340786022969,
+            0.0009603164397386064
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.011805245506818473,
+          "interval": [
+            0.0019597295016460874,
+            0.03131425762575476
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.008708767871629372,
+          "interval": [
+            0.0037349318731949026,
+            0.01426519205761212
+          ],
+          "verdict": "b_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": -0.0022967728103025307,
+          "interval": [
+            -0.023072928215256094,
+            0.011350547122148943
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.011005540681931903,
+          "interval": [
+            -0.030513642416899567,
+            -0.0011808847969461264
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 10,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 100
+      }
+    },
+    "longo/medida/endpoint/50": {
+      "families": {
+        "arx": {
+          "point": 0.11405770447120799,
+          "members": [
+            0.11405770447120799
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.10501709863689039,
+            0.12384639065311147
+          ]
+        },
+        "frols": {
+          "point": 1.5976838290714223e-05,
+          "members": [
+            1.5976838290714223e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.4222190163103104e-05,
+            1.7741078332674818e-05
+          ]
+        },
+        "gru": {
+          "point": 0.0010813231894773044,
+          "members": [
+            0.0010227894484935722,
+            0.000989540286209087,
+            0.0012417308925414703,
+            0.001017142939719231,
+            0.001135412380423161
+          ],
+          "diverged": false,
+          "seed_std": 0.00010562395136094991,
+          "interval": [
+            0.0008901881862811387,
+            0.0012829687535010788
+          ]
+        },
+        "mamba1": {
+          "point": 0.013900061579886483,
+          "members": [
+            0.0031395359098403425,
+            0.0028015890349141646,
+            0.0031619165940132855,
+            0.0027867925650079894,
+            0.05761047379565663
+          ],
+          "diverged": false,
+          "seed_std": 0.0244355153799468,
+          "interval": [
+            0.002693952148516912,
+            0.03601855080887204
+          ]
+        },
+        "mamba3": {
+          "point": 0.021947154810795146,
+          "members": [
+            0.010963358703420507,
+            0.007048789647966099,
+            0.01879214439642644,
+            0.027768264426192756,
+            0.04516321687996992
+          ],
+          "diverged": false,
+          "seed_std": 0.015210440553468542,
+          "interval": [
+            0.01115167347341189,
+            0.03490663516108085
+          ]
+        },
+        "narx_completo": {
+          "point": 2.474584827934627e-10,
+          "members": [
+            2.474584827934627e-10
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.954649485013101e-10,
+            3.009536594225462e-10
+          ]
+        },
+        "narx_se": {
+          "point": 1.0087484675038256e-05,
+          "members": [
+            1.0087484675038256e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            8.554274337142167e-06,
+            1.1556220652780094e-05
+          ]
+        },
+        "persistencia": {
+          "point": 0.3221786144803608,
+          "members": [
+            0.3221786144803608
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.3114728782191188,
+            0.3321017812827657
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.021947154563336662,
+          "interval": [
+            0.011151673221850036,
+            0.034906634915465945
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.0010813229420188217,
+          "interval": [
+            0.0008901879945799586,
+            0.0012829684608660645
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.013900061332428,
+          "interval": [
+            0.0026939519224867185,
+            0.036018550531242914
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.020865831621317842,
+          "interval": [
+            0.010060226149059173,
+            0.03382652648510199
+          ],
+          "verdict": "b_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": 0.008047093230908664,
+          "interval": [
+            -0.01700680609701051,
+            0.02797201009153585
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.012818738390409179,
+          "interval": [
+            -0.034921450574052215,
+            -0.001637518801413076
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 50,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 100
+      }
+    },
+    "longo/medida/endpoint/100": {
+      "families": {
+        "arx": {
+          "point": 0.13204392815792262,
+          "members": [
+            0.13204392815792262
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.11976409857635231,
+            0.1449818229658965
+          ]
+        },
+        "frols": {
+          "point": 1.955559375357771e-05,
+          "members": [
+            1.955559375357771e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.780717238955393e-05,
+            2.1265156020521884e-05
+          ]
+        },
+        "gru": {
+          "point": 0.001330564132641562,
+          "members": [
+            0.0012382915076400226,
+            0.0012672329807760549,
+            0.0015134163128855517,
+            0.0012670599676116872,
+            0.0013668198942944937
+          ],
+          "diverged": false,
+          "seed_std": 0.00011325551992115321,
+          "interval": [
+            0.001063231114382983,
+            0.0015957201530902797
+          ]
+        },
+        "mamba1": {
+          "point": 0.015573812274869096,
+          "members": [
+            0.003819385908454342,
+            0.0036424735589438094,
+            0.004018987747493101,
+            0.0034877840493388722,
+            0.06290043011011535
+          ],
+          "diverged": false,
+          "seed_std": 0.02645712657587657,
+          "interval": [
+            0.003403372796101644,
+            0.039515489587252886
+          ]
+        },
+        "mamba3": {
+          "point": 0.028516474455471553,
+          "members": [
+            0.015020966770955317,
+            0.009000660173546346,
+            0.024742517203703296,
+            0.03564098045769991,
+            0.05817724767145291
+          ],
+          "diverged": false,
+          "seed_std": 0.019414933309396608,
+          "interval": [
+            0.014616857097925767,
+            0.04508622701994057
+          ]
+        },
+        "narx_completo": {
+          "point": 3.058989895256806e-10,
+          "members": [
+            3.058989895256806e-10
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            2.506812004714574e-10,
+            3.599534293495548e-10
+          ]
+        },
+        "narx_se": {
+          "point": 1.0730056194347682e-05,
+          "members": [
+            1.0730056194347682e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            9.225873763689148e-06,
+            1.2161530020800304e-05
+          ]
+        },
+        "persistencia": {
+          "point": 0.3739857383933621,
+          "members": [
+            0.3739857383933621
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.3561566105970362,
+            0.3910308861109205
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.028516474149572563,
+          "interval": [
+            0.014616856770138026,
+            0.04508622672366207
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.0013305638267425725,
+          "interval": [
+            0.0010632308785245054,
+            0.0015957198099168374
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.015573811968970105,
+          "interval": [
+            0.0034033724432228564,
+            0.039515489232725444
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.027185910322829993,
+          "interval": [
+            0.013308193604403022,
+            0.043757710639367516
+          ],
+          "verdict": "b_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": 0.012942662180602457,
+          "interval": [
+            -0.015131683465826239,
+            0.036475617919136887
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.014243248142227534,
+          "interval": [
+            -0.0382004207909283,
+            -0.0021168213028541862
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 100,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 100
+      }
+    },
+    "longo/medida/endpoint/200": {
+      "families": {
+        "arx": {
+          "point": 0.14424771993440727,
+          "members": [
+            0.14424771993440727
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.13052580863294602,
+            0.15805332210138104
+          ]
+        },
+        "frols": {
+          "point": 2.4052564288230298e-05,
+          "members": [
+            2.4052564288230298e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            2.1281043925886686e-05,
+            2.6747391358789356e-05
+          ]
+        },
+        "gru": {
+          "point": 0.0017990057590594251,
+          "members": [
+            0.0017095293515376028,
+            0.0016641516505862255,
+            0.0020286868330368904,
+            0.0016580346660099,
+            0.0019346262941265077
+          ],
+          "diverged": false,
+          "seed_std": 0.00017118033796702104,
+          "interval": [
+            0.0013246740133747881,
+            0.0023074213616712785
+          ]
+        },
+        "mamba1": {
+          "point": 0.016492051152242126,
+          "members": [
+            0.004829394792734916,
+            0.005273341621378707,
+            0.0054888472834463825,
+            0.004663407937365394,
+            0.06220526412628523
+          ],
+          "diverged": false,
+          "seed_std": 0.025556614275912964,
+          "interval": [
+            0.004455354081779551,
+            0.03968768251092593
+          ]
+        },
+        "mamba3": {
+          "point": 0.03603968477223796,
+          "members": [
+            0.019941490786241394,
+            0.011681162849761765,
+            0.030606664839001013,
+            0.045712449973677495,
+            0.07225665541250814
+          ],
+          "diverged": false,
+          "seed_std": 0.023912541136681037,
+          "interval": [
+            0.018707976776972095,
+            0.05688496495151333
+          ]
+        },
+        "narx_completo": {
+          "point": 7.810571820199279e-10,
+          "members": [
+            7.810571820199279e-10
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            2.938887925567e-10,
+            1.2643205560419536e-09
+          ]
+        },
+        "narx_se": {
+          "point": 1.3415656360833724e-05,
+          "members": [
+            1.3415656360833724e-05
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            1.1189063245580504e-05,
+            1.568418080613551e-05
+          ]
+        },
+        "persistencia": {
+          "point": 0.39598831018122077,
+          "members": [
+            0.39598831018122077
+          ],
+          "diverged": false,
+          "seed_std": null,
+          "interval": [
+            0.3783293712688842,
+            0.41446407613649044
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "a": "mamba3",
+          "b": "narx_completo",
+          "difference": 0.03603968399118078,
+          "interval": [
+            0.018707976035214402,
+            0.05688496388169267
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "gru",
+          "b": "narx_completo",
+          "difference": 0.001799004978002243,
+          "interval": [
+            0.0013246736745791982,
+            0.002307420082974122
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba1",
+          "b": "narx_completo",
+          "difference": 0.016492050371184945,
+          "interval": [
+            0.004455353719754511,
+            0.03968768212740071
+          ],
+          "verdict": "b_menor",
+          "tipo": "rede contra o melhor tradicional",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "mamba3",
+          "b": "gru",
+          "difference": 0.03424067901317854,
+          "interval": [
+            0.017015878659120617,
+            0.05506366211043222
+          ],
+          "verdict": "b_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": true
+        },
+        {
+          "a": "mamba3",
+          "b": "mamba1",
+          "difference": 0.019547633619995838,
+          "interval": [
+            -0.009990575809527863,
+            0.04569849331176015
+          ],
+          "verdict": "equivalentes",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        },
+        {
+          "a": "gru",
+          "b": "mamba1",
+          "difference": -0.0146930453931827,
+          "interval": [
+            -0.03794675029948184,
+            -0.002787642963702202
+          ],
+          "verdict": "a_menor",
+          "tipo": "entre redes",
+          "comparacao_do_h3": false
+        }
+      ],
+      "settings": {
+        "horizon_steps": 200,
+        "kind": "endpoint",
+        "resamples": 10000,
+        "seed": 20261129,
+        "confidence": 0.95,
+        "trajectories": 20,
+        "origins_per_trajectory": 100
+      }
+    }
+  },
+  "confianca_h3": 0.95,
+  "intervalos_na_confianca_do_h3": null
+}
