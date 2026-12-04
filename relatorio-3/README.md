@@ -14,6 +14,8 @@
 
 **Atualização de 04/12/2026, fase exploratória (adendo de 02/12):** com apoio do assistente, depois da leitura única dos testes novos (04/12, das 12h10 às 12h18, commit `2ea5c64`), entrou no `.tex` a seção 11, "Análises posteriores ao teste": o que a fase fez e por quê, a execução no PC e no Colab, a validação (Mamba-1 nos cinco cenários, extensões de taxa e treinos de 600 épocas), os testes novos do E005, do E006, do E008a e do E008b, a latência de um passo e as limitações da fase. **Tudo nessa seção é exploratório e descritivo: os vereditos de 29/11 não mudam (H1 e H2 sustentadas, H3 refutada).** Mudaram também o resumo, a discussão (subseção nova 12.7), a conclusão, os trechos que diziam que essas análises ficavam para depois e os apêndices A (subseção nova A.7, o adendo), B e C. Com a seção nova, a Discussão passou a ser a seção 12, e a Conclusão, a 13. Os números vêm só de arquivos já gravados em `resultados/` (JSON e `resumo.md`); nenhum arquivo de `teste-final/`, de `resultados/e00N-teste-novo-dados-v1/` nem de `dados-externos/silverbox/convertido/` foi aberto, nenhum `.npz` ou `.pkl` foi lido, e nenhum teste foi relido. Detalhe na seção "Escrito em 04/12, fase exploratória" abaixo. Entrou em commit local no ramo `a3-ensaios`, sem push.
 
+**Revisão de 04/12/2026, à tarde (registros de treino):** a pedido de Vinicius ("Reescreva o relatório final levando em conta os resultados dos testes"), com apoio do assistente, o `.tex` ganhou a subseção 11.5, "Registros de treino: onde aparece a diferença entre as redes" (`sec:pos-treino`), e o resultado dela foi levado ao resumo, à introdução, à discussão, à conclusão, às limitações e aos trabalhos futuros. **Os vereditos de 29/11 não mudam, e nenhum número já escrito foi alterado.** A análise é descritiva, não estava no adendo de 02/12 e foi feita depois da leitura dos testes novos; usa só os `treino.json` das buscas (fase de validação). Nenhum treino novo rodou, nenhum arquivo de `teste-final/`, de `resultados/e00N-teste-novo-dados-v1/` nem de `dados-externos/silverbox/convertido/` foi aberto, e nenhum `.npz`, `.pkl` ou `.pt` foi lido. As seções de método (2 a 9) ficaram como estavam, a menos de uma remissão na 6.2. Detalhe na seção "Revisão de 04/12: registros de treino" abaixo. Entrou em commit local no ramo `a3-ensaios`, sem push.
+
 ## Compilar no Overleaf
 
 O PC não tem LaTeX.
@@ -30,6 +32,8 @@ O PC não tem LaTeX.
 - Dez linhas passavam da margem, a maioria com caminhos longos em `\path`. Entraram `\PassOptionsToPackage{hyphens}{url}` e `\emergencystretch`, e o `\tabcolsep` de `tab:literatura` e de `tab:tempo-redes` ficou menor.
 
 **Compilação local de 04/12/2026.** Com o mesmo Tectonic 0.17.0, depois da seção 11: 66 páginas, nenhum erro, nenhuma referência ou citação indefinida, nenhuma linha além da margem. Os únicos avisos são de linha frouxa (`Underfull \hbox`), em tabelas e referências que já existiam. Entrou um `\clearpage` antes da seção 11, para a Tabela 30 e a Figura 7, dos resultados confirmatórios, não caírem dentro da seção exploratória. Não há pacote, figura nem `\input` novos: as dez tabelas novas usam `tabularx` e `booktabs`, que o preâmbulo já carregava. `relatorio-3.pdf` (fora do Git) foi substituído pela versão de 66 páginas.
+
+**Compilação local de 04/12/2026, depois da revisão.** Com o mesmo Tectonic 0.17.0: 70 páginas, nenhum erro, nenhuma referência ou citação indefinida, nenhuma linha além da margem (`Overfull`: 0). A tabela nova (`tab:pos-treino`, Tabela 40) usa `tabular*` com `\footnotesize` e `\tabcolsep` de 4pt: com `tabularx`, a coluna da taxa ficava estreita e quebrava "3 × 10⁻³" em três linhas. A página da tabela foi olhada no PDF. Com a subseção nova, a latência passou a ser a 11.6 (Tabela 41), e as limitações da fase, a 11.7. `relatorio-3.pdf` (fora do Git) foi substituído pela versão de 70 páginas.
 
 O Overleaf, com pdfLaTeX, continua sendo a verificação final. As fontes são as mesmas (Latin Modern), então a paginação deve ficar muito próxima.
 
@@ -54,6 +58,42 @@ Resolvidas nesta passada: **31 marcas `\pendente` e as 2 `\figurapendente`** (li
 - **Seção 11.6:** ler o saldo de unidades na página do Colab, para registrar o gasto da fase e conferir o teto de 100 unidades do adendo.
 - **Apêndice A.7:** atualizar a frase de que o adendo não tinha sido visto pelos outros integrantes nem pelo orientador.
 - **Apêndice C:** a suíte de testes inteira não rodou de novo depois da fase exploratória; rodar e registrar a contagem.
+
+**Depois da revisão de 04/12, à tarde, são 19 marcas `\pendente`:** as 18 acima e 1 nova. A marca do saldo do Colab continua igual, agora na seção 11.7 (as limitações da fase mudaram de número).
+
+- **Seção 11.5:** a análise dos registros de treino não está no adendo de 02/12; Vinicius decide se a registra nele, numa nota datada.
+
+## Revisão de 04/12: registros de treino
+
+Fontes: os `treino.json` das seis configurações da grade original (taxas 10⁻³, 3×10⁻³ e 10⁻²; perdas de um e de vários passos), sementes 1 e 2, de `resultados/e00N-mamba3-v1/`, `e00N-mamba1-v1/` e `e00N-gru-v1/` nos cinco cenários (a GRU do E006 está em `e006-gru-v2/`): 180 arquivos. Para os treinos longos, os `treino.json` de `resultados/e006-mamba3-600ep-v1/` e `e007-mamba3-600ep-v1/`. Campos usados: `epocas[].perda_treino`, `normalizacao.y.std`, `melhor_rmse_validacao_m`, `status`, `epocas_executadas` e `melhor_epoca`. Para a descrição dos blocos: `experimentos/mamba3_referencia.py` e `experimentos/mamba1_referencia.py`. Cada número tem `% fonte:` no `.tex`. Valores em mV no E007.
+
+**Medida.** Perda final de um treino: a menor `perda_treino` das dez últimas épocas executadas. Na perda de vários passos, a raiz dela vezes o desvio-padrão da saída no treino dá um RMSE de 50 passos aproximado nos dados de treino, na unidade da saída. A Tabela 40 mostra, por cenário e taxa, a média das sementes 1 e 2 desse RMSE e da nota de validação do mesmo treino.
+
+**O que a análise mostra.** Nas 13 combinações de cenário e taxa em que as seis execuções foram até a época 300, o RMSE de treino do Mamba-3 é maior que o do Mamba-1 e que o da GRU, e a nota de validação fica perto do RMSE de treino (razão de 0,95 a 1,2 fora do E005; de 1,33 a 1,76 no E005). A ordem GRU, Mamba-1 e Mamba-3 já está no ajuste aos dados de treino: a diferença não é de generalização. Com 600 épocas, o ajuste do Mamba-3 melhora, mas não alcança a GRU. A causa não foi identificada; a diferença de estrutura entre os blocos (duas cabeças, com um decaimento cada, no Mamba-3 deste tamanho; 2.688 estados com taxa própria e uma convolução de 4 amostras no Mamba-1) é hipótese, sem ablação.
+
+| Onde no `.tex` | O que mudou |
+|---|---|
+| Cabeçalho e resumo | nota da revisão; uma frase no fim do resumo sobre os registros de treino |
+| Seção 1.1 | data da revisão; parágrafo novo, "O resultado, em resumo" |
+| Seção 6.2 (`sec:arquiteturas`) | remissão: os hiperparâmetros do bloco não entram na busca; diferenças entre os blocos na 11.5 |
+| 11.1 (`sec:pos-oque`) | aviso de que a análise dos registros de treino não estava no adendo |
+| 11.5 (`sec:pos-treino`), nova | medida; Tabela 40; leitura da perda de vários passos, da de um passo e dos treinos de 600 épocas; o que a análise mostra e o que não mostra; diferenças entre os blocos e a hipótese |
+| 11.7 (`sec:pos-limitacoes`) | item novo sobre a análise; "arquitetura e tamanho" virou "tamanho das redes e hiperparâmetros dos blocos" |
+| Discussão 12.1, 12.3 e 12.5 | os testes novos repetem o quadro da GRU e o do E008; estado das quatro hipóteses de 29/11 |
+| Discussão 12.7 (`sec:disc-pos-teste`) | três parágrafos novos: a diferença já aparece no ajuste; por que o Mamba-1 pode ficar à frente do Mamba-3; o que foi conferido |
+| Conclusão (seção 13) | "Depois do teste", "Alcance", um item em "o trabalho entrega" e as ablações dos blocos em trabalhos futuros |
+
+**Como os números foram conferidos.** As linhas da Tabela 40 foram geradas por script a partir dos `treino.json`, com quatro algarismos significativos. Um segundo script refaz as contas e confere a subseção 11.5: as 15 linhas da tabela, as contagens (88 de 90 treinos até a época 300; 13 combinações comparáveis; 11, 1 e 1 na comparação entre Mamba-1 e GRU; 13 de 15 e 26 de 28 nas perdas finais), as faixas das razões, os números do E005 com a perda de um passo, os dos treinos de 600 épocas e a aritmética dos blocos; no fim, verifica que não sobra `\num` nem `\SI` da subseção sem conferência. Resultado: 51 conferências certas, nenhum erro. Os números citados fora da 11.5 (na 12.7 e na conclusão) repetem os dela ou os de tabelas que já existiam. Os scripts (`perda_treino.py`, `tabela_treino.py` e `confere_treino.py`) ficaram fora do repositório, no diretório temporário da sessão.
+
+**Ressalvas.**
+
+- A análise é posterior à leitura dos testes novos e não estava no adendo (marca `\pendente` na 11.5).
+- Usa duas sementes por configuração e não tem intervalo de confiança.
+- O RMSE de treino é aproximado: a perda é a média dos lotes de uma época, com os pesos ainda mudando; as origens de treino são tomadas a cada 64 amostras, e as de validação, a cada 16; a nota de validação é a do melhor ponto.
+- Duas das 15 combinações da perda de vários passos ficam fora das contas: Mamba-3 do E006 com taxa 10⁻² (semente 1, perda não finita na época 124) e Mamba-1 do E008b com taxa 10⁻² (semente 2, parada pela validação na época 150).
+- Na perda de um passo, os treinos param em épocas diferentes, e seis do Mamba-1 foram cortados pelo teto de tempo.
+- A análise não separa a capacidade do bloco da dificuldade de otimizá-lo. Nenhuma ablação foi feita; testar a hipótese exige treinos novos e, para valer como teste, dados de teste novos.
+- A suíte de testes não rodou nesta passada (nenhum código mudou), e a compilação no Overleaf continua por fazer.
 
 ## Escrito em 04/12, fase exploratória (adendo de 02/12)
 
