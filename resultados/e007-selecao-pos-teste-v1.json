@@ -1,0 +1,1483 @@
+{
+  "formato": "tcc-ssm/selecao-congelada/v1",
+  "congelada": true,
+  "cenario": "E007",
+  "criada_em": "2026-12-03T22:16:15.895861-03:00",
+  "criterio": "RMSE da trajetória simulada no horizonte de escolha, na validação, contra a medição",
+  "dados": {
+    "diretorio": "../dados-externos/silverbox/e007",
+    "desenvolvimento_sha256": "fbe8152014d36ce1766041ab37f90b582564f63019b63570113bc7f7f23aa8e4",
+    "teste_final_sha256": "51138f34210ddae904330ec132f540e60a4a674b7d2797a03aa10f0639f6f0f8",
+    "configuracao_sha256": "cc334f3b1a018a3e8113851d3bb78f4034a17c1a2d6c552e59e3152001dbcf61"
+  },
+  "codigo_sha256": {
+    "experimentos/avaliar_teste_final.py": "0da7084b972d1d65d12c3273da76de2f8a05e1565b85028e917a64c461b51c84",
+    "experimentos/congelar_pos_teste.py": "4b921566e818f701113078bf45f5eb06099675b212b04fbfc8a4899894588a94",
+    "experimentos/congelar_selecao_v2.py": "0b296fb31e992b1b5d3df87ade004fdb255578c0a6b052b41bcaeac9f63b03b5",
+    "experimentos/dados_silverbox.py": "423e61823bb7d9d607b987822db5f6173b18a7b0c2d19bc4eac653eef8564728",
+    "experimentos/experimento_duffing.py": "3620466e153d40bb80534fab2c30e21e72fc54e6ffa04189c893f72a226a0b9b",
+    "experimentos/experimento_linear.py": "6b86d97eb62ef3fcaa50ef879df47740e65d92b66444ad2426f3c71ee10a9ef5",
+    "experimentos/experimento_mamba3.py": "56d1d8fb9c75fc667222b2520a0315db98b910a4583e6491d871a9acbcb7c198",
+    "experimentos/experimento_neural_v2.py": "4fdf0b14135dd8befd09ebad2723a5fed868d3cac6c7f9d25395f25f009c1339",
+    "experimentos/experimento_pos_teste.py": "4742347287f59a63cf6133e129029b4b84fa9a6ca508a66af23380c79c316680",
+    "experimentos/experimento_tradicionais_v2.py": "f21adca4122dbbcfcc74a465328d1a2b83a13b04d7863c256fb5361dde4049a8",
+    "experimentos/mamba1_referencia.py": "4b7edab8cb4a4eab3841df6b7228dd83c5275063447cf0da500555dbdb75dc07",
+    "experimentos/mamba3_referencia.py": "f969446987d251abdbd420a4914e9958649ca33420bca9933542ea923d0d2e0a",
+    "experimentos/protocolo_v2.py": "9a835f67f565e8cfff5febef8f3bb8a5c2ef49df312f31d4390e448cc433a93c",
+    "experimentos/redes_pos_teste.py": "a5c953ba1952612fcd694d06c1015a84f38bccf2226aa6455390b68bf0b45a10",
+    "experimentos/teste_novo_pos_teste.py": "88cf03192128c71af5516ad4772d4a94f6de17159f93a50cf1d4d3542011b66d",
+    "experimentos/tradicionais_v2.py": "262638b23ed4ae72477e7f634308989daafc4e9384cf3ecd08c1283dc2772e73",
+    "experimentos/treino_neural_v2.py": "50b8e5cd110714c27dffc39efae5dc2d593cd74815efef01d63240d5bbd6187d"
+  },
+  "familias": {
+    "persistencia": {
+      "adaptador": "persistencia",
+      "escolha": {},
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.07692062202155084,
+        "horizonte_passos": 50,
+        "criterio": "persistência; relatada, não compete"
+      },
+      "membros": [
+        {
+          "semente": null,
+          "artefatos": {}
+        }
+      ]
+    },
+    "arx": {
+      "adaptador": "tradicionais_v2:load_arx_medido",
+      "escolha": {
+        "familia": "arx",
+        "estrutura": {
+          "output_order": 16,
+          "input_order": 32
+        },
+        "variante": "medido",
+        "modelo": "ARX(16,32) [medido]",
+        "parametros": 49,
+        "estado_inicial": null
+      },
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.0037188304594288507,
+        "horizonte_passos": 50,
+        "criterio": "RMSE da trajetória de 50 passos na validação, contra a medição"
+      },
+      "membros": [
+        {
+          "semente": null,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-tradicionais-v1/modelos/arx-ny16-nu32.json",
+              "sha256": "3f0251992f3039291a0ba0e5ace7a5f3d8f3fb8eefe4c812b193d82a992c10f1"
+            }
+          }
+        }
+      ]
+    },
+    "narx_completo": {
+      "adaptador": "tradicionais_v2:load_narx_completo_medido",
+      "escolha": {
+        "familia": "narx_completo",
+        "estrutura": {
+          "order": 2,
+          "degree": 4
+        },
+        "variante": "medido",
+        "modelo": "NARX(2,2) grau 4 [medido]",
+        "parametros": 70,
+        "estado_inicial": null
+      },
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.0031700548120778445,
+        "horizonte_passos": 50,
+        "criterio": "RMSE da trajetória de 50 passos na validação, contra a medição"
+      },
+      "membros": [
+        {
+          "semente": null,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-tradicionais-v1/modelos/narx-n02-g4.json",
+              "sha256": "5f4929e8a5b4e95fde9e2da782e1978615075c1ba17fa1bf6a9547a1a83822e5"
+            }
+          }
+        }
+      ]
+    },
+    "frols": {
+      "adaptador": "tradicionais_v2:load_frols_medido",
+      "escolha": {
+        "familia": "frols",
+        "estrutura": {
+          "dictionary_order": 10,
+          "dictionary_degree": 3,
+          "n_terms": 30,
+          "output_lags": 9,
+          "input_lags": 10
+        },
+        "variante": "medido",
+        "modelo": "FROLS 30 termos (dic. 10,3) [medido]",
+        "parametros": 30,
+        "estado_inicial": null
+      },
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.0004723679080991287,
+        "horizonte_passos": 50,
+        "criterio": "RMSE da trajetória de 50 passos na validação, contra a medição"
+      },
+      "membros": [
+        {
+          "semente": null,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-tradicionais-v1/modelos/frols-n10-g3-k30.json",
+              "sha256": "052fb98f2255e7131bc896a404849d5f10ce2f839b8e89b232ab35012c42cd99"
+            }
+          }
+        }
+      ]
+    },
+    "narx_se": {
+      "adaptador": "tradicionais_v2:load_narx_se_medido",
+      "escolha": {
+        "familia": "narx_se",
+        "estrutura": {
+          "start_model": "FROLS 30 termos (dic. 10,3)",
+          "start_artifact": "modelos/frols-n10-g3-k30.json",
+          "start_variant": "medido",
+          "dictionary_order": 10,
+          "dictionary_degree": 3,
+          "n_terms": 30
+        },
+        "variante": "medido",
+        "modelo": "NARX-SE 30 termos (dic. 10,3) [medido]",
+        "parametros": 30,
+        "estado_inicial": null
+      },
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.0003099120061653346,
+        "horizonte_passos": 50,
+        "criterio": "RMSE da trajetória de 50 passos na validação, contra a medição"
+      },
+      "membros": [
+        {
+          "semente": null,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-tradicionais-v1/modelos/narx-se-n10-g3-k30.json",
+              "sha256": "d65b8c50426168d0d24ea777189d9e6f5f89eed38b6220cbc2a7c3d6cfa2015c"
+            }
+          }
+        }
+      ]
+    },
+    "mamba3": {
+      "adaptador": "treino_neural_v2:load_member",
+      "escolha": {
+        "familia": "mamba3",
+        "rotulo": "lr1e-2-multi_step",
+        "taxa": 0.01,
+        "perda": "multi_step",
+        "arquitetura": {
+          "d_model": 64,
+          "n_layers": 1,
+          "d_state": 64,
+          "expand": 2,
+          "headdim": 64
+        },
+        "trajetorias_treino": 24,
+        "sementes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "modo": "busca",
+        "natureza": "confirmatória (pré-registro, seção 6.4)",
+        "max_epocas": 300,
+        "taxa_na_borda": true
+      },
+      "membros": [
+        {
+          "semente": 1,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba3-v1/treinos/lr1e-2-multi_step/semente1/modelo.pt",
+              "sha256": "0809bf230d06d8a2575adf3e23397fdb3e19464da8a5ad4ec293a6eaac2a6c1e"
+            }
+          }
+        },
+        {
+          "semente": 2,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba3-v1/treinos/lr1e-2-multi_step/semente2/modelo.pt",
+              "sha256": "368d536bb4a74d91a4c99458f52af0b9d9c5bfaedffa707e5d8572d3b014dad1"
+            }
+          }
+        },
+        {
+          "semente": 3,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba3-v1/treinos/lr1e-2-multi_step/semente3/modelo.pt",
+              "sha256": "631e5558752d2cf8aa787b01badaf44f47b8851585fe381547752c8fb5d3515d"
+            }
+          }
+        },
+        {
+          "semente": 4,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba3-v1/treinos/lr1e-2-multi_step/semente4/modelo.pt",
+              "sha256": "c32b74880897824de364a621e5549068643a25e7542ce06e1c62d70ba0be41b7"
+            }
+          }
+        },
+        {
+          "semente": 5,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba3-v1/treinos/lr1e-2-multi_step/semente5/modelo.pt",
+              "sha256": "be9dfe92a4934aac343f33091642d502ea4af964cbf2401bdb5d7e7e9a2c1173"
+            }
+          }
+        }
+      ],
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.0015114327708401268,
+        "horizonte_passos": 50,
+        "criterio": "média, entre as sementes, do RMSE da trajetória de 50 passos na validação, no melhor ponto",
+        "por_semente": {
+          "1": 0.001494007837609596,
+          "2": 0.001414215345820411,
+          "3": 0.001435431431104854,
+          "4": 0.0017320153719654697,
+          "5": 0.0014814938677003035
+        },
+        "registrado_no_treino": {
+          "1": 0.001494007837609596,
+          "2": 0.001414215345820411,
+          "3": 0.001435431431104854,
+          "4": 0.0017320153719654697,
+          "5": 0.0014814938677003035
+        },
+        "maior_diferenca_relativa_treino_recalculo": 0.0,
+        "nota_etapa_1_sementes_1_2": 0.0014541115917150035,
+        "descartada": false
+      }
+    },
+    "gru": {
+      "adaptador": "treino_neural_v2:load_member",
+      "escolha": {
+        "familia": "gru",
+        "rotulo": "lr3e-3-one_step",
+        "taxa": 0.003,
+        "perda": "one_step",
+        "arquitetura": {
+          "input_size": 2,
+          "hidden_size": 106
+        },
+        "trajetorias_treino": 24,
+        "sementes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "modo": "busca",
+        "natureza": "confirmatória (pré-registro, seção 6.4)",
+        "max_epocas": 1000,
+        "taxa_na_borda": false
+      },
+      "membros": [
+        {
+          "semente": 1,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-gru-v1/treinos/lr3e-3-one_step/semente1/modelo.pt",
+              "sha256": "6d533790acfcdda53ddd39ced9d4462c68c795931ad98661bfc761c36bea8307"
+            }
+          }
+        },
+        {
+          "semente": 2,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-gru-v1/treinos/lr3e-3-one_step/semente2/modelo.pt",
+              "sha256": "822f245a3d60b72b2f891ee6355b318d192a530eed7dff2574e358dee29c8a9c"
+            }
+          }
+        },
+        {
+          "semente": 3,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-gru-v1/treinos/lr3e-3-one_step/semente3/modelo.pt",
+              "sha256": "7f417a01541b24742dd23ce2b45cd352f34c2a19d4ea30b587f133af1f8a6608"
+            }
+          }
+        },
+        {
+          "semente": 4,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-gru-v1/treinos/lr3e-3-one_step/semente4/modelo.pt",
+              "sha256": "bb778654edb6735576583615efd1ef6789f60fce5c029c05f5a4dd8354e4d144"
+            }
+          }
+        },
+        {
+          "semente": 5,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-gru-v1/treinos/lr3e-3-one_step/semente5/modelo.pt",
+              "sha256": "11f6a972a8937abf3709945cc1fcf3a8a732dbff5c3dda997be8148f43742636"
+            }
+          }
+        }
+      ],
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.0003607473176918865,
+        "horizonte_passos": 50,
+        "criterio": "média, entre as sementes, do RMSE da trajetória de 50 passos na validação, no melhor ponto",
+        "por_semente": {
+          "1": 0.00036160375541892246,
+          "2": 0.00042297634896009886,
+          "3": 0.0003440003467752997,
+          "4": 0.0003832483548104812,
+          "5": 0.00029190778249463007
+        },
+        "registrado_no_treino": {
+          "1": 0.00036160375541892246,
+          "2": 0.00042297634896009886,
+          "3": 0.0003440003467752997,
+          "4": 0.0003832483548104812,
+          "5": 0.00029190778249463007
+        },
+        "maior_diferenca_relativa_treino_recalculo": 0.0,
+        "nota_etapa_1_sementes_1_2": 0.00039229005218951063,
+        "descartada": false
+      }
+    },
+    "mamba1": {
+      "adaptador": "redes_pos_teste:load_member",
+      "escolha": {
+        "familia": "mamba1",
+        "rotulo": "lr1e-2-multi_step",
+        "taxa": 0.01,
+        "perda": "multi_step",
+        "arquitetura": {
+          "d_model": 64,
+          "n_layers": 1,
+          "d_state": 21,
+          "d_conv": 4,
+          "expand": 2
+        },
+        "trajetorias_treino": 24,
+        "sementes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "modo": "busca",
+        "natureza": "exploratória pós-teste (adendo de 02/12/2026); não muda H1–H3",
+        "max_epocas": 300,
+        "max_minutos": 120,
+        "grade_de_taxas": [
+          0.001,
+          0.003,
+          0.01,
+          0.03
+        ],
+        "taxa_na_borda": false,
+        "origem_dos_membros": {
+          "1": "esta execução",
+          "2": "esta execução",
+          "3": "esta execução",
+          "4": "esta execução",
+          "5": "esta execução"
+        },
+        "extensao": {
+          "feita": true,
+          "borda": "acima",
+          "taxa_extra": 0.03,
+          "mudou": false,
+          "escolhida_antes": "lr1e-2-multi_step",
+          "escolhida_depois": "lr1e-2-multi_step"
+        }
+      },
+      "membros": [
+        {
+          "semente": 1,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba1-v1/treinos/lr1e-2-multi_step/semente1/modelo.pt",
+              "sha256": "1a8e6b182fff2e319c510d1f3dc7b352efe45a50d73de62f6854c86143af851b"
+            }
+          }
+        },
+        {
+          "semente": 2,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba1-v1/treinos/lr1e-2-multi_step/semente2/modelo.pt",
+              "sha256": "cf65338eecf936dcae0deec55908ff05510e8bee9ebc096c4caa2e62e04446ac"
+            }
+          }
+        },
+        {
+          "semente": 3,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba1-v1/treinos/lr1e-2-multi_step/semente3/modelo.pt",
+              "sha256": "5083fc20d437e2d70304f5924105b918287db698d1f93a7453565775488dbf08"
+            }
+          }
+        },
+        {
+          "semente": 4,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba1-v1/treinos/lr1e-2-multi_step/semente4/modelo.pt",
+              "sha256": "3ca01d8a3c1ebfa14c9ef61e4cd0d4e8ee9c40961d44f2446adf75344798d936"
+            }
+          }
+        },
+        {
+          "semente": 5,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba1-v1/treinos/lr1e-2-multi_step/semente5/modelo.pt",
+              "sha256": "634f9abbe8424e819f55d7093df6396fdba285a27147ba39ee50fca7dabcc937"
+            }
+          }
+        }
+      ],
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.0005457237273067733,
+        "horizonte_passos": 50,
+        "criterio": "média, entre as sementes, do RMSE da trajetória de 50 passos na validação, no melhor ponto; recalculada no congelamento da seleção pós-teste, na máquina que congela, reavaliando os checkpoints (a escolha da configuração é a da busca)",
+        "por_semente": {
+          "1": 0.0005342343835474287,
+          "2": 0.0005429027789623661,
+          "3": 0.0005654694537379228,
+          "4": 0.0005324784789425745,
+          "5": 0.0005535335413435747
+        },
+        "recalculada_no_congelamento": true,
+        "maquina_do_congelamento": {
+          "hostname": "DESKTOP-PGQBDRU",
+          "plataforma": "Windows-11-10.0.26300-SP0",
+          "python": "3.13.5",
+          "torch": "2.14.1+cu132",
+          "cuda": "13.2",
+          "cudnn": 92400,
+          "cpu_count": 12,
+          "gpu": "NVIDIA GeForce RTX 4060",
+          "gpu_memoria_bytes": 8585216000
+        },
+        "dispositivo_do_congelamento": [
+          "cuda"
+        ],
+        "nota_da_busca_m": 0.0005457237273067733,
+        "por_semente_da_busca": {
+          "1": 0.0005342343835474287,
+          "2": 0.0005429027789623661,
+          "3": 0.0005654694537379228,
+          "4": 0.0005324784789425745,
+          "5": 0.0005535335413435747
+        },
+        "diferenca_relativa_congelamento_busca": 0.0,
+        "diferenca_relativa_congelamento_busca_por_semente": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0
+        },
+        "registrado_no_treino": {
+          "1": 0.0005342343835474287,
+          "2": 0.0005429027789623661,
+          "3": 0.0005654694537379228,
+          "4": 0.0005324784789425745,
+          "5": 0.0005535335413435747
+        },
+        "nota_etapa_1_sementes_1_2": 0.0005385685812548974,
+        "maquina_de_treino_por_semente": {
+          "1": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-02T21:11:56.802625-03:00"
+          },
+          "2": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-02T21:11:57.473028-03:00"
+          },
+          "3": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-03T01:42:08.761931-03:00"
+          },
+          "4": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-03T01:42:06.075624-03:00"
+          },
+          "5": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-03T01:42:00.598978-03:00"
+          }
+        },
+        "descartada": false,
+        "nota_validacao_da_busca": {
+          "rmse_trajetoria_m": 0.0005457237273067733,
+          "horizonte_passos": 50,
+          "criterio": "média, entre as sementes, do RMSE da trajetória de 50 passos na validação, no melhor ponto",
+          "por_semente": {
+            "1": 0.0005342343835474287,
+            "2": 0.0005429027789623661,
+            "3": 0.0005654694537379228,
+            "4": 0.0005324784789425745,
+            "5": 0.0005535335413435747
+          },
+          "registrado_no_treino": {
+            "1": 0.0005342343835474287,
+            "2": 0.0005429027789623661,
+            "3": 0.0005654694537379228,
+            "4": 0.0005324784789425745,
+            "5": 0.0005535335413435747
+          },
+          "maior_diferenca_relativa_treino_recalculo": 0.0,
+          "nota_etapa_1_sementes_1_2": 0.0005385685812548974,
+          "descartada": false
+        }
+      },
+      "exploratoria": true,
+      "pos_teste": {
+        "nome": "mamba1",
+        "natureza": "exploratória pós-teste; não muda H1–H3",
+        "adendo": "planejamento/adendo-pos-teste-2026-12-02.md",
+        "execucao": "e007-mamba1-v1",
+        "modo": "busca"
+      }
+    },
+    "mamba3_600ep": {
+      "adaptador": "redes_pos_teste:load_member",
+      "escolha": {
+        "familia": "mamba3",
+        "rotulo": "lr1e-2-multi_step",
+        "taxa": 0.01,
+        "perda": "multi_step",
+        "arquitetura": {
+          "d_model": 64,
+          "n_layers": 1,
+          "d_state": 64,
+          "expand": 2,
+          "headdim": 64
+        },
+        "trajetorias_treino": 24,
+        "sementes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "modo": "longo",
+        "natureza": "exploratória pós-teste (adendo de 02/12/2026); não muda H1–H3",
+        "max_epocas": 600,
+        "max_minutos": 240,
+        "grade_de_taxas": [
+          0.001,
+          0.003,
+          0.01
+        ],
+        "taxa_na_borda": true,
+        "origem_dos_membros": {
+          "1": "esta execução",
+          "2": "esta execução",
+          "3": "esta execução",
+          "4": "esta execução",
+          "5": "esta execução"
+        }
+      },
+      "membros": [
+        {
+          "semente": 1,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba3-600ep-v1/treinos/longo-600ep-lr1e-2-multi_step/semente1/modelo.pt",
+              "sha256": "21b5434b53a97eaa2d24ce714c55eb1338cb49c5a667ac043376b1b1ba42105e"
+            }
+          }
+        },
+        {
+          "semente": 2,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba3-600ep-v1/treinos/longo-600ep-lr1e-2-multi_step/semente2/modelo.pt",
+              "sha256": "8d8d98590a81e8fa8f437dc2524e642596ab0ea5dc933e19794b8a6c04d50c7e"
+            }
+          }
+        },
+        {
+          "semente": 3,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba3-600ep-v1/treinos/longo-600ep-lr1e-2-multi_step/semente3/modelo.pt",
+              "sha256": "222ad4db1e8261f2ae221233dde1a819b33ed451be47372b8734a1a125e75514"
+            }
+          }
+        },
+        {
+          "semente": 4,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba3-600ep-v1/treinos/longo-600ep-lr1e-2-multi_step/semente4/modelo.pt",
+              "sha256": "a27e9ed173983feef835acc231bcdf3f294bc81aba86c9415b879d977f147fd9"
+            }
+          }
+        },
+        {
+          "semente": 5,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-mamba3-600ep-v1/treinos/longo-600ep-lr1e-2-multi_step/semente5/modelo.pt",
+              "sha256": "8479fe21e5cabd0888fed273f29420315527a4778b1fa165aff0458740d0d5fd"
+            }
+          }
+        }
+      ],
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.0016992768040003786,
+        "horizonte_passos": 50,
+        "criterio": "média, entre as sementes, do RMSE da trajetória de 50 passos na validação, no melhor ponto; recalculada no congelamento da seleção pós-teste, na máquina que congela, reavaliando os checkpoints (a escolha da configuração é a da busca)",
+        "por_semente": {
+          "1": 0.0011341860270304659,
+          "2": 0.003880709888838948,
+          "3": 0.00118114767784405,
+          "4": 0.0011194742684766563,
+          "5": 0.0011808661578117739
+        },
+        "recalculada_no_congelamento": true,
+        "maquina_do_congelamento": {
+          "hostname": "DESKTOP-PGQBDRU",
+          "plataforma": "Windows-11-10.0.26300-SP0",
+          "python": "3.13.5",
+          "torch": "2.14.1+cu132",
+          "cuda": "13.2",
+          "cudnn": 92400,
+          "cpu_count": 12,
+          "gpu": "NVIDIA GeForce RTX 4060",
+          "gpu_memoria_bytes": 8585216000
+        },
+        "dispositivo_do_congelamento": [
+          "cuda"
+        ],
+        "nota_da_busca_m": 0.0016992768040003786,
+        "por_semente_da_busca": {
+          "1": 0.0011341860270304659,
+          "2": 0.003880709888838948,
+          "3": 0.00118114767784405,
+          "4": 0.0011194742684766563,
+          "5": 0.0011808661578117739
+        },
+        "diferenca_relativa_congelamento_busca": 0.0,
+        "diferenca_relativa_congelamento_busca_por_semente": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0
+        },
+        "registrado_no_treino": {
+          "1": 0.0011341860270304659,
+          "2": 0.003880709888838948,
+          "3": 0.00118114767784405,
+          "4": 0.0011194742684766563,
+          "5": 0.0011808661578117739
+        },
+        "nota_etapa_1_sementes_1_2": 0.0016992768040003786,
+        "maquina_de_treino_por_semente": {
+          "1": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-03T08:17:09.517741-03:00"
+          },
+          "2": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-03T07:08:43.317594-03:00"
+          },
+          "3": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-03T08:19:50.427941-03:00"
+          },
+          "4": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-03T09:09:44.762795-03:00"
+          },
+          "5": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-03T09:53:55.373966-03:00"
+          }
+        },
+        "descartada": false,
+        "nota_validacao_da_busca": {
+          "rmse_trajetoria_m": 0.0016992768040003786,
+          "horizonte_passos": 50,
+          "criterio": "média, entre as sementes, do RMSE da trajetória de 50 passos na validação, no melhor ponto",
+          "por_semente": {
+            "1": 0.0011341860270304659,
+            "2": 0.003880709888838948,
+            "3": 0.00118114767784405,
+            "4": 0.0011194742684766563,
+            "5": 0.0011808661578117739
+          },
+          "registrado_no_treino": {
+            "1": 0.0011341860270304659,
+            "2": 0.003880709888838948,
+            "3": 0.00118114767784405,
+            "4": 0.0011194742684766563,
+            "5": 0.0011808661578117739
+          },
+          "maior_diferenca_relativa_treino_recalculo": 0.0,
+          "nota_etapa_1_sementes_1_2": 0.0016992768040003786,
+          "descartada": false
+        }
+      },
+      "exploratoria": true,
+      "pos_teste": {
+        "nome": "mamba3_600ep",
+        "natureza": "exploratória pós-teste; não muda H1–H3",
+        "adendo": "planejamento/adendo-pos-teste-2026-12-02.md",
+        "execucao": "e007-mamba3-600ep-v1",
+        "modo": "longo"
+      }
+    },
+    "gru_600ep": {
+      "adaptador": "redes_pos_teste:load_member",
+      "escolha": {
+        "familia": "gru",
+        "rotulo": "lr1e-2-multi_step",
+        "taxa": 0.01,
+        "perda": "multi_step",
+        "arquitetura": {
+          "input_size": 2,
+          "hidden_size": 106
+        },
+        "trajetorias_treino": 24,
+        "sementes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "modo": "longo",
+        "natureza": "exploratória pós-teste (adendo de 02/12/2026); não muda H1–H3",
+        "max_epocas": 600,
+        "max_minutos": 240,
+        "grade_de_taxas": [
+          0.001,
+          0.003,
+          0.01
+        ],
+        "taxa_na_borda": true,
+        "origem_dos_membros": {
+          "1": "esta execução",
+          "2": "esta execução",
+          "3": "esta execução",
+          "4": "esta execução",
+          "5": "esta execução"
+        }
+      },
+      "membros": [
+        {
+          "semente": 1,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-gru-600ep-v1/treinos/longo-600ep-lr1e-2-multi_step/semente1/modelo.pt",
+              "sha256": "2b54dd6bd06c003cf06a8f01a51bd73339a60085bb11b27426c97090cd3d455a"
+            }
+          }
+        },
+        {
+          "semente": 2,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-gru-600ep-v1/treinos/longo-600ep-lr1e-2-multi_step/semente2/modelo.pt",
+              "sha256": "9719425ed498752ba3325b429c55ffa830637e7c0cc1e6f086787eaf35fc55f9"
+            }
+          }
+        },
+        {
+          "semente": 3,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-gru-600ep-v1/treinos/longo-600ep-lr1e-2-multi_step/semente3/modelo.pt",
+              "sha256": "5a526af42f1f476331313879d57e7642fd85f20004d95c9483abdf063647d410"
+            }
+          }
+        },
+        {
+          "semente": 4,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-gru-600ep-v1/treinos/longo-600ep-lr1e-2-multi_step/semente4/modelo.pt",
+              "sha256": "d90662caf0c63f34e32cadb26b8c908a36a5d9cf5c1eefbffbc0d0c7f3888746"
+            }
+          }
+        },
+        {
+          "semente": 5,
+          "artefatos": {
+            "modelo": {
+              "caminho": "e007-gru-600ep-v1/treinos/longo-600ep-lr1e-2-multi_step/semente5/modelo.pt",
+              "sha256": "7b4b75828450ad89f8f195a4ee3b1a57016797b2b6836cc2b9d9246c7003ba86"
+            }
+          }
+        }
+      ],
+      "nota_validacao": {
+        "rmse_trajetoria_m": 0.0003069742970784679,
+        "horizonte_passos": 50,
+        "criterio": "média, entre as sementes, do RMSE da trajetória de 50 passos na validação, no melhor ponto; recalculada no congelamento da seleção pós-teste, na máquina que congela, reavaliando os checkpoints (a escolha da configuração é a da busca)",
+        "por_semente": {
+          "1": 0.00031484024944090775,
+          "2": 0.0003591491990944432,
+          "3": 0.00029278038673110935,
+          "4": 0.0002808601059208239,
+          "5": 0.0002872415442050553
+        },
+        "recalculada_no_congelamento": true,
+        "maquina_do_congelamento": {
+          "hostname": "DESKTOP-PGQBDRU",
+          "plataforma": "Windows-11-10.0.26300-SP0",
+          "python": "3.13.5",
+          "torch": "2.14.1+cu132",
+          "cuda": "13.2",
+          "cudnn": 92400,
+          "cpu_count": 12,
+          "gpu": "NVIDIA GeForce RTX 4060",
+          "gpu_memoria_bytes": 8585216000
+        },
+        "dispositivo_do_congelamento": [
+          "cuda"
+        ],
+        "nota_da_busca_m": 0.0003069742970784679,
+        "por_semente_da_busca": {
+          "1": 0.00031484024944090775,
+          "2": 0.0003591491990944432,
+          "3": 0.00029278038673110935,
+          "4": 0.0002808601059208239,
+          "5": 0.0002872415442050553
+        },
+        "diferenca_relativa_congelamento_busca": 0.0,
+        "diferenca_relativa_congelamento_busca_por_semente": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0
+        },
+        "registrado_no_treino": {
+          "1": 0.00031484024944090775,
+          "2": 0.0003591491990944432,
+          "3": 0.00029278038673110935,
+          "4": 0.0002808601059208239,
+          "5": 0.0002872415442050553
+        },
+        "nota_etapa_1_sementes_1_2": 0.0003069742970784679,
+        "maquina_de_treino_por_semente": {
+          "1": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-03T10:14:28.145763-03:00"
+          },
+          "2": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-03T10:11:30.123878-03:00"
+          },
+          "3": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-03T10:14:29.263601-03:00"
+          },
+          "4": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-03T10:25:02.472221-03:00"
+          },
+          "5": {
+            "maquina": {
+              "hostname": "DESKTOP-PGQBDRU",
+              "plataforma": "Windows-11-10.0.26300-SP0",
+              "python": "3.13.5",
+              "torch": "2.14.1+cu132",
+              "cuda": "13.2",
+              "cudnn": 92400,
+              "cpu_count": 12,
+              "gpu": "NVIDIA GeForce RTX 4060",
+              "gpu_memoria_bytes": 8585216000
+            },
+            "dispositivo": "cuda",
+            "concluido_em": "2026-12-03T10:26:22.242209-03:00"
+          }
+        },
+        "descartada": false,
+        "nota_validacao_da_busca": {
+          "rmse_trajetoria_m": 0.0003069742970784679,
+          "horizonte_passos": 50,
+          "criterio": "média, entre as sementes, do RMSE da trajetória de 50 passos na validação, no melhor ponto",
+          "por_semente": {
+            "1": 0.00031484024944090775,
+            "2": 0.0003591491990944432,
+            "3": 0.00029278038673110935,
+            "4": 0.0002808601059208239,
+            "5": 0.0002872415442050553
+          },
+          "registrado_no_treino": {
+            "1": 0.00031484024944090775,
+            "2": 0.0003591491990944432,
+            "3": 0.00029278038673110935,
+            "4": 0.0002808601059208239,
+            "5": 0.0002872415442050553
+          },
+          "maior_diferenca_relativa_treino_recalculo": 0.0,
+          "nota_etapa_1_sementes_1_2": 0.0003069742970784679,
+          "descartada": false
+        }
+      },
+      "exploratoria": true,
+      "pos_teste": {
+        "nome": "gru_600ep",
+        "natureza": "exploratória pós-teste; não muda H1–H3",
+        "adendo": "planejamento/adendo-pos-teste-2026-12-02.md",
+        "execucao": "e007-gru-600ep-v1",
+        "modo": "longo"
+      }
+    }
+  },
+  "melhor_tradicional": "narx_se",
+  "comparacoes": [
+    [
+      "mamba3",
+      "narx_se"
+    ],
+    [
+      "gru",
+      "narx_se"
+    ],
+    [
+      "mamba1",
+      "narx_se"
+    ],
+    [
+      "mamba3_600ep",
+      "narx_se"
+    ],
+    [
+      "gru_600ep",
+      "narx_se"
+    ],
+    [
+      "mamba3",
+      "gru"
+    ],
+    [
+      "mamba3",
+      "mamba1"
+    ],
+    [
+      "mamba3",
+      "mamba3_600ep"
+    ],
+    [
+      "mamba3",
+      "gru_600ep"
+    ],
+    [
+      "gru",
+      "mamba1"
+    ],
+    [
+      "gru",
+      "mamba3_600ep"
+    ],
+    [
+      "gru",
+      "gru_600ep"
+    ],
+    [
+      "mamba1",
+      "mamba3_600ep"
+    ],
+    [
+      "mamba1",
+      "gru_600ep"
+    ],
+    [
+      "mamba3_600ep",
+      "gru_600ep"
+    ]
+  ],
+  "h3": null,
+  "notas": {
+    "tipo": "seleção pós-teste (adendo de 02/12/2026, seção 4.3)",
+    "natureza": "exploratória pós-teste; não muda H1–H3",
+    "exploratoria": true,
+    "uso": "Seleção pós-teste do adendo de 02/12/2026 (planejamento/adendo-pos-teste-2026-12-02.md, seção 4.3). Exploratória: não muda H1, H2 nem H3. Nunca usada para ler o teste final antigo (teste-final/ do cenário, lido uma única vez em 29/11/2026). Só para os testes novos (teste_novo_pos_teste.py ler); no E007, que não tem teste novo (decisão 6 do adendo), só para registrar as notas de validação.",
+    "adendo": "planejamento/adendo-pos-teste-2026-12-02.md",
+    "selecao_original": {
+      "arquivo": "e007-selecao-v1.json",
+      "sha256": "bbd531e6f8062bb8eb2523a318b0f43895695c9e0b9d951ebc8296d95a47a933",
+      "criada_em": "2026-11-29T06:29:55.000413-03:00",
+      "h3": {
+        "rede": "mamba3",
+        "competidores": [
+          "melhor_tradicional",
+          "gru"
+        ],
+        "confianca": 0.9833333333333333,
+        "confirmatorio": true,
+        "regra": "decisão 3: Bonferroni sobre E006, E007 (camada B) e E008a; 95 % nos descritivos"
+      },
+      "comparacoes": [
+        [
+          "mamba3",
+          "melhor_tradicional"
+        ],
+        [
+          "mamba3",
+          "gru"
+        ]
+      ]
+    },
+    "familias_originais": {
+      "nomes": [
+        "persistencia",
+        "arx",
+        "narx_completo",
+        "frols",
+        "narx_se",
+        "mamba3",
+        "gru"
+      ],
+      "ausentes_entre_as_sete": [],
+      "regra": "copiadas da seleção original sem mudança (adaptador, escolha, nota de validação e membros); só os caminhos dos artefatos foram reescritos, relativos à pasta desta seleção, e os SHA-256 conferem com os da original"
+    },
+    "familias_extras": {
+      "mamba1": {
+        "execucao": "e007-mamba1-v1",
+        "familia": "mamba1",
+        "modo": "busca",
+        "smoke": false,
+        "plano_sha256": "10060aaa6604b14c9ee122158e0d5d22c1d0f64dbf616331a65ca45680f660bd",
+        "selecao_validacao_sha256": "b3fec3bec7f7ded18dc2a58b4fbfe4d48a80dab09e8f037e31209aa2fa7dd8e5",
+        "escolhida": "lr1e-2-multi_step",
+        "dispositivo_da_execucao": "cuda",
+        "codigo_de_avaliacao_alterado_depois_da_execucao": [],
+        "extensao": {
+          "feita": true,
+          "borda": "acima",
+          "taxa_extra": 0.03,
+          "escolhida_antes": "lr1e-2-multi_step",
+          "escolhida_depois": "lr1e-2-multi_step",
+          "mudou": false,
+          "taxa_final_na_borda_da_grade_estendida": false
+        },
+        "nota_validacao": {
+          "nota_da_busca_m": 0.0005457237273067733,
+          "nota_congelada_m": 0.0005457237273067733,
+          "diferenca_relativa": 0.0,
+          "por_semente": {
+            "1": {
+              "congelada_m": 0.0005342343835474287,
+              "busca_m": 0.0005342343835474287,
+              "diferenca_relativa": 0.0
+            },
+            "2": {
+              "congelada_m": 0.0005429027789623661,
+              "busca_m": 0.0005429027789623661,
+              "diferenca_relativa": 0.0
+            },
+            "3": {
+              "congelada_m": 0.0005654694537379228,
+              "busca_m": 0.0005654694537379228,
+              "diferenca_relativa": 0.0
+            },
+            "4": {
+              "congelada_m": 0.0005324784789425745,
+              "busca_m": 0.0005324784789425745,
+              "diferenca_relativa": 0.0
+            },
+            "5": {
+              "congelada_m": 0.0005535335413435747,
+              "busca_m": 0.0005535335413435747,
+              "diferenca_relativa": 0.0
+            }
+          },
+          "dispositivo": [
+            "cuda"
+          ],
+          "tolerancia_relativa_de_referencia": 1e-06,
+          "avisos": []
+        }
+      },
+      "mamba3_600ep": {
+        "execucao": "e007-mamba3-600ep-v1",
+        "familia": "mamba3",
+        "modo": "longo",
+        "smoke": false,
+        "plano_sha256": "5de3c1ba060554206ace5d79dd76403029babc52e23f8e5364a102e5852b2bca",
+        "selecao_validacao_sha256": "4dad7c63751ca0e0f82e3422f7e84fdae3c120058729644cecd6038ee75d08c6",
+        "escolhida": "lr1e-2-multi_step",
+        "dispositivo_da_execucao": "cuda",
+        "codigo_de_avaliacao_alterado_depois_da_execucao": [],
+        "nota_validacao": {
+          "nota_da_busca_m": 0.0016992768040003786,
+          "nota_congelada_m": 0.0016992768040003786,
+          "diferenca_relativa": 0.0,
+          "por_semente": {
+            "1": {
+              "congelada_m": 0.0011341860270304659,
+              "busca_m": 0.0011341860270304659,
+              "diferenca_relativa": 0.0
+            },
+            "2": {
+              "congelada_m": 0.003880709888838948,
+              "busca_m": 0.003880709888838948,
+              "diferenca_relativa": 0.0
+            },
+            "3": {
+              "congelada_m": 0.00118114767784405,
+              "busca_m": 0.00118114767784405,
+              "diferenca_relativa": 0.0
+            },
+            "4": {
+              "congelada_m": 0.0011194742684766563,
+              "busca_m": 0.0011194742684766563,
+              "diferenca_relativa": 0.0
+            },
+            "5": {
+              "congelada_m": 0.0011808661578117739,
+              "busca_m": 0.0011808661578117739,
+              "diferenca_relativa": 0.0
+            }
+          },
+          "dispositivo": [
+            "cuda"
+          ],
+          "tolerancia_relativa_de_referencia": 1e-06,
+          "avisos": []
+        }
+      },
+      "gru_600ep": {
+        "execucao": "e007-gru-600ep-v1",
+        "familia": "gru",
+        "modo": "longo",
+        "smoke": false,
+        "plano_sha256": "ce0e302b04f3c98724bc2530551686e56053f22176e70c6883c4fa047955b3fa",
+        "selecao_validacao_sha256": "df85b0ca30299afbcdbbb840af73567e59e8051558b06bbefd7b4028a608faeb",
+        "escolhida": "lr1e-2-multi_step",
+        "dispositivo_da_execucao": "cuda",
+        "codigo_de_avaliacao_alterado_depois_da_execucao": [],
+        "nota_validacao": {
+          "nota_da_busca_m": 0.0003069742970784679,
+          "nota_congelada_m": 0.0003069742970784679,
+          "diferenca_relativa": 0.0,
+          "por_semente": {
+            "1": {
+              "congelada_m": 0.00031484024944090775,
+              "busca_m": 0.00031484024944090775,
+              "diferenca_relativa": 0.0
+            },
+            "2": {
+              "congelada_m": 0.0003591491990944432,
+              "busca_m": 0.0003591491990944432,
+              "diferenca_relativa": 0.0
+            },
+            "3": {
+              "congelada_m": 0.00029278038673110935,
+              "busca_m": 0.00029278038673110935,
+              "diferenca_relativa": 0.0
+            },
+            "4": {
+              "congelada_m": 0.0002808601059208239,
+              "busca_m": 0.0002808601059208239,
+              "diferenca_relativa": 0.0
+            },
+            "5": {
+              "congelada_m": 0.0002872415442050553,
+              "busca_m": 0.0002872415442050553,
+              "diferenca_relativa": 0.0
+            }
+          },
+          "dispositivo": [
+            "cuda"
+          ],
+          "tolerancia_relativa_de_referencia": 1e-06,
+          "avisos": []
+        }
+      }
+    },
+    "extensoes_sem_mudanca": {
+      "mamba3_taxa": {
+        "execucao": "e007-mamba3-taxa-v1",
+        "familia": "mamba3",
+        "modo": "extensao",
+        "smoke": false,
+        "plano_sha256": "d67d716b364f8fd2e364b81efce076411872f34b151c8445c874e915a6b37eb1",
+        "selecao_validacao_sha256": "38a30b46e2632379b3db931069232dfdeda93dd856ef771c9624e758c115d242",
+        "escolhida": "lr1e-2-multi_step",
+        "dispositivo_da_execucao": "cuda",
+        "codigo_de_avaliacao_alterado_depois_da_execucao": [],
+        "extensao": {
+          "feita": true,
+          "borda": "acima",
+          "taxa_extra": 0.03,
+          "escolhida_antes": "lr1e-2-multi_step",
+          "escolhida_depois": "lr1e-2-multi_step",
+          "mudou": false,
+          "taxa_final_na_borda_da_grade_estendida": false
+        },
+        "base_da_extensao": {
+          "escolhida": "lr1e-2-multi_step",
+          "plano_sha256": "3ced5e58fe5dd1e0036a00d63c3abe791150cd1afcc573d8710ad4fe3ed87e92",
+          "selecao_sha256": "2a751c0aa4b3dd4c422a1cc4949ef428931562eef1ae085f7200ad0820eb58e5"
+        },
+        "registro": "a escolha não mudou com a extensão de borda (lr1e-2-multi_step); a família original `mamba3` já está na seleção; não há família extra mamba3_taxa"
+      }
+    },
+    "melhor_tradicional": "o da seleção original (adendo, seção 4.3)",
+    "h3": "nulo: a especificação do H3 é só a da seleção original; a replicação descritiva da leitura do teste novo usa a especificação pré-registrada do cenário",
+    "comparacoes": "descritivas, nenhuma pré-registrada: cada rede contra o melhor tradicional congelado e os pares de redes, as que teste_novo_pos_teste.py ler calcula",
+    "conferencia_antes_de_gravar": {
+      "data": "2026-12-03T22:16:15.890629-03:00",
+      "membros_reconstruidos": {
+        "persistencia": 1,
+        "arx": 1,
+        "narx_completo": 1,
+        "frols": 1,
+        "narx_se": 1,
+        "mamba3": 5,
+        "gru": 5,
+        "mamba1": 5,
+        "mamba3_600ep": 5,
+        "gru_600ep": 5
+      },
+      "papeis": {
+        "persistencia": "persistencia",
+        "arx": "tradicional",
+        "narx_completo": "tradicional",
+        "frols": "tradicional",
+        "narx_se": "tradicional",
+        "mamba3": "rede",
+        "gru": "rede",
+        "mamba1": "rede",
+        "mamba3_600ep": "rede",
+        "gru_600ep": "rede"
+      },
+      "dispositivo_das_redes": {
+        "mamba3": [
+          "cuda"
+        ],
+        "gru": [
+          "cuda"
+        ],
+        "mamba1": [
+          "cuda"
+        ],
+        "mamba3_600ep": [
+          "cuda"
+        ],
+        "gru_600ep": [
+          "cuda"
+        ]
+      },
+      "TCC_DEVICE": "cuda",
+      "configure_determinism_chamado": true,
+      "threads": 2,
+      "maquina_do_congelamento": {
+        "hostname": "DESKTOP-PGQBDRU",
+        "plataforma": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.5",
+        "torch": "2.14.1+cu132",
+        "cuda": "13.2",
+        "cudnn": 92400,
+        "cpu_count": 12,
+        "gpu": "NVIDIA GeForce RTX 4060",
+        "gpu_memoria_bytes": 8585216000
+      },
+      "notas_das_familias_extras": "recalculadas aqui, na máquina que congela, reavaliando os checkpoints na validação (a escolha é a da busca); a nota da busca, a diferença relativa e a máquina de treino de cada membro ficam em nota_validacao",
+      "notas_das_familias_originais": "copiadas da seleção original; reconferidas na leitura do teste novo",
+      "regra_da_leitura": "teste_novo_pos_teste.py ler reconfere todas as notas com tolerância relativa de 1e-06: rode a leitura com o mesmo TCC_DEVICE deste congelamento",
+      "avisos": []
+    },
+    "notas_da_selecao_original": {
+      "execucoes": {
+        "tradicionais": "e007-tradicionais-v1",
+        "mamba3": "e007-mamba3-v1",
+        "gru": "e007-gru-v1"
+      },
+      "codigo_de_avaliacao_alterado_depois_da_execucao": {
+        "tradicionais": [
+          "experimentos/avaliar_teste_final.py"
+        ]
+      }
+    }
+  }
+}

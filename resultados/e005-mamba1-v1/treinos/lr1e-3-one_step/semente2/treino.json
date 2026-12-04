@@ -1,0 +1,1779 @@
+{
+  "familia": "mamba1",
+  "arquitetura": {
+    "d_model": 64,
+    "n_layers": 1,
+    "d_state": 21,
+    "d_conv": 4,
+    "expand": 2
+  },
+  "treino": {
+    "loss": "one_step",
+    "learning_rate": 0.001,
+    "loss_settings": {
+      "window": 512,
+      "window_stride": 128,
+      "loss_skip": 128,
+      "max_epochs": 1000,
+      "max_minutes": 90
+    },
+    "max_epochs": 1000,
+    "max_minutes": 90,
+    "batch_size": 32,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "eval_every": 10,
+    "patience_evaluations": 10
+  },
+  "semente": 2,
+  "trajetorias_treino": 20,
+  "normalizacao": {
+    "u": {
+      "mean": -0.0026282316140095684,
+      "std": 1.142536828179118
+    },
+    "y": {
+      "mean": 0.00036083933890158573,
+      "std": 0.27055601712353494
+    }
+  },
+  "status": "limite de tempo",
+  "ponto_valido": true,
+  "melhor_epoca": 230,
+  "melhor_rmse_validacao_m": 0.02656674150698012,
+  "epocas_executadas": 289,
+  "exemplos_treino": 260,
+  "atualizacoes_por_epoca": 9,
+  "parametros": 34945,
+  "segundos_total": 5402.430053100004,
+  "segundos_treino": 5245.932661099869,
+  "segundos_avaliacao": 156.47687099999166,
+  "dispositivo": "cuda",
+  "memoria_cuda_pico_bytes": 1240838656,
+  "memoria_cuda_reservada_pico_bytes": 2826960896,
+  "epocas": [
+    {
+      "epoca": 1,
+      "perda_treino": 0.9329828487502204,
+      "segundos_treino": 2.117297700009658
+    },
+    {
+      "epoca": 2,
+      "perda_treino": 0.23122629192140368,
+      "segundos_treino": 1.752654000010807
+    },
+    {
+      "epoca": 3,
+      "perda_treino": 0.10798308336072499,
+      "segundos_treino": 2.0199986999941757
+    },
+    {
+      "epoca": 4,
+      "perda_treino": 0.04718067331446542,
+      "segundos_treino": 1.608073900002637
+    },
+    {
+      "epoca": 5,
+      "perda_treino": 0.022903816567526922,
+      "segundos_treino": 1.5288799999980256
+    },
+    {
+      "epoca": 6,
+      "perda_treino": 0.015089037517706553,
+      "segundos_treino": 1.5259978000103729
+    },
+    {
+      "epoca": 7,
+      "perda_treino": 0.0107202452297012,
+      "segundos_treino": 1.8157600999984425
+    },
+    {
+      "epoca": 8,
+      "perda_treino": 0.008058440819796588,
+      "segundos_treino": 1.8139856999914628
+    },
+    {
+      "epoca": 9,
+      "perda_treino": 0.005152081579176916,
+      "segundos_treino": 1.8182538999972166
+    },
+    {
+      "epoca": 10,
+      "perda_treino": 0.003967418361248242,
+      "segundos_treino": 1.811111000002711
+    },
+    {
+      "epoca": 11,
+      "perda_treino": 0.002869946701038215,
+      "segundos_treino": 7.277637599996524
+    },
+    {
+      "epoca": 12,
+      "perda_treino": 0.002042241071143912,
+      "segundos_treino": 5.536194300002535
+    },
+    {
+      "epoca": 13,
+      "perda_treino": 0.0016854256003474195,
+      "segundos_treino": 9.957454200004577
+    },
+    {
+      "epoca": 14,
+      "perda_treino": 0.0015009648114856747,
+      "segundos_treino": 13.508987599998363
+    },
+    {
+      "epoca": 15,
+      "perda_treino": 0.001349455081961221,
+      "segundos_treino": 14.201626800000668
+    },
+    {
+      "epoca": 16,
+      "perda_treino": 0.0011418428815280397,
+      "segundos_treino": 17.96241170000576
+    },
+    {
+      "epoca": 17,
+      "perda_treino": 0.0011044088104325864,
+      "segundos_treino": 16.358104000013554
+    },
+    {
+      "epoca": 18,
+      "perda_treino": 0.0009981071343645453,
+      "segundos_treino": 19.731998300005216
+    },
+    {
+      "epoca": 19,
+      "perda_treino": 0.0008599243915846779,
+      "segundos_treino": 16.323929399994086
+    },
+    {
+      "epoca": 20,
+      "perda_treino": 0.0008797505611760749,
+      "segundos_treino": 17.058534199997666
+    },
+    {
+      "epoca": 21,
+      "perda_treino": 0.0007259308864983419,
+      "segundos_treino": 21.263209199998528
+    },
+    {
+      "epoca": 22,
+      "perda_treino": 0.0006597542087547481,
+      "segundos_treino": 16.19653780000226
+    },
+    {
+      "epoca": 23,
+      "perda_treino": 0.0006074669589805934,
+      "segundos_treino": 16.09916160001012
+    },
+    {
+      "epoca": 24,
+      "perda_treino": 0.0005698818001999623,
+      "segundos_treino": 16.24347289999423
+    },
+    {
+      "epoca": 25,
+      "perda_treino": 0.0005672325981625667,
+      "segundos_treino": 16.32234790000075
+    },
+    {
+      "epoca": 26,
+      "perda_treino": 0.0005182841398184084,
+      "segundos_treino": 16.062840700004017
+    },
+    {
+      "epoca": 27,
+      "perda_treino": 0.0004583006504819625,
+      "segundos_treino": 15.921954799996456
+    },
+    {
+      "epoca": 28,
+      "perda_treino": 0.0004321476994341032,
+      "segundos_treino": 21.348042600002373
+    },
+    {
+      "epoca": 29,
+      "perda_treino": 0.0004118874850165513,
+      "segundos_treino": 15.943916199990781
+    },
+    {
+      "epoca": 30,
+      "perda_treino": 0.0003761021459164719,
+      "segundos_treino": 16.027640400003293
+    },
+    {
+      "epoca": 31,
+      "perda_treino": 0.0003619117455350028,
+      "segundos_treino": 16.242929100000765
+    },
+    {
+      "epoca": 32,
+      "perda_treino": 0.0003437876358576533,
+      "segundos_treino": 15.937181999994209
+    },
+    {
+      "epoca": 33,
+      "perda_treino": 0.00032203444667781395,
+      "segundos_treino": 16.038261699999566
+    },
+    {
+      "epoca": 34,
+      "perda_treino": 0.0003116092573489166,
+      "segundos_treino": 21.20540049999545
+    },
+    {
+      "epoca": 35,
+      "perda_treino": 0.00028509677859902795,
+      "segundos_treino": 16.1732187000016
+    },
+    {
+      "epoca": 36,
+      "perda_treino": 0.00026834409962046065,
+      "segundos_treino": 16.218371399998432
+    },
+    {
+      "epoca": 37,
+      "perda_treino": 0.0002637359656445268,
+      "segundos_treino": 21.087016599994968
+    },
+    {
+      "epoca": 38,
+      "perda_treino": 0.0002476862783724856,
+      "segundos_treino": 16.231363899991265
+    },
+    {
+      "epoca": 39,
+      "perda_treino": 0.00022722337032771774,
+      "segundos_treino": 15.993612000005669
+    },
+    {
+      "epoca": 40,
+      "perda_treino": 0.0002582212101616379,
+      "segundos_treino": 15.933886200000416
+    },
+    {
+      "epoca": 41,
+      "perda_treino": 0.0002035907624910275,
+      "segundos_treino": 16.150087999994867
+    },
+    {
+      "epoca": 42,
+      "perda_treino": 0.0001859535081570761,
+      "segundos_treino": 16.479626500004088
+    },
+    {
+      "epoca": 43,
+      "perda_treino": 0.00017676928352254132,
+      "segundos_treino": 16.238491500000237
+    },
+    {
+      "epoca": 44,
+      "perda_treino": 0.000172862941528567,
+      "segundos_treino": 16.188544199991156
+    },
+    {
+      "epoca": 45,
+      "perda_treino": 0.00016051765932287608,
+      "segundos_treino": 16.067359199994826
+    },
+    {
+      "epoca": 46,
+      "perda_treino": 0.00016539869506636428,
+      "segundos_treino": 16.011169200006407
+    },
+    {
+      "epoca": 47,
+      "perda_treino": 0.00016843784720145373,
+      "segundos_treino": 21.109493399999337
+    },
+    {
+      "epoca": 48,
+      "perda_treino": 0.0001600055442799607,
+      "segundos_treino": 15.953418300006888
+    },
+    {
+      "epoca": 49,
+      "perda_treino": 0.00015281284059811797,
+      "segundos_treino": 16.103587000005064
+    },
+    {
+      "epoca": 50,
+      "perda_treino": 0.00013251383158300692,
+      "segundos_treino": 16.209530799998902
+    },
+    {
+      "epoca": 51,
+      "perda_treino": 0.00012643413598804423,
+      "segundos_treino": 21.20637679999345
+    },
+    {
+      "epoca": 52,
+      "perda_treino": 0.00012691261023671055,
+      "segundos_treino": 16.05014520000259
+    },
+    {
+      "epoca": 53,
+      "perda_treino": 0.00011287054318624239,
+      "segundos_treino": 15.9169666999951
+    },
+    {
+      "epoca": 54,
+      "perda_treino": 0.00011383483797544613,
+      "segundos_treino": 16.12876750000578
+    },
+    {
+      "epoca": 55,
+      "perda_treino": 0.000113023592146217,
+      "segundos_treino": 16.004203099990264
+    },
+    {
+      "epoca": 56,
+      "perda_treino": 0.00011032015835452412,
+      "segundos_treino": 16.10540800000308
+    },
+    {
+      "epoca": 57,
+      "perda_treino": 0.00010420010383111528,
+      "segundos_treino": 12.87908779999998
+    },
+    {
+      "epoca": 58,
+      "perda_treino": 0.00011097581591457129,
+      "segundos_treino": 19.222472699999344
+    },
+    {
+      "epoca": 59,
+      "perda_treino": 0.00010112202532278995,
+      "segundos_treino": 16.834479299999657
+    },
+    {
+      "epoca": 60,
+      "perda_treino": 0.00011222475990911739,
+      "segundos_treino": 21.961011399995186
+    },
+    {
+      "epoca": 61,
+      "perda_treino": 8.770771213069868e-05,
+      "segundos_treino": 21.871606399989105
+    },
+    {
+      "epoca": 62,
+      "perda_treino": 8.541678511796313e-05,
+      "segundos_treino": 21.355305899996893
+    },
+    {
+      "epoca": 63,
+      "perda_treino": 8.32551555100104e-05,
+      "segundos_treino": 20.753660400005174
+    },
+    {
+      "epoca": 64,
+      "perda_treino": 8.038227840895868e-05,
+      "segundos_treino": 15.99222749999899
+    },
+    {
+      "epoca": 65,
+      "perda_treino": 7.797823167897554e-05,
+      "segundos_treino": 20.731413200002862
+    },
+    {
+      "epoca": 66,
+      "perda_treino": 7.360430350268466e-05,
+      "segundos_treino": 20.77554180000152
+    },
+    {
+      "epoca": 67,
+      "perda_treino": 7.565803550985745e-05,
+      "segundos_treino": 20.56879150000168
+    },
+    {
+      "epoca": 68,
+      "perda_treino": 8.99407839622452e-05,
+      "segundos_treino": 20.653668699989794
+    },
+    {
+      "epoca": 69,
+      "perda_treino": 9.181690095121869e-05,
+      "segundos_treino": 15.984761500003515
+    },
+    {
+      "epoca": 70,
+      "perda_treino": 7.588110020151362e-05,
+      "segundos_treino": 25.61188630000106
+    },
+    {
+      "epoca": 71,
+      "perda_treino": 6.643125541611678e-05,
+      "segundos_treino": 20.630531299990253
+    },
+    {
+      "epoca": 72,
+      "perda_treino": 6.619812322444179e-05,
+      "segundos_treino": 20.76827570000023
+    },
+    {
+      "epoca": 73,
+      "perda_treino": 6.792646834381028e-05,
+      "segundos_treino": 20.842898100003367
+    },
+    {
+      "epoca": 74,
+      "perda_treino": 6.453149884085481e-05,
+      "segundos_treino": 16.10581999999704
+    },
+    {
+      "epoca": 75,
+      "perda_treino": 6.125683850970947e-05,
+      "segundos_treino": 20.813082199994824
+    },
+    {
+      "epoca": 76,
+      "perda_treino": 6.571033655846905e-05,
+      "segundos_treino": 20.780403900003876
+    },
+    {
+      "epoca": 77,
+      "perda_treino": 0.0001014824265439529,
+      "segundos_treino": 21.1414819000056
+    },
+    {
+      "epoca": 78,
+      "perda_treino": 7.91805905464571e-05,
+      "segundos_treino": 20.809758599993074
+    },
+    {
+      "epoca": 79,
+      "perda_treino": 5.4439413765471225e-05,
+      "segundos_treino": 20.724225099998876
+    },
+    {
+      "epoca": 80,
+      "perda_treino": 5.771374869962326e-05,
+      "segundos_treino": 25.736626799989608
+    },
+    {
+      "epoca": 81,
+      "perda_treino": 6.404519081115723e-05,
+      "segundos_treino": 20.74428009999974
+    },
+    {
+      "epoca": 82,
+      "perda_treino": 9.814516387349513e-05,
+      "segundos_treino": 20.88634510000702
+    },
+    {
+      "epoca": 83,
+      "perda_treino": 5.558886671982085e-05,
+      "segundos_treino": 15.871467899996787
+    },
+    {
+      "epoca": 84,
+      "perda_treino": 4.8783639512192975e-05,
+      "segundos_treino": 20.698882800003048
+    },
+    {
+      "epoca": 85,
+      "perda_treino": 4.80961104282566e-05,
+      "segundos_treino": 20.713656699997955
+    },
+    {
+      "epoca": 86,
+      "perda_treino": 4.9482592860133285e-05,
+      "segundos_treino": 25.709144099993864
+    },
+    {
+      "epoca": 87,
+      "perda_treino": 6.255593325477093e-05,
+      "segundos_treino": 20.795262300001923
+    },
+    {
+      "epoca": 88,
+      "perda_treino": 5.361275260737683e-05,
+      "segundos_treino": 21.119397600006778
+    },
+    {
+      "epoca": 89,
+      "perda_treino": 5.5054366789085587e-05,
+      "segundos_treino": 16.090871299995342
+    },
+    {
+      "epoca": 90,
+      "perda_treino": 4.810757753956649e-05,
+      "segundos_treino": 20.685180900007254
+    },
+    {
+      "epoca": 91,
+      "perda_treino": 6.425941157633335e-05,
+      "segundos_treino": 20.60038099999656
+    },
+    {
+      "epoca": 92,
+      "perda_treino": 8.14119484857656e-05,
+      "segundos_treino": 15.98598719999427
+    },
+    {
+      "epoca": 93,
+      "perda_treino": 0.00014979154123769453,
+      "segundos_treino": 20.608140600001207
+    },
+    {
+      "epoca": 94,
+      "perda_treino": 0.0001240015016163751,
+      "segundos_treino": 20.762363200003165
+    },
+    {
+      "epoca": 95,
+      "perda_treino": 8.784655154967267e-05,
+      "segundos_treino": 20.92723020000267
+    },
+    {
+      "epoca": 96,
+      "perda_treino": 8.311699619096341e-05,
+      "segundos_treino": 25.707726200009347
+    },
+    {
+      "epoca": 97,
+      "perda_treino": 5.993301642269621e-05,
+      "segundos_treino": 20.74694370001089
+    },
+    {
+      "epoca": 98,
+      "perda_treino": 4.7657004163031364e-05,
+      "segundos_treino": 15.998085200000787
+    },
+    {
+      "epoca": 99,
+      "perda_treino": 5.442163132506216e-05,
+      "segundos_treino": 25.602649499996915
+    },
+    {
+      "epoca": 100,
+      "perda_treino": 4.4922483033992146e-05,
+      "segundos_treino": 20.72957999999926
+    },
+    {
+      "epoca": 101,
+      "perda_treino": 4.2753781195238437e-05,
+      "segundos_treino": 20.866061799999443
+    },
+    {
+      "epoca": 102,
+      "perda_treino": 3.956260823340724e-05,
+      "segundos_treino": 22.97672259999672
+    },
+    {
+      "epoca": 103,
+      "perda_treino": 3.952655040646075e-05,
+      "segundos_treino": 15.527432899994892
+    },
+    {
+      "epoca": 104,
+      "perda_treino": 3.6492911628253445e-05,
+      "segundos_treino": 20.42905370000517
+    },
+    {
+      "epoca": 105,
+      "perda_treino": 3.6988488621621705e-05,
+      "segundos_treino": 20.32809220001218
+    },
+    {
+      "epoca": 106,
+      "perda_treino": 3.640405824019884e-05,
+      "segundos_treino": 20.258095800003503
+    },
+    {
+      "epoca": 107,
+      "perda_treino": 3.953577147007713e-05,
+      "segundos_treino": 15.488370599996415
+    },
+    {
+      "epoca": 108,
+      "perda_treino": 4.4157991699952014e-05,
+      "segundos_treino": 20.56166530000337
+    },
+    {
+      "epoca": 109,
+      "perda_treino": 3.5840980975384205e-05,
+      "segundos_treino": 20.466476400004467
+    },
+    {
+      "epoca": 110,
+      "perda_treino": 4.26078642906052e-05,
+      "segundos_treino": 20.329542499996023
+    },
+    {
+      "epoca": 111,
+      "perda_treino": 3.8554078855668195e-05,
+      "segundos_treino": 15.671363000001293
+    },
+    {
+      "epoca": 112,
+      "perda_treino": 4.121234289616243e-05,
+      "segundos_treino": 20.29532589999144
+    },
+    {
+      "epoca": 113,
+      "perda_treino": 3.9382517166409845e-05,
+      "segundos_treino": 20.221391500002937
+    },
+    {
+      "epoca": 114,
+      "perda_treino": 4.000734083496759e-05,
+      "segundos_treino": 20.426405099991825
+    },
+    {
+      "epoca": 115,
+      "perda_treino": 5.291986437643775e-05,
+      "segundos_treino": 15.49145299999509
+    },
+    {
+      "epoca": 116,
+      "perda_treino": 4.776094485552878e-05,
+      "segundos_treino": 20.393599899995024
+    },
+    {
+      "epoca": 117,
+      "perda_treino": 3.0799630419803885e-05,
+      "segundos_treino": 20.31236060000083
+    },
+    {
+      "epoca": 118,
+      "perda_treino": 3.177705851461118e-05,
+      "segundos_treino": 19.621498700013035
+    },
+    {
+      "epoca": 119,
+      "perda_treino": 3.496793781070867e-05,
+      "segundos_treino": 20.455781299999217
+    },
+    {
+      "epoca": 120,
+      "perda_treino": 4.521959514628785e-05,
+      "segundos_treino": 20.217676500004018
+    },
+    {
+      "epoca": 121,
+      "perda_treino": 4.5033081631926405e-05,
+      "segundos_treino": 20.452678999994532
+    },
+    {
+      "epoca": 122,
+      "perda_treino": 3.9852658220398654e-05,
+      "segundos_treino": 20.292960999999195
+    },
+    {
+      "epoca": 123,
+      "perda_treino": 4.084797223590108e-05,
+      "segundos_treino": 25.37100250000367
+    },
+    {
+      "epoca": 124,
+      "perda_treino": 7.717147915779303e-05,
+      "segundos_treino": 20.373131700005615
+    },
+    {
+      "epoca": 125,
+      "perda_treino": 4.037069023373382e-05,
+      "segundos_treino": 20.650910500000464
+    },
+    {
+      "epoca": 126,
+      "perda_treino": 3.450516790811283e-05,
+      "segundos_treino": 25.373544499991112
+    },
+    {
+      "epoca": 127,
+      "perda_treino": 3.4725854170068895e-05,
+      "segundos_treino": 20.64809570000216
+    },
+    {
+      "epoca": 128,
+      "perda_treino": 3.2217302456653364e-05,
+      "segundos_treino": 15.707693300006213
+    },
+    {
+      "epoca": 129,
+      "perda_treino": 2.89913469815575e-05,
+      "segundos_treino": 15.633648999995785
+    },
+    {
+      "epoca": 130,
+      "perda_treino": 4.137448842003424e-05,
+      "segundos_treino": 20.490171700002975
+    },
+    {
+      "epoca": 131,
+      "perda_treino": 6.276259874640446e-05,
+      "segundos_treino": 18.884651900007157
+    },
+    {
+      "epoca": 132,
+      "perda_treino": 3.560797388975819e-05,
+      "segundos_treino": 21.100773600002867
+    },
+    {
+      "epoca": 133,
+      "perda_treino": 3.317837621984331e-05,
+      "segundos_treino": 21.010261300005368
+    },
+    {
+      "epoca": 134,
+      "perda_treino": 2.608084246781396e-05,
+      "segundos_treino": 15.829317299998365
+    },
+    {
+      "epoca": 135,
+      "perda_treino": 3.2345112130214046e-05,
+      "segundos_treino": 20.850565000000643
+    },
+    {
+      "epoca": 136,
+      "perda_treino": 2.6333123969379812e-05,
+      "segundos_treino": 21.133646799993585
+    },
+    {
+      "epoca": 137,
+      "perda_treino": 2.8781672881450504e-05,
+      "segundos_treino": 17.047563100000843
+    },
+    {
+      "epoca": 138,
+      "perda_treino": 2.6280733840798752e-05,
+      "segundos_treino": 21.113201799991657
+    },
+    {
+      "epoca": 139,
+      "perda_treino": 3.570156534098917e-05,
+      "segundos_treino": 16.453645700006746
+    },
+    {
+      "epoca": 140,
+      "perda_treino": 2.4683630827995432e-05,
+      "segundos_treino": 21.281852200001595
+    },
+    {
+      "epoca": 141,
+      "perda_treino": 3.5858837994358815e-05,
+      "segundos_treino": 21.365208699993673
+    },
+    {
+      "epoca": 142,
+      "perda_treino": 9.906530774767614e-05,
+      "segundos_treino": 21.30669399999897
+    },
+    {
+      "epoca": 143,
+      "perda_treino": 0.00010519335369786454,
+      "segundos_treino": 21.36052020000352
+    },
+    {
+      "epoca": 144,
+      "perda_treino": 4.655375778384041e-05,
+      "segundos_treino": 21.24111420000554
+    },
+    {
+      "epoca": 145,
+      "perda_treino": 3.6623030609916896e-05,
+      "segundos_treino": 21.153854500007583
+    },
+    {
+      "epoca": 146,
+      "perda_treino": 3.070006783269087e-05,
+      "segundos_treino": 16.135643799992977
+    },
+    {
+      "epoca": 147,
+      "perda_treino": 2.6990075033002842e-05,
+      "segundos_treino": 21.61783899999864
+    },
+    {
+      "epoca": 148,
+      "perda_treino": 2.491636930951952e-05,
+      "segundos_treino": 21.20872139999119
+    },
+    {
+      "epoca": 149,
+      "perda_treino": 2.2295087951028512e-05,
+      "segundos_treino": 21.31417579999834
+    },
+    {
+      "epoca": 150,
+      "perda_treino": 2.070906440268219e-05,
+      "segundos_treino": 21.403843099993537
+    },
+    {
+      "epoca": 151,
+      "perda_treino": 2.1328769940333183e-05,
+      "segundos_treino": 19.216113099988434
+    },
+    {
+      "epoca": 152,
+      "perda_treino": 2.37758104049135e-05,
+      "segundos_treino": 21.170433899998898
+    },
+    {
+      "epoca": 153,
+      "perda_treino": 2.632486070473937e-05,
+      "segundos_treino": 21.165814499996486
+    },
+    {
+      "epoca": 154,
+      "perda_treino": 2.5991318883219112e-05,
+      "segundos_treino": 16.178627200002666
+    },
+    {
+      "epoca": 155,
+      "perda_treino": 2.279359088990734e-05,
+      "segundos_treino": 26.24068379998789
+    },
+    {
+      "epoca": 156,
+      "perda_treino": 2.2040638011983698e-05,
+      "segundos_treino": 16.35563930000353
+    },
+    {
+      "epoca": 157,
+      "perda_treino": 1.906724780080064e-05,
+      "segundos_treino": 21.234342700001434
+    },
+    {
+      "epoca": 158,
+      "perda_treino": 2.2599152240824576e-05,
+      "segundos_treino": 21.287730899988674
+    },
+    {
+      "epoca": 159,
+      "perda_treino": 2.2579959275188026e-05,
+      "segundos_treino": 21.13238409999758
+    },
+    {
+      "epoca": 160,
+      "perda_treino": 3.5898184554146915e-05,
+      "segundos_treino": 21.136919900003704
+    },
+    {
+      "epoca": 161,
+      "perda_treino": 5.6333685683461634e-05,
+      "segundos_treino": 14.87078389999806
+    },
+    {
+      "epoca": 162,
+      "perda_treino": 2.4889701105874134e-05,
+      "segundos_treino": 20.864033999998355
+    },
+    {
+      "epoca": 163,
+      "perda_treino": 3.101329295734306e-05,
+      "segundos_treino": 20.951010099990526
+    },
+    {
+      "epoca": 164,
+      "perda_treino": 2.9942166495149853e-05,
+      "segundos_treino": 16.15539549999812
+    },
+    {
+      "epoca": 165,
+      "perda_treino": 2.383811160042468e-05,
+      "segundos_treino": 20.910884700002498
+    },
+    {
+      "epoca": 166,
+      "perda_treino": 2.1264017656600725e-05,
+      "segundos_treino": 15.91364889999386
+    },
+    {
+      "epoca": 167,
+      "perda_treino": 2.00781436837537e-05,
+      "segundos_treino": 20.940677899998263
+    },
+    {
+      "epoca": 168,
+      "perda_treino": 2.041162487229384e-05,
+      "segundos_treino": 16.03975100000389
+    },
+    {
+      "epoca": 169,
+      "perda_treino": 3.7895396114132986e-05,
+      "segundos_treino": 15.992613599999459
+    },
+    {
+      "epoca": 170,
+      "perda_treino": 2.8662144258204433e-05,
+      "segundos_treino": 20.71940739999991
+    },
+    {
+      "epoca": 171,
+      "perda_treino": 2.29282132851141e-05,
+      "segundos_treino": 16.035439200000837
+    },
+    {
+      "epoca": 172,
+      "perda_treino": 1.8893113924099856e-05,
+      "segundos_treino": 20.932657899989863
+    },
+    {
+      "epoca": 173,
+      "perda_treino": 1.883630789557679e-05,
+      "segundos_treino": 16.15298939999775
+    },
+    {
+      "epoca": 174,
+      "perda_treino": 5.0668347992339273e-05,
+      "segundos_treino": 20.94248470000457
+    },
+    {
+      "epoca": 175,
+      "perda_treino": 3.780003508937726e-05,
+      "segundos_treino": 16.032675800001016
+    },
+    {
+      "epoca": 176,
+      "perda_treino": 1.962823130775683e-05,
+      "segundos_treino": 21.013912299997173
+    },
+    {
+      "epoca": 177,
+      "perda_treino": 2.4144472869617555e-05,
+      "segundos_treino": 21.25526359998912
+    },
+    {
+      "epoca": 178,
+      "perda_treino": 2.1949715826647458e-05,
+      "segundos_treino": 16.261104899997008
+    },
+    {
+      "epoca": 179,
+      "perda_treino": 4.06766129243705e-05,
+      "segundos_treino": 20.90647010000248
+    },
+    {
+      "epoca": 180,
+      "perda_treino": 5.517414097590113e-05,
+      "segundos_treino": 16.163736800008337
+    },
+    {
+      "epoca": 181,
+      "perda_treino": 5.3258193575958205e-05,
+      "segundos_treino": 21.03090450000309
+    },
+    {
+      "epoca": 182,
+      "perda_treino": 6.523159451414055e-05,
+      "segundos_treino": 15.958035200004815
+    },
+    {
+      "epoca": 183,
+      "perda_treino": 5.664897798851598e-05,
+      "segundos_treino": 16.170462599999155
+    },
+    {
+      "epoca": 184,
+      "perda_treino": 3.718124046119758e-05,
+      "segundos_treino": 20.74331119999988
+    },
+    {
+      "epoca": 185,
+      "perda_treino": 5.7658907583875894e-05,
+      "segundos_treino": 16.197226899996167
+    },
+    {
+      "epoca": 186,
+      "perda_treino": 4.719812871674852e-05,
+      "segundos_treino": 15.991993100004038
+    },
+    {
+      "epoca": 187,
+      "perda_treino": 3.726991680095024e-05,
+      "segundos_treino": 20.88883850000275
+    },
+    {
+      "epoca": 188,
+      "perda_treino": 1.8082087889423645e-05,
+      "segundos_treino": 21.18713740000385
+    },
+    {
+      "epoca": 189,
+      "perda_treino": 1.5223335241090455e-05,
+      "segundos_treino": 16.014326999997138
+    },
+    {
+      "epoca": 190,
+      "perda_treino": 1.530164253280317e-05,
+      "segundos_treino": 16.149899399999413
+    },
+    {
+      "epoca": 191,
+      "perda_treino": 1.4952790883803067e-05,
+      "segundos_treino": 16.16424790000019
+    },
+    {
+      "epoca": 192,
+      "perda_treino": 1.502841102289191e-05,
+      "segundos_treino": 20.898008400006802
+    },
+    {
+      "epoca": 193,
+      "perda_treino": 1.711241394433374e-05,
+      "segundos_treino": 16.701911800002563
+    },
+    {
+      "epoca": 194,
+      "perda_treino": 1.5937552032280815e-05,
+      "segundos_treino": 21.099865600001067
+    },
+    {
+      "epoca": 195,
+      "perda_treino": 1.719700826975491e-05,
+      "segundos_treino": 21.26768339998671
+    },
+    {
+      "epoca": 196,
+      "perda_treino": 2.1576128852353173e-05,
+      "segundos_treino": 16.21144970000023
+    },
+    {
+      "epoca": 197,
+      "perda_treino": 1.6608796512526977e-05,
+      "segundos_treino": 21.276014300005045
+    },
+    {
+      "epoca": 198,
+      "perda_treino": 1.8421284443724693e-05,
+      "segundos_treino": 21.30117260001134
+    },
+    {
+      "epoca": 199,
+      "perda_treino": 2.0913786102028098e-05,
+      "segundos_treino": 21.047325299994554
+    },
+    {
+      "epoca": 200,
+      "perda_treino": 2.1488993904010083e-05,
+      "segundos_treino": 16.4081320999976
+    },
+    {
+      "epoca": 201,
+      "perda_treino": 1.8234580844970576e-05,
+      "segundos_treino": 21.403999300004216
+    },
+    {
+      "epoca": 202,
+      "perda_treino": 2.2370736486563044e-05,
+      "segundos_treino": 16.396432199995616
+    },
+    {
+      "epoca": 203,
+      "perda_treino": 2.9708188473402213e-05,
+      "segundos_treino": 21.239470700005768
+    },
+    {
+      "epoca": 204,
+      "perda_treino": 4.140918463235721e-05,
+      "segundos_treino": 16.346163900001557
+    },
+    {
+      "epoca": 205,
+      "perda_treino": 5.4061850076120914e-05,
+      "segundos_treino": 21.211650400000508
+    },
+    {
+      "epoca": 206,
+      "perda_treino": 2.957513303651164e-05,
+      "segundos_treino": 23.144046300003538
+    },
+    {
+      "epoca": 207,
+      "perda_treino": 2.494509398174058e-05,
+      "segundos_treino": 16.00837950001005
+    },
+    {
+      "epoca": 208,
+      "perda_treino": 2.0557458709744322e-05,
+      "segundos_treino": 21.460504399990896
+    },
+    {
+      "epoca": 209,
+      "perda_treino": 1.8882035874412395e-05,
+      "segundos_treino": 16.209495200004312
+    },
+    {
+      "epoca": 210,
+      "perda_treino": 1.679560722954597e-05,
+      "segundos_treino": 16.229100900003687
+    },
+    {
+      "epoca": 211,
+      "perda_treino": 1.8044017350702132e-05,
+      "segundos_treino": 20.908492599992314
+    },
+    {
+      "epoca": 212,
+      "perda_treino": 1.4947298950573895e-05,
+      "segundos_treino": 16.168567999993684
+    },
+    {
+      "epoca": 213,
+      "perda_treino": 2.7558513162754632e-05,
+      "segundos_treino": 20.945576900005108
+    },
+    {
+      "epoca": 214,
+      "perda_treino": 2.1310450594885173e-05,
+      "segundos_treino": 16.33653570000024
+    },
+    {
+      "epoca": 215,
+      "perda_treino": 1.81987693900333e-05,
+      "segundos_treino": 15.940130999995745
+    },
+    {
+      "epoca": 216,
+      "perda_treino": 1.3526930969318426e-05,
+      "segundos_treino": 21.26701779999712
+    },
+    {
+      "epoca": 217,
+      "perda_treino": 1.325667077859786e-05,
+      "segundos_treino": 16.146963699997286
+    },
+    {
+      "epoca": 218,
+      "perda_treino": 1.6352355588525017e-05,
+      "segundos_treino": 16.194198799988953
+    },
+    {
+      "epoca": 219,
+      "perda_treino": 3.439164710370177e-05,
+      "segundos_treino": 21.125745400000596
+    },
+    {
+      "epoca": 220,
+      "perda_treino": 0.00010739243063855813,
+      "segundos_treino": 16.084287700010464
+    },
+    {
+      "epoca": 221,
+      "perda_treino": 9.909994858187727e-05,
+      "segundos_treino": 21.065082199987955
+    },
+    {
+      "epoca": 222,
+      "perda_treino": 3.498673807674398e-05,
+      "segundos_treino": 16.135197299998254
+    },
+    {
+      "epoca": 223,
+      "perda_treino": 3.590131038638194e-05,
+      "segundos_treino": 21.161930300004315
+    },
+    {
+      "epoca": 224,
+      "perda_treino": 1.747850082109734e-05,
+      "segundos_treino": 16.43133680000028
+    },
+    {
+      "epoca": 225,
+      "perda_treino": 1.3474573380436697e-05,
+      "segundos_treino": 15.870430199996918
+    },
+    {
+      "epoca": 226,
+      "perda_treino": 1.3324058272701222e-05,
+      "segundos_treino": 16.240354099994875
+    },
+    {
+      "epoca": 227,
+      "perda_treino": 1.3069125493024734e-05,
+      "segundos_treino": 20.917990500005544
+    },
+    {
+      "epoca": 228,
+      "perda_treino": 1.2582283994157075e-05,
+      "segundos_treino": 16.37742769999022
+    },
+    {
+      "epoca": 229,
+      "perda_treino": 1.195656710074723e-05,
+      "segundos_treino": 20.882532000003266
+    },
+    {
+      "epoca": 230,
+      "perda_treino": 1.2301796131295203e-05,
+      "segundos_treino": 15.89703140000347
+    },
+    {
+      "epoca": 231,
+      "perda_treino": 1.4222255433398661e-05,
+      "segundos_treino": 16.15069090000179
+    },
+    {
+      "epoca": 232,
+      "perda_treino": 2.4717128023136563e-05,
+      "segundos_treino": 20.780878199992003
+    },
+    {
+      "epoca": 233,
+      "perda_treino": 1.6528844652283522e-05,
+      "segundos_treino": 16.19933740000124
+    },
+    {
+      "epoca": 234,
+      "perda_treino": 2.3126361156755593e-05,
+      "segundos_treino": 15.85276320000412
+    },
+    {
+      "epoca": 235,
+      "perda_treino": 1.909464663185645e-05,
+      "segundos_treino": 16.17079219999141
+    },
+    {
+      "epoca": 236,
+      "perda_treino": 2.4086478131519267e-05,
+      "segundos_treino": 15.967784799999208
+    },
+    {
+      "epoca": 237,
+      "perda_treino": 3.3901332345623006e-05,
+      "segundos_treino": 16.16617199999746
+    },
+    {
+      "epoca": 238,
+      "perda_treino": 1.547408808417256e-05,
+      "segundos_treino": 20.95961890000035
+    },
+    {
+      "epoca": 239,
+      "perda_treino": 1.558824038107155e-05,
+      "segundos_treino": 16.2248311000003
+    },
+    {
+      "epoca": 240,
+      "perda_treino": 1.3726519025820178e-05,
+      "segundos_treino": 20.868487300002016
+    },
+    {
+      "epoca": 241,
+      "perda_treino": 1.424096313308433e-05,
+      "segundos_treino": 21.2846819999977
+    },
+    {
+      "epoca": 242,
+      "perda_treino": 1.3081184685385475e-05,
+      "segundos_treino": 16.49423109999043
+    },
+    {
+      "epoca": 243,
+      "perda_treino": 1.2937211977259722e-05,
+      "segundos_treino": 21.393584399993415
+    },
+    {
+      "epoca": 244,
+      "perda_treino": 1.215583506564144e-05,
+      "segundos_treino": 21.1860316000093
+    },
+    {
+      "epoca": 245,
+      "perda_treino": 1.6023112746350104e-05,
+      "segundos_treino": 21.559808100006194
+    },
+    {
+      "epoca": 246,
+      "perda_treino": 1.1822539717185362e-05,
+      "segundos_treino": 16.33497029999853
+    },
+    {
+      "epoca": 247,
+      "perda_treino": 1.3283039657431396e-05,
+      "segundos_treino": 21.46922889999405
+    },
+    {
+      "epoca": 248,
+      "perda_treino": 1.1389603059797082e-05,
+      "segundos_treino": 16.45559240000148
+    },
+    {
+      "epoca": 249,
+      "perda_treino": 1.1880722417522014e-05,
+      "segundos_treino": 21.47237079999468
+    },
+    {
+      "epoca": 250,
+      "perda_treino": 2.560883826340109e-05,
+      "segundos_treino": 21.610652599993045
+    },
+    {
+      "epoca": 251,
+      "perda_treino": 1.4549566913046874e-05,
+      "segundos_treino": 16.63973569999507
+    },
+    {
+      "epoca": 252,
+      "perda_treino": 1.3845440005550498e-05,
+      "segundos_treino": 21.416330299995025
+    },
+    {
+      "epoca": 253,
+      "perda_treino": 1.134553945626572e-05,
+      "segundos_treino": 16.46286770000006
+    },
+    {
+      "epoca": 254,
+      "perda_treino": 1.0426371318317251e-05,
+      "segundos_treino": 21.66462130000582
+    },
+    {
+      "epoca": 255,
+      "perda_treino": 2.0155535114301732e-05,
+      "segundos_treino": 16.763321000005817
+    },
+    {
+      "epoca": 256,
+      "perda_treino": 1.5924820420170567e-05,
+      "segundos_treino": 16.43160870000429
+    },
+    {
+      "epoca": 257,
+      "perda_treino": 1.8639154404809233e-05,
+      "segundos_treino": 21.56983379999292
+    },
+    {
+      "epoca": 258,
+      "perda_treino": 1.4253772153299198e-05,
+      "segundos_treino": 16.637779700002284
+    },
+    {
+      "epoca": 259,
+      "perda_treino": 3.464363595008358e-05,
+      "segundos_treino": 16.333822499989765
+    },
+    {
+      "epoca": 260,
+      "perda_treino": 2.1015057629685747e-05,
+      "segundos_treino": 16.43897570000263
+    },
+    {
+      "epoca": 261,
+      "perda_treino": 2.6819285267265514e-05,
+      "segundos_treino": 21.714449200007948
+    },
+    {
+      "epoca": 262,
+      "perda_treino": 1.3748734090768266e-05,
+      "segundos_treino": 16.725974599990877
+    },
+    {
+      "epoca": 263,
+      "perda_treino": 1.4074881518253176e-05,
+      "segundos_treino": 21.776818600003025
+    },
+    {
+      "epoca": 264,
+      "perda_treino": 1.1534721933357003e-05,
+      "segundos_treino": 21.5780562999862
+    },
+    {
+      "epoca": 265,
+      "perda_treino": 1.2387035894789733e-05,
+      "segundos_treino": 16.317185199994128
+    },
+    {
+      "epoca": 266,
+      "perda_treino": 1.5806473735816933e-05,
+      "segundos_treino": 16.609089899997343
+    },
+    {
+      "epoca": 267,
+      "perda_treino": 1.5997830208410353e-05,
+      "segundos_treino": 21.537819000004674
+    },
+    {
+      "epoca": 268,
+      "perda_treino": 2.740268286692703e-05,
+      "segundos_treino": 16.90327999999863
+    },
+    {
+      "epoca": 269,
+      "perda_treino": 2.8438780645956285e-05,
+      "segundos_treino": 19.897589800006244
+    },
+    {
+      "epoca": 270,
+      "perda_treino": 1.959899074992993e-05,
+      "segundos_treino": 16.603791000001365
+    },
+    {
+      "epoca": 271,
+      "perda_treino": 2.2089445034604676e-05,
+      "segundos_treino": 16.772618800008786
+    },
+    {
+      "epoca": 272,
+      "perda_treino": 1.3921176206268785e-05,
+      "segundos_treino": 21.11498899999424
+    },
+    {
+      "epoca": 273,
+      "perda_treino": 2.1900421921196135e-05,
+      "segundos_treino": 16.698122600006172
+    },
+    {
+      "epoca": 274,
+      "perda_treino": 2.051839833762238e-05,
+      "segundos_treino": 23.569980899992515
+    },
+    {
+      "epoca": 275,
+      "perda_treino": 1.6829465190918807e-05,
+      "segundos_treino": 16.34771479999472
+    },
+    {
+      "epoca": 276,
+      "perda_treino": 1.1277393494108563e-05,
+      "segundos_treino": 16.4155502999929
+    },
+    {
+      "epoca": 277,
+      "perda_treino": 1.0379880829229174e-05,
+      "segundos_treino": 21.435724399998435
+    },
+    {
+      "epoca": 278,
+      "perda_treino": 9.423500361865283e-06,
+      "segundos_treino": 16.41032370000903
+    },
+    {
+      "epoca": 279,
+      "perda_treino": 1.0079442492699147e-05,
+      "segundos_treino": 16.302089699995122
+    },
+    {
+      "epoca": 280,
+      "perda_treino": 1.2888830497104209e-05,
+      "segundos_treino": 21.207130099995993
+    },
+    {
+      "epoca": 281,
+      "perda_treino": 1.209307083627209e-05,
+      "segundos_treino": 16.384742300011567
+    },
+    {
+      "epoca": 282,
+      "perda_treino": 1.0140684935322497e-05,
+      "segundos_treino": 16.304053999992902
+    },
+    {
+      "epoca": 283,
+      "perda_treino": 4.7622624454864613e-05,
+      "segundos_treino": 16.513998599999468
+    },
+    {
+      "epoca": 284,
+      "perda_treino": 5.645576493407134e-05,
+      "segundos_treino": 21.17282979999436
+    },
+    {
+      "epoca": 285,
+      "perda_treino": 3.6258967763084606e-05,
+      "segundos_treino": 16.462842900000396
+    },
+    {
+      "epoca": 286,
+      "perda_treino": 1.8352387592636256e-05,
+      "segundos_treino": 16.469191199998022
+    },
+    {
+      "epoca": 287,
+      "perda_treino": 1.3168946881907888e-05,
+      "segundos_treino": 21.467253899987554
+    },
+    {
+      "epoca": 288,
+      "perda_treino": 1.0421150566091657e-05,
+      "segundos_treino": 16.55329619999975
+    },
+    {
+      "epoca": 289,
+      "perda_treino": 9.518499306674736e-06,
+      "segundos_treino": 16.25677110000106
+    }
+  ],
+  "avaliacoes": [
+    {
+      "epoca": 10,
+      "rmse_validacao_m": 0.2802853714052909,
+      "nota": 0.2802853714052909,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 0.973913599998923
+    },
+    {
+      "epoca": 20,
+      "rmse_validacao_m": 0.17451226384908458,
+      "nota": 0.17451226384908458,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 5.340615600012825
+    },
+    {
+      "epoca": 30,
+      "rmse_validacao_m": 0.12313423899274828,
+      "nota": 0.12313423899274828,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 5.422285299995565
+    },
+    {
+      "epoca": 40,
+      "rmse_validacao_m": 0.09376803914053132,
+      "nota": 0.09376803914053132,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 5.355071500001941
+    },
+    {
+      "epoca": 50,
+      "rmse_validacao_m": 0.07043663683863455,
+      "nota": 0.07043663683863455,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 5.349329500008025
+    },
+    {
+      "epoca": 60,
+      "rmse_validacao_m": 0.06384153082405615,
+      "nota": 0.06384153082405615,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 0.4057055000012042
+    },
+    {
+      "epoca": 70,
+      "rmse_validacao_m": 0.060386219097717686,
+      "nota": 0.060386219097717686,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 5.339397100004135
+    },
+    {
+      "epoca": 80,
+      "rmse_validacao_m": 0.04879635826747206,
+      "nota": 0.04879635826747206,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 5.268401099994662
+    },
+    {
+      "epoca": 90,
+      "rmse_validacao_m": 0.049454529878283617,
+      "nota": 0.049454529878283617,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 10.142403799996828
+    },
+    {
+      "epoca": 100,
+      "rmse_validacao_m": 0.043259551910278464,
+      "nota": 0.043259551910278464,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 5.200994600003469
+    },
+    {
+      "epoca": 110,
+      "rmse_validacao_m": 0.03922149165298988,
+      "nota": 0.03922149165298988,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 5.1724583000032
+    },
+    {
+      "epoca": 120,
+      "rmse_validacao_m": 0.06435241992885385,
+      "nota": 0.06435241992885385,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 5.189706099990872
+    },
+    {
+      "epoca": 130,
+      "rmse_validacao_m": 0.10125011864714588,
+      "nota": 0.10125011864714588,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 2.2213890999992145
+    },
+    {
+      "epoca": 140,
+      "rmse_validacao_m": 0.04827861738832295,
+      "nota": 0.04827861738832295,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 5.513279199993121
+    },
+    {
+      "epoca": 150,
+      "rmse_validacao_m": 0.03330352259362109,
+      "nota": 0.03330352259362109,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 7.208922799996799
+    },
+    {
+      "epoca": 160,
+      "rmse_validacao_m": 0.03367486878320148,
+      "nota": 0.03367486878320148,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 5.451345099994796
+    },
+    {
+      "epoca": 170,
+      "rmse_validacao_m": 0.05675768922174391,
+      "nota": 0.05675768922174391,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 5.342076400003862
+    },
+    {
+      "epoca": 180,
+      "rmse_validacao_m": 0.042252491057800774,
+      "nota": 0.042252491057800774,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 5.392619200007175
+    },
+    {
+      "epoca": 190,
+      "rmse_validacao_m": 0.028984697358462503,
+      "nota": 0.028984697358462503,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 10.245886199991219
+    },
+    {
+      "epoca": 200,
+      "rmse_validacao_m": 0.03770339387157954,
+      "nota": 0.03770339387157954,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 10.292144899998675
+    },
+    {
+      "epoca": 210,
+      "rmse_validacao_m": 0.03467815981908366,
+      "nota": 0.03467815981908366,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 5.418807100009872
+    },
+    {
+      "epoca": 220,
+      "rmse_validacao_m": 0.049972908018323554,
+      "nota": 0.049972908018323554,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 5.3538100000005215
+    },
+    {
+      "epoca": 230,
+      "rmse_validacao_m": 0.02656674150698012,
+      "nota": 0.02656674150698012,
+      "divergiu": false,
+      "melhorou": true,
+      "segundos_avaliacao": 5.387268499995116
+    },
+    {
+      "epoca": 240,
+      "rmse_validacao_m": 0.03295258308913147,
+      "nota": 0.03295258308913147,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 7.571279299998423
+    },
+    {
+      "epoca": 250,
+      "rmse_validacao_m": 0.052139636053266866,
+      "nota": 0.052139636053266866,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 5.462760700000217
+    },
+    {
+      "epoca": 260,
+      "rmse_validacao_m": 0.050778602474836246,
+      "nota": 0.050778602474836246,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 5.487250399994082
+    },
+    {
+      "epoca": 270,
+      "rmse_validacao_m": 0.036031076458284385,
+      "nota": 0.036031076458284385,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 5.473481499997433
+    },
+    {
+      "epoca": 280,
+      "rmse_validacao_m": 0.03321355924004443,
+      "nota": 0.03321355924004443,
+      "divergiu": false,
+      "melhorou": false,
+      "segundos_avaliacao": 5.4942685999994865
+    }
+  ],
+  "formato": "tcc-ssm/treino-neural/v1",
+  "trabalho": {
+    "familia": "mamba1",
+    "arquitetura": {
+      "d_model": 64,
+      "n_layers": 1,
+      "d_state": 21,
+      "d_conv": 4,
+      "expand": 2
+    },
+    "rotulo": "lr1e-3-one_step",
+    "perda": "one_step",
+    "taxa": 0.001,
+    "semente": 2,
+    "treino": {
+      "loss": "one_step",
+      "learning_rate": 0.001,
+      "loss_settings": {
+        "window": 512,
+        "window_stride": 128,
+        "loss_skip": 128,
+        "max_epochs": 1000,
+        "max_minutes": 90
+      },
+      "max_epochs": 1000,
+      "max_minutes": 90,
+      "batch_size": 32,
+      "weight_decay": 0.0,
+      "grad_clip": 1.0,
+      "eval_every": 10,
+      "patience_evaluations": 10
+    },
+    "trajetorias_treino": null,
+    "dados": "C:\\Users\\Vinicius\\Projetos\\TCC_SSM\\tcc-ssm\\resultados\\e005-dados-v1",
+    "dispositivo": "cuda",
+    "pasta": "treinos/lr1e-3-one_step/semente2"
+  },
+  "modelo": "modelo.pt",
+  "modelo_sha256": "a96248f70c881c65969352e8c7d35403cb738ca49cb7bf25855f827a1e75c303",
+  "threads": 2,
+  "concluido_em": "2026-12-03T19:52:55.017094-03:00",
+  "maquina": {
+    "hostname": "DESKTOP-PGQBDRU",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.5",
+    "torch": "2.14.1+cu132",
+    "cuda": "13.2",
+    "cudnn": 92400,
+    "cpu_count": 12,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "gpu_memoria_bytes": 8585216000
+  }
+}
