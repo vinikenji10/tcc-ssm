@@ -12,6 +12,8 @@
 
 **Atualização de 29/11/2026, depois da leitura única do teste final:** as cinco leituras rodaram na fila v4 (`resultados/fila-a3-v4/`), das 16h51 às 17h02, depois do commit do portão G4 (`4d8c7a7`), uma por cenário, todas com código 0, "Leitura 1" e nenhum uso anterior (commit G5 `82aab45`; registros de uso `8dc35bd`). Com apoio do assistente, entraram no `.tex` os resultados de teste, o veredito, a discussão, a conclusão, o resumo, a validação e o custo do E008b e o que rodou do E008b no apêndice A.6 (seção "Preenchido em 29/11, depois da leitura do teste final" abaixo). **Veredito, pelos critérios pré-registrados: H1 sustentada; H2 sustentada; H3 não sustentada em nenhum dos três cenários confirmatórios, portanto refutada nos termos do pré-registro.** Os números vêm só das saídas das leituras, em `resultados/e00N-teste-final-v1/` (JSON, CSV e `resumo.md`); nenhum arquivo de `teste-final/` nem de `dados-externos/` foi aberto, nenhum `.pkl` ou `.npz` foi lido, e nada foi relido no teste. Nada foi commitado.
 
+**Atualização de 04/12/2026, fase exploratória (adendo de 02/12):** com apoio do assistente, depois da leitura única dos testes novos (04/12, das 12h10 às 12h18, commit `2ea5c64`), entrou no `.tex` a seção 11, "Análises posteriores ao teste": o que a fase fez e por quê, a execução no PC e no Colab, a validação (Mamba-1 nos cinco cenários, extensões de taxa e treinos de 600 épocas), os testes novos do E005, do E006, do E008a e do E008b, a latência de um passo e as limitações da fase. **Tudo nessa seção é exploratório e descritivo: os vereditos de 29/11 não mudam (H1 e H2 sustentadas, H3 refutada).** Mudaram também o resumo, a discussão (subseção nova 12.7), a conclusão, os trechos que diziam que essas análises ficavam para depois e os apêndices A (subseção nova A.7, o adendo), B e C. Com a seção nova, a Discussão passou a ser a seção 12, e a Conclusão, a 13. Os números vêm só de arquivos já gravados em `resultados/` (JSON e `resumo.md`); nenhum arquivo de `teste-final/`, de `resultados/e00N-teste-novo-dados-v1/` nem de `dados-externos/silverbox/convertido/` foi aberto, nenhum `.npz` ou `.pkl` foi lido, e nenhum teste foi relido. Detalhe na seção "Escrito em 04/12, fase exploratória" abaixo. Entrou em commit local no ramo `a3-ensaios`, sem push.
+
 ## Compilar no Overleaf
 
 O PC não tem LaTeX.
@@ -19,6 +21,17 @@ O PC não tem LaTeX.
 1. No Overleaf, criar um projeto vazio e enviar `relatorio-3.tex`. Quando existirem, enviar também as pastas `figuras/` e `tabelas/`.
 2. Em *Menu*, escolher o compilador **pdfLaTeX** e `relatorio-3.tex` como documento principal.
 3. Compilar duas vezes (sumário e referências cruzadas).
+
+**Compilação local de 30/11/2026.** `relatorio-3.pdf` foi gerado com o Tectonic 0.17.0 (motor XeTeX, sem instalar nada no PC), com apoio do assistente: 51 páginas, nenhuma referência ou citação indefinida, nenhuma linha além da margem. A primeira compilação parou num erro, e a versão compilada tinha defeitos de paginação. As correções mexem só no layout; nenhum texto nem número mudou:
+
+- `\path{...}` dentro da legenda de `tab:res-comp-e005` parava a compilação (o pdfLaTeX também para). Virou `\protect\path{...}`.
+- O siunitx agrupava as casas decimais com ponto: 25 números saíam como "0,216.3" no lugar de 0,2163. Entrou `group-digits=integer` no `\sisetup`.
+- As Tabelas 17 a 32 iam todas para o fim do documento, porque a Tabela 17, alta e com `[ht]`, não cabia no topo da página e prendia as seguintes. No preâmbulo, os limites de flutuantes foram relaxados (`\topfraction` etc.).
+- Dez linhas passavam da margem, a maioria com caminhos longos em `\path`. Entraram `\PassOptionsToPackage{hyphens}{url}` e `\emergencystretch`, e o `\tabcolsep` de `tab:literatura` e de `tab:tempo-redes` ficou menor.
+
+**Compilação local de 04/12/2026.** Com o mesmo Tectonic 0.17.0, depois da seção 11: 66 páginas, nenhum erro, nenhuma referência ou citação indefinida, nenhuma linha além da margem. Os únicos avisos são de linha frouxa (`Underfull \hbox`), em tabelas e referências que já existiam. Entrou um `\clearpage` antes da seção 11, para a Tabela 30 e a Figura 7, dos resultados confirmatórios, não caírem dentro da seção exploratória. Não há pacote, figura nem `\input` novos: as dez tabelas novas usam `tabularx` e `booktabs`, que o preâmbulo já carregava. `relatorio-3.pdf` (fora do Git) foi substituído pela versão de 66 páginas.
+
+O Overleaf, com pdfLaTeX, continua sendo a verificação final. As fontes são as mesmas (Latin Modern), então a paginação deve ficar muito próxima.
 
 Só usa pacotes do TeX Live padrão, os mesmos do relatório 2. Há sete `\includegraphics` (enviar a pasta `figuras/` junto com o `.tex`): `curvas-validacao-E006.pdf`, que já existia, e, desde a leitura do teste, `rmse-teste-por-familia.pdf`, `rmse-por-horizonte.pdf`, `trajetorias-exemplo-E006.pdf`, `rmse-teste-sem-ruido-por-familia.pdf`, `e007-grupos-amplitude.pdf` e `h3-diferencas-pareadas.pdf`. Não há `\input`: as tabelas de teste foram preenchidas à mão, com `\num`, a partir dos mesmos JSON que geraram `relatorio-3/tabelas/`; a pasta `tabelas/` não precisa ir para o Overleaf. Motivo: as tabelas geradas do H1 e do H3 passam da largura da página (6 e 8 colunas com texto longo), e as demais não têm as colunas nem os rótulos que o texto cita (`tab:res-e005`, `tab:res-e006` etc.). Os números das tabelas geradas foram conferidos com os do `.tex`. Na compilação, conferir a largura das tabelas `tab:res-custo` (agora com oito colunas), `tab:res-escolhas`, `tab:res-veredito` e `tab:res-h3-e008`.
 
@@ -34,6 +47,39 @@ Para listar: procurar `\pendente` e `\figurapendente` no `.tex`, ou `PENDENTE` n
 - ~~Suíte de testes~~: resolvida em 29/11 depois das leituras: 189 testes aprovados e 1 pulado (apêndice C). Ficam 14 marcas.
 
 Resolvidas nesta passada: **31 marcas `\pendente` e as 2 `\figurapendente`** (lista na seção seguinte). Conta: 46 − 31 = 15.
+
+**Em 04/12, depois da fase exploratória, são 18 marcas `\pendente` no texto e nenhuma figura pendente:** as 14 de 29/11, que continuam iguais, e 4 novas, todas de decisão ou de informação do Vinicius ou do grupo:
+
+- **Seção 11.2:** o adendo não tem nota datada sobre a antecipação da leitura dos testes novos de 06/12 para 04/12; Vinicius decide se a registra no adendo.
+- **Seção 11.6:** ler o saldo de unidades na página do Colab, para registrar o gasto da fase e conferir o teto de 100 unidades do adendo.
+- **Apêndice A.7:** atualizar a frase de que o adendo não tinha sido visto pelos outros integrantes nem pelo orientador.
+- **Apêndice C:** a suíte de testes inteira não rodou de novo depois da fase exploratória; rodar e registrar a contagem.
+
+## Escrito em 04/12, fase exploratória (adendo de 02/12)
+
+Fontes: `planejamento/adendo-pos-teste-2026-12-02.md`; as seleções pós-teste (`resultados/e00N-selecao-pos-teste-v1.json`, cinco cenários); as buscas, as extensões e os treinos longos (`selecao-validacao.json` e `treinos/*/*/treino.json` de `resultados/e00N-mamba1-v1/`, `e00N-mamba3-taxa-v1/`, `e00N-gru-taxa-v1/`, `e00N-mamba3-600ep-v1/` e `e00N-gru-600ep-v1/`, mais as buscas originais das redes para as notas de 300 épocas); as saídas das quatro leituras, em `resultados/e005-`, `e006-`, `e008a-` e `e008b-teste-novo-leitura-v1/` (`intervalos-bootstrap.json`, `avaliacao-teste-novo.json`, `replicacao.json`, `execucao.json`, `ensaio-validacao.json` e `uso-teste-novo.jsonl`); `resultados/latencia-pos-teste-v1/e00N/latencia.json`; `resultados/mamba1-referencia-oficial-v1/resumo.md`; `resultados/colab-pos-teste-v1/registro.md`; `resultados/fila-pos-teste-v1/estado.jsonl`; para a comparação com 29/11, `intervalos-bootstrap.json`, `h1.json` e `avaliacao-teste-final.json` de `resultados/e00N-teste-final-v1/`; `git log` de 02/12 a 04/12. Os `simulacoes.npz` das leituras não foram abertos. Cada número tem `% fonte:` no `.tex`. Valores em mV no E007.
+
+| Onde no `.tex` | O que entrou |
+|---|---|
+| Seção 11, abertura e 11.1 (`sec:pos-teste`, `sec:pos-oque`) | natureza exploratória da fase; as quatro perguntas do adendo; Tabela 31, com os itens da fase; Mamba-1 (arquitetura, 34.945 parâmetros, conferência com o módulo oficial); regra da extensão de taxa; treinos de 600 épocas; testes novos e regras da leitura única |
+| 11.2 (`sec:pos-execucao`) | aprovação do adendo e commits; fila do PC; Colab (quedas, retomada em dobro, L4 e T4); seleções pós-teste; leitura de 04/12 e registros de uso |
+| 11.3 (`sec:pos-validacao`) | Tabelas 32 a 34: notas de validação das seleções pós-teste nos cinco cenários, as nove extensões de taxa (nenhuma mudou a escolha) e os treinos de 600 épocas |
+| 11.4 (`sec:pos-teste-novo`) | Tabelas 35 a 39: RMSE de 50 passos com intervalo de 95 % por família nos quatro testes novos; comparações pareadas; replicação das contas de H1, do sinal de H2 e da regra de H3 ao lado dos valores de 29/11; horizonte até 200 passos; divergência dos NARX no E006 e no E008b |
+| 11.5 (`sec:pos-latencia`) | Tabela 40: latência com lote 1, na CPU e na GPU, com a ressalva das implementações de referência |
+| 11.6 (`sec:pos-limitacoes`) | dez limitações da fase |
+| Resumo e seções 1, 6.7, 9 e 10.8 | remissões à seção 11; o que antes ficava para depois agora aponta para ela |
+| Discussão (seção 12) | das quatro hipóteses para a desvantagem do Mamba-3, duas foram examinadas, sem apoio, e duas continuam sem exame; subseção nova 12.7; latência e limitações atualizadas |
+| Conclusão (seção 13) | parágrafo "Depois do teste"; item novo em "o trabalho entrega"; trabalhos futuros |
+| Apêndices A.7 (`sec:adendo`), B e C | decisões 1 a 9 do adendo e as duas notas de 03/12; modelos e apoio do assistente na fase; quatro linhas novas na tabela de código e os dez arquivos novos de `experimentos/` |
+
+**Como os números foram conferidos.** Os corpos das dez tabelas novas foram gerados por script a partir dos JSON, com quatro algarismos significativos, e colados no `.tex`. Os números do texto corrido foram conferidos por um segundo script, que lê os mesmos arquivos e compara cada número escrito com o valor da fonte, arredondado para as casas com que aparece no texto. O mesmo script confere as afirmações de ordem, de sinal e de rótulo (por exemplo, "a mesma ordem das sete famílias de 29/11" e "o mesmo rótulo em 50 e em 200 passos"), as contagens, os horários e as máquinas, e lista os números do texto que ficaram sem conferência. Resultado final: 918 conferências certas, nenhum erro e nenhum número sem conferência. Na primeira passada, o script achou um erro de arredondamento (1,120 mV no lugar de 1,119 mV, na validação do E007), corrigido. A revisão do PDF achou ainda uma legenda imprecisa na Tabela 38 e duas frases que afirmavam mais do que foi medido (GPU com lote 1; treinos em GPUs diferentes), também corrigidas. Nenhum arredondamento muda rótulo, sinal nem veredito. Os scripts ficaram fora do repositório, no diretório temporário da sessão, como o verificador de sintaxe.
+
+**O que não foi possível verificar.**
+
+- O gasto de unidades do Colab: o saldo depois da fase não foi lido (marca `\pendente` na seção 11.6).
+- A suíte de testes depois da fase: não rodou nesta passada, porque inclui os testes do Silverbox, e esta redação não abriu `dados-externos/silverbox/convertido/`. A mensagem do commit `91fdd06` registra 52 testes aprovados, sem dizer os módulos (marca `\pendente` no apêndice C).
+- Os horários do Colab e as decisões de 03/12 foram copiados de `resultados/colab-pos-teste-v1/registro.md` e do adendo, sem outra fonte para cruzar.
+- A compilação no Overleaf com pdfLaTeX: a local usa o motor XeTeX do Tectonic.
 
 ## Preenchido em 29/11, depois da leitura do teste final
 
@@ -146,7 +192,11 @@ Cada número do `.tex` tem, num comentário próximo, `% fonte: arquivo, seção
 | 9 (ameaças) | as fontes acima, citadas item a item |
 | 10 e 11, partes de validação (29/11) | seleções congeladas, `selecao-validacao.json` dos tradicionais e das redes, `treino.json`/`curvas.csv`, `e010-registros-e00N-v1` e `e010-medicoes-e005-v1` (seção "Preenchido em 29/11"); E008: `resultados/fila-a3-v3/fila.txt` e `estado.jsonl` e manifestos (só datas) |
 | 10 a 12, partes de teste (29/11, depois da leitura) | saídas das leituras em `resultados/e00N-teste-final-v1/` (JSON, CSV e `resumo.md`; nenhum `.pkl` ou `.npz`), `resultados/fila-a3-v4/estado.jsonl`, validação e custo do E008b, `git log` (seção "Preenchido em 29/11, depois da leitura do teste final") |
+| 11 (análises posteriores ao teste, 04/12) e o que dela vai para o resumo, a discussão e a conclusão | seleções pós-teste, buscas, extensões e treinos longos, saídas das leituras dos testes novos, latência, conferência do Mamba-1, registro do Colab, fila pós-teste, adendo e `git log` (seção "Escrito em 04/12, fase exploratória") |
 | Apêndice A | `pre-registro-a3.md` (decisões, seção 12, Emendas 1, 2 e 3, seção 11); `proposta-emenda-3-2026-11-28.md` (opções e estimativa de tempo de 29/11, 6h40); `roteiro-ondas-3-a-5-2026-11-28.md`; `git log` (`9c23ccf`); `resultados/fila-a3-v3/estado.jsonl` |
+| Apêndice A.7 (adendo) | `planejamento/adendo-pos-teste-2026-12-02.md` (decisões 1 a 9, seções 6 e 7); `git log` (`91fdd06`) |
+
+Desde 04/12, a Discussão é a seção 12, e a Conclusão, a 13. As linhas "10 e 11" e "10 a 12" da tabela foram escritas em 29/11 e usam a numeração daquela data (Resultados 10, Discussão 11, Conclusão 12).
 
 Os registros e propostas citados estão em `planejamento/`.
 
@@ -163,7 +213,14 @@ Pastas usadas no texto, com os nomes do roteiro de 28/11 (N = 5, 6 ou 7). Em 29/
 | `resultados/e010-medicoes-e00N-v1/` | `custo_e010.py medir` | E005 completo e usado; E006 e E007 gravados durante o preenchimento, ainda não usados |
 | `resultados/e008a-*` e `resultados/e008b-*` (`-dados-v1/`, `-tradicionais-v1/`, `-gru-v1/`, `-mamba3-v1/`, `-selecao-v1.json`) | E008, com os nomes da fila v3 (`resultados/fila-a3-v3/fila.txt`) | dados gerados às 9h54 de 29/11 (só a data do manifesto foi lida); E008a com tradicionais, redes e seleção congelada (13h26, commit `6c2e4f0`); E008b com tradicionais, redes e seleção congelada (16h49, commit `4d8c7a7`); leituras em `e008a-teste-final-v1/` e `e008b-teste-final-v1/` |
 | E009 | cortado (Emenda 3, item 3) | nenhuma pasta |
+| `resultados/e00N-teste-novo-dados-v1/` | testes novos do E005, do E006, do E008a e do E008b (`teste_novo_pos_teste.py`) | conferido em 04/12: existem (commit `6557629`, de 02/12); conteúdo não aberto na redação |
+| `resultados/e00N-mamba1-v1/`, `e00N-mamba3-taxa-v1/`, `e00N-gru-taxa-v1/`, `e00N-mamba3-600ep-v1/`, `e00N-gru-600ep-v1/` | buscas do Mamba-1, extensões de taxa e treinos de 600 épocas (`experimento_pos_teste.py`) | conferido em 04/12: Mamba-1 nos cinco cenários; extensões do Mamba-3 no E005, no E007 e no E008a e da GRU no E006 e no E008b; 600 épocas das duas redes no E006 e no E007 |
+| `resultados/e00N-selecao-pos-teste-v1.json` | seleção pós-teste (`congelar_pos_teste.py`) | conferido em 04/12: existem para os cinco cenários, em commit (`c29f2b0`) |
+| `resultados/e00N-teste-novo-leitura-v1/` | leitura única dos testes novos (`teste_novo_pos_teste.py`) | conferido em 04/12: existem para E005, E006, E008a e E008b (04/12, 12h10 a 12h18; commit `2ea5c64`); `simulacoes.npz` fora do Git |
+| `resultados/latencia-pos-teste-v1/` | latência de um passo (`teste_novo_pos_teste.py`) | conferido em 04/12: existe, com os cinco cenários (03/12, 22h17 a 22h20; commit `a02e9bb`) |
 
 ## Checagem de sintaxe
 
 Sem LaTeX no PC, a sintaxe foi conferida por um script Python no diretório temporário do sistema (fora do repositório): ambientes `\begin`/`\end` em ordem, chaves, células por linha em cada tabela (pela especificação de colunas e `\multicolumn`), todo `\ref` com `\label`, todo `\cite` com `\bibitem`, `_`, `#`, `^` e `&` fora do lugar, `%` no meio de linha, aspas duplas (atalho do babel), caracteres fora do conjunto seguro do pdfLaTeX, espaços e acentos em `\path` e `\pendente` sem `\protect` em legendas. O script foi testado com erros injetados. Resultado em 28/11: nenhum problema. Em 29/11, depois do preenchimento com a validação, o mesmo script (`checar_latex.py`, no diretório temporário da sessão) rodou de novo: 98 `\begin` e 98 `\end`, 31 tabelas sem erro de células, nenhum problema. Em 29/11, depois da Emenda 3, rodou de novo: 93 `\begin` e 93 `\end`, 29 tabelas sem erro de células, nenhum `\ref` sem `\label`, 48 `\pendente` (com o da definição), nenhum problema. Em 29/11, depois do preenchimento do E008a: 94 `\begin` e 94 `\end`, chaves 1.688 e 1.688, 29 tabelas sem erro de células, nenhum `\ref` sem `\label`, 47 `\pendente` (com o da definição), nenhum problema. Em 29/11, depois da leitura do teste final: 3.038 linhas, 106 `\begin` e 106 `\end` (7 figuras, 32 tabelas), chaves 2.247 e 2.247, as 32 tabelas sem erro de células, 88 rótulos e 128 referências, nenhum `\ref` sem `\label`, 24 citações e nenhum `\bibitem` sem citação, 16 `\pendente` (com o da definição), nenhum problema. A compilação no Overleaf continua sendo a verificação final; conferir nela a largura das tabelas `tab:res-escolhas` (seis colunas de texto), `tab:res-custo` (oito colunas), `tab:res-veredito` e `tab:res-h3-e008`, e a posição das sete figuras.
+
+Em 04/12, depois da seção da fase exploratória, a conferência foi a compilação local com o Tectonic (seção "Compilar no Overleaf"), sem erro e sem referência indefinida, mais uma contagem por script: 3.931 linhas, 129 `\begin` e 129 `\end` (7 figuras, 42 tabelas), chaves 3.327 e 3.327, 107 rótulos e 192 referências, nenhum `\ref` sem `\label`, 27 citações, nenhum `\cite` sem `\bibitem` e nenhum `\bibitem` sem citação, 19 `\pendente` fora de comentários (as 18 do texto e a da definição de `\figurapendente`). O `checar_latex.py` de 29/11 não rodou de novo.
