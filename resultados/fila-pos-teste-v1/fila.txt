@@ -10,7 +10,27 @@ e005-mamba3-taxa | -u experimentos/experimento_pos_teste.py extensao --dados C:/
 # Mamba-1 do E007 (seção 3; os outros quatro cenários rodam no Colab)
 e007-mamba1 | -u experimentos/experimento_pos_teste.py busca --dados C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/dados-externos/silverbox/e007 --familia mamba1 --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e007-mamba1-v1 --device cuda --tentativas 2
 # Treino longo, 600 épocas (seção 4.2)
+# PAUSA (02/12/2026, pedido do Vinicius): às ~21h45 as 4 tarefas abaixo foram comentadas com "#PAUSA ". Às 22h42m25s a
+# fila foi PARADA com `taskkill /PID 2904 /T /F`, logo depois de lr1e-3-one_step (sementes 1 e 2) e lr3e-3-one_step
+# (semente 1) gravarem treino.json. Por isso e007-mamba1 ficou SEM linha de fim em estado.jsonl (incompleta): 9 dos 12
+# treinos da etapa 1 estão salvos; faltam lr3e-3-one_step semente 2 e lr1e-2-one_step sementes 1 e 2 (mortos com ~1 min,
+# recomeçam do zero com a mesma semente), depois a etapa 2 e, se a escolha cair na borda, a extensão (~2h30 a 4h30).
+# Nenhuma falha foi registrada (sem falhas.jsonl). Para retomar, na raiz do repositório (tcc-ssm), rode de novo:
+#   .venv\Scripts\python.exe experimentos/fila_execucoes.py --fila C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/fila-pos-teste-v1/fila.txt --pasta C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/fila-pos-teste-v1
+# Ela retoma e007-mamba1 pulando os treinos salvos. Para que as 600 épocas venham em seguida, tire antes o "#PAUSA " das
+# 4 linhas abaixo (juntas, ~9 h). Tudo junto: ~12 a 13h30; retomar até sábado ~22h para caber no corte de domingo 12h.
+# RETOMADA (03/12/2026, ~00h25, pedido do Vinicius: "Pode voltar a rodar também"): "#PAUSA " retirado das 4 linhas
+# abaixo e fila relançada com o mesmo comando; ela retoma e007-mamba1 e segue para as 600 épocas.
 e006-mamba3-600ep | -u experimentos/experimento_pos_teste.py longo --dados C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e006-dados-v1 --familia mamba3 --taxa 0.001 --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e006-mamba3-600ep-v1 --device cuda --tentativas 2
 e006-gru-600ep | -u experimentos/experimento_pos_teste.py longo --dados C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e006-dados-v1 --familia gru --taxa 0.003 --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e006-gru-600ep-v1 --device cuda --tentativas 2
 e007-mamba3-600ep | -u experimentos/experimento_pos_teste.py longo --dados C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/dados-externos/silverbox/e007 --familia mamba3 --taxa 0.01 --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e007-mamba3-600ep-v1 --device cuda --tentativas 2
 e007-gru-600ep | -u experimentos/experimento_pos_teste.py longo --dados C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/dados-externos/silverbox/e007 --familia gru --taxa 0.01 --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e007-gru-600ep-v1 --device cuda --tentativas 2
+# Mamba-1 do E005 no PC (03/12/2026, ~13h30, decisão do Vinicius: "Faça essa tarefa rápida agora então"; muda a
+# decisão 9 do adendo só para o E005). Desta vez roda só a primeira leva (3 treinos de vários passos); um monitor
+# derruba a fila logo depois que os 3 gravarem treino.json. Retomar: relançar a fila (pula os treinos salvos).
+e005-mamba1 | -u experimentos/experimento_pos_teste.py busca --dados C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e005-dados-v1 --familia mamba1 --saida C:/Users/Vinicius/Projetos/TCC_SSM/tcc-ssm/resultados/e005-mamba1-v1 --device cuda --tentativas 2
+# 03/12/2026, 13h55m42s: primeira leva do e005-mamba1 salva (lr1e-3-multi_step s1 e s2, lr3e-3-multi_step s1, ~1525 s
+# cada); a fila foi parada com `taskkill /PID 23360 /T /F`. e005-mamba1 está sem linha de fim (incompleta, 3 de 12 da
+# etapa 1); os 3 treinos que tinham acabado de começar (segundos) recomeçam do zero. Retomar: relançar a fila com o comando acima.
+# RETOMADA (03/12/2026, ~18h, pedido do Vinicius: "Pode continuar as tarefas que estavam planejadas"): fila relançada
+# com o mesmo comando; ela retoma e005-mamba1 pulando os 3 treinos salvos.
