@@ -175,6 +175,9 @@ As duas contas cabem com folga na janela de cerca de 90 h entre a noite de 02/12
 
 A fase nova não pode atrasar o que falta no relatório 3 (marcas `\pendente` e compilação no Overleaf).
 
+- **Nota de 05/12/2026, 14h: a leitura única dos testes novos foi antecipada de dom 06/12 para sex 04/12** (muda só a data da tabela acima; decisão do Vinicius, que autorizou a leitura com "Sim, ler agora", palavras registradas na mensagem do commit `2ea5c64`). Tudo o que tinha rodado já estava congelado e em commit desde 03/12: as cinco seleções pós-teste entraram no commit `c29f2b0`, às 22h16 de 03/12. A condição da seção 2.2 (leitura depois de todas as seleções congeladas e em commit, dentro do corte da decisão 8) foi cumprida. A leitura rodou em 04/12, das 12h10 às 12h18, uma por cenário, sem segunda leitura, e entrou no commit `2ea5c64`, às 12h22. Consequência: os opcionais da seção 5, que não tinham rodado, ficaram fora da leitura única. Esta nota foi escrita depois da leitura, por decisão do Vinicius em 05/12, para registrar a mudança de data; ela não muda nenhuma regra nem nenhum resultado.
+- **Nota de 05/12/2026, 14h: análise dos registros de treino, que este adendo não previa** (acréscimo descritivo; o Vinicius decidiu em 05/12 registrá-la aqui). Em 04/12, depois da leitura única dos testes novos, a pedido do Vinicius ("Reescreva o relatório final levando em conta os resultados dos testes"), foi feita uma análise que não estava neste adendo: comparar, nas buscas já gravadas, o erro de treino com a nota de validação do Mamba-3, do Mamba-1 e da GRU, para ver se a diferença entre as redes está no ajuste aos dados de treino ou na generalização. Ela usa só os `treino.json` das buscas, gravados na fase de validação; nenhum treino novo rodou, e nenhum teste, antigo ou novo, foi aberto. É descritiva e posterior à leitura, não muda H1, H2 nem H3, e está no relatório 3, seção 11.5 ("Registros de treino").
+
 ## 8. Saídas
 
 | Pasta ou arquivo | Conteúdo |

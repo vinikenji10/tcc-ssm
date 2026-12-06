@@ -1,0 +1,923 @@
+% apresentacao.tex -- Slides da apresentação final do TCC (terça, 08/12/2026: 15 min de fala e 5 min de perguntas).
+% Rascunho de 29/11/2026, com apoio do assistente, depois da leitura única do teste final. Fontes:
+% relatorio-3/relatorio-3.tex, relatorio-3/figuras/, relatorio-3/tabelas/, vault/01 Projeto/Resultados e
+% vereditos.md e planejamento/pre-registro-a3.md. Nenhum experimento foi rodado e nenhum resultado foi mudado
+% para este arquivo; nenhum arquivo de teste-final/ ou de dados-externos/ foi aberto.
+% Revisão de 04/12/2026, com apoio do assistente: entrou a fase pós-teste (exploratória, adendo de 02/12), em três
+% slides marcados como tal (11 a 13), e mudaram os slides ``O que os dados mostram'', ``Limitações'' e ``Conclusão''.
+% O Panorama foi para a reserva, e entraram cinco slides de reserva novos. As notas de fala foram encurtadas para
+% caber nos 15 min. Fontes novas: relatorio-3/relatorio-3.tex, seção 11 (sec:pos-teste), 12.7 (sec:disc-pos-teste)
+% e 13; os JSON de resultados/e00N-teste-novo-leitura-v1/, resultados/e00N-selecao-pos-teste-v1.json, os
+% selecao-validacao.json e treino.json das buscas e resultados/latencia-pos-teste-v1/. Nenhum ensaio rodou, nenhum
+% teste foi relido, e nenhum arquivo de teste-final/, de resultados/e00N-teste-novo-dados-v1/ nem de
+% dados-externos/silverbox/convertido/ foi aberto; nenhum .npz, .pkl ou .pt foi lido. A cópia de 30/11 está em
+% apresentacao-30-11.tex. Os números novos foram conferidos por script com os JSON e com o relatório
+% (apresentacao/scripts/dados_figuras_slides.py: 230 conferências, nenhum erro).
+% Regra deste arquivo (a mesma do relatório): todo número tem a fonte num comentário próximo (% fonte: ...).
+% Trechos a decidir pelo grupo estão marcados com \pendente{...}. O repositório é público: nomes e números USP
+% ficam fora deste arquivo e entram só na cópia do Overleaf.
+% Notas de fala: um \note{...} por slide, com o tempo previsto. O roteiro-de-fala.md tem o mesmo texto, copiado
+% daqui em 04/12; se os dois divergirem, vale este arquivo.
+% Compilação: pdfLaTeX no Overleaf, duas passadas (ver apresentacao/README.md). Também compila com o Tectonic
+% (XeTeX), que gerou os PDFs desta pasta.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{appendixnumberbeamer}
+\usepackage{pgfpages}
+
+% Para ver as notas de fala, descomentar UMA das linhas abaixo:
+% \setbeameroption{show notes on second screen=right} % slide e nota lado a lado (modo apresentador)
+% \setbeameroption{show only notes}                   % só as notas, para ensaiar ou imprimir
+
+\sisetup{output-decimal-marker={,}, exponent-product=\times, group-minimum-digits=4,
+         group-separator={.}, group-digits=integer, round-mode=none}
+
+% Visual sóbrio: tema padrão, sem navegação, número do slide no rodapé.
+\definecolor{tinta}{RGB}{33,45,64}
+\definecolor{cinza}{RGB}{105,105,105}
+\definecolor{alerta}{RGB}{165,28,28}
+\definecolor{bom}{RGB}{0,115,75}
+\definecolor{explora}{RGB}{160,95,0}
+\setbeamercolor{structure}{fg=tinta}
+\setbeamercolor{frametitle}{fg=tinta}
+\setbeamercolor{framesubtitle}{fg=cinza}
+\setbeamercolor{title}{fg=tinta}
+\setbeamercolor{subtitle}{fg=cinza}
+\setbeamercolor{alerted text}{fg=alerta}
+\setbeamercolor{footline}{fg=cinza}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamerfont{framesubtitle}{size=\small}
+\setbeamerfont{title}{series=\bfseries,size=\Large}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamerfont{note page}{size=\small}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}[circle]
+\setbeamertemplate{itemize subitem}[circle]
+\setbeamertemplate{enumerate item}[default]
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to \paperwidth{\hfill\usebeamercolor[fg]{footline}\usebeamerfont{footline}%
+  \insertframenumber\,/\,\inserttotalframenumber\hspace*{1.5em}}\vskip0.7em}
+
+% Trecho que depende de decisão do grupo (mesmo comando do relatório).
+\newcommand{\pendente}[1]{\textcolor{red}{[PENDENTE: #1]}}
+\newcommand{\sust}{\textcolor{bom}{\textbf{sustentada}}}
+\newcommand{\refut}{\textcolor{alerta}{\textbf{refutada}}}
+% Marca dos slides da fase pós-teste (exploratória): subtítulo em cor própria, sempre o mesmo texto.
+\newcommand{\faseexploratoria}{\framesubtitle{\textcolor{explora}{\textbf{Fase exploratória}, depois do teste
+  final -- não muda H1, H2 nem H3}}}
+
+% Figuras: as do relatório vêm de ../relatorio-3/figuras/; as novas da fase pós-teste (teste-novo-redes.pdf e
+% registros-treino-redes.pdf), de figuras/ nesta pasta. No Overleaf, enviar as duas pastas juntas como figuras/.
+\graphicspath{{../relatorio-3/figuras/}{figuras/}}
+
+\title[Identificação de sistemas dinâmicos com SSMs]{Identificação de sistemas dinâmicos com modelos\\de
+  espaço de estados estruturados (SSMs)}
+\subtitle{Mamba-3, GRU e métodos tradicionais na simulação livre de 50 passos}
+\author{\pendente{nomes dos integrantes (só na cópia do Overleaf)}}
+\institute{Trabalho de Conclusão de Curso -- 2\textsuperscript{o} semestre de 2026\\[0.2em]
+  Orientação: \pendente{nome do orientador (só na cópia do Overleaf)}}
+\date{Apresentação final -- 8 de dezembro de 2026\\[0.2em]
+  \pendente{confirmar horário e local no Moodle}}
+% fonte: título de relatorio-3/relatorio-3.tex, capa; data da apresentação: relatorio-3/relatorio-3.tex, capa
+% fonte: (8/12/2026, a confirmar no Moodle)
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[plain]
+\titlepage
+\note{[Cerca de 25 s.] Boa tarde. Somos [nomes]. O nosso TCC compara uma rede de espaço de estados
+estruturada, o Mamba-3, com uma rede recorrente comum, a GRU, e com quatro famílias tradicionais de
+identificação de sistemas, na simulação livre de 50 passos. Adianto o resultado: a hipótese principal foi
+refutada, e, depois do teste, investigamos por quê.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{O problema e a pergunta}
+\begin{itemize}\setlength{\itemsep}{0.6em}
+  \item \textbf{Identificação caixa-preta}: só a entrada $u$ e a saída $y$ medidas; nenhum modelo recebe o
+  estado físico.
+  \item \textbf{Tarefa}: simulação livre de 50 passos -- o modelo realimenta as próprias previsões, como um
+  preditor de controle preditivo (MPC) precisa.
+  \item \textbf{O mesmo contrato para todos os modelos}, em cada origem $t$:
+  \[
+  \underbrace{y_{t-255},\dots,y_t}_{\text{256 medições}},\;
+  \underbrace{u_{t-256},\dots,u_{t-1}}_{\text{entradas passadas}},\;
+  \underbrace{u_t,\dots,u_{t+49}}_{\text{50 entradas futuras}}
+  \;\longmapsto\;
+  \underbrace{\hat y_{t+1},\dots,\hat y_{t+50}}_{\text{simulação livre}}
+  \]
+  \item \textbf{Pergunta}: uma SSM seletiva (Mamba-3, 2026) identifica melhor que os métodos tradicionais
+  \emph{e} que uma rede recorrente comum do mesmo porte?
+\end{itemize}
+% fonte: relatorio-3/relatorio-3.tex, seções 1.1, 1.2 (Cevaal et al.) e 3.3 (contrato de modelo, Eq. 1)
+\note{[Cerca de 1 min.] O trabalho trata de identificação caixa-preta: temos só a entrada e a saída medidas e
+queremos um modelo que preveja a saída. A motivação é o controle preditivo, o MPC, que precisa prever vários
+passos à frente. Por isso a tarefa é a simulação livre de 50 passos: o modelo recebe as 256 últimas medições,
+as entradas que as produziram e as 50 entradas futuras, e devolve os 50 passos seguintes realimentando as
+próprias previsões. Esse contrato é o mesmo para todos os modelos. A pergunta é se uma rede de espaço de
+estados seletiva, o Mamba-3, publicado em 2026, faz isso melhor que os métodos tradicionais e também melhor
+que uma rede recorrente comum, do mesmo tamanho.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Tese em três hipóteses, com critérios fixados antes dos dados}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{10.6cm}@{}}
+\toprule
+Hipótese & Critério pré-registrado, no teste final \textcolor{cinza}{(cenários)} \\
+\midrule
+\textbf{H1} viabilidade & NRMSE de 50 passos do Mamba-3 $\le 10\,\%$ (média de 5 sementes), sem valor não
+finito \textcolor{cinza}{(E005, E006, E007, E008a)} \\
+\textbf{H2} limite & sem ruído, o melhor tradicional erra menos (intervalo de 95\,\% acima de zero) \emph{e}
+custa ao menos 100 vezes menos para escolher \textcolor{cinza}{(E005)} \\
+\textbf{H3} interesse\newline\textbf{(principal)} & Mamba-3 $-$ melhor tradicional \emph{e} Mamba-3 $-$ GRU com
+intervalos de 98,33\,\% inteiros abaixo de zero, em ao menos 1 dos 3 cenários \textcolor{cinza}{(E006, E007,
+E008a)} \\
+\bottomrule
+\end{tabular}
+
+\vspace{1.0em}
+\normalsize
+Escrito antes dos dados: se a GRU ou um tradicional bem ajustado igualar ou superar a rede,
+\alert{a tese é refutada} -- e isso também é resultado.
+% fonte: relatorio-3/relatorio-3.tex, seção 1.3 (tese, H1 a H3, parágrafo da refutação) e Tabela tab:criterios;
+% fonte: planejamento/pre-registro-a3.md, seção 8 e decisões 2 e 3
+\note{[Cerca de 1 min 05 s.] A tese, do relatório 2, virou três hipóteses com critério numérico fixado antes de
+qualquer dado. H1, viabilidade: o Mamba-3, treinado só com entrada e saída,
+chega a no máximo 10 por cento de NRMSE em 50 passos, na média das cinco sementes, sem valor não finito. H2,
+limite: sem ruído e com a classe certa, o tradicional erra menos que a rede e custa pelo menos cem vezes menos
+para ajustar. H3 é a hipótese principal: em pelo menos um cenário com ruído, dados reais ou não linearidade não
+polinomial, o Mamba-3 tem de errar menos que o melhor tradicional e também menos que a GRU, com os dois
+intervalos inteiramente abaixo de zero. A GRU separa o que seria próprio das SSMs do que qualquer rede
+recorrente faria. E deixamos escrito que a tese podia ser refutada.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Famílias comparadas}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\textbf{Tradicionais}\\
+{\footnotesize\textcolor{cinza}{CPU; grades fixas antes dos dados}\par}
+\begin{itemize}\small\setlength{\itemsep}{0.2em}
+  \item \textbf{ARX}: ordens até 16 (extensão até 32)
+  \item \textbf{NARX completo}: grau $\le 4$, até \num{2000} termos
+  \item \textbf{FROLS}: seleção de até 50 termos
+  \item \textbf{NARX-SE}: termos do FROLS; coeficientes pelo erro de 50 passos
+  \item Estado inicial nas mesmas 256 medições
+  \item Persistência ($\hat y_{t+j}=y_t$): só referência
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{Redes}\\
+{\footnotesize\textcolor{cinza}{GPU; o mesmo protocolo}\par}
+\begin{itemize}\small\setlength{\itemsep}{0.2em}
+  \item \textbf{Mamba-3}: Linear($2\to64$), um bloco Mamba-3 SISO, Linear($64\to1$): \num{34949} parâmetros
+  \item \textbf{GRU}: uma camada, estado 106: \num{35087} parâmetros ($+0{,}4\,\%$)
+  \item Grade: 3 taxas de aprendizado $\times$ 2 perdas (um passo; vários passos)
+  \item Sementes 1 e 2 na busca; 5 no teste
+\end{itemize}
+\end{column}
+\end{columns}
+
+\vspace{0.6em}
+\centering
+Todas escolhidas pelo mesmo critério: \textbf{RMSE da simulação de 50 passos na validação}, contra a medição.
+% fonte: relatorio-3/relatorio-3.tex, seções 5 (ARX, NARX completo e teto, FROLS, NARX-SE, estado inicial),
+% fonte: 6.2 (Tabela tab:arquiteturas: 34949 e 35087), 6.4 (Tabela tab:treino), 6.5 (sementes) e 3.4 (critério)
+\note{[Cerca de 55 s.] Do lado tradicional, quatro famílias: o ARX, linear; o NARX polinomial completo, até
+grau 4; o NARX com seleção de termos pelo FROLS; e o NARX-SE, que parte dos termos do FROLS e reajusta os
+coeficientes pelo erro da própria simulação de 50 passos. As grades foram fixadas antes de rodar, e os
+tradicionais também estimam o estado inicial nas mesmas 256 medições que a rede recebe. Do lado neural, o
+Mamba-3, com um bloco e cerca de 35 mil parâmetros, e uma GRU de uma camada com 0,4 por cento a mais. As duas
+têm a mesma grade: três taxas de aprendizado e duas perdas. Todas as famílias são escolhidas pelo erro de 50
+passos na validação.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Cenários}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{8.0cm}l@{}}
+\toprule
+Ensaio & Sistema & Papel \\
+\midrule
+E005 & Duffing (mola cúbica), sem ruído & H1, H2 \\
+E006 & Duffing, ruído de medição de \SI{2}{cm} & H1, H3 confirmatório \\
+E007 & Silverbox (dados reais): circuito do tipo Duffing & H1, H3 confirmatório \\
+E008a & saturação e atrito, patamares (APRBS) & H1, H3 confirmatório \\
+E008b & saturação e atrito, multisseno & descritivo \\
+E009 & varreduras de ruído e de quantidade de dados & cortado por data \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.9em}
+\footnotesize
+Duffing: $m\ddot p + c\dot p + kp + k_3p^3 = u$.\quad
+E008: $m\ddot p = \mathrm{sat}(u) - c\dot p - kp - F_c\tanh(\dot p/v_\varepsilon)$, com saturação em
+$\pm\SI{1,5}{N}$.\\[0.3em]
+Simulados: 20 trajetórias de treino, 5 de validação e 20 de teste final, de \num{2048} amostras.
+Silverbox: divisão oficial do teste.
+% fonte: relatorio-3/relatorio-3.tex, Tabela tab:papeis, Tabelas tab:e005 e tab:e008, seções 3.2, 4.2 e 4.4
+\note{[Cerca de 45 s.] São cinco cenários. O E005 e o E006 são o oscilador de Duffing, sem ruído e com ruído de
+medição de 2 centímetros; o E005 é o cenário de H2. O E007 é o Silverbox, um circuito do tipo Duffing, com
+dados reais de um benchmark conhecido. O E008 é uma massa-mola com saturação e atrito: a não linearidade não é
+polinomial. Com patamares, no E008a, ele é confirmatório; com multisseno, no E008b, só descritivo. Os
+confirmatórios de H3 são E006, E007 e E008a. O E009 foi cortado por data, antes de gerar qualquer dado.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Protocolo: tudo escolhido na validação, teste lido uma única vez}
+\begin{enumerate}\small\setlength{\itemsep}{0.35em}
+  \item \textbf{Pré-registro} em \emph{commit} antes de qualquer ensaio (21/11/2026); três emendas datadas,
+  todas antes da leitura do teste.
+  \item \textbf{Divisão por trajetória}: treino, validação e teste final separados antes das janelas.
+  \item \textbf{Toda escolha na validação}; seleções congeladas, com \emph{hashes}, em \emph{commit}.
+  \item \textbf{Teste final lido uma vez por cenário} (29/11/2026, das 16h51 às 17h02); nada reajustado depois.
+  \item \textbf{Incerteza}: \emph{bootstrap} pareado por trajetória, \num{10000} reamostragens, que também
+  sorteia as sementes das redes.
+  \item \textbf{H3 com Bonferroni} sobre os 3 confirmatórios: intervalos de $1-0{,}05/3\approx98{,}33\,\%$.
+  \item \textbf{Divergência no teste é resultado}: RMSE infinito; nada é removido.
+\end{enumerate}
+% fonte: relatorio-3/relatorio-3.tex, seções 3.1 (pré-registro, commits 7370a66, 17b585d, fbc1d9a, 9c23ccf),
+% fonte: 3.2, 3.4, 3.5 (divergência), 3.8 (teste de uso único), 7.1 (bootstrap: B = 10000) e 7.4 (Bonferroni);
+% fonte: horário da leitura: vault/01 Projeto/Resultados e vereditos.md, primeiro parágrafo
+\note{[Cerca de 1 min 05 s.] O relatório 2 tinha reutilizado o teste. Por isso a A3 seguiu um protocolo
+pré-registrado: o pré-registro entrou num commit em 21 de novembro, antes de qualquer ensaio, e só mudou por três
+emendas datadas, todas antes de qualquer leitura de teste. Nos simulados, os dados são divididos por trajetória:
+20 para treino, 5 para validação e 20 para o teste final. Toda escolha é feita só na validação, e as seleções
+ficam congeladas num commit. Só então o teste final foi lido, uma única vez por cenário, em 29 de novembro, sem
+segunda leitura. A incerteza vem de um bootstrap pareado por trajetória, com dez mil reamostragens. Como H3 vale
+se passar em qualquer um de três cenários, usamos Bonferroni: intervalos de 98,33 por cento. E uma simulação
+que diverge vale erro infinito.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{H1 (viabilidade): \sust}
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Cenário & NRMSE médio & Pior semente & Veredito \\
+\midrule
+E005: Duffing sem ruído & 6,12\,\% & 11,40\,\% & sustentada \\
+E006: Duffing com ruído & 4,14\,\% & 4,86\,\% & sustentada \\
+E007: Silverbox & 5,49\,\% & 5,95\,\% & sustentada \\
+E008a: saturação e atrito (patamares) & 7,06\,\% & 7,96\,\% & sustentada \\
+\midrule
+\textcolor{cinza}{E008b: multisseno (só relatado)} & \textcolor{cinza}{10,49\,\%} &
+\textcolor{cinza}{13,38\,\%} & \textcolor{cinza}{não decide} \\
+\bottomrule
+\end{tabular}
+
+\vspace{1.0em}
+\raggedright\small
+Limiar: 10\,\% na média das 5 sementes. Nenhum valor não finito em nenhuma semente. Erro contra a saída sem ruído nos
+simulados e contra a medição no Silverbox.
+% fonte: vault/01 Projeto/Resultados e vereditos.md, tabela de H1 (médias e valores por semente, de
+% fonte: resultados/e00N-teste-final-v1/h1.json); relatorio-3/tabelas/tabela-h1.tex; relatorio-3/relatorio-3.tex,
+% fonte: Tabela tab:res-veredito
+\note{[Cerca de 40 s.] Primeiro resultado: H1 sustentada. Nos quatro cenários em que decide, o NRMSE médio do
+Mamba-3 ficou entre 4,14 e 7,06 por cento, abaixo de 10, sem nenhum valor não finito. No E005, a semente 5
+chegou a 11,4 por cento, mas o critério pré-registrado é a média, 6,12. No E008b, só relatado, a média foi de
+10,49 por cento. O Mamba-3, treinado só com entrada e saída, é uma forma viável de identificar esses sistemas.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{H2 (limite): \sust}
+\textbf{E005, Duffing sem ruído} -- RMSE de 50 passos no teste final:
+\begin{itemize}\setlength{\itemsep}{0.3em}
+  \item NARX polinomial completo (grau 3, 8 atrasos): \SI{1,258e-9}{m}
+  \item Mamba-3: \SI{1,693e-2}{m} \quad\textcolor{cinza}{(cerca de sete ordens de grandeza a mais)}
+  \item Mamba-3 $-$ NARX: intervalo de 95\,\% [\num{8,28e-3}; \num{2,64e-2}]~m, acima de zero \quad$\checkmark$
+\end{itemize}
+\vspace{0.5em}
+\textbf{Custo de escolha} (tempo de relógio, no mesmo PC):
+\begin{itemize}\setlength{\itemsep}{0.3em}
+  \item Mamba-3, 15 treinos na GPU: \SI{11336}{s} (3,15~h)
+  \item Execução tradicional inteira, 4 famílias na CPU: \SI{69,5}{s}
+  \item Razão: \textbf{163,0} (critério: ao menos 100) \quad$\checkmark$
+\end{itemize}
+\vspace{0.5em}
+\footnotesize\textcolor{cinza}{Ressalva registrada: a forma de calcular a razão (Emenda 3, item 6) foi aprovada
+quando 163,0 e 177,6 já eram conhecidos; as duas leituras passam de 100.}
+% fonte: relatorio-3/relatorio-3.tex, Tabela tab:res-veredito (H2), Tabela tab:res-escolhas (NARX completo
+% fonte: (8, 3) no E005) e seção 10.7 (sec:res-custo: 11336 s, 69,5 s, 163,0 e 177,6); vault/01 Projeto/Resultados e vereditos.md,
+% fonte: tabela de H2; razão 1,693e-2 / 1,258e-9 = 1,3e7 (relatorio-3.tex, seção 12.1)
+\note{[Cerca de 45 s.] H2 também foi sustentada. No Duffing sem ruído, o NARX completo, de grau 3, errou 1,26
+vezes dez à menos nove metros em 50 passos; o Mamba-3 errou 1,7 centímetro. São sete ordens de grandeza, com o
+intervalo da diferença acima de zero. No custo, escolher o Mamba-3 levou 3,15 horas de GPU; a execução
+tradicional inteira, 69,5 segundos de CPU. A razão é 163, acima de 100. A forma de calcular essa razão foi
+aprovada com os tempos já conhecidos, como diz o rodapé; as duas leituras passam de 100.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{H3, a hipótese principal: \refut}
+\alert{\textbf{Em nenhum dos três cenários confirmatórios o Mamba-3 venceu, ao mesmo tempo, o melhor
+tradicional e a GRU.}}
+
+\vspace{0.2em}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{h3-diferencas-pareadas.pdf}
+
+\raggedright\footnotesize
+Intervalos de 98,33\,\% nos confirmatórios (E006, E007, E008a) e de 95\,\% nos descritivos.
+% fonte: relatorio-3/figuras/h3-diferencas-pareadas.pdf (Figura fig:h3 do relatório); relatorio-3/tabelas/tabela-h3.tex;
+% fonte: vault/01 Projeto/Resultados e vereditos.md, tabela de H3 (E006: +2,95e-3 e +2,52e-3 m; E007: +2,45 e
+% fonte: +1,86 mV; E008a: -9,86e-3 e +8,94e-3 m)
+\note{[Cerca de 1 min 20 s.] Agora a hipótese principal. H3 não foi sustentada em nenhum dos três cenários
+confirmatórios; pela regra fixada antes dos dados, ela está refutada. O gráfico mostra a diferença de erro do
+Mamba-3 menos o competidor; negativo seria o Mamba-3 melhor, e vermelho é o competidor melhor. No E006, o Mamba-3
+errou 2,95 milímetros a mais que o NARX-SE e 2,52 a mais que a GRU, com os dois intervalos acima de zero. No
+Silverbox, 2,45 milivolts pior que o NARX-SE e 1,86 pior que a GRU. No E008a, o Mamba-3 venceu o melhor
+tradicional, por quase 1 centímetro, mas perdeu para a GRU, por 8,9 milímetros. Como H3 exige vencer os dois,
+não passa em nenhum cenário. Nos descritivos, E005 e E008b, o Mamba-3 também ficou atrás da GRU. Não vamos
+reinterpretar a hipótese depois do resultado.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{O que os dados mostram}
+\framesubtitle{Teste final de 29/11, além do veredito}
+\begin{itemize}\setlength{\itemsep}{0.5em}
+  \item \textbf{A GRU ficou à frente do Mamba-3 nos cinco cenários.} Em todos, a melhor semente do Mamba-3
+  errou mais que a pior semente da GRU, com o mesmo porte e o mesmo protocolo.
+  \item \textbf{Com não linearidade polinomial, um NARX venceu as duas redes}: o NARX completo no E005; o
+  NARX-SE no E006 e no Silverbox.
+  \item \textbf{Com saturação e atrito (E008), as redes passaram os polinômios}, como a pergunta do E008
+  previa; mas quem mais ganhou foi a GRU.
+  \item \textbf{Nenhuma rede divergiu.} O NARX completo divergiu no E006, e os três NARX, no E008b (uma
+  simulação em \num{2180} basta, pela regra).
+  \item \textbf{Por que o Mamba-3 ficou atrás?} O protocolo confirmatório não permite dizer
+  \textcolor{explora}{$\to$ fase exploratória}.
+\end{itemize}
+% fonte: relatorio-3/relatorio-3.tex, seções 12.1 (melhor semente do Mamba-3 contra pior semente da GRU),
+% fonte: 12.3 (Mamba-3 contra GRU), 12.5 (não linearidade não polinomial) e 12.8 (divergências no teste);
+% fonte: vault/01 Projeto/Resultados e vereditos.md, Descritivo
+\note{[Cerca de 55 s.] Além do veredito, o teste final mostra quatro coisas. Primeiro, a derrota mais estável
+do Mamba-3 é para a GRU: nos cinco cenários, e de forma nítida, porque em todos a melhor semente do Mamba-3
+errou mais que a pior semente da GRU, com o mesmo tamanho e o mesmo protocolo. Segundo, quando a não linearidade
+é polinomial, um NARX bem ajustado venceu as duas redes. Terceiro, no E008, sem polinômio, as redes passaram os
+tradicionais, mas de novo a GRU ganhou mais. Quarto, nenhuma rede divergiu, e tradicionais divergiram em dois
+cenários. Por que o Mamba-3 ficou atrás, o protocolo confirmatório não permite dizer. Foi o que motivou a fase
+seguinte.}
+\end{frame}
+
+% ===========================================================================
+% Fase pós-teste (exploratória). Fontes: relatorio-3/relatorio-3.tex, seção 11 (sec:pos-teste) e 12.7
+% (sec:disc-pos-teste); planejamento/adendo-pos-teste-2026-12-02.md (pelo relatório). Nada aqui muda H1, H2, H3.
+% ===========================================================================
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Depois do teste: quatro perguntas em aberto}
+\faseexploratoria
+\small
+\renewcommand{\arraystretch}{1.15}
+\vspace{0.3em}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{6.3cm}%
+>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+Pergunta de 29/11 & O que rodou & Resposta \\
+\midrule
+1. O resultado se repete em dados novos? & Teste novo no E005, E006, E008a e E008b: 20 trajetórias novas
+cada, lidas uma única vez (04/12) & a seguir \\
+2. Vale para a família Mamba? & Mamba-1 (o Mamba original): \num{34945} parâmetros, mesmo protocolo, nos 5
+cenários & a seguir \\
+3. A taxa na borda da grade prejudicou? & Uma taxa a mais em cada escolha na borda: 9 extensões & nenhuma mudou
+a escolha \\
+4. 300 épocas foram pouco? & 600 épocas, Mamba-3 e GRU, no E006 e no E007 & o Mamba-3 não se aproximou da GRU \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+\footnotesize
+Adendo aprovado e em \emph{commit} em 02/12, antes de qualquer dado da fase; seleções congeladas em
+\emph{commit} em 03/12; nenhum teste final reaberto, nenhuma seleção original alterada. A análise dos registros
+de treino (adiante) não estava no adendo: foi feita depois da leitura dos testes novos.
+% fonte: relatorio-3/relatorio-3.tex, seção 11.1 (sec:pos-oque: as quatro perguntas, Tabela tab:pos-itens, Mamba-1
+% fonte: com 34945 parâmetros, testes novos de 20 trajetórias) e 11.2 (sec:pos-execucao: adendo no commit 91fdd06,
+% fonte: 02/12, 17h46; seleções no commit c29f2b0, 03/12, 22h16; leitura em 04/12, 12h10 a 12h18); git log;
+% fonte: resultados/e00N-teste-novo-leitura-v1/uso-teste-novo.jsonl; parametros de
+% fonte: resultados/e006-mamba1-v1/treinos/lr1e-3-multi_step/semente1/treino.json (34945)
+% fonte: extensões: Tabela tab:pos-extensoes (9 linhas; extensao.mudou false em
+% fonte: resultados/e00N-{mamba3-taxa,gru-taxa,mamba1}-v1/selecao-validacao.json); 600 épocas: seção 12.7
+% fonte: (sec:disc-pos-teste, ``Taxa na borda e 300 épocas não explicam o resultado'') e Tabela tab:pos-600
+\note{[Cerca de 1 min 05 s.] A leitura de 29 de novembro deixou quatro perguntas, e um adendo, aprovado em 2 de
+dezembro antes de qualquer dado novo, tratou delas como fase exploratória: ela não muda H1, H2 nem H3, e nenhum
+teste final foi reaberto. Primeira: o resultado se repete? Cada cenário simulado ganhou um teste novo, de 20
+trajetórias, lido uma única vez em 4 de dezembro. Segunda: vale para a família Mamba? Entrou o Mamba-1, o Mamba
+original, com o mesmo tamanho e o mesmo protocolo. Terceira: a taxa na borda da grade atrapalhou? Cada escolha na
+borda ganhou uma taxa a mais, e nenhuma das nove extensões mudou a escolha. Quarta: 300 épocas foram pouco? Com
+600, o Mamba-3 não se aproximou da GRU. As duas primeiras respostas vêm agora.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Testes novos: a GRU fica à frente das duas Mamba}
+\faseexploratoria
+\centering
+\includegraphics[width=\textwidth,height=0.74\textheight,keepaspectratio]{teste-novo-redes.pdf}
+
+\raggedright\footnotesize
+Ponto: média das 5 sementes; barra: intervalo de 95\,\%; traços: sementes. Pareadas (95\,\%): GRU à frente das
+duas Mamba nos 4 cenários; Mamba-1 à frente do Mamba-3 em 3, empate no E005. As contas de H1, H2 (sinal) e H3,
+refeitas nos dados novos, dão o resultado de 29/11.
+% fonte: figura figuras/teste-novo-redes.pdf, de intervals/``protocolo/medida/trajectory/50'' (families: point,
+% fonte: interval, members, diverged) de resultados/e00N-teste-novo-leitura-v1/intervalos-bootstrap.json e de
+% fonte: melhor_tradicional_congelado de avaliacao-teste-novo.json (scripts/figuras_slides.py); valores iguais aos das
+% fonte: Tabelas tab:pos-rmse-duffing e tab:pos-rmse-e008 do relatório; rótulos: comparisons do mesmo bloco
+% fonte: (mamba3 - gru: b_menor nos 4; gru - mamba1: a_menor nos 4; mamba3 - mamba1: b_menor no E006, E008a e
+% fonte: E008b, equivalentes no E005) = Tabela tab:pos-comparacoes; replicação: Tabela tab:pos-replicacao e
+% fonte: replicacao.json (h1.nrmse_medio; h2.verdict b_menor; h3.regra_do_h3_satisfeita false nos 4)
+\note{[Cerca de 1 min.] Os testes novos, lidos uma única vez. O ponto é o erro de 50 passos contra a medição, a
+barra é o intervalo de 95 por cento, e os traços cinzas são as sementes. A ordem se repete nos quatro cenários: a
+GRU fica à frente do Mamba-1 e do Mamba-3. O Mamba-1 fica à frente do Mamba-3 em três; no E005 os dois empatam,
+porque uma semente do Mamba-1 errou cerca de 17 vezes mais que as outras. Contra o melhor tradicional nada muda,
+e as contas de H1, do sinal de H2 e da regra de H3, refeitas nos dados novos, dão o resultado de 29 de novembro. Então a desvantagem
+diante da GRU não é só do Mamba-3, e não dependeu do teste sorteado.}
+% fonte: ``cerca de 17 vezes'': relatorio-3/relatorio-3.tex, seção 11.7 (sec:pos-limitacoes, semente 5 do Mamba-1
+% fonte: no E005: razão 17,0 no teste novo)
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Registros de treino: a diferença já está no ajuste}
+\faseexploratoria
+\centering
+\includegraphics[width=\textwidth,height=0.44\textheight,keepaspectratio]{registros-treino-redes.pdf}
+
+\raggedright
+\begin{itemize}\small\setlength{\itemsep}{0.1em}
+  \item Mesmas perda, taxas, sementes e épocas: o Mamba-3 tem o maior erro de treino em \textbf{13 de 13}
+  combinações comparáveis de cenário e taxa (na figura, a taxa $3\times10^{-3}$).
+  \item Validação perto do treino (0,95 a 1,2 vez, fora do E005): é \textbf{ajuste}, não generalização; 600 épocas
+  melhoram o ajuste, sem alcançar a GRU.
+  \item \textbf{Hipótese, sem ablação}: o Mamba-3 deste tamanho tem 2 cabeças, com um decaimento cada; o Mamba-1,
+  \num{2688} estados com decaimento próprio.
+\end{itemize}
+\scriptsize\textcolor{cinza}{Análise de 04/12, posterior aos testes novos e fora do adendo; 2 sementes, sem
+intervalo. Nenhum indício de erro de implementação ou de protocolo.}
+% fonte: figura figuras/registros-treino-redes.pdf: raiz(menor perda_treino das 10 últimas épocas) x
+% fonte: normalizacao.y.std e melhor_rmse_validacao_m, média das sementes 1 e 2, de
+% fonte: resultados/e00N-{mamba3,mamba1,gru}-v1/treinos/lr3e-3-multi_step/semente{1,2}/treino.json (GRU do E006 em
+% fonte: e006-gru-v2) (scripts/figuras_slides.py); valores iguais aos da Tabela tab:pos-treino do relatório;
+% fonte: 13 de 13 e 0,95 a 1,2: relatorio-3/relatorio-3.tex, seção 11.5 (sec:pos-treino, parágrafos ``Vários
+% fonte: passos'' e seguinte: 0,947 a 1,195); 600 épocas: parágrafo ``Treinos de 600 épocas'' da mesma seção;
+% fonte: blocos: parágrafo ``Diferenças entre os blocos'' (2 cabeças; 128 x 21 = 2688 estados; convolução de largura
+% fonte: 4); erro de implementação: seção 12.7 (sec:disc-pos-teste, ``O que foi conferido'')
+\note{[Cerca de 1 min 05 s.] Onde aparece essa diferença? Esta análise não estava no adendo: veio depois da
+leitura dos testes novos, só com os registros de treino já gravados. Na perda de vários passos, a perda de treino
+dá, aproximadamente, o erro de 50 passos nos dados de treino. Ponto cheio: esse erro no fim do treino; vazado: a
+nota de validação. Com a mesma perda, taxas e épocas, o Mamba-3 erra mais já no treino, nas 13 combinações
+comparáveis, e a validação fica perto do treino: a desvantagem é de ajuste, não de generalização. Com 600 épocas o
+ajuste melhora, mas não alcança a GRU. A causa, não sabemos; uma hipótese é o bloco, que neste tamanho tem duas
+cabeças, com um decaimento cada. Não fizemos ablação. E não há indício de erro de implementação: as três redes
+passam pelo mesmo código de treino, de escolha e de avaliação.}
+% fonte: ``mesmo código'': relatorio-3/relatorio-3.tex, seção 12.7 (sec:disc-pos-teste, ``O que foi conferido'')
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Limitações}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\textbf{Do trabalho}
+\begin{itemize}\small\setlength{\itemsep}{0.2em}
+  \item 5 cenários de baixa ordem, uma entrada e uma saída (4 simulados, 1 real)
+  \item Um só nível de ruído de medição (E009 cortado)
+  \item Uma arquitetura e um tamanho por rede; hiperparâmetros dos blocos fixos (busca só de taxa e perda)
+  \item Horizonte de 50 passos; um único PC
+  \item Silverbox: intervalos otimistas (28 segmentos de um registro); mais largos dariam ``equivalentes'', não
+  vitória do Mamba-3
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{\textcolor{explora}{Da fase exploratória}}
+\begin{itemize}\small\setlength{\itemsep}{0.2em}
+  \item Escolhida depois de 29/11; muitas comparações, sem correção; os rótulos não são vereditos
+  \item Testes novos: mesma planta e mesmo tamanho (20 trajetórias); Silverbox sem teste novo
+  \item Mamba-1: 6 treinos cortados pelo teto de 90~min; parte treinou no Colab, em duas GPUs
+  \item Registros de treino: fora do adendo, 2 sementes, sem intervalo
+  \item Não rodaram: estudo de tamanho, E009 reduzido, Mamba-2
+\end{itemize}
+\end{column}
+\end{columns}
+% fonte: relatorio-3/relatorio-3.tex, seções 13.1 (Alcance: hiperparâmetros do bloco fixados, busca só de taxa e de
+% fonte: perda), 12.4 (intervalos otimistas do E007) e 11.7 (sec:pos-limitacoes: exploratória; seis treinos do
+% fonte: Mamba-1 no teto de 90 min; mistura de máquinas no Colab, L4 e T4; E007 só na validação; replicação no mesmo
+% fonte: tamanho e na mesma planta; análise dos registros de treino; opcionais que não rodaram)
+\note{[Cerca de 1 min.] As limitações. O alcance é estreito: cinco cenários de baixa ordem, uma entrada e uma
+saída, um nível de ruído, uma arquitetura e um tamanho de cada rede, com os hiperparâmetros do bloco fixos. A
+refutação vale para esse recorte, não para SSMs em geral. No Silverbox, os intervalos tendem a ser otimistas,
+mas mais largos dariam empate, não vitória do Mamba-3. A fase exploratória tem limitações próprias: foi
+escolhida depois do resultado, com muitas comparações sem correção; os testes novos repetem a mesma planta e o
+mesmo tamanho, e o Silverbox ficou sem teste novo; seis treinos do Mamba-1 foram cortados pelo teto de tempo, e
+parte dele treinou no Colab, em duas GPUs; e a análise dos registros de treino usa duas sementes, sem intervalo.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Conclusão}
+\begin{itemize}\small\setlength{\itemsep}{0.35em}
+  \item \textbf{H1 \sust}: o Mamba-3 identifica estes sistemas só com entrada e saída (NRMSE de 4,1 a 7,1\,\%).
+  \item \textbf{H2 \sust}: sem ruído e com a classe certa, o NARX erra sete ordens de grandeza menos, a um custo
+  163 vezes menor.
+  \item \textbf{H3 \refut}: a SSM seletiva não trouxe vantagem própria. A GRU fez melhor nos cinco cenários, e
+  um NARX bem ajustado fez melhor quando a não linearidade é polinomial.
+  \item \textbf{\textcolor{explora}{Depois do teste}} (exploratório): o quadro se repete em testes novos; o
+  Mamba-1 também fica atrás da GRU; a desvantagem do Mamba-3 é de ajuste, com causa não identificada.
+\end{itemize}
+\vspace{0.2em}
+\small
+\textbf{Entregas}: protocolo pré-registrado com teste de uso único; Mamba-3 e Mamba-1 reimplementados e
+conferidos com o código oficial; código e registros públicos; Mamba-3 avaliado no Silverbox.\\[0.4em]
+\textbf{Próximos passos}: ablações dos blocos, com dados e teste novos; outros tamanhos; S4, S5 e LRU no mesmo
+protocolo; o E009; o modelo como preditor num MPC.
+% fonte: relatorio-3/relatorio-3.tex, seções 13.1 (respostas às hipóteses e ``Depois do teste''), 13.2 (o que o
+% fonte: trabalho entrega) e 13.3 (trabalhos futuros); NRMSE de 4,14 a 7,06 % arredondado para uma casa
+\note{[Cerca de 1 min.] Para concluir. H1 sustentada: o Mamba-3 é uma forma viável de identificar esses
+sistemas. H2 sustentada: com a classe certa e sem ruído, o tradicional é muito melhor e muito mais barato. H3, a
+hipótese principal, refutada: nestes sistemas, a SSM seletiva não trouxe vantagem que justifique o seu custo, e
+uma GRU comum, do mesmo tamanho, fez melhor nos cinco cenários. Depois do teste, sem mudar esses vereditos, vimos
+que o quadro se repete em dados novos, que o Mamba-1 também fica atrás da GRU e que a desvantagem do Mamba-3 é de
+ajuste, de causa ainda não identificada. O próximo passo natural é testar a hipótese do bloco com ablações, em
+dados e teste novos, e depois usar o modelo num MPC. Obrigado.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}[plain]
+\centering
+\vfill
+{\usebeamercolor[fg]{title}\Huge\bfseries Perguntas}
+\vfill
+\footnotesize\textcolor{cinza}{Slides de reserva: panorama do teste final $\cdot$ replicação nos testes novos
+$\cdot$ taxa na borda e 600 épocas $\cdot$ registros de treino (tabela) $\cdot$ blocos Mamba-1 e Mamba-3 $\cdot$
+latência $\cdot$ custo (E010) $\cdot$ Silverbox e literatura $\cdot$ dentro e fora da faixa do treino $\cdot$
+exemplos de simulação $\cdot$ \emph{kernels} oficiais (E011) $\cdot$ escolhas na validação}
+\vspace{1.5em}
+\note{[5 min de perguntas.] Os slides de reserva vêm depois deste e não contam no número total. As perguntas
+prováveis, com a resposta e a fonte, estão no fim do roteiro-de-fala.md.}
+\end{frame}
+
+% ===========================================================================
+\appendix
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Reserva: panorama do teste final, todas as famílias}
+\centering
+\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{rmse-teste-por-familia.pdf}
+
+\raggedright\footnotesize
+Escala logarítmica. ``Divergiu'': RMSE infinito pela regra pré-registrada. (Slide principal até 30/11.)
+% fonte: relatorio-3/figuras/rmse-teste-por-familia.pdf; valores: vault/01 Projeto/Resultados e vereditos.md,
+% fonte: tabela de RMSE no teste por cenário (E007: NARX-SE 0,474, GRU 1,07, Mamba-3 2,92 mV)
+\note{[Reserva.] O quadro completo do teste final, em escala logarítmica. No E005, o NARX completo na casa de dez
+à menos nove e as redes na casa do centímetro. No E006 e no Silverbox, o melhor é o NARX-SE; no Silverbox ele
+erra 0,47 milivolt, contra 1,07 da GRU e 2,92 do Mamba-3. No E008 as redes ficam à frente dos polinômios, e no
+E008b os três NARX divergiram. Em todos os painéis a GRU fica à esquerda do Mamba-3.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Reserva: testes novos repetem as contas de H1, H2 e H3}
+\faseexploratoria
+\centering\footnotesize
+\vspace{0.3em}
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+ & & Teste final & Teste novo & \\
+Conta & Cenário & (29/11) & (04/12) & Nos dois \\
+\midrule
+H1: NRMSE médio do Mamba-3 & E005 & 6,12\,\% & 6,17\,\% & abaixo de 10\,\% \\
+ & E006 & 4,14\,\% & 4,12\,\% & abaixo de 10\,\% \\
+ & E008a & 7,06\,\% & 6,86\,\% & abaixo de 10\,\% \\
+ & E008b$^{*}$ & 10,49\,\% & 11,33\,\% & acima de 10\,\% \\
+\midrule
+H2: Mamba-3 $-$ NARX compl. [mm] & E005 & 16,93 & 17,08 & NARX melhor \\
+\midrule
+H3: Mamba-3 $-$ NARX-SE [mm] & E006 & 2,950 & 2,951 & NARX-SE melhor \\
+H3: Mamba-3 $-$ GRU [mm] & E006 & 2,525 & 2,686 & GRU melhor \\
+H3: Mamba-3 $-$ NARX-SE [mm] & E008a & $-$9,861 & $-$8,522 & Mamba-3 melhor \\
+H3: Mamba-3 $-$ GRU [mm] & E008a & 8,939 & 8,645 & GRU melhor \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+\raggedright
+$^{*}$ Só relatado; não entra em H1. Só as 7 famílias originais, com o \emph{bootstrap} de 29/11; intervalos de
+95\,\% em H2 e de 98,33\,\% em H3. Regra de H3 não satisfeita em nenhum dos quatro testes novos. O custo de H2 não
+foi medido de novo, e o E007 não tem teste novo. Descritivo: os vereditos são os de 29/11.
+% fonte: relatorio-3/relatorio-3.tex, Tabela tab:pos-replicacao (diferenças em m, aqui x 1000 em mm; intervalos na
+% fonte: tabela do relatório); teste novo: resultados/e00N-teste-novo-leitura-v1/replicacao.json (h1.nrmse_medio;
+% fonte: h2.diferenca 1,708e-2 e verdict b_menor; h3.comparisons; h3.regra_do_h3_satisfeita false nos quatro;
+% fonte: h2.custo ``não avaliado''); teste final: as mesmas linhas da Tabela tab:pos-replicacao
+\note{[Reserva.] Se perguntarem se os testes novos mudam o veredito: não. Com as sete famílias originais e o
+mesmo bootstrap de 29 de novembro, todas as contas dão o mesmo lado: H1 abaixo de 10 por cento, o NARX à frente
+no E005, e a GRU à frente do Mamba-3 no E006 e no E008a. É uma replicação descritiva, na mesma planta e com o
+mesmo tamanho de teste.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Reserva: taxa na borda e 600 épocas}
+\faseexploratoria
+\footnotesize
+\textbf{Extensão da grade de taxas} (validação, sementes 1 e 2): uma taxa a mais ($3\times10^{-4}$ ou
+$3\times10^{-2}$), com as duas perdas, em cada escolha na borda -- Mamba-3 no E005, E007 e E008a; GRU no E006 e
+E008b; Mamba-1 no E005, E006, E007 e E008b. \textbf{Nenhuma das 9 mudou a escolha.}
+
+\vspace{0.6em}
+\textbf{600 épocas} (perda de vários passos; nota de validação, RMSE de 50 passos em mm; E007 em mV):
+
+\vspace{0.3em}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Família & Cenário & 300 ép., sem. 1 e 2 & 600 ép., sem. 1 e 2 & 600 ép., 5 sem. & Escolhida \\
+\midrule
+Mamba-3 & E006 & 25,39 & 23,73 & 23,49 & 23,01 \\
+GRU & E006 & 20,35 & 20,51 & 20,52 & 20,16 \\
+Mamba-3 & E007 [mV] & 1,454 & 2,507 & 1,699 & 1,511 \\
+GRU & E007 [mV] & 0,4113 & 0,3370 & 0,3070 & 0,3607 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\raggedright
+No teste novo do E006, o Mamba-3 de 600 épocas (23,16~mm) empata com o escolhido (23,10~mm) e fica atrás da GRU e
+do NARX-SE. No E007, a semente 2 do Mamba-3 piorou com 600 épocas; as outras quatro melhoraram, mas ficaram acima
+de 1,1~mV, mais de três vezes a GRU.
+% fonte: relatorio-3/relatorio-3.tex, seção 11.3 (sec:pos-validacao), Tabelas tab:pos-extensoes (9 extensões,
+% fonte: nenhuma mudou) e tab:pos-600 (valores em m, aqui x 1000 em mm; E007 em mV) e parágrafos seguintes; teste
+% fonte: novo do E006: seção 11.4 (``600 épocas no teste novo do E006'': 2,316e-2 e 2,310e-2 m, equivalentes);
+% fonte: resultados/e00{6,7}-selecao-pos-teste-v1.json (familias.{mamba3,gru}_600ep.nota_validacao) e
+% fonte: resultados/e006-teste-novo-leitura-v1/intervalos-bootstrap.json (mamba3_600ep 2,316e-2 m)
+\note{[Reserva.] Se perguntarem se o Mamba-3 foi mal ajustado: a fase exploratória testou as duas suspeitas
+principais, na validação. Uma taxa a mais na borda não mudou nenhuma escolha. O dobro de épocas melhorou o
+Mamba-3 em parte das sementes, mas não o aproximou da GRU, que também melhorou com o treino longo no E007. O
+exame é parcial: uma taxa a mais, duas sementes, e o treino longo só na perda de vários passos.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Reserva: registros de treino, as três taxas}
+\faseexploratoria
+\centering\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Mamba-3} & \multicolumn{2}{c}{Mamba-1} & \multicolumn{2}{c}{GRU} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Cenário & Taxa & Treino & Validação & Treino & Validação & Treino & Validação \\
+\midrule
+E005 & $10^{-3}$ & 9,075 & 12,09 & 4,212 & 7,423 & 1,016 & 1,413 \\
+ & $3\times10^{-3}$ & 9,925 & 14,35 & 2,583 & 4,228 & 0,6444 & 0,8768 \\
+ & $10^{-2}$ & 11,88 & 15,96 & 1,667 & 2,650 & 0,6252 & 1,095 \\
+E006 & $10^{-3}$ & 23,35 & 25,39 & 21,91 & 23,64 & 20,43 & 20,43 \\
+ & $3\times10^{-3}$ & 23,72 & 27,13 & 21,51 & 23,01 & 20,30 & 20,35 \\
+ & $10^{-2}$ & --$^{a}$ & 137,1 & 20,87 & 22,04 & 20,11 & 20,39 \\
+E007 [mV] & $10^{-3}$ & 2,046 & 1,977 & 0,9178 & 0,9615 & 0,9430 & 0,9188 \\
+ & $3\times10^{-3}$ & 1,827 & 1,769 & 0,6837 & 0,7254 & 0,5326 & 0,5163 \\
+ & $10^{-2}$ & 1,536 & 1,454 & 0,5064 & 0,5386 & 0,4058 & 0,4113 \\
+E008a & $10^{-3}$ & 38,03 & 41,51 & 30,64 & 33,73 & 30,64 & 31,53 \\
+ & $3\times10^{-3}$ & 38,35 & 41,91 & 27,67 & 30,97 & 26,15 & 27,03 \\
+ & $10^{-2}$ & 40,31 & 44,82 & 26,57 & 30,61 & 25,02 & 26,51 \\
+E008b & $10^{-3}$ & 19,13 & 21,08 & 14,97 & 16,87 & 12,55 & 12,87 \\
+ & $3\times10^{-3}$ & 19,56 & 20,79 & 12,95 & 15,48 & 11,47 & 12,07 \\
+ & $10^{-2}$ & 20,04 & 21,64 & --$^{b}$ & 18,02 & 10,91 & 11,79 \\
+\bottomrule
+\end{tabular}
+
+\raggedright\scriptsize
+Vários passos, média das sementes 1 e 2, 300 épocas; mm (E007: mV); treino aproximado pela perda de treino.
+$^{a}$ perda não finita (época 124); $^{b}$ parada pela validação (época 150): 13 comparáveis.
+% fonte: relatorio-3/relatorio-3.tex, Tabela tab:pos-treino (em m, aqui x 1000 em mm; E007 em mV) e notas a e b;
+% fonte: recalculado dos treino.json de resultados/e00N-{mamba3,mamba1,gru}-v1/treinos/lr{1e-3,3e-3,1e-2}-multi_step/
+% fonte: semente{1,2}/ (GRU do E006 em e006-gru-v2) por scripts/dados_figuras_slides.py, igual ao relatório nos 4
+% fonte: algarismos
+\note{[Reserva.] A tabela completa dos registros de treino. Em cada linha comparável, o erro de treino do Mamba-3
+é o maior; o do Mamba-1 fica acima do da GRU em 11 das 13, igual numa e abaixo numa (E007, taxa de dez à menos
+três). A validação fica perto do treino em todas as redes.}
+% fonte: 11, 1 e 1: relatorio-3/relatorio-3.tex, seção 11.5, parágrafo ``Vários passos''
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Reserva: os blocos Mamba-1 e Mamba-3}
+\faseexploratoria
+\small
+Moldura comum: Linear($2\to64$), RMSNorm, bloco, conexão residual, RMSNorm, Linear($64\to1$).
+\begin{itemize}\setlength{\itemsep}{0.15em}
+  \item \textbf{Mamba-3} (\num{34949} parâmetros): 128 canais em 2 cabeças; a cada passo, \textbf{um fator de
+  decaimento por cabeça}, que multiplica um estado de $64\times64$; rotação com 16 ângulos; sem convolução.
+  \item \textbf{Mamba-1} (\num{34945} parâmetros; \texttt{d\_state} 21 para igualar o tamanho):
+  $128\times21=\num{2688}$ estados, \textbf{cada um com decaimento próprio}; passo $\Delta$ por canal;
+  convolução causal de 4 amostras.
+  \item \textbf{GRU} (\num{35087} parâmetros): 106 unidades, cada uma com as suas portas.
+  \item \textbf{Conferência}: o Mamba-1 coincide com o caminho de referência do módulo oficial (diferença 0 na
+  saída, nos gradientes e em 50 passos de \texttt{step}); o Mamba-3 difere dos \emph{kernels} oficiais em
+  \num{1,9e-3} a \num{3,8e-3} (relativo), o arredondamento bfloat16 deles.
+\end{itemize}
+\footnotesize\textcolor{cinza}{Hipótese não testada: neste tamanho, o Mamba-3 tem poucas escalas de tempo
+independentes e é mais difícil de otimizar. Ablações possíveis: Mamba-3 com \texttt{headdim} menor e mais cabeças;
+Mamba-1 sem a convolução.}
+% fonte: relatorio-3/relatorio-3.tex, seção 11.1 (sec:pos-oque, parágrafo ``Mamba-1'': moldura, d_state 21, 34945
+% fonte: parâmetros; conferência com o módulo oficial, diferença 0 em float32 e float64), seção 11.5
+% fonte: (sec:pos-treino, ``Diferenças entre os blocos'': 128 canais em 2 cabeças, estado 64 x 64, 16 ângulos,
+% fonte: 2688 estados, convolução de largura 4, GRU com 106 unidades, hipótese e ablações), Tabela tab:arquiteturas
+% fonte: (34949 e 35087) e seção 8.3 (sec:e011: 1,9e-3 a 3,8e-3)
+\note{[Reserva.] Se perguntarem por que o Mamba-1 ficaria à frente do Mamba-3: com o mesmo número de parâmetros,
+os dois blocos guardam memória de modos diferentes. O Mamba-3 deste tamanho tem só dois decaimentos por passo;
+o Mamba-1 tem milhares, mais a convolução. É compatível com os registros de treino, mas é só hipótese: não
+fizemos ablação, e testá-la exigiria treinos e teste novos.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Reserva: latência de um passo (lote 1, no PC)}
+\faseexploratoria
+\small
+Tempo por passo a mais [ms], menor e maior valor entre os 5 cenários:
+
+\vspace{0.3em}
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Família & CPU & GPU \\
+\midrule
+ARX & \num{0,00437} a \num{0,00470} & -- \\
+NARX completo & \num{0,00728} a \num{0,0133} & -- \\
+FROLS & \num{0,00868} a \num{0,00911} & -- \\
+NARX-SE & \num{0,00870} a \num{0,00905} & -- \\
+GRU & \num{0,0620} a \num{0,0660} & \num{0,173} a \num{0,268} \\
+Mamba-1 & \num{0,262} a \num{0,271} & \num{0,719} a \num{0,761} \\
+Mamba-3 & \num{0,491} a \num{0,503} & \num{1,73} a \num{1,80} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.7em}
+\raggedright\footnotesize
+Na CPU, um passo do Mamba-3 custou de 7,5 a 8,0 vezes o da GRU; 50 passos, cerca de 25~ms (período de amostragem
+dos simulados: 50~ms). Com lote 1, a GPU foi mais lenta que a CPU nas três redes. Implementações de referência em
+PyTorch; uma máquina, um membro por família, uma janela da validação por cenário. Sem relação com H2.
+% fonte: relatorio-3/relatorio-3.tex, seção 11.6 (sec:pos-latencia), Tabela tab:pos-latencia (coluna ``Marginal
+% fonte: por passo'') e parágrafos seguintes (7,5 a 8,0; cerca de 25 ms; período de 50 ms); conferido com
+% fonte: latencia_marginal_s de resultados/latencia-pos-teste-v1/e00N/latencia.json (x 1000)
+\note{[Reserva.] Para um MPC, conta o tempo de um passo. Com lote 1 na CPU, o Mamba-3 levou cerca de meio
+milissegundo por passo, de 7,5 a 8 vezes a GRU, e os tradicionais, centésimos de milissegundo. São implementações
+de referência, não os kernels otimizados.}
+% fonte: ``cerca de meio milissegundo'': relatorio-3/relatorio-3.tex, seção 12.7, parágrafo ``Latência'' (0,5 ms)
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Reserva: custo computacional (E010)}
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Relógio da escolha [s] & E005 & E006 & E007 & E008a & E008b \\
+\midrule
+Tradicionais, 4 famílias (CPU) & 69,5 & 75,3 & 44,1 & 67,4 & 113,7 \\
+GRU, 15 treinos (GPU) & \num{1883} & \num{1263} & \num{1557} & \num{1476} & \num{1792} \\
+Mamba-3, 15 treinos (GPU) & \num{11336} & \num{11372} & \num{14836} & \num{11051} & \num{10396} \\
+\midrule
+Mamba-3 / tradicionais & \textbf{163,0} & 151,0 & 336,6 & 163,9 & 91,5 \\
+Mamba-3 / GRU & 6,0 & 9,0 & 9,5 & 7,5 & 5,8 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.9em}
+\raggedright
+\begin{itemize}\small\setlength{\itemsep}{0.2em}
+  \item Só a razão do E005 decide H2 (Emenda 3, item 6); as outras são descritivas.
+  \item Simulação de todas as origens do teste, por membro: Mamba-3 de 4,09 a 5,60~s; GRU de 0,18 a 0,28~s;
+  tradicionais no máximo 0,79~s. Tempos de lote; a latência de um passo está na reserva anterior.
+\end{itemize}
+% fonte: relatorio-3/relatorio-3.tex, Tabela tab:res-custo e seção 10.7 (razões: E005 163,03; E006 151,00;
+% fonte: E007 336,62; E008a 163,87; E008b 91,46; Mamba-3/GRU: E005 6,02; E006 9,01; E007 9,53; E008a 7,49;
+% fonte: E008b 5,80); seção 12.6 (tempos de lote)
+\note{[Reserva.] Se perguntarem sobre custo: só a razão do E005 decide H2. No E008b a razão cai para 91,5
+porque o NARX-SE de 50 termos levou 30 segundos, mas esse cenário não entra em H2. Estes tempos são de lote; a
+latência de um passo foi medida depois, na fase exploratória, e está na reserva anterior.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Reserva: Silverbox, testes oficiais (camada A) e literatura}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+& RMSE de simulação livre [mV] & Multisseno & Flecha completa & Sem extrapolação \\
+\midrule
+Grupo & NARX-SE & 0,337 & 0,640 & 0,375 \\
+Grupo & GRU & 0,434 & 1,746 & 0,403 \\
+Grupo & Mamba-3 & 2,976 & 6,920 & 3,450 \\
+Grupo & ARX (conferência do carregador) & 7,15 & 14,87 & 6,67 \\
+\midrule
+Publicado & ARX & 6,95 & 14,2 & 6,59 \\
+Publicado & NARX polinomial & 0,640 & 2,25 & 0,571 \\
+Publicado & GP-NARX & 0,301 & 0,60 & 0,259 \\
+Publicado & GRU & 1,49 & 2,80 & 0,947 \\
+Publicado & SUBNET & 0,36 & 1,4 & 0,32 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.6em}
+\raggedright\footnotesize
+Publicado: Champneys et al. (2024), versão 2, Tabelas 3 e 4. Camada A é descritiva; o RMSE do grupo começa na
+amostra 51, e não na 50; ordens e ajustes dos modelos publicados não são os do grupo. Nas fontes consultadas,
+não há outro resultado de Mamba no Silverbox.
+% fonte: relatorio-3/relatorio-3.tex, Tabela tab:literatura e seção 12.4 (camada A do grupo, de
+% fonte: resultados/e007-teste-final-v1/camada-a.json); vault/01 Projeto/Resultados e vereditos.md (ARX do grupo);
+% fonte: ARX de 1 a 5 % acima do publicado, sem tolerância pré-registrada: relatorio-3.tex, seção 10.5 (camada A)
+\note{[Reserva.] O NARX-SE do grupo fica abaixo do NARX polinomial publicado e perto do GP-NARX e do SUBNET.
+A GRU do grupo fica abaixo da GRU publicada. O Mamba-3 fica acima das redes recorrentes publicadas nos três
+testes. O ARX do grupo fica de 1 a 5 por cento acima do ARX publicado, na mesma ordem de grandeza, o que
+confirma o carregador dos dados; essa conferência não tinha tolerância pré-registrada. Os números publicados
+mudam entre versões da planilha oficial.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Reserva: Silverbox, erro dentro e fora da faixa do treino}
+\centering
+\includegraphics[width=0.78\textwidth,height=0.68\textheight,keepaspectratio]{e007-grupos-amplitude.pdf}
+
+\raggedright\footnotesize
+Camada B, sem \emph{bootstrap}: \num{2988} janelas dentro e 64 fora da faixa de amplitude do treino. Fora da
+faixa: NARX-SE \SI{2,05}{mV}, GRU \SI{6,78}{mV}, Mamba-3 \SI{15,35}{mV}. Evidência fraca: o grupo de fora tem
+só 64 janelas.
+% fonte: relatorio-3/figuras/e007-grupos-amplitude.pdf; vault/01 Projeto/Resultados e vereditos.md, Descritivo
+% fonte: (E007, grupos de amplitude); relatorio-3/relatorio-3.tex, seção 12.4
+\note{[Reserva.] Fora da faixa de amplitude do treino, os polinômios erram menos que as redes, o que vai no
+sentido da ameaça prevista antes dos dados. Dentro da faixa, NARX-SE e GRU ficam próximos. São só 64 janelas
+fora, sem intervalo.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Reserva: exemplos de simulação livre de 50 passos (E008a)}
+\centering
+\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{trajetorias-exemplo-E008a.pdf}
+
+\raggedright\footnotesize
+Origens do teste final com erro baixo, mediano e alto; faixa: mínimo e máximo entre as sementes.
+% fonte: relatorio-3/figuras/trajetorias-exemplo-E008a.pdf
+\note{[Reserva.] Para mostrar o que é a simulação livre: a partir da origem, cada modelo prevê 50 passos só
+com as entradas futuras. Pontos são a medição, com ruído; a linha escura é a saída sem ruído.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Reserva: conferência com os \emph{kernels} oficiais (E011)}
+\begin{itemize}\setlength{\itemsep}{0.5em}
+  \item Bloco Mamba-3 SISO reimplementado em PyTorch em torno das funções de referência dos autores
+  (\texttt{state-spaces/mamba}, \emph{commit} \texttt{e9594ce}).
+  \item Mesmos pesos e mesmas entradas no módulo oficial (\emph{kernels} Triton): diferença relativa na saída
+  de \num{1,9e-3} a \num{3,8e-3}.
+  \item A diferença vem do \emph{kernel} oficial, que usa bfloat16 por projeto: o nosso float32 fica a no
+  máximo \num{3,7e-7} do float64.
+  \item Não verificados: o \texttt{step()} oficial, o treino com o \emph{kernel} oficial e comprimentos acima
+  de 512.
+\end{itemize}
+% fonte: relatorio-3/relatorio-3.tex, seção 8.3 (sec:e011: Tabela tab:e011 e parágrafos seguintes)
+\note{[Reserva.] A reimplementação calcula a mesma função que o módulo oficial, com diferença do tamanho do
+arredondamento bfloat16 do kernel. Não dá para afirmar que os números dos ensaios se repetiriam com o kernel
+oficial.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Reserva: escolhas na validação}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& E005 & E006 & E007 & E008a & E008b \\
+\midrule
+Melhor tradicional & NARX completo & NARX-SE & NARX-SE & NARX-SE & NARX-SE \\
+Termos do NARX-SE & 15 & 25 & 30 & 25 & 50$^\S$ \\
+Estado inicial do NARX-SE & medido & janela & medido & medido & medido \\
+\midrule
+Taxa da GRU & $3\times10^{-3}$ & $10^{-3}{}^\ddagger$ & $3\times10^{-3}$ & $3\times10^{-3}$ &
+$10^{-2}{}^\ddagger$ \\
+Perda da GRU & vários & um & um & um & vários \\
+\midrule
+Taxa do Mamba-3 & $10^{-2}{}^\ddagger$ & $3\times10^{-3}$ & $10^{-2}{}^\ddagger$ & $10^{-3}{}^\ddagger$ &
+$3\times10^{-3}$ \\
+Perda do Mamba-3 & um & um & vários & um & um \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.8em}
+\raggedright
+$^\ddagger$ taxa na borda da grade ($10^{-3}$ a $10^{-2}$), sem extensão pela regra; na fase exploratória, cada
+uma ganhou uma taxa a mais, e nenhuma escolha mudou. $^\S$ no teto de 50 termos. ``um'' e ``vários'': perda de um
+passo ou de vários passos. O ARX ficou na borda da grade estendida (ordem 32) em quatro cenários.
+% fonte: relatorio-3/relatorio-3.tex, Tabela tab:res-escolhas e seção 12.8 (Limitações observadas); fase
+% fonte: exploratória: seção 11.3 e Tabela tab:pos-extensoes
+\note{[Reserva.] Se perguntarem se o Mamba-3 foi mal ajustado: a taxa ficou na borda em três cenários, e a regra
+pré-registrada não estendia a grade das redes, por custo. Na fase exploratória, cada escolha na borda ganhou uma
+taxa a mais, e nenhuma mudou.}
+\end{frame}
+
+\end{document}

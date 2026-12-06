@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animação: sistema e previsões (E008a)</title>
+<style>
+  :root {
+    --tinta: #212D40; --cinza: #5F6672; --fraco: #8A919C; --borda: #E0E4EA; --fundo: #FFFFFF;
+    --painel: #F6F7F9; --explora: #A05F00; --forca: #7C3AED;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: clamp(12px, 1.7vh, 28px); }
+  body { margin: 0; height: 100vh; overflow: hidden; background: var(--fundo); color: var(--tinta);
+         font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+         display: flex; flex-direction: column; gap: .6rem; padding: .7rem 1rem; }
+  header { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; flex: none; }
+  h1 { font-size: 1.45rem; margin: 0; font-weight: 700; }
+  .explora { color: var(--explora); font-size: .9rem; font-weight: 600; }
+  .origem { margin-left: auto; color: var(--fraco); font-size: .78rem; }
+  main { display: grid; grid-template-columns: 50fr 50fr; gap: .7rem; min-height: 0; flex: 1; }
+  .coluna { display: flex; flex-direction: column; gap: .7rem; min-height: 0; min-width: 0; }
+  .painel { border: 1px solid var(--borda); border-radius: .6rem; background: var(--fundo); min-height: 0;
+            display: flex; flex-direction: column; padding: .55rem .8rem .55rem; position: relative; flex: 1; }
+  .painel h2 { font-size: 1.1rem; margin: 0; font-weight: 700; }
+  .painel .sub { font-size: .85rem; color: var(--cinza); margin-top: .1rem; min-height: 1.1em; }
+  .area { position: relative; flex: 1; min-height: 0; margin-top: .3rem; }
+  .area canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #cena .area { margin: .35rem -.8rem 0; background: var(--painel); border-top: 1px solid var(--borda);
+                border-bottom: 1px solid var(--borda); overflow: hidden; }
+  #seta { pointer-events: none; }
+  .rotulo { position: absolute; font-size: .9rem; font-weight: 700; white-space: nowrap; pointer-events: none;
+            text-shadow: 0 0 .25rem var(--painel), 0 0 .25rem var(--painel), 0 0 .25rem var(--painel); }
+  #lupaAviso { position: absolute; right: .7rem; top: .5rem; font-size: .9rem; font-weight: 600;
+               color: var(--explora); background: #FFF7E8; border: 1px solid #F0D9A8; padding: .15rem .6rem;
+               border-radius: .4rem; display: none; }
+  table { border-collapse: collapse; width: 100%; font-size: 1.05rem; margin-top: .3rem; table-layout: fixed;
+          font-variant-numeric: tabular-nums; flex: none; }
+  th:nth-child(1) { width: 30%; } th:nth-child(2) { width: 40%; } th:nth-child(3) { width: 30%; }
+  td:not(:first-child) { white-space: nowrap; }
+  tr.reservada { visibility: hidden; } tr.reservada td { border-color: transparent; }
+  th { font-weight: 600; color: var(--cinza); font-size: .78rem; text-align: right; padding: .15rem .4rem .2rem;
+       border-bottom: 1px solid var(--borda); }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  td { text-align: right; padding: .26rem .4rem; border-bottom: 1px solid #EEF0F3; }
+  tr:last-child td { border-bottom: none; }
+  tr.destaque td { font-weight: 700; }
+  td small { color: var(--cinza); font-size: .82rem; font-weight: 400; }
+  td i { display: inline-block; width: .85rem; height: .85rem; border-radius: .18rem; margin-right: .5rem;
+         vertical-align: -.08rem; }
+  .chave { display: flex; gap: 1.1rem; font-size: .82rem; color: var(--cinza); margin-top: .15rem; flex-wrap: wrap; }
+  .chave span { display: inline-flex; align-items: center; gap: .35rem; }
+  .chave i { display: inline-block; }
+  #legenda { flex: none; display: flex; align-items: center; gap: 1rem; background: var(--painel);
+             border: 1px solid var(--borda); border-radius: .6rem; padding: .55rem .9rem; min-height: 3.6rem; }
+  #passos { display: flex; gap: .4rem; flex: none; }
+  #passos button { width: 2rem; height: 2rem; border-radius: 50%; padding: 0; justify-content: center;
+                   font-weight: 700; font-size: 1rem; color: var(--cinza); }
+  #passos button[aria-pressed="true"] { color: #fff; }
+  #legendaTexto { font-size: 1.32rem; font-weight: 600; line-height: 1.25; flex: 1; display: flex; align-items: center; }
+  #estado { font-size: 1rem; font-weight: 600; padding: .3rem .8rem; border-radius: 999px; flex: none;
+            border: 1px solid var(--borda); background: var(--fundo); font-variant-numeric: tabular-nums;
+            white-space: nowrap; }
+  footer { display: none; align-items: center; gap: 1.1rem; flex-wrap: wrap; font-size: .85rem; flex: none; }
+  body.controles footer { display: flex; }
+  .grupo { display: flex; align-items: center; gap: .3rem; }
+  .grupo > span { color: var(--cinza); margin-right: .15rem; }
+  button { font: inherit; color: var(--tinta); background: var(--fundo); border: 1px solid #C9CED6;
+           border-radius: .4rem; padding: .2rem .6rem; cursor: pointer; display: inline-flex; align-items: center;
+           gap: .35rem; }
+  button:hover { background: var(--painel); }
+  button[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+  button i { width: .65rem; height: .65rem; border-radius: .15rem; display: inline-block; }
+  button:focus-visible { outline: 2px solid #1D5FBF; outline-offset: 2px; }
+  #tocar { min-width: 6.2rem; justify-content: center; font-weight: 600; }
+  .teclas { margin-left: auto; color: var(--fraco); font-size: .76rem; }
+  #dica { position: fixed; pointer-events: none; background: #fff; border: 1px solid #C9CED6; border-radius: .4rem;
+          box-shadow: 0 4px 14px rgba(33,45,64,.14); padding: .4rem .6rem; font-size: .82rem; display: none;
+          z-index: 5; font-variant-numeric: tabular-nums; }
+  #dica b { display: block; margin-bottom: .2rem; }
+  #dica div { display: flex; justify-content: space-between; gap: 1.2rem; }
+  #dica div i { display: inline-block; width: .6rem; height: .6rem; border-radius: .15rem; margin-right: .35rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>E008a · massa-mola com saturação e atrito</h1>
+  <div class="explora">Demonstração com os modelos congelados do TCC: trajetória gerada para a animação, fora das métricas</div>
+  <div class="origem">→ avança · C: controles</div>
+</header>
+
+<main>
+  <div class="coluna">
+    <div class="painel" id="cena">
+      <h2>O sistema</h2>
+      <div class="sub" id="cenaSub"></div>
+      <div class="area"><canvas id="gl"></canvas><canvas id="seta"></canvas><div id="rotulos"></div>
+        <div id="lupaAviso"></div></div>
+      <table><thead><tr><th></th><th>agora</th><th id="cabRmse"></th></tr></thead><tbody id="linhas"></tbody></table>
+    </div>
+  </div>
+  <div class="coluna">
+    <div class="painel" style="flex:1.35">
+      <h2>Posição da massa ao longo do tempo</h2>
+      <div class="chave">
+        <span><i style="width:1.4rem;border-top:.16rem solid var(--tinta)"></i>posição real</span>
+        <span><i style="width:.4rem;height:.4rem;border-radius:50%;background:#9CA3AF"></i>medição (com ruído)</span>
+        <span><i style="width:1.4rem;border-top:.16rem solid var(--forca)"></i>força aplicada</span>
+        <span class="soModelos"><i style="width:1.4rem;border-top:.12rem solid #7FBFA9"></i>o que o modelo previu 2,5 s antes</span>
+        <span class="soModelos"><i style="width:1.4rem;border-top:.22rem solid #059669"></i>projeção para os próximos 2,5 s</span>
+      </div>
+      <div class="area"><canvas id="gPos"></canvas></div>
+    </div>
+    <div class="painel" id="pErr">
+      <h2>Erro da previsão feita 2,5 s antes</h2>
+      <div class="sub">Previsão menos posição real. Acima de zero: o modelo previu a massa à frente de onde ela está.</div>
+      <div class="area"><canvas id="gErr"></canvas></div>
+    </div>
+  </div>
+</main>
+
+<div id="legenda">
+  <div id="passos"></div>
+  <div id="legendaTexto"></div>
+  <div id="estado"></div>
+</div>
+
+<footer>
+  <button id="tocar"></button>
+  <div class="grupo" id="gLupa"><span>Lupa do erro no 3D</span></div>
+  <div class="grupo" id="gModelos"><span>Modelos do ato 3</span></div>
+  <div class="grupo" id="gVel"><span>Velocidade</span></div>
+  <div class="teclas">espaço: tocar/pausar · L: lupa · 1–6: modelos · R: reinício · F: tela cheia</div>
+</footer>
+<div id="dica"></div>
+
+<script src="dados-e008a-demo.js"></script>
+<script>
+"use strict";
+// Tudo o que a tela mostra vem de dados-e008a-demo.js, gerado por scripts/inferencia_demo.py: uma trajetória de
+// demonstração e, para cada instante, a projeção de 50 passos de cada modelo congelado (só inferência).
+// Nada é simulado aqui: a página só interpola entre amostras.
+const D = window.CENAS && window.CENAS["E008a-demo"];
+const FAMILIAS = [
+  { id: "mamba3", nome: "Mamba-3", cor: "#059669", traco: [], largura: 3.2 },
+  { id: "gru", nome: "GRU", cor: "#1D5FBF", traco: [], largura: 2.2 },
+  { id: "narx_se", nome: "NARX-SE", cor: "#D97706", traco: [], largura: 2.2 },
+  { id: "frols", nome: "FROLS", cor: "#6B7280", traco: [7, 4], largura: 1.6 },
+  { id: "narx_completo", nome: "NARX completo", cor: "#6B7280", traco: [2, 3], largura: 1.6 },
+  { id: "arx", nome: "ARX", cor: "#6B7280", traco: [11, 3, 2, 3], largura: 1.6 },
+];
+const TINTA = "#212D40", CINZA = "#5F6672", GRADE = "#E7EAEF", FORCA = "#7C3AED";
+const visivel = { mamba3: true, gru: true, narx_se: true, frols: false, narx_completo: false, arx: false };
+const E = { ato: 1, lupa: 5, vel: 1, tocando: true, s: 0, hover: null };
+const fmt = (v, d = 1) => v.toFixed(d).replace(".", ",");
+const comSinal = (v, d = 1) => (v >= 0 ? "+" : "−") + fmt(Math.abs(v), d);
+const $ = id => document.getElementById(id);
+let REM = 16;
+
+// Ato 1: só o sistema. Ato 2: o Mamba-3 sozinho. Ato 3: os modelos escolhidos nos controles.
+const ativo = id => E.ato >= 3 ? !!visivel[id] : E.ato === 2 && id === "mamba3";
+const ativas = () => FAMILIAS.filter(f => ativo(f.id));
+const ATOS = [
+  "Este é o sistema: uma massa presa a uma mola. A seta é a força aplicada, que muda em patamares e satura " +
+  "em 1,5 N. Os pontos cinza são as medições, com ruído.",
+  "A cada instante, o Mamba-3 usa as medições até agora e a força planejada para projetar os próximos 2,5 s. " +
+  "O marcador verde é onde ele previu, 2,5 s atrás, que a massa estaria agora.",
+  "A mesma tarefa para os outros modelos. Quanto mais longe do mastro escuro, maior o erro da previsão.",
+];
+
+// ---------------------------------------------------------------------------------------------------
+// Dados: projeções de H passos a partir de cada origem O0..O1 (uma por passo), em inteiros de 16 bits
+const H = D ? D.horizonte : 50, O0 = D ? D.origens[0] : 0, O1 = D ? D.origens[1] : 0, FIM = D ? D.y.length - 1 : 0;
+const S0 = O0 + H, S1 = O1 - 1;  // a animação corre onde toda previsão exibida tem os H passos de antecedência
+function decodificar(b64) {
+  const bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Int16Array(bytes.buffer);
+}
+// Série "previsto H passos antes": para cada instante t, o que a projeção feita em t − H dizia para t.
+function serieAntes(A) {
+  const out = new Float32Array(FIM + 1);
+  for (let t = 0; t <= FIM; t++) {
+    const antecedencia = Math.min(H, t - O0);
+    out[t] = antecedencia >= 1 ? A[(t - antecedencia - O0) * H + antecedencia - 1] * D.escala : D.y_limpo[t];
+  }
+  return out;
+}
+function prepararDados() {
+  for (const f of FAMILIAS) {
+    const e = D.familias[f.id];
+    f.P = decodificar(e.previsao); f.antes = serieAntes(f.P);
+    if (e.min) { f.Pmin = decodificar(e.min); f.Pmax = decodificar(e.max);
+                 f.antesMin = serieAntes(f.Pmin); f.antesMax = serieAntes(f.Pmax); }
+  }
+}
+function lerpArr(a, x) {
+  const i = Math.floor(x), fr = x - i;
+  if (i < 0) return a[0];
+  if (i >= a.length - 1) return a[a.length - 1];
+  return a[i] * (1 - fr) + a[i + 1] * fr;
+}
+const real = s => lerpArr(D.y_limpo, s);
+// Projeção vista no instante s (fracionário) para daqui a `passos` (1..H): mistura as projeções de duas origens
+// vizinhas, para a curva deslizar sem saltos entre uma amostra e a seguinte.
+function projecao(A, s, passos) {
+  const o = Math.max(O0, Math.min(O1, Math.floor(s))), fr = Math.min(1, Math.max(0, s - o));
+  const a = A[(o - O0) * H + passos - 1], b = o + 1 <= O1 ? A[(o + 1 - O0) * H + passos - 1] : a;
+  return (a * (1 - fr) + b * fr) * D.escala;
+}
+const forcaPedida = s => D.u[Math.max(0, Math.min(D.u.length - 1, Math.floor(s)))];
+const saturar = u => Math.max(-D.planta.saturation_limit, Math.min(D.planta.saturation_limit, u));
+
+function trocarAto(ato) {
+  ato = Math.max(1, Math.min(3, ato));
+  if (ato === E.ato) return;
+  E.ato = ato; remontar();
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Controles, legenda e linhas dos modelos
+function botao(grupo, rotulo, acao, cor) {
+  const b = document.createElement("button");
+  b.innerHTML = (cor ? `<i style="background:${cor}"></i>` : "") + rotulo;
+  b.addEventListener("click", () => { acao(); atualizarBotoes(); b.blur(); });
+  $(grupo).appendChild(b);
+  return b;
+}
+const botoes = { ato: {}, lupa: {}, fam: {}, vel: {} };
+function montarControles() {
+  for (const a of [1, 2, 3]) botoes.ato[a] = botao("passos", String(a), () => trocarAto(a));
+  for (const x of [1, 5, 10]) botoes.lupa[x] = botao("gLupa", x + "×", () => { E.lupa = x; });
+  for (const f of FAMILIAS)
+    botoes.fam[f.id] = botao("gModelos", f.nome, () => { visivel[f.id] = !visivel[f.id]; remontar(); }, f.cor);
+  for (const x of [0.5, 1]) botoes.vel[x] = botao("gVel", fmt(x, x < 1 ? 1 : 0) + "×", () => { E.vel = x; });
+  $("tocar").addEventListener("click", () => { E.tocando = !E.tocando; atualizarBotoes(); $("tocar").blur(); });
+}
+function atualizarBotoes() {
+  for (const k in botoes.ato) { botoes.ato[k].setAttribute("aria-pressed", +k === E.ato);
+                                botoes.ato[k].setAttribute("aria-label", "Ato " + k); }
+  for (const k in botoes.lupa) botoes.lupa[k].setAttribute("aria-pressed", +k === E.lupa);
+  for (const k in botoes.fam) botoes.fam[k].setAttribute("aria-pressed", !!visivel[k]);
+  for (const k in botoes.vel) botoes.vel[k].setAttribute("aria-pressed", +k === E.vel);
+  $("tocar").textContent = E.tocando ? "❚❚ Pausar" : "▶ Tocar";
+  const aviso = $("lupaAviso");
+  aviso.style.display = E.lupa > 1 && E.ato >= 2 ? "block" : "none";
+  aviso.textContent = `Lupa: distância de cada marcador ao mastro ampliada ${E.lupa}×`;
+}
+let linhas = [], rotulos = [], ultimoTexto = 0, limiteErro = 4;
+const SUBS = ["A massa se move sobre o trilho, presa à parede pela mola.",
+              "Bloco escuro e mastro: a massa real. Marcadores coloridos: onde cada modelo previu que ela estaria."];
+// O tamanho da cena 3D não pode mudar de um ato para o outro: cada texto reserva a altura da sua versão mais
+// longa, e a tabela reserva desde o ato 1 as linhas dos modelos que ainda vão entrar (invisíveis até lá).
+function reservar(el, textos, atual) {
+  el.style.minHeight = "";
+  let alto = 0;
+  for (const texto of textos) { el.textContent = texto; alto = Math.max(alto, el.getBoundingClientRect().height); }
+  el.textContent = atual; el.style.minHeight = Math.ceil(alto) + "px";
+}
+function remontar() {
+  reservar($("legendaTexto"), ATOS, ATOS[E.ato - 1]);
+  reservar($("cenaSub"), SUBS, SUBS[E.ato === 1 ? 0 : 1]);
+  $("pErr").style.display = E.ato >= 3 ? "flex" : "none";
+  for (const el of document.querySelectorAll(".soModelos")) el.style.visibility = E.ato >= 2 ? "visible" : "hidden";
+  $("cabRmse").textContent = `RMSE em ${H} passos, teste novo`;
+  $("cabRmse").style.visibility = E.ato >= 2 ? "visible" : "hidden";
+  const fixas = [{ id: "real", nome: "Massa real", cor: TINTA }, { id: "forca", nome: "Força aplicada", cor: FORCA }];
+  const lista = [...fixas, ...FAMILIAS.filter(f => f.id === "mamba3" || visivel[f.id])];
+  const aVista = f => fixas.includes(f) || ativo(f.id);
+  $("linhas").innerHTML = lista.map(f => `<tr class="${f.id === "mamba3" ? "destaque" : ""}${aVista(f) ? "" : " reservada"}">` +
+    `<td><i style="background:${f.cor}"></i>${f.nome}</td><td></td><td>` +
+    (D.familias[f.id] ? fmt(D.familias[f.id].rmse.teste_medicao * 100, 2) + " cm" : "") + "</td></tr>").join("");
+  linhas = lista.map((f, i) => ({ id: f.id, agora: $("linhas").rows[i].cells[1], aVista: aVista(f) }))
+    .filter(ln => ln.aVista);
+  const el = $("rotulos"); el.innerHTML = "";
+  rotulos = [{ id: "real", nome: "massa real" }, ...ativas()].map(f => {
+    const d = document.createElement("div"); d.className = "rotulo"; d.textContent = f.nome;
+    el.appendChild(d); return { el: d, id: f.id };
+  });
+  // Escala do gráfico de erro: fixa para o conjunto de modelos à vista, pela trajetória inteira.
+  let m = 0;
+  for (const f of ativas()) for (let t = S0; t <= FIM; t++) {
+    m = Math.max(m, Math.abs((f.antesMax || f.antes)[t] - D.y_limpo[t]), Math.abs((f.antesMin || f.antes)[t] - D.y_limpo[t]));
+  }
+  limiteErro = Math.max(2, Math.ceil(m * 100 / 2) * 2);
+  ultimoTexto = 0; atualizarBotoes();
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Cena 3D (WebGL puro): um trilho só, com a massa real e um marcador por modelo
+const glc = $("gl"), gl = glc.getContext("webgl", { antialias: true, alpha: false });
+const FS = `precision mediump float;
+uniform vec3 uColor, uEye; uniform float uAlpha;
+varying vec3 vN, vW;
+void main(){ vec3 n = normalize(vN); vec3 L = normalize(vec3(0.30, 0.90, 0.50));
+  float d = max(dot(n, L), 0.0); vec3 V = normalize(uEye - vW); vec3 Hh = normalize(L + V);
+  float sp = pow(max(dot(n, Hh), 0.0), 40.0) * 0.22;
+  gl_FragColor = vec4(uColor * (0.50 + 0.58 * d) + sp, uAlpha); }`;
+const VS_CAIXA = `attribute vec3 aPos, aNor; uniform mat4 uVP; uniform vec3 uScale, uOffset;
+varying vec3 vN, vW;
+void main(){ vec3 w = aPos * uScale + uOffset; vW = w; vN = aNor; gl_Position = uVP * vec4(w, 1.0); }`;
+const VS_MOLA = `attribute vec2 aSP; uniform mat4 uVP; uniform vec3 uA;
+uniform float uLen, uR, uRt, uTurns;
+varying vec3 vN, vW;
+void main(){ float w2 = uTurns * 6.2831853, th = aSP.x * w2;
+  float e = smoothstep(0.0, 0.05, aSP.x) * (1.0 - smoothstep(0.95, 1.0, aSP.x)), r = uR * e;
+  vec3 c = uA + vec3(aSP.x * uLen, r * cos(th), r * sin(th));
+  vec3 T = normalize(vec3(uLen, -uR * w2 * sin(th), uR * w2 * cos(th)));
+  vec3 N1 = vec3(0.0, cos(th), sin(th)); vec3 N2 = normalize(cross(T, N1));
+  vec3 n = cos(aSP.y) * N1 + sin(aSP.y) * N2; vec3 w = c + uRt * n;
+  vW = w; vN = n; gl_Position = uVP * vec4(w, 1.0); }`;
+let pCaixa, pMola, bufCaixa, bufMola;
+function programa(vs, fs, attrs, unis) {
+  const p = gl.createProgram();
+  for (const [tipo, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const sh = gl.createShader(tipo); gl.shaderSource(sh, src); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    gl.attachShader(p, sh);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const out = { p, a: {}, u: {} };
+  for (const a of attrs) out.a[a] = gl.getAttribLocation(p, a);
+  for (const u of unis) out.u[u] = gl.getUniformLocation(p, u);
+  return out;
+}
+function iniciarGL() {
+  pCaixa = programa(VS_CAIXA, FS, ["aPos", "aNor"], ["uVP", "uScale", "uOffset", "uColor", "uEye", "uAlpha"]);
+  pMola = programa(VS_MOLA, FS, ["aSP"], ["uVP", "uA", "uLen", "uR", "uRt", "uTurns", "uColor", "uEye", "uAlpha"]);
+  const v = [], idx = [];
+  const faces = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+  faces.forEach((n, f) => {
+    const a = n.indexOf(n.find(x => x !== 0)), b = (a + 1) % 3, c = (a + 2) % 3, sgn = n[a];
+    for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      const p = [0, 0, 0]; p[a] = sgn * 0.5; p[b] = i * 0.5; p[c] = j * 0.5 * sgn; v.push(...p, ...n);
+    }
+    idx.push(f * 4, f * 4 + 1, f * 4 + 2, f * 4, f * 4 + 2, f * 4 + 3);
+  });
+  bufCaixa = { v: gl.createBuffer(), i: gl.createBuffer(), n: idx.length };
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufCaixa.v); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufCaixa.i);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+  const NS = 260, NR = 8, mv = [], mi = [];
+  for (let i = 0; i <= NS; i++) for (let j = 0; j <= NR; j++) mv.push(i / NS, j / NR * 2 * Math.PI);
+  for (let i = 0; i < NS; i++) for (let j = 0; j < NR; j++) {
+    const a = i * (NR + 1) + j, b = a + NR + 1;
+    mi.push(a, b, a + 1, a + 1, b, b + 1);
+  }
+  bufMola = { v: gl.createBuffer(), i: gl.createBuffer(), n: mi.length };
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufMola.v); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mv), gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufMola.i);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(mi), gl.STATIC_DRAW);
+  gl.enable(gl.DEPTH_TEST);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+}
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+const norm = v => { const n = Math.hypot(...v); return v.map(x => x / n); };
+const cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const ponto = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function orto(meiaLargura, meiaAltura, perto, longe) {
+  return [1 / meiaLargura, 0, 0, 0, 0, 1 / meiaAltura, 0, 0, 0, 0, -2 / (longe - perto), 0,
+          0, 0, -(longe + perto) / (longe - perto), 1];
+}
+function olhar(olho, alvo) {
+  const z = norm(olho.map((x, i) => x - alvo[i])), x = norm(cruz([0, 1, 0], z)), y = cruz(z, x);
+  return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -ponto(x, olho), -ponto(y, olho), -ponto(z, olho), 1];
+}
+function mult(a, b) {
+  const o = new Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+    let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s;
+  }
+  return o;
+}
+const cam = { vp: null, olho: null, w: 1, h: 1 };
+// O trilho cobre a excursão da trajetória exibida (com folga).
+const EXC = D ? [Math.min(...D.y_limpo), Math.max(...D.y_limpo)] : [-1, 1];
+const BLOCO = [0.44, 0.42, 0.52], Y_BASE = 0.04, Y_BLOCO = Y_BASE + BLOCO[1] / 2, Y_TOPO = Y_BASE + BLOCO[1];
+const X_PAREDE = EXC[0] - 0.70, X_FIM = EXC[1] + 0.46, ESC_FORCA = 0.30;  // m de seta por N
+const alturaPino = i => Y_TOPO + 0.26 + 0.21 * i;
+function projetar(p) {
+  const m = cam.vp, w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
+  return [((m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w * 0.5 + 0.5) * cam.w,
+          (0.5 - (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w * 0.5) * cam.h];
+}
+function caixa(centro, tamanho, cor, alfa = 1) {
+  gl.uniform3fv(pCaixa.u.uOffset, centro); gl.uniform3fv(pCaixa.u.uScale, tamanho);
+  gl.uniform3fv(pCaixa.u.uColor, cor); gl.uniform1f(pCaixa.u.uAlpha, alfa);
+  gl.drawElements(gl.TRIANGLES, bufCaixa.n, gl.UNSIGNED_SHORT, 0);
+}
+function usarCaixa() {
+  gl.useProgram(pCaixa.p);
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufCaixa.v); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufCaixa.i);
+  gl.enableVertexAttribArray(pCaixa.a.aPos); gl.enableVertexAttribArray(pCaixa.a.aNor);
+  gl.vertexAttribPointer(pCaixa.a.aPos, 3, gl.FLOAT, false, 24, 0);
+  gl.vertexAttribPointer(pCaixa.a.aNor, 3, gl.FLOAT, false, 24, 12);
+  gl.uniformMatrix4fv(pCaixa.u.uVP, false, cam.vp); gl.uniform3fv(pCaixa.u.uEye, cam.olho);
+}
+// Seta da força, desenhada em 2D por cima da cena: sai da face do bloco para o lado em que a força empurra.
+// O trecho cheio é a força aplicada (já saturada); o tracejado, o que foi pedido além do limite.
+function desenharSeta(xr, pedida) {
+  const { ctx } = preparar($("seta"));
+  const aplicada = saturar(pedida);
+  if (Math.abs(aplicada) < 0.02) return;
+  const sinal = Math.sign(aplicada), x0 = xr + sinal * (BLOCO[0] / 2 + 0.03), z = BLOCO[2] / 2 + 0.02;
+  const a = projetar([x0, Y_BLOCO, z]), b = projetar([x0 + aplicada * ESC_FORCA, Y_BLOCO, z]);
+  const c = projetar([x0 + pedida * ESC_FORCA, Y_BLOCO, z]);
+  const esp = 0.42 * REM, ponta = 1.0 * REM, dir = Math.sign(b[0] - a[0]) || 1;
+  const inclinacao = (b[1] - a[1]) / (b[0] - a[0] || 1), Yl = x => a[1] + (x - a[0]) * inclinacao;
+  ctx.lineCap = "butt"; ctx.strokeStyle = FORCA; ctx.fillStyle = FORCA; ctx.lineWidth = esp;
+  const fimHaste = Math.abs(b[0] - a[0]) > ponta ? b[0] - dir * ponta : a[0];
+  ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(fimHaste, Yl(fimHaste)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(fimHaste, Yl(fimHaste) - esp * 1.25);
+  ctx.lineTo(fimHaste, Yl(fimHaste) + esp * 1.25); ctx.closePath(); ctx.fill();
+  const saturada = Math.abs(pedida) > Math.abs(aplicada) + 1e-9;
+  if (saturada) {
+    ctx.globalAlpha = 0.45; ctx.lineWidth = esp * 0.7; ctx.setLineDash([0.35 * REM, 0.3 * REM]);
+    ctx.beginPath(); ctx.moveTo(b[0] + dir * 3, b[1]); ctx.lineTo(c[0], c[1]); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+  }
+  ctx.font = `700 ${0.9 * REM}px "Segoe UI", system-ui, sans-serif`; ctx.textBaseline = "top";
+  ctx.textAlign = dir > 0 ? "left" : "right"; ctx.lineWidth = 4; ctx.strokeStyle = "#F6F7F9"; ctx.lineJoin = "round";
+  const texto = `${fmt(Math.abs(aplicada), 2)} N` + (saturada ? " (saturada)" : "");
+  ctx.strokeText(texto, a[0] + dir * 0.2 * REM, a[1] + esp * 1.6); ctx.fillText(texto, a[0] + dir * 0.2 * REM, a[1] + esp * 1.6);
+}
+function desenharCena(agora) {
+  const r = glc.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const W = Math.max(2, Math.round(r.width * dpr)), Hh = Math.max(2, Math.round(r.height * dpr));
+  if (glc.width !== W || glc.height !== Hh) { glc.width = W; glc.height = Hh; }
+  cam.w = r.width; cam.h = r.height;
+  // Projeção ortográfica; o enquadramento não muda entre os atos (conta sempre com pelo menos 3 marcadores).
+  const pinos = ativas(), nMax = Math.max(3, FAMILIAS.filter(f => visivel[f.id]).length);
+  const aspecto = r.width / r.height, dir = norm([0.12, 0.50, 1.0]), sen = dir[1], cos = Math.hypot(dir[0], dir[2]);
+  const baixo = -0.06 * cos - 0.66 * sen, alto = (alturaPino(nMax - 1) + 0.20) * cos + 0.20;
+  const largura = X_FIM - X_PAREDE + 0.60;
+  const meiaAltura = Math.max((alto - baixo) / 2 + 0.04, largura / (2 * aspecto));
+  const alvo = [(X_PAREDE + X_FIM) / 2 - 0.04, (alto + baixo) / 2 / cos, 0];
+  cam.olho = alvo.map((x, i) => x + dir[i] * 30);
+  cam.vp = mult(orto(meiaAltura * aspecto, meiaAltura, 1, 80), olhar(cam.olho, alvo));
+  gl.viewport(0, 0, W, Hh);
+  gl.clearColor(0.965, 0.969, 0.976, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.disable(gl.BLEND); gl.depthMask(true);
+
+  const s = E.s, xr = real(s);
+  const prev = pinos.map(f => lerpArr(f.antes, s));  // o que cada modelo previu, H passos antes, para agora
+  const xs = prev.map(x => Math.max(X_PAREDE + 0.2, Math.min(X_FIM - 0.08, xr + (x - xr) * E.lupa)));
+  const topoMastro = alturaPino(Math.max(0, pinos.length - 1)) + 0.19;
+  usarCaixa();
+  caixa([(X_PAREDE + X_FIM) / 2 - 0.02, -0.03, 0], [X_FIM - X_PAREDE + 0.40, 0.06, 1.2], hex("#E4E8EE"));
+  caixa([X_PAREDE - 0.06, 0.52, 0], [0.12, 1.04, 1.1], hex("#BFC6D0"));
+  caixa([(X_PAREDE + X_FIM) / 2, Y_BASE / 2, 0], [X_FIM - X_PAREDE, Y_BASE, 0.22], hex("#CDD3DB"));
+  for (let m = Math.ceil((X_PAREDE + 0.3) / 0.5) * 0.5; m <= X_FIM; m += 0.5)  // régua: uma marca a cada 0,5 m
+    caixa([m, 0.002, 0.49], [Math.abs(m) < 1e-9 ? 0.026 : 0.012, 0.004, 0.16], hex("#8A919C"));
+  caixa([xr, Y_BLOCO, 0], BLOCO, hex(TINTA));
+  caixa([xr, Y_TOPO + 0.002, 0], [0.020, 0.004, BLOCO[2]], [1, 1, 1]);
+  if (pinos.length) caixa([xr, (Y_TOPO + topoMastro) / 2, 0], [0.024, topoMastro - Y_TOPO, 0.024], hex(TINTA));
+  pinos.forEach((f, i) => {
+    const yh = alturaPino(i), z = 0.04 * (i + 1), cor = hex(f.cor);
+    caixa([xs[i], (Y_TOPO + yh) / 2, z], [0.028, yh - Y_TOPO, 0.028], cor);
+    caixa([xs[i], yh, z], [0.16, 0.16, 0.16], cor);
+  });
+  gl.useProgram(pMola.p);
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufMola.v); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufMola.i);
+  gl.enableVertexAttribArray(pMola.a.aSP); gl.vertexAttribPointer(pMola.a.aSP, 2, gl.FLOAT, false, 0, 0);
+  gl.uniformMatrix4fv(pMola.u.uVP, false, cam.vp); gl.uniform3fv(pMola.u.uEye, cam.olho);
+  gl.uniform1f(pMola.u.uR, 0.13); gl.uniform1f(pMola.u.uRt, 0.020); gl.uniform1f(pMola.u.uTurns, 11);
+  gl.uniform3fv(pMola.u.uColor, hex("#7C8594")); gl.uniform1f(pMola.u.uAlpha, 1);
+  gl.uniform3fv(pMola.u.uA, [X_PAREDE, Y_BLOCO, 0]); gl.uniform1f(pMola.u.uLen, xr - BLOCO[0] / 2 - X_PAREDE);
+  gl.drawElements(gl.TRIANGLES, bufMola.n, gl.UNSIGNED_SHORT, 0);
+  usarCaixa(); gl.enable(gl.BLEND); gl.depthMask(false);  // sombra da massa no chão
+  caixa([xr + 0.03, 0.002, 0.05], [BLOCO[0] + 0.08, 0.002, BLOCO[2] + 0.14], [0.1, 0.13, 0.2], 0.13);
+  gl.depthMask(true); gl.disable(gl.BLEND);
+
+  const pedida = forcaPedida(s), aplicada = saturar(pedida);
+  desenharSeta(xr, pedida);
+  // Rótulos presos à cena e a coluna "agora" da tabela.
+  rotulos.forEach((rt, i) => {
+    let px, py;
+    if (rt.id === "real") {
+      [px, py] = projetar([xr, pinos.length ? topoMastro + 0.06 : Y_TOPO + 0.30, 0]);
+      rt.el.style.transform = "translate(-50%, -100%)";
+    } else {
+      [px, py] = projetar([xs[i - 1] + 0.13, alturaPino(i - 1), 0.04 * i]);
+      const naBorda = px > cam.w - 7.5 * REM;
+      if (naBorda) [px] = projetar([xs[i - 1] - 0.13, alturaPino(i - 1), 0.04 * i]);
+      rt.el.style.transform = naBorda ? "translate(-100%, -50%)" : "translate(0, -50%)";
+    }
+    rt.el.style.left = px + "px"; rt.el.style.top = py + "px";
+  });
+  if (agora - ultimoTexto > 110) {
+    ultimoTexto = agora;
+    linhas.forEach(ln => {
+      if (ln.id === "real") ln.agora.textContent = `posição ${comSinal(xr * 100)} cm`;
+      else if (ln.id === "forca") ln.agora.innerHTML = `${comSinal(aplicada, 2)} N` +
+        (Math.abs(pedida) > Math.abs(aplicada) + 1e-9 ? ` <small>saturada; pedida ${comSinal(pedida, 2)} N</small>` : "");
+      else ln.agora.textContent = `erro ${comSinal((prev[pinos.findIndex(f => f.id === ln.id)] - xr) * 100)} cm`;
+    });
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Gráficos (Canvas 2D)
+function preparar(cv) {
+  const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  const w = Math.max(2, Math.round(r.width * d)), h = Math.max(2, Math.round(r.height * d));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const ctx = cv.getContext("2d"); ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, r.width, r.height);
+  return { ctx, w: r.width, h: r.height };
+}
+const fonte = (ctx, tam, peso = 400) => { ctx.font = `${peso} ${tam * REM}px "Segoe UI", system-ui, sans-serif`; };
+function passoBonito(faixa, alvo) {
+  const bruto = faixa / alvo, p = Math.pow(10, Math.floor(Math.log10(bruto)));
+  for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= bruto) return m * p;
+  return 10 * p;
+}
+// Afasta rótulos que colidiriam (y crescente), dentro de [topo, base].
+function afastar(itens, folga, topo, base) {
+  itens.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < itens.length; i++) itens[i].y = Math.max(itens[i].y, itens[i - 1].y + folga);
+  let limite = base;
+  for (let i = itens.length - 1; i >= 0; i--) { itens[i].y = Math.min(itens[i].y, limite); limite = itens[i].y - folga; }
+  for (const it of itens) it.y = Math.max(it.y, topo);
+  return itens;
+}
+function rotulosDeFim(ctx, itens, x, topo, base) {
+  fonte(ctx, 0.86, 600); ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  for (const it of afastar(itens, 1.08 * REM, topo, base)) {
+    ctx.strokeStyle = it.cor; ctx.lineWidth = 3; ctx.setLineDash(it.traco || []);
+    ctx.beginPath(); ctx.moveTo(x, it.y); ctx.lineTo(x + 0.9 * REM, it.y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = TINTA; ctx.fillText(it.texto, x + 1.15 * REM, it.y);
+  }
+}
+const ordemDeDesenho = () => ativas().reverse();  // Mamba-3 por último, por cima
+// Os dois gráficos usam a mesma janela de tempo: 7,5 s de passado, "agora", e o futuro da projeção. A margem
+// direita guarda os rótulos das pontas; depende só dos modelos escolhidos, para "agora" não mudar de lugar entre os atos.
+function janela(ctx, w) {
+  fonte(ctx, 0.86, 600);
+  const nomes = FAMILIAS.filter(f => f.id === "mamba3" || visivel[f.id]).map(f => ctx.measureText(f.nome).width);
+  const s = E.s, Wp = 150, x0 = s - Wp, x1 = s + H + 3, L = 3.3 * REM, R = w - Math.max(...nomes) - 2.2 * REM;
+  return { s, x0, x1, L, R, X: st => L + (st - x0) / (x1 - x0) * (R - L) };
+}
+function eixoDoTempo(ctx, j, B, h) {
+  fonte(ctx, 0.8); ctx.fillStyle = CINZA; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.lineWidth = 1;
+  const passosPorTick = 1 / D.ts;
+  for (let st = Math.ceil(j.x0 / passosPorTick) * passosPorTick; st <= j.x1; st += passosPorTick) {
+    if (j.X(st) < j.L + 0.5 * REM) continue;
+    ctx.strokeStyle = "#B6BCC6"; ctx.beginPath(); ctx.moveTo(j.X(st), B); ctx.lineTo(j.X(st), B + 0.3 * REM); ctx.stroke();
+    ctx.fillText(fmt(st * D.ts, 0) + " s", j.X(st), B + 0.4 * REM);
+  }
+  ctx.strokeStyle = "#B6BCC6"; ctx.beginPath(); ctx.moveTo(j.L, B); ctx.lineTo(j.R, B); ctx.stroke();
+}
+function faixaDoFuturo(ctx, j, T, B, comTexto) {
+  ctx.fillStyle = "#F1F3F7"; ctx.fillRect(j.X(j.s), T, j.X(j.s + H) - j.X(j.s), B - T);
+  ctx.strokeStyle = "#8A919C"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(j.X(j.s), T); ctx.lineTo(j.X(j.s), B); ctx.stroke();
+  if (!comTexto) return;
+  fonte(ctx, 0.8, 600); ctx.fillStyle = CINZA; ctx.textBaseline = "top";
+  ctx.textAlign = "right"; ctx.fillText("agora", j.X(j.s) - 0.3 * REM, T + 0.15 * REM);
+  ctx.textAlign = "left"; ctx.fillText(`próximos ${fmt(H * D.ts, 1)} s`, j.X(j.s) + 0.3 * REM, T + 0.15 * REM);
+}
+
+function desenharPosicao() {
+  const { ctx, w, h } = preparar($("gPos"));
+  const j = janela(ctx, w), { s, x0, x1, L, R, X } = j, comModelos = E.ato >= 2;
+  const T = 0.5 * REM, B = h - 2.5 * REM, altFaixa = (B - T) * 0.2, Bp = B - altFaixa - 0.7 * REM, Tf = B - altFaixa;
+  let lo = Infinity, hi = -Infinity;
+  for (const v of D.y) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  const folga = (hi - lo) * 0.08; lo -= folga; hi += folga;
+  const Y = v => Bp - (v - lo) / (hi - lo) * (Bp - T);
+  const lim = D.planta.saturation_limit, maxF = Math.max(...D.u.map(Math.abs)) * 1.12, Yf = n => (Tf + B) / 2 - n / maxF * (B - Tf) / 2;
+
+  if (comModelos) faixaDoFuturo(ctx, j, T, B, true);
+  fonte(ctx, 0.8); ctx.fillStyle = CINZA; ctx.strokeStyle = GRADE; ctx.lineWidth = 1;
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  const dy = passoBonito(hi - lo, 5);
+  for (let v = Math.ceil(lo / dy) * dy; v <= hi + 1e-9; v += dy) {
+    ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(R, Y(v)); ctx.stroke();
+    ctx.fillText(fmt(v, dy < 0.5 ? 2 : 1), L - 0.4 * REM, Y(v));
+  }
+  for (const n of [-lim, 0, lim]) {  // faixa da força: zero e os limites de saturação
+    ctx.strokeStyle = n === 0 ? "#B6BCC6" : GRADE; ctx.setLineDash(n === 0 ? [] : [3, 3]);
+    ctx.beginPath(); ctx.moveTo(L, Yf(n)); ctx.lineTo(R, Yf(n)); ctx.stroke(); ctx.setLineDash([]);
+    if (n !== 0) ctx.fillText(comSinal(n, 1), L - 0.4 * REM, Yf(n));
+  }
+  ctx.save(); ctx.translate(0.85 * REM, (T + Bp) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = "center";
+  ctx.fillText("posição (m)", 0, 0); ctx.restore();
+  ctx.save(); ctx.translate(0.85 * REM, (Tf + B) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = "center";
+  ctx.fillText("força (N)", 0, 0); ctx.restore();
+  eixoDoTempo(ctx, j, B, h);
+
+  ctx.save(); ctx.beginPath(); ctx.rect(L, T, R - L, B - T); ctx.clip();
+  // Força: pedida (clara) e aplicada, em degraus; à frente de "agora" é a força planejada, que os modelos conhecem.
+  const ate = comModelos ? s + H : s, tIni = Math.max(0, Math.floor(x0)), tFim = Math.min(D.u.length - 1, Math.ceil(ate));
+  for (const [f, cor, larg] of [[u => u, "#C9B5F5", 1.4], [saturar, FORCA, 2.2]]) {
+    ctx.strokeStyle = cor; ctx.lineWidth = larg; ctx.lineJoin = "miter"; ctx.beginPath();
+    for (let t = tIni; t <= tFim; t++) {
+      const y = Yf(f(D.u[t])); ctx.lineTo(X(t), y); ctx.lineTo(X(Math.min(t + 1, ate)), y);
+    }
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#9CA3AF";
+  for (let st = Math.max(0, Math.ceil(x0)); st <= Math.floor(s); st++) {
+    ctx.beginPath(); ctx.arc(X(st), Y(D.y[st]), 1.8, 0, 6.2832); ctx.fill();
+  }
+  const fins = [];
+  for (const f of ordemDeDesenho()) {
+    // Passado: o que o modelo previu H passos antes, para comparar com o que aconteceu.
+    ctx.strokeStyle = f.cor; ctx.globalAlpha = 0.55; ctx.lineWidth = Math.max(1.3, f.largura * 0.55);
+    ctx.setLineDash(f.traco); ctx.lineJoin = "round"; ctx.beginPath();
+    for (let st = Math.max(S0 - H + 1, Math.floor(x0)); st <= Math.floor(s); st++) ctx.lineTo(X(st), Y(f.antes[st]));
+    ctx.lineTo(X(s), Y(lerpArr(f.antes, s))); ctx.stroke(); ctx.globalAlpha = 1;
+    // Futuro: a projeção de agora para os próximos H passos (faixa: mínimo e máximo das sementes).
+    if (f.Pmin) {
+      ctx.fillStyle = f.cor; ctx.globalAlpha = 0.16; ctx.beginPath();
+      for (let p = 1; p <= H; p++) ctx.lineTo(X(s + p), Y(projecao(f.Pmax, s, p)));
+      for (let p = H; p >= 1; p--) ctx.lineTo(X(s + p), Y(projecao(f.Pmin, s, p)));
+      ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+    }
+    ctx.lineWidth = f.largura; ctx.beginPath();
+    for (let p = 1; p <= H; p++) ctx.lineTo(X(s + p), Y(projecao(f.P, s, p)));
+    ctx.stroke(); ctx.setLineDash([]);
+    fins.push({ y: Y(projecao(f.P, s, H)), cor: f.cor, traco: f.traco, texto: f.nome });
+  }
+  ctx.strokeStyle = TINTA; ctx.lineWidth = 1.8; ctx.setLineDash([]); ctx.beginPath();
+  for (let st = Math.max(0, Math.floor(x0)); st <= Math.floor(s); st++) ctx.lineTo(X(st), Y(D.y_limpo[st]));
+  ctx.lineTo(X(s), Y(real(s))); ctx.stroke();
+  ctx.restore();
+  for (const it of fins) {
+    ctx.fillStyle = it.cor; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(X(s + H), it.y, 4.5, 0, 6.2832); ctx.fill(); ctx.stroke();
+  }
+  ctx.fillStyle = TINTA; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(X(s), Y(real(s)), 4.5, 0, 6.2832); ctx.fill(); ctx.stroke();
+  if (fins.length) rotulosDeFim(ctx, fins, X(s + H) + 0.6 * REM, T + 1.6 * REM, Bp - 0.5 * REM);
+  else rotulosDeFim(ctx, [{ y: Y(real(s)), cor: TINTA, texto: "real" }], X(s) + 0.6 * REM, T + 0.5 * REM, Bp - 0.5 * REM);
+
+  if (E.hover && E.hover.id === "gPos") {  // leitura sob o cursor
+    const st = Math.round(x0 + (E.hover.x - L) / (R - L) * (x1 - x0));
+    const passado = st >= Math.max(0, x0) && st <= Math.floor(s), futuro = comModelos && st > s && st <= s + H;
+    if ((passado || futuro) && E.hover.x >= L) {
+      ctx.strokeStyle = "#8A919C"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(st), T); ctx.lineTo(X(st), B); ctx.stroke();
+      const itens = [];
+      if (passado) itens.push([TINTA, "posição real", fmt(D.y_limpo[st], 3) + " m"], ["#9CA3AF", "medição", fmt(D.y[st], 3) + " m"]);
+      if (st < D.u.length) itens.push([FORCA, passado ? "força aplicada" : "força planejada", comSinal(saturar(D.u[st]), 2) + " N"]);
+      for (const f of ativas()) itens.push(passado
+        ? [f.cor, f.nome + ", previsto antes", fmt(f.antes[st], 3) + " m"]
+        : [f.cor, f.nome + ", projeção", fmt(projecao(f.P, s, Math.max(1, Math.min(H, Math.round(st - s)))), 3) + " m"]);
+      mostrarDica(`t = ${fmt(st * D.ts, 2)} s` + (futuro ? " (futuro)" : ""), itens);
+    } else esconderDica();
+  }
+}
+
+function desenharErro() {
+  if (E.ato < 3) return;
+  const { ctx, w, h } = preparar($("gErr"));
+  const j = janela(ctx, w), { s, x0, x1, L, R, X } = j, lim = limiteErro;
+  const T = 0.5 * REM, B = h - 2.5 * REM, Y = cm => (T + B) / 2 - cm / lim * (B - T) / 2;
+  faixaDoFuturo(ctx, j, T, B, false);
+  fonte(ctx, 0.8); ctx.fillStyle = CINZA; ctx.lineWidth = 1; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  const dy = passoBonito(2 * lim, 6);
+  for (let v = -Math.floor(lim / dy) * dy; v <= lim + 1e-9; v += dy) {
+    ctx.strokeStyle = Math.abs(v) < 1e-9 ? "#8A919C" : GRADE;
+    ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(R, Y(v)); ctx.stroke();
+    ctx.fillText(Math.abs(v) < 1e-9 ? "0" : comSinal(v, 0), L - 0.4 * REM, Y(v));
+  }
+  ctx.save(); ctx.translate(0.85 * REM, (T + B) / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = "center";
+  ctx.fillText("erro (cm)", 0, 0); ctx.restore();
+  eixoDoTempo(ctx, j, B, h);
+  const erro = (serie, t) => (serie[t] - D.y_limpo[t]) * 100, ini = Math.max(S0 - H + 1, Math.floor(x0));
+  const fins = [];
+  ctx.save(); ctx.beginPath(); ctx.rect(L, T, R - L, B - T); ctx.clip();
+  for (const f of ordemDeDesenho()) {
+    if (f.antesMin) {
+      ctx.fillStyle = f.cor; ctx.globalAlpha = 0.16; ctx.beginPath();
+      for (let t = ini; t <= Math.floor(s); t++) ctx.lineTo(X(t), Y(erro(f.antesMax, t)));
+      for (let t = Math.floor(s); t >= ini; t--) ctx.lineTo(X(t), Y(erro(f.antesMin, t)));
+      ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+    }
+    const agora = (lerpArr(f.antes, s) - real(s)) * 100;
+    ctx.strokeStyle = f.cor; ctx.lineWidth = f.largura; ctx.setLineDash(f.traco); ctx.lineJoin = "round"; ctx.beginPath();
+    for (let t = ini; t <= Math.floor(s); t++) ctx.lineTo(X(t), Y(erro(f.antes, t)));
+    ctx.lineTo(X(s), Y(agora)); ctx.stroke(); ctx.setLineDash([]);
+    fins.push({ y: Y(agora), cor: f.cor, traco: f.traco, texto: `${f.nome}  ${comSinal(agora)} cm` });
+  }
+  ctx.restore();
+  for (const it of fins) {
+    ctx.fillStyle = it.cor; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(X(s), it.y, 4.5, 0, 6.2832); ctx.fill(); ctx.stroke();
+  }
+  rotulosDeFim(ctx, fins, X(s) + 0.7 * REM, T + 0.5 * REM, B - 0.5 * REM);
+  if (E.hover && E.hover.id === "gErr") {
+    const t = Math.round(x0 + (E.hover.x - L) / (R - L) * (x1 - x0));
+    if (t >= ini && t <= Math.floor(s) && E.hover.x >= L) {
+      ctx.strokeStyle = "#8A919C"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(t), T); ctx.lineTo(X(t), B); ctx.stroke();
+      mostrarDica(`t = ${fmt(t * D.ts, 2)} s`, ativas().map(f => [f.cor, f.nome, comSinal(erro(f.antes, t), 2) + " cm"]));
+    } else esconderDica();
+  }
+}
+function mostrarDica(titulo, itens) {
+  const d = $("dica");
+  d.innerHTML = `<b>${titulo}</b>` + itens.map(([c, n, v]) =>
+    `<div><span><i style="background:${c}"></i>${n}</span><span>${v}</span></div>`).join("");
+  d.style.display = "block";
+  const larg = d.offsetWidth, x = E.hover.cx + 16 + larg > window.innerWidth ? E.hover.cx - larg - 16 : E.hover.cx + 16;
+  d.style.left = x + "px"; d.style.top = Math.max(8, E.hover.cy - d.offsetHeight - 10) + "px";
+}
+function esconderDica() { $("dica").style.display = "none"; }
+for (const id of ["gPos", "gErr"]) {
+  $(id).addEventListener("mousemove", ev => {
+    const r = ev.target.getBoundingClientRect();
+    E.hover = { id, x: ev.clientX - r.left, cx: ev.clientX, cy: ev.clientY };
+  });
+  $(id).addEventListener("mouseleave", () => { E.hover = null; esconderDica(); });
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Laço e teclado: o tempo corre sempre contínuo
+let anterior = null;
+function quadro(agora) {
+  const dt = anterior === null ? 0 : Math.min(100, agora - anterior);
+  anterior = agora;
+  if (E.tocando) { E.s += dt / 1000 * E.vel / D.ts; if (E.s >= S1) E.s = S0; }
+  REM = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  desenharCena(agora); desenharPosicao(); desenharErro();
+  $("estado").textContent = `t = ${fmt(E.s * D.ts, 1).padStart(5, " ")} s`;
+  requestAnimationFrame(quadro);
+}
+window.addEventListener("resize", () => { if (D && gl) remontar(); });
+window.addEventListener("keydown", ev => {
+  if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const t = ev.key.toLowerCase();
+  if (t === " ") E.tocando = !E.tocando;
+  else if (t === "arrowright" || t === "pagedown") trocarAto(E.ato + 1);
+  else if (t === "arrowleft" || t === "pageup") trocarAto(E.ato - 1);
+  else if (t === "l") E.lupa = { 1: 5, 5: 10, 10: 1 }[E.lupa];
+  else if (t === "c") document.body.classList.toggle("controles");
+  else if (t === "r") E.s = S0;
+  else if (t === "f") { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+  else if (t >= "1" && t <= "6") { const f = FAMILIAS[+t - 1]; visivel[f.id] = !visivel[f.id]; remontar(); }
+  else return;
+  ev.preventDefault(); atualizarBotoes();
+});
+
+if (!D) document.body.innerHTML = "<p style='padding:2rem'>Faltou o arquivo <code>dados-e008a-demo.js</code> ao lado desta página.</p>";
+else if (!gl) document.body.innerHTML = "<p style='padding:2rem'>Este navegador não tem WebGL; use o vídeo de reserva.</p>";
+else {
+  prepararDados(); E.s = S0;
+  window.__anim = { E, D, FAMILIAS, visivel, real, projecao, trocarAto, S0, S1 };  // para conferência no console
+  montarControles(); remontar(); iniciarGL(); requestAnimationFrame(quadro);
+}
+</script>
+</body>
+</html>
