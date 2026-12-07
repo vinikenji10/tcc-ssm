@@ -22,10 +22,12 @@ Teclas no deck: → ou espaço avança, ← volta, N mostra estas notas, F tela 
 | 12 | Teste final: o erro de cada família nos cinco cenários | 0:35 | 7:00 | 76 | 130 |
 | 13 | Os vereditos: duas hipóteses sustentadas, a principal refutada | 0:35 | 7:35 | 77 | 132 |
 | 14 | H3 refutada: a GRU ficou à frente do Mamba-3 nos cinco cenários | 0:35 | 8:10 | 79 | 135 |
-| 15 | Depois do teste: quatro perguntas, e o que rodamos para cada uma | 0:35 | 8:45 | 81 | 139 |
-| 16 | Testes novos: a mesma ordem, e a diferença já aparece no treino | 0:35 | 9:20 | 76 | 130 |
-| 17 | Conclusão | 0:40 | 10:00 | 89 | 134 |
-| | **Total** | **10:00** | | **1330** | **133** |
+| 15 | Custo: horas para o Mamba-3, minutos para a GRU | 0:30 | 8:40 | 68 | 136 |
+| 16 | Depois do teste: quatro perguntas, e o que rodamos para cada uma | 0:35 | 9:15 | 81 | 139 |
+| 17 | Testes novos: a mesma ordem, e a diferença já aparece no treino | 0:35 | 9:50 | 77 | 132 |
+| 18 | Conclusão | 0:40 | 10:30 | 94 | 141 |
+| 19 | Obrigado | 0:05 | 10:35 | 6 | 72 |
+| | **Total** | **10:35** | | **1410** | **133** |
 
 O ritmo médio do texto é de cerca de 133 palavras por minuto. Vale ensaiar com cronômetro.
 
@@ -121,27 +123,37 @@ Os três cenários de H3. No Duffing com ruído e no Silverbox, o NARX-SE tem o 
 
 Nos cinco cenários, a melhor semente do Mamba-3 errou mais que a pior da GRU. E o tracejado é o ruído de medição, o piso do erro: a GRU já está encostada nele.
 
-### 15. Depois do teste: quatro perguntas, e o que rodamos para cada uma (0:35, até 8:45)
+### 15. Custo: horas para o Mamba-3, minutos para a GRU (0:30, até 8:40)
+
+O custo. Escolher o Mamba-3 levou de três a quatro horas de GPU por cenário; a GRU, de 20 a 30 minutos; os tradicionais, um a dois minutos de CPU.
+
+A GRU, mesmo sem treinar em paralelo, foi mais rápida: as sequências são curtas, a simulação é sequencial nas duas redes, e o Mamba-3 tem um estado 77 vezes maior e roda numa implementação de referência.
+
+### 16. Depois do teste: quatro perguntas, e o que rodamos para cada uma (0:35, até 9:15)
 
 A leitura do teste deixou quatro perguntas, e um adendo, em commit antes de qualquer dado novo, definiu o que rodar. Não muda os vereditos.
 
 Um: o resultado se repete? Testes novos, lidos uma vez. Dois: vale para a família Mamba? Entrou o Mamba-1, o original. Três: a borda da grade de taxas atrapalhou? Nenhuma escolha mudou. Quatro: 300 épocas foram pouco? Com 600, o Mamba-3 não se aproximou da GRU. E, fora do adendo, os registros de treino.
 
-### 16. Testes novos: a mesma ordem, e a diferença já aparece no treino (0:35, até 9:20)
+### 17. Testes novos: a mesma ordem, e a diferença já aparece no treino (0:35, até 9:50)
 
 Nos testes novos, a ordem é a mesma nos quatro cenários: GRU, Mamba-1 e Mamba-3. O Mamba original também fica atrás da GRU.
 
 E os registros de treino mostram onde nasce a diferença: o Mamba-3 erra mais já no treino, em 13 de 13 comparações, e a validação fica perto do treino. É ajuste, não generalização.
 
-A causa, não sabemos. Uma hipótese é a estrutura do bloco neste tamanho, mas não fizemos ablação.
+A causa, não sabemos. Uma hipótese é a estrutura do bloco neste tamanho, mas ainda não a testamos.
 
-### 17. Conclusão (0:40, até 10:00)
+### 18. Conclusão (0:40, até 10:30)
 
 Para concluir. O Mamba-3 é viável para identificar estes sistemas, mas não mostrou vantagem: uma GRU do mesmo tamanho errou menos nos cinco cenários, e um NARX fez melhor quando a não linearidade é polinomial.
 
 O alcance é limitado: sistemas pequenos, com uma entrada e uma saída e memória curta, longe das sequências longas para as quais as SSMs foram propostas. Vale para este recorte, não para SSMs em geral.
 
-Os próximos passos são as ablações dos blocos, plantas com memória longa e o uso num MPC. Obrigado.
+Como continuidade: testar a hipótese do bloco, mudando uma peça por vez; estudar plantas com memória longa; e usar o modelo num MPC.
+
+### 19. Obrigado (0:05, até 10:35)
+
+Obrigado. Ficamos à disposição para perguntas.
 
 ## Reservas, para as perguntas
 
@@ -175,18 +187,14 @@ A figura das diferenças pareadas. Cada ponto é a diferença de erro entre o Ma
 
 No Silverbox, com os testes oficiais inteiros: o nosso NARX-SE fica perto dos melhores resultados publicados, e a nossa GRU fica abaixo da GRU publicada. O Mamba-3 fica acima das redes recorrentes publicadas. A comparação é aproximada, porque as grades e o ajuste dos modelos publicados são outros.
 
-### R8. Custo: escolher o modelo e simular um passo
-
-Se perguntarem sobre custo: escolher o Mamba-3 levou de três a quatro horas de GPU por cenário; a GRU, de 20 a 30 minutos; os tradicionais, um a dois minutos de CPU. Por passo de simulação, o Mamba-3 custa cerca de oito vezes a GRU. São implementações de referência, não os kernels otimizados.
-
-### R9. Saturação e atrito (patamares), teste novo: todas as famílias e o piso do ruído
+### R8. Saturação e atrito (patamares), teste novo: todas as famílias e o piso do ruído
 
 Se perguntarem por que os erros parecem todos próximos: o erro é medido contra a medição, que tem 2,5 centímetros de ruído. Esse é o piso. A GRU está em 2,68, quase nele. Contra a posição sem ruído, que só existe porque o cenário é simulado, a GRU erra 0,94 centímetro, e o Mamba-3, 2,52.
 
-### R10. O Mamba-3 foi mal ajustado? O que foi verificado
+### R9. O Mamba-3 foi mal ajustado? O que foi verificado
 
 Se perguntarem se o Mamba-3 foi mal treinado: testamos as duas suspeitas principais. Uma taxa a mais na borda não mudou nenhuma escolha, e o dobro de épocas não aproximou o Mamba-3 da GRU. Os registros de treino mostram que ele já erra mais nos próprios dados de treino. E um erro de implementação é improvável, porque o Mamba-1, que coincide com a referência dos autores, também fica atrás da GRU.
 
-### R11. Os blocos: Mamba-3, Mamba-1 e GRU
+### R10. Os blocos: Mamba-3, Mamba-1 e GRU
 
-Se perguntarem por que o Mamba-1 ficaria à frente do Mamba-3: com o mesmo número de parâmetros, os blocos guardam memória de modos diferentes. O Mamba-3 deste tamanho tem dois fatores de decaimento por passo; o Mamba-1 tem 2.688 estados com decaimento próprio, mais uma convolução. É compatível com os registros de treino, mas é só hipótese: não fizemos ablação.
+Se perguntarem por que o Mamba-1 ficaria à frente do Mamba-3: com o mesmo número de parâmetros, os blocos guardam memória de modos diferentes. O Mamba-3 deste tamanho tem dois fatores de decaimento por passo; o Mamba-1 tem 2.688 estados com decaimento próprio, mais uma convolução. É compatível com os registros de treino, mas é só hipótese: ainda não a testamos.

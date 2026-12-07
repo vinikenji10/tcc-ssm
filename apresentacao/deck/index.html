@@ -909,6 +909,50 @@
 </section>
 
 <!-- ================================================================================================= -->
+<section class="slide" id="custo">
+  <div class="quadro">
+    <p class="marca">5 · Resultados</p>
+    <h2>Custo: horas para o Mamba-3, minutos para a GRU</h2>
+    <div class="corpo c1">
+      <div class="col">
+        <!-- fonte: relatorio-3.tex, seção 5.4 (2,89 a 4,12 h; 21,0 a 31,4 min; 44,1 a 113,7 s; 4,09 a 5,60 s; 0,18 a 0,28 s; 0,79 s),
+             5.5, "Latência" (0,5; 0,27; 0,065 e 0,013 ms, fase exploratória) e 6.1 (5,8 a 9,5 vezes; cerca de 8 vezes) -->
+        <div class="rolagem"><table class="num" style="font-size:.8em">
+          <thead><tr><th>Família</th><th>Escolha do modelo, por cenário</th><th>Simular todas as origens do teste</th><th>Um passo de simulação (CPU) *</th></tr></thead>
+          <tbody>
+            <tr><td><i class="sw narx"></i>Tradicionais (4 famílias, CPU)</td><td>44 a 114 s</td><td>até 0,79 s</td><td>até 0,013 ms</td></tr>
+            <tr><td><i class="sw gru"></i>GRU (GPU)</td><td>21 a 31 min</td><td>0,18 a 0,28 s</td><td>0,065 ms</td></tr>
+            <tr><td><i class="sw m1"></i>Mamba-1</td><td></td><td></td><td>0,27 ms</td></tr>
+            <tr><td><i class="sw m3"></i>Mamba-3 (GPU)</td><td>2,9 a 4,1 h</td><td>4,09 a 5,60 s</td><td>0,5 ms</td></tr>
+          </tbody>
+        </table></div>
+        <ul class="pontos">
+          <li>O Mamba-3 custou de 5,8 a 9,5 vezes a GRU para escolher e cerca de 8 vezes por passo de simulação.</li>
+          <li>Em H2 (Duffing sem ruído), a razão entre o Mamba-3 e os tradicionais foi de 163, acima do critério de 100.</li>
+        </ul>
+        <!-- fonte: relatorio-3.tex, seções 2.4, "Nos ensaios deste trabalho" (estado 2 x 64 x 64 = 8.192 contra 106; realimentação
+             sequencial em qualquer rede; reimplementação sem blocos; GRU nativa do PyTorch) e 5.4 (parágrafo do treino em paralelo);
+             janelas de 512 amostras na perda de um passo e 256 + 50 na de vários passos: pre-registro-a3.md, seção 6.3 -->
+        <div class="painel">
+          <h3>Por que a GRU treinou mais rápido, se ela não paraleliza no tempo?</h3>
+          <ul class="pontos dois menor">
+            <li>As sequências são curtas: no máximo 512 amostras. O paralelismo rende mais em sequências longas.</li>
+            <li>Os 50 passos simulados são sequenciais nas duas redes; o paralelismo do Mamba-3 só ajuda no aquecimento.</li>
+            <li>O estado do Mamba-3 tem 8.192 números, contra 106 na GRU: 77 vezes maior.</li>
+            <li>A GRU usa a implementação nativa do PyTorch; o Mamba-3, uma reimplementação de referência, sem os <i>kernels</i> otimizados.</li>
+          </ul>
+        </div>
+        <p class="nota">* Latência com lote 1, medida na fase exploratória; sem relação com H2.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="fala" data-tempo="0:30">
+    <p>O custo. Escolher o Mamba-3 levou de três a quatro horas de GPU por cenário; a GRU, de 20 a 30 minutos; os tradicionais, um a dois minutos de CPU.</p>
+    <p>A GRU, mesmo sem treinar em paralelo, foi mais rápida: as sequências são curtas, a simulação é sequencial nas duas redes, e o Mamba-3 tem um estado 77 vezes maior e roda numa implementação de referência.</p>
+  </aside>
+</section>
+
+<!-- ================================================================================================= -->
 <!-- O que rodou depois do teste, pergunta por pergunta (como na apresentação de 04/12, com o Mamba-1 de 06/12) -->
 <section class="slide" id="pos-teste">
   <div class="quadro">
@@ -1000,14 +1044,14 @@
         <li>A GRU fica à frente das duas Mamba nos quatro cenários. O Mamba-1 fica à frente do Mamba-3 em três; no Duffing sem ruído, empatam, por uma semente do Mamba-1 com erro 17 vezes maior.</li>
         <li>A desvantagem não é só do Mamba-3: o Mamba original também fica atrás da GRU.</li>
         <li>Já no treino o Mamba-3 erra mais, em 13 de 13 combinações, e a validação fica de 0,95 a 1,2 vez o treino: é ajuste, não generalização.</li>
-        <li>Hipótese, sem ablação: a estrutura do bloco neste tamanho. O Mamba-3 tem 2 fatores de decaimento; o Mamba-1, 2.688 estados com decaimento próprio.</li>
+        <li>Hipótese, ainda não testada: a estrutura do bloco neste tamanho. O Mamba-3 tem 2 fatores de decaimento; o Mamba-1, 2.688 estados com decaimento próprio.</li>
       </ul>
     </div>
   </div>
   <aside class="fala" data-tempo="0:35">
     <p>Nos testes novos, a ordem é a mesma nos quatro cenários: GRU, Mamba-1 e Mamba-3. O Mamba original também fica atrás da GRU.</p>
     <p>E os registros de treino mostram onde nasce a diferença: o Mamba-3 erra mais já no treino, em 13 de 13 comparações, e a validação fica perto do treino. É ajuste, não generalização.</p>
-    <p>A causa, não sabemos. Uma hipótese é a estrutura do bloco neste tamanho, mas não fizemos ablação.</p>
+    <p>A causa, não sabemos. Uma hipótese é a estrutura do bloco neste tamanho, mas ainda não a testamos.</p>
   </aside>
 </section>
 
@@ -1049,7 +1093,7 @@
       <div class="col">
         <h3>Continuidade</h3>
         <ul class="pontos">
-          <li>Ablações dos blocos Mamba-1 e Mamba-3, para testar a hipótese.</li>
+          <li>Testar a hipótese do bloco, mudando uma peça por vez (cabeças, convolução).</li>
           <li>Plantas com memória longa e com várias entradas e saídas.</li>
           <li>O modelo identificado como preditor num MPC.</li>
         </ul>
@@ -1060,7 +1104,25 @@
   <aside class="fala" data-tempo="0:40">
     <p>Para concluir. O Mamba-3 é viável para identificar estes sistemas, mas não mostrou vantagem: uma GRU do mesmo tamanho errou menos nos cinco cenários, e um NARX fez melhor quando a não linearidade é polinomial.</p>
     <p>O alcance é limitado: sistemas pequenos, com uma entrada e uma saída e memória curta, longe das sequências longas para as quais as SSMs foram propostas. Vale para este recorte, não para SSMs em geral.</p>
-    <p>Os próximos passos são as ablações dos blocos, plantas com memória longa e o uso num MPC. Obrigado.</p>
+    <p>Como continuidade: testar a hipótese do bloco, mudando uma peça por vez; estudar plantas com memória longa; e usar o modelo num MPC.</p>
+  </aside>
+</section>
+
+<!-- ================================================================================================= -->
+<section class="slide" id="obrigado">
+  <div class="quadro capa">
+    <div>
+      <p class="marca">Trabalho de Conclusão de Curso · Escola Politécnica da USP · 2026</p>
+      <h1>Obrigado</h1>
+      <p class="sub">Perguntas?</p>
+    </div>
+    <div class="rodape">
+      <div><b>Gustavo Jae Min Yu · Ian Seo Takose · Vinicius Kenji Yamada</b>Orientador: Felipe Miguel Pait</div>
+      <div>Protocolo, código e registros: github.com/vinikenji10/tcc-ssm</div>
+    </div>
+  </div>
+  <aside class="fala" data-tempo="0:05">
+    <p>Obrigado. Ficamos à disposição para perguntas.</p>
   </aside>
 </section>
 
@@ -1262,37 +1324,6 @@
   </aside>
 </section>
 
-<section class="slide reserva" id="reserva-custo">
-  <div class="quadro">
-    <p class="marca">Reserva</p>
-    <h2>Custo: escolher o modelo e simular um passo</h2>
-    <div class="corpo c1">
-      <div class="col">
-        <!-- fonte: relatorio-3.tex, seção 5.5 (2,89 a 4,12 h; 21,0 a 31,4 min; 44,1 a 113,7 s; 4,09 a 5,60 s; 0,18 a 0,28 s; 0,79 s),
-             5.6, "Latência" (0,5; 0,27; 0,065 e 0,013 ms, fase exploratória) e 6.1 (5,8 a 9,5 vezes; cerca de 8 vezes) -->
-        <div class="rolagem"><table class="num" style="font-size:.8em">
-          <thead><tr><th>Família</th><th>Escolha do modelo, por cenário</th><th>Simular todas as origens do teste</th><th>Um passo de simulação (CPU) *</th></tr></thead>
-          <tbody>
-            <tr><td><i class="sw narx"></i>Tradicionais (4 famílias, CPU)</td><td>44 a 114 s</td><td>até 0,79 s</td><td>até 0,013 ms</td></tr>
-            <tr><td><i class="sw gru"></i>GRU (GPU)</td><td>21 a 31 min</td><td>0,18 a 0,28 s</td><td>0,065 ms</td></tr>
-            <tr><td><i class="sw m1"></i>Mamba-1</td><td></td><td></td><td>0,27 ms</td></tr>
-            <tr><td><i class="sw m3"></i>Mamba-3 (GPU)</td><td>2,9 a 4,1 h</td><td>4,09 a 5,60 s</td><td>0,5 ms</td></tr>
-          </tbody>
-        </table></div>
-        <ul class="pontos">
-          <li>O Mamba-3 custou de 5,8 a 9,5 vezes a GRU para escolher e cerca de 8 vezes por passo de simulação.</li>
-          <li>Em H2 (Duffing sem ruído), a razão entre o Mamba-3 e os tradicionais foi de 163, acima do critério de 100.</li>
-          <li>A comparação é de implementações: o Mamba-3 é uma reimplementação de referência, sem os <i>kernels</i> otimizados; a GRU é a nativa do PyTorch.</li>
-        </ul>
-        <p class="nota">* Latência com lote 1, medida na fase exploratória; sem relação com H2.</p>
-      </div>
-    </div>
-  </div>
-  <aside class="fala" data-tempo="reserva">
-    <p>Se perguntarem sobre custo: escolher o Mamba-3 levou de três a quatro horas de GPU por cenário; a GRU, de 20 a 30 minutos; os tradicionais, um a dois minutos de CPU. Por passo de simulação, o Mamba-3 custa cerca de oito vezes a GRU. São implementações de referência, não os kernels otimizados.</p>
-  </aside>
-</section>
-
 <section class="slide reserva" id="reserva-e008a">
   <div class="quadro">
     <p class="marca">Reserva</p>
@@ -1383,15 +1414,15 @@
           </tbody>
         </table></div>
         <ul class="pontos">
-          <li>Hipótese: neste tamanho, o Mamba-3 tem poucas escalas de tempo independentes e é mais difícil de ajustar. É compatível com os registros de treino, mas nenhuma ablação foi feita.</li>
-          <li>Ablações previstas: Mamba-3 com mais cabeças e outros tamanhos de estado; Mamba-1 sem a convolução.</li>
+          <li>Hipótese: neste tamanho, o Mamba-3 tem poucas escalas de tempo independentes e é mais difícil de ajustar. É compatível com os registros de treino, mas ainda não foi testada.</li>
+          <li>Como testar, mudando uma peça por vez: Mamba-3 com mais cabeças e outros tamanhos de estado; Mamba-1 sem a convolução.</li>
           <li>O resultado vale para esta configuração do Mamba-3 (uma camada, duas cabeças), não para a arquitetura em geral.</li>
         </ul>
       </div>
     </div>
   </div>
   <aside class="fala" data-tempo="reserva">
-    <p>Se perguntarem por que o Mamba-1 ficaria à frente do Mamba-3: com o mesmo número de parâmetros, os blocos guardam memória de modos diferentes. O Mamba-3 deste tamanho tem dois fatores de decaimento por passo; o Mamba-1 tem 2.688 estados com decaimento próprio, mais uma convolução. É compatível com os registros de treino, mas é só hipótese: não fizemos ablação.</p>
+    <p>Se perguntarem por que o Mamba-1 ficaria à frente do Mamba-3: com o mesmo número de parâmetros, os blocos guardam memória de modos diferentes. O Mamba-3 deste tamanho tem dois fatores de decaimento por passo; o Mamba-1 tem 2.688 estados com decaimento próprio, mais uma convolução. É compatível com os registros de treino, mas é só hipótese: ainda não a testamos.</p>
   </aside>
 </section>
 
