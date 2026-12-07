@@ -904,6 +904,12 @@ levou, por membro, de 4,09 a 5,60~s no Mamba-3, de 0,18 a 0,28~s na GRU e no má
 % fonte: resultados/e010-registros-e00N-v1/custo-registros.json (relogio_s; h2_custo do E005: 163,03 e 177,59);
 % fonte: simulation_seconds de resultados/e00N-teste-final-v1/avaliacao-teste-final.json
 
+O treino em paralelo das SSMs [seção~\ref{sec:custo-ssm}] não deu vantagem ao Mamba-3: as sequências eram curtas,
+os 50 passos simulados foram sequenciais nas duas redes, o estado dele era 77 vezes maior que o da GRU, e a GRU usou
+a implementação nativa do PyTorch, contra uma reimplementação do Mamba-3 feita para ser fiel, e não rápida.
+% fonte: seção sec:custo-ssm, parágrafo "Nos ensaios deste trabalho" (estado 2 x 64 x 64; realimentação sequencial;
+% fonte: forma matricial sem blocos; GRU com nn.GRU); planejamento/pre-registro-a3.md, seção 6.3 (janelas de 512)
+
 \section{Fase exploratória depois do teste}\label{sec:exploratoria}
 
 Os resultados do teste final deixaram quatro perguntas: se eles se repetiriam em dados novos; se valeriam para a

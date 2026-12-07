@@ -103,7 +103,7 @@ Slides para a fala de 10 minutos, publicados como artifacts:
 
 O Beamer de 15 minutos (`apresentacao.tex`) continua como está.
 
-- `deck/index.html`: o deck. 17 slides principais, na ordem dos capítulos do relatório, e 11 de reserva. Cada número tem a fonte num comentário `fonte:` ao lado.
+- `deck/index.html`: o deck. 19 slides principais, na ordem dos capítulos do relatório (o custo depois de H3 e um slide final de agradecimento), e 10 de reserva. Cada número tem a fonte num comentário `fonte:` ao lado.
   Desde 06/12 à noite, o deck passa por cada ensaio, como o Beamer de 04/12: um slide por sistema (Duffing sem e com
   ruído, Silverbox, saturação e atrito com patamares e com multisseno), cada um com a planta, a entrada, o ruído e o
   papel nas hipóteses; e, antes dos testes novos, um slide com as quatro perguntas do adendo, o que rodou para cada uma e a resposta (mais a análise dos
@@ -127,7 +127,7 @@ O Beamer de 15 minutos (`apresentacao.tex`) continua como está.
   do ato atual, repassa as setas e pausa fora do slide) e, desde 06/12, com as cores de papel e as fontes do deck.
   A animação original não foi alterada.
 - `deck/dados-e008a-demo.js`: cópia sem alteração de `animacao/dados-e008a-demo.js`.
-- `roteiro-10min.md`: fala por slide e tabela de tempos (soma 10:00). É gerado das notas do deck:
+- `roteiro-10min.md`: fala por slide e tabela de tempos (soma 10:35, desde a entrada do slide de custo e do de agradecimento, em 07/12). É gerado das notas do deck:
   `python deck/gera-roteiro.py deck/index.html roteiro-10min.md`.
 
 Teclas: → ou espaço avança, ← volta, N abre as notas de fala, F tela cheia, End vai para a conclusão. No slide da animação (o 11), a
