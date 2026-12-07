@@ -91,3 +91,54 @@ Para refazer os dados, a partir da pasta `tcc-ssm` (o primeiro comando lê só o
 .venv/Scripts/python.exe -I apresentacao/scripts/dados_animacao.py resultados/e008a-teste-novo-leitura-v1 resultados/e008a-dados-v1/config.json apresentacao/animacao/dados-e008a.js
 PYTHONUTF8=1 TCC_DEVICE=cuda OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 .venv/Scripts/python.exe apresentacao/scripts/inferencia_demo.py resultados/e008a-selecao-pos-teste-v1.json apresentacao/animacao 20261206
 ```
+
+## Deck de 10 minutos (06/12)
+
+Slides para a fala de 10 minutos, publicados como artifacts:
+
+- versão atual, com um slide por ensaio (07/12): https://claude.ai/artifact/X87xrEMnnmBGm2txSfXpTY
+  (slug `f3f0a840-9806-4222-ac95-68c2c085c18f`), privado até alguém compartilhar pela página;
+- versão anterior (06/12), com link público e sem os slides por ensaio: https://claude.ai/artifact/RLbRbDedgAKrS4KsvHP8Wj
+  (slug `c517ac8a-bbbb-4faf-bee5-ef761e39b3c8`).
+
+O Beamer de 15 minutos (`apresentacao.tex`) continua como está.
+
+- `deck/index.html`: o deck. 17 slides principais, na ordem dos capítulos do relatório, e 11 de reserva. Cada número tem a fonte num comentário `fonte:` ao lado.
+  Desde 06/12 à noite, o deck passa por cada ensaio, como o Beamer de 04/12: um slide por sistema (Duffing sem e com
+  ruído, Silverbox, saturação e atrito com patamares e com multisseno), cada um com a planta, a entrada, o ruído e o
+  papel nas hipóteses; e, antes dos testes novos, um slide com as quatro perguntas do adendo, o que rodou para cada uma e a resposta (mais a análise dos
+  registros de treino, fora do adendo). Os esboços das entradas foram gerados com os parâmetros das configurações
+  (`experimentos/config-*-v2.json`) e não são os dados. Para caber nos 10 minutos, as outras falas foram encurtadas. O slide de protocolo
+  (passos e linha do tempo) saiu em 07/12, a pedido do Vinicius, e o tempo dele voltou para a animação, o S4 e a SSM.
+  Também em 07/12, a pedido dele, o texto visível não usa os códigos dos ensaios (E005 a E008b), só os nomes; os
+  códigos ficam nos comentários de fonte.
+  Estilo editorial desde 06/12: fundo cor de papel, fios finos no lugar de cartões, tabelas no padrão booktabs,
+  gráficos de pirulito (linha fina com um ponto no valor, a partir de zero), tópicos sem negrito de abertura e um
+  cabeçalho corrido com os cinco capítulos, montado pelo script a partir da marca "N · Capítulo" de cada slide.
+  Fontes: Source Serif 4 (títulos e texto) e Source Sans 3 (rótulos, tabelas e gráficos), do Google Fonts; sem rede,
+  o deck usa o Cambria e o Segoe UI. Para trocar o fundo, basta mudar `--fundo` (e `--painel`) no `:root`.
+  Os diagramas da SSM, das três visões do S4 e das plantas são desenhos próprios (SVG), feitos do texto do relatório.
+  A faixa de sinais da capa é um desenho ilustrativo, sem dados.
+- `deck/figuras/`: duas figuras do relatório, usadas em reservas. Desde 07/12 são geradas de novo por
+  `deck/scripts/figuras_sem_codigo.py` (o mesmo `experimentos/figuras_relatorio_3.py`, com o mesmo mapa de resultados),
+  trocando só os títulos: o nome do cenário no lugar do código. As tabelas geradas junto ficaram iguais às do
+  relatório, fora os títulos.
+- `deck/animacao.html`: cópia de `animacao/index.html` com o que ela precisa para rodar dentro do deck (avisa o deck
+  do ato atual, repassa as setas e pausa fora do slide) e, desde 06/12, com as cores de papel e as fontes do deck.
+  A animação original não foi alterada.
+- `deck/dados-e008a-demo.js`: cópia sem alteração de `animacao/dados-e008a-demo.js`.
+- `roteiro-10min.md`: fala por slide e tabela de tempos (soma 10:00). É gerado das notas do deck:
+  `python deck/gera-roteiro.py deck/index.html roteiro-10min.md`.
+
+Teclas: → ou espaço avança, ← volta, N abre as notas de fala, F tela cheia, End vai para a conclusão. No slide da animação (o 11), a
+seta passa pelos três atos da animação antes de mudar de slide.
+
+Para ver no computador, sem o claude.ai: servir a pasta `deck/` (por exemplo `python -m http.server 8767` dentro
+dela) e abrir `http://localhost:8767/`. Abrir o arquivo direto pelo Explorer não carrega a animação.
+
+Animação do Mamba-1: há um slide oculto, `animacao-mamba1`, logo depois do slide da fase exploratória. Quando a
+página existir em `deck/animacao-mamba1.html` (falando com o deck como a `animacao.html` faz), basta apagar o
+atributo `hidden` desse slide e ajustar o tempo de fala dele.
+
+Para republicar depois de editar: `publish_files` do servidor de artifacts com o slug da versão atual (acima) e os
+arquivos alterados. A versão anterior, pública, não é mais atualizada.

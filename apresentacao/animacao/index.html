@@ -80,13 +80,28 @@
   #dica b { display: block; margin-bottom: .2rem; }
   #dica div { display: flex; justify-content: space-between; gap: 1.2rem; }
   #dica div i { display: inline-block; width: .6rem; height: .6rem; border-radius: .15rem; margin-right: .35rem; }
+  .origem { cursor: pointer; }
+  @media (max-width: 760px) {
+    body { height: auto; min-height: 100vh; overflow: auto; }
+    header { order: -2; }
+    #legenda { order: -1; position: sticky; top: 0; z-index: 3; flex-wrap: wrap; gap: .5rem; }
+    #legendaTexto { font-size: 1.05rem; flex-basis: 100%; order: 3; }
+    #estado { margin-left: auto; }
+    main { grid-template-columns: 1fr; flex: none; }
+    .painel { flex: none !important; }
+    .painel > .area { height: 70vw; flex: none; }
+    #cena .area { height: 62vw; }
+    #pErr .area { height: 52vw; }
+    .teclas { display: none; }
+    #lupaAviso { top: auto; bottom: .4rem; left: .5rem; right: auto; font-size: .72rem; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>E008a · massa-mola com saturação e atrito</h1>
   <div class="explora">Demonstração com os modelos congelados do TCC: trajetória gerada para a animação, fora das métricas</div>
-  <div class="origem">→ avança · C: controles</div>
+  <div class="origem" id="dicaTeclas">→ ou os botões 1, 2, 3 avançam · C: controles</div>
 </header>
 
 <main>
@@ -234,6 +249,7 @@ function montarControles() {
     botoes.fam[f.id] = botao("gModelos", f.nome, () => { visivel[f.id] = !visivel[f.id]; remontar(); }, f.cor);
   for (const x of [0.5, 1]) botoes.vel[x] = botao("gVel", fmt(x, x < 1 ? 1 : 0) + "×", () => { E.vel = x; });
   $("tocar").addEventListener("click", () => { E.tocando = !E.tocando; atualizarBotoes(); $("tocar").blur(); });
+  $("dicaTeclas").addEventListener("click", () => document.body.classList.toggle("controles"));
 }
 function atualizarBotoes() {
   for (const k in botoes.ato) { botoes.ato[k].setAttribute("aria-pressed", +k === E.ato);
@@ -541,7 +557,8 @@ function janela(ctx, w) {
 }
 function eixoDoTempo(ctx, j, B, h) {
   fonte(ctx, 0.8); ctx.fillStyle = CINZA; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.lineWidth = 1;
-  const passosPorTick = 1 / D.ts;
+  let passosPorTick = 1 / D.ts;  // um rótulo por segundo; em tela estreita, a cada 2 ou 5 s
+  for (const k of [1, 2, 5]) { passosPorTick = k / D.ts; if (j.X(passosPorTick) - j.X(0) >= 2.8 * REM) break; }
   for (let st = Math.ceil(j.x0 / passosPorTick) * passosPorTick; st <= j.x1; st += passosPorTick) {
     if (j.X(st) < j.L + 0.5 * REM) continue;
     ctx.strokeStyle = "#B6BCC6"; ctx.beginPath(); ctx.moveTo(j.X(st), B); ctx.lineTo(j.X(st), B + 0.3 * REM); ctx.stroke();
@@ -734,7 +751,7 @@ window.addEventListener("keydown", ev => {
   else if (t === "l") E.lupa = { 1: 5, 5: 10, 10: 1 }[E.lupa];
   else if (t === "c") document.body.classList.toggle("controles");
   else if (t === "r") E.s = S0;
-  else if (t === "f") { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+  else if (t === "f") { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }
   else if (t >= "1" && t <= "6") { const f = FAMILIAS[+t - 1]; visivel[f.id] = !visivel[f.id]; remontar(); }
   else return;
   ev.preventDefault(); atualizarBotoes();
