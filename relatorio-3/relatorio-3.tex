@@ -7,7 +7,7 @@
 % Compilação: pdfLaTeX no Overleaf (o PC do grupo não tem LaTeX), duas passadas.
 % Formatação: ABNT NBR 14724 (trabalhos acadêmicos) pela classe abnTeX2, disponível no Overleaf. A classe fixa
 % margens de 3 cm (superior e esquerda) e 2 cm (inferior e direita), carrega babel e hyperref e põe as legendas
-% no formato ABNT. Referências pela NBR 6023 e citações pelo sistema numérico da NBR 10520, na ordem de citação.
+% no formato ABNT. Referências pela NBR 6023, em ordem alfabética, e citações pelo sistema autor-data da NBR 10520.
 \PassOptionsToPackage{hyphens}{url} % caminhos longos em \path podem quebrar depois do hífen
 \documentclass[12pt, oneside, a4paper, chapter=TITLE, english, brazil]{abntex2}
 \usepackage[T1]{fontenc}
@@ -45,15 +45,21 @@
 \setafterparaskip{-0.6em}
 \newcommand{\tikzfonte}{\fontsize{9}{10.8}\selectfont} % letra da figura TikZ, que ocupa a largura do texto
 
-% NBR 10520, sistema numérico: número da referência entre parênteses; na lista, o número sem colchetes.
+% NBR 10520:2023, sistema autor-data: (Autor, ano), com só a inicial maiúscula e "et al." a partir de quatro
+% autores. \cite{chave} imprime entre parênteses o rótulo opcional do \bibitem; \citesp{chave} imprime o mesmo rótulo
+% sem parênteses, para reunir fontes em ordem alfabética, como em (\citesp{a}; \citesp{b}). Quando o autor entra na
+% frase, o ano vai escrito à mão: Bonassi \emph{et al.} (2024). Na lista, as referências não têm número.
 \makeatletter
 \renewcommand{\@cite}[2]{(#1\if@tempswa , #2\fi)}
-\renewcommand{\@biblabel}[1]{#1}
+\let\@cite@ofmt\@firstofone % o núcleo põe o rótulo numa caixa sem quebra; com autor e ano, a linha precisa poder quebrar
+\renewcommand{\@biblabel}[1]{}
+\newcommand{\citesp}[1]{\@ifundefined{b@#1}{\textbf{?}\@latex@warning{Citation `#1' undefined}}{\csname b@#1\endcsname}}
 \makeatother
 
 \sisetup{output-decimal-marker={,}, exponent-product=\times, group-minimum-digits=4,
-         group-separator={.}, group-digits=integer, round-mode=none}
+         group-separator={.}, group-digits=integer, round-mode=none, detect-weight=true}
 % group-digits=integer: o ponto separa só milhares; sem isto, 0,2163 sairia "0,216.3".
+% detect-weight: sem isto, \textbf{\num{...}} sai sem negrito (Tabela tab:rmse, menor erro de cada cenário).
 \setlength{\emergencystretch}{3em} % evita linhas além da margem em parágrafos com termos que não quebram
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.8}
@@ -121,20 +127,23 @@ São Paulo, no segundo semestre de 2026.}
 \cleardoublepage % sem esta quebra, o abnTeX2 1.9.7 confunde o fim da folha de rosto com o resumo
 
 \begin{resumo}
-Este trabalho compara uma rede de espaço de estados estruturada e seletiva (Mamba-3, com cerca de 35 mil
-parâmetros) com quatro famílias tradicionais de identificação (ARX e três formas de NARX polinomial) e com uma GRU
-de tamanho próximo, na simulação livre de 50 passos de sistemas com uma entrada e uma saída. O protocolo foi
-pré-registrado, com escolha só na validação e uma única leitura do teste final por cenário para decidir as
-hipóteses. Em cinco cenários (o
-oscilador de Duffing sem e com ruído, o \emph{benchmark} Silverbox, com dados reais, e uma planta com saturação e
-atrito sob duas excitações), H1 (viabilidade) foi sustentada: o NRMSE médio do Mamba-3 ficou entre 4,14 e
-7,06\,\%, abaixo do limiar de 10\,\%. H2 (limite) foi sustentada: sem ruído, o NARX polinomial completo errou
+Este trabalho verifica se uma rede de espaço de estados estruturada e seletiva (Mamba-3, com cerca de 35 mil
+parâmetros) é uma alternativa útil aos métodos tradicionais na identificação caixa-preta de sistemas com uma
+entrada e uma saída. A rede é comparada com quatro famílias tradicionais (ARX e três formas de NARX polinomial) e
+com uma GRU de tamanho próximo, na simulação livre de 50 passos, em cinco cenários: o oscilador de Duffing sem e
+com ruído, o \emph{benchmark} Silverbox, com dados reais, e uma planta com saturação e atrito sob duas excitações.
+Três hipóteses foram pré-registradas, com escolha dos modelos só na validação e uma única leitura do teste final
+por cenário para decidi-las. H1 (viabilidade) foi sustentada: nos quatro cenários em que é decidida, o NRMSE médio
+do Mamba-3 ficou entre 4,14 e 7,06\,\%, abaixo do limiar de 10\,\%. H2 (limite) foi sustentada: sem ruído, o NARX
+polinomial completo errou
 \SI{1,258e-9}{m} em 50 passos, contra \SI{1,693e-2}{m} do Mamba-3, com um custo de escolha 163 vezes menor. H3
 (interesse), a hipótese principal, foi refutada: nos três cenários confirmatórios, a GRU teve erro menor que o
 Mamba-3, e um NARX ajustado pelo erro de simulação também teve erro menor no Duffing com ruído e no Silverbox. Uma
 fase exploratória posterior, que não muda esses vereditos, repetiu os resultados em testes novos, mostrou que o
-Mamba original (Mamba-1) também fica atrás da GRU, inclusive numa leitura adicional do teste final, declarada como
-desvio do protocolo, e indicou que a diferença entre as redes já está no ajuste aos dados de treino.
+Mamba original (Mamba-1) também ficou atrás da GRU, inclusive numa leitura adicional do teste final, declarada como
+desvio do protocolo, e indicou que a diferença entre as redes já estava no ajuste aos dados de treino. Para
+sistemas pequenos com uma entrada e uma saída, nestes ensaios, o Mamba-3 foi viável, mas não trouxe vantagem que
+justificasse o seu custo.
 
 \vspace{\onelineskip}
 \noindent\textbf{Palavras-chave:} modelos de espaço de estados; Mamba; identificação de sistemas; NARX; redes
@@ -144,20 +153,24 @@ recorrentes.
 
 \begin{resumo}[Abstract]
 \begin{otherlanguage*}{english}
-This work compares a selective structured state-space network (Mamba-3, with about 35 thousand
-parameters) with four traditional identification families (ARX and three forms of polynomial NARX) and with a GRU
-of similar size, in the 50-step free-run simulation of single-input single-output systems. The protocol was
-pre-registered: every choice was made on validation data, and the final test set of each scenario was read only
-once to decide the hypotheses. In five scenarios (the Duffing oscillator with and without noise, the Silverbox benchmark, with real data,
-and a plant with saturation and friction under two excitations), H1 (viability) was supported: the mean NRMSE of
-Mamba-3 was between 4.14 and 7.06\,\%, below the 10\,\% threshold. H2 (limit) was supported: without noise, the
+This work examines whether a selective structured state-space network (Mamba-3, with about 35 thousand
+parameters) is a useful alternative to traditional methods for the black-box identification of single-input
+single-output systems. The network is compared with four traditional identification families (ARX and three forms
+of polynomial NARX) and with a GRU of similar size, in 50-step free-run simulation, in five scenarios: the Duffing
+oscillator without and with noise, the Silverbox benchmark, with real data, and a plant with saturation and
+friction under two excitations. Three hypotheses were pre-registered; models were chosen on validation data only,
+and the final test set of each scenario was read once to decide them. H1 (viability) was supported: in the four
+scenarios where it is decided, the mean NRMSE of Mamba-3 was between 4.14 and 7.06\,\%, below the 10\,\%
+threshold. H2 (limit) was supported: without noise, the
 full polynomial NARX had an error of $1.258\times10^{-9}$\,m over 50 steps, against $1.693\times10^{-2}$\,m for
 Mamba-3, at a selection cost 163 times lower. H3 (interest), the main hypothesis, was refuted: in the three
 confirmatory scenarios, the GRU had a lower error than Mamba-3, and a NARX fitted by simulation error was also
 better on the noisy Duffing oscillator and on the Silverbox. A later exploratory phase, which does not change
-these verdicts, reproduced the results on new test sets, showed that the original Mamba (Mamba-1) also falls behind
+these verdicts, reproduced the results on new test sets, showed that the original Mamba (Mamba-1) also fell behind
 the GRU, including in an additional reading of the final test sets, declared as a deviation from the protocol, and
-indicated that the gap between the networks already appears in the fit to the training data.
+indicated that the gap between the networks was already present in the fit to the training data. For small
+single-input single-output systems, in these experiments, Mamba-3 was viable but brought no advantage that would
+justify its cost.
 
 \vspace{\onelineskip}
 \noindent\textbf{Keywords:} state-space models; Mamba; system identification; NARX; recurrent neural networks.
@@ -218,10 +231,10 @@ o Mamba~\cite{gu2023mamba} torna a dinâmica seletiva, isto é, dependente da en
 estados, é natural perguntar se elas servem para identificar sistemas dinâmicos a partir de dados de entrada e
 saída e, mais adiante, como modelo de previsão de vários passos num controle preditivo (MPC).
 
-Este trabalho trata dessa pergunta: a identificação caixa-preta de sistemas com uma entrada e uma saída por uma SSM
-seletiva, comparada com métodos tradicionais de identificação. Em ensaios preliminares (E001 a E004), a rede
+Este trabalho trata dessa pergunta para sistemas com uma entrada e uma saída: compara a identificação caixa-preta
+por uma SSM seletiva com a de métodos tradicionais de identificação. Em ensaios preliminares (E001 a E004), a rede
 Mamba-3 identificou uma planta linear e o oscilador de Duffing sem divergir, mas esses ensaios não diziam se ela
-tem alguma vantagem, porque faltavam uma rede recorrente de referência, grades fixadas antes dos dados e uma
+tinha alguma vantagem, porque faltavam uma rede recorrente de referência, grades fixadas antes dos dados e uma
 estimativa de incerteza. Na literatura que consultamos, o trabalho mais próximo compara o Mamba só com outras
 redes~\cite{cevaal2026}, e as avaliações de SSMs em \emph{benchmarks} de identificação usam SSMs lineares por
 camada~\cite{bonassi2024}: faltava uma comparação de uma SSM seletiva com os métodos tradicionais, no mesmo
@@ -229,12 +242,13 @@ protocolo.
 % fonte: relatorio-2/relatorio-2.tex, seções 1, 3.6 e 4
 
 \paragraph{Objetivos.} O objetivo do trabalho é verificar se uma SSM seletiva é uma alternativa útil aos métodos
-tradicionais na identificação caixa-preta para previsão de vários passos, com um protocolo que impeça escolhas
-feitas olhando o teste. Os objetivos específicos são:
-(i) reimplementar o bloco Mamba-3 e conferi-lo com o módulo oficial;
-(ii) comparar, em cinco cenários e pela mesma interface de avaliação, o Mamba-3, uma GRU de tamanho próximo e
-quatro famílias tradicionais, com estimação do estado inicial;
-(iii) decidir três hipóteses fixadas antes dos dados, com intervalos de confiança; e
+tradicionais na identificação caixa-preta de sistemas dinâmicos para previsão de vários passos. Os objetivos
+específicos são:
+(i) comparar, em cinco cenários e pela mesma interface de avaliação, o Mamba-3, uma GRU de tamanho próximo e
+quatro famílias tradicionais;
+(ii) decidir, com intervalos de confiança, três hipóteses sobre a viabilidade, o limite e o interesse da rede,
+fixadas antes dos dados;
+(iii) reimplementar o bloco Mamba-3 e conferi-lo com o módulo oficial; e
 (iv) verificar, numa fase exploratória posterior, se os resultados se repetem em dados novos e com o Mamba
 original.
 
@@ -250,10 +264,10 @@ aceitável, e se essa vantagem for própria das SSMs, e não de qualquer rede re
 % fonte: relatorio-2/relatorio-2.tex, seção 4
 
 As três hipóteses tornam a tese verificável. Nelas, ``tradicional'' é um modelo ARX ou NARX polinomial
-(seção~\ref{sec:relacionados}); a GRU (\emph{gated recurrent unit})~\cite{cho2014gru} é a rede recorrente de
+[seção~\ref{sec:relacionados}]; a GRU (\emph{gated recurrent unit}; \citesp{cho2014gru}) é a rede recorrente de
 referência; e o erro é a raiz do erro quadrático médio (RMSE) da simulação livre ou a sua versão normalizada pelo
 desvio-padrão dos alvos (NRMSE), definidas na seção~\ref{sec:avaliacao}. Os limiares e os critérios foram fixados no
-pré-registro (seção~\ref{sec:metodo}):
+pré-registro [seção~\ref{sec:prereg}]:
 \begin{description}\itemsep2pt
   \item[H1 -- viabilidade.] Em cada cenário de H1 (E005, E006, E007 e E008a), o NRMSE da simulação livre de 50
   passos do Mamba-3 no teste, média de cinco sementes, é de no máximo 10\,\%, sem valor não finito em nenhuma
@@ -267,12 +281,13 @@ pré-registro (seção~\ref{sec:metodo}):
 % fonte: planejamento/pre-registro-a3.md, seção 8 e decisões 2 e 3
 A tese podia ser refutada, e isso também seria um resultado: se tradicionais bem ajustados, ou a GRU, igualassem
 ou superassem a rede nos cenários de H3, a conclusão seria que, para sistemas pequenos com uma entrada e uma
-saída, as SSMs não trazem vantagem que justifique o seu custo.
+saída, as SSMs não trazem vantagem que justifique o seu custo. Foi o que ocorreu: H1 e H2 foram sustentadas, mas a
+GRU teve erro menor que o Mamba-3 em todos os cenários, e H3 foi refutada.
 
 A seção~\ref{sec:ssm} apresenta os modelos de espaço de estados, as formas de calculá-los e o seu custo; a
 \ref{sec:relacionados} resume os trabalhos relacionados; a~\ref{sec:metodo}, o método; a~\ref{sec:resultados}, os
 resultados, inclusive os da fase exploratória; a~\ref{sec:discussao} os discute; e a~\ref{sec:conclusao} conclui. O
-apêndice~\ref{ap:registro} registra as datas do protocolo e como reproduzir os ensaios.
+apêndice~\ref{ap:registro} lista os registros do protocolo e diz como reproduzir os ensaios.
 
 % ---------------------------------------------------------------------------
 \chapter{Modelos de espaço de estados}\label{sec:ssm}
@@ -289,7 +304,7 @@ x_{k+1}=f(x_k,u_k),\qquad y_k=h(x_k,u_k),\qquad t=kT_s.
 No oscilador de Duffing da seção~\ref{sec:cenarios}, por exemplo, $x=(p,\dot p)$ tem dois estados. Na
 identificação por entrada e saída, nem $f$, nem $h$, nem o estado $x_k$ são conhecidos: o modelo precisa reconstruir
 o efeito do estado a partir do histórico de entradas e saídas, que, neste trabalho, é a janela de 256 medições
-anteriores a cada origem (seção~\ref{sec:avaliacao}). Uma SSM também é um modelo em espaço de estados, mas de outro
+anteriores a cada origem [seção~\ref{sec:avaliacao}]. Uma SSM também é um modelo em espaço de estados, mas de outro
 tipo: a dinâmica do seu estado é linear, num espaço de características de dimensão alta, e as não linearidades
 ficam nas projeções em volta dela e no modo como os seus parâmetros dependem da entrada. Esta seção apresenta a SSM
 linear e a sua discretização, as formas de calculá-la, o bloco seletivo usado neste trabalho e o custo de cada
@@ -303,7 +318,7 @@ O ponto de partida das SSMs é o caso linear e invariante no tempo,
 \end{equation}
 em que $v$ é um canal da representação interna da rede, e não a entrada da planta, e $s$ é a saída
 correspondente. A forma é a dos modelos lineares de identificação~\cite{ljung1999}, mas o estado $h$ não tem
-significado físico: $N$ é escolhido grande, $A$, $B$, $C$ e $D$ são aprendidos, e cada camada roda muitos desses
+significado físico: $N$ é escolhido grande, $A$, $B$, $C$ e $D$ são aprendidas, e cada camada roda muitos desses
 sistemas em paralelo, um por canal. Para dados amostrados, o sistema é discretizado com um passo $\Delta$; com o
 segurador de ordem zero,
 \begin{equation}\label{eq:ssm-discreto}
@@ -341,7 +356,7 @@ mas não a primeira: a sua recorrência não é linear e precisa ser calculada p
 
 \section{O bloco seletivo: Mamba, Mamba-2 e Mamba-3}\label{sec:seletividade}
 
-Nas SSMs seletivas, a SSM é uma parte de um bloco maior. Na descrição de Cevaal et al.~\cite{cevaal2026}, para uma
+Nas SSMs seletivas, a SSM é uma parte de um bloco maior. Na descrição de Cevaal, De Jong e Lazar (2026), para uma
 sequência de entrada $U\in\mathbb R^{L\times d}$, com $L$ passos e $d$ canais, o bloco Mamba~\cite{gu2023mamba} é a
 composição
 \begin{equation}\label{eq:bloco-mamba}
@@ -353,7 +368,7 @@ aplicada elemento a elemento; $\odot$ é o produto elemento a elemento; e $W_o\i
 canais. O ramo $\sigma(UW_z)$ é uma porta multiplicativa sobre a saída da SSM.
 
 Dentro de $F_{\mathrm{SSM}}$, cada um dos $Ed$ canais segue a Equação~\eqref{eq:ssm-discreto}, com $A$ diagonal e
-fixo, mas com $B$, $C$ e $\Delta$ calculados, em cada passo, a partir do vetor $v_k$ que entra na SSM:
+fixa, mas com $B$, $C$ e $\Delta$ calculados, em cada passo, a partir do vetor $v_k$ que entra na SSM:
 \begin{equation}\label{eq:selecao}
 \begin{gathered}
 B_k=W_B^{\top}v_k,\qquad C_k=W_C^{\top}v_k,\qquad \Delta_k=\operatorname{softplus}\bigl(W_\Delta^{\top}v_k+b_\Delta\bigr),\\
@@ -371,10 +386,10 @@ entrada fixa, a SSM é um sistema linear variante no tempo no espaço de caracte
 linearidade vem de os parâmetros dependerem da própria entrada.
 
 O preço da seletividade é a perda da visão convolucional: com $\bar A_k$ e $\bar B_k$ diferentes a cada passo, não
-há um núcleo fixo. O Mamba recupera o paralelismo com uma varredura paralela, porque a recorrência
+há um núcleo fixo. O Mamba recupera o paralelismo com uma varredura paralela: a recorrência
 $h_k=\bar A_k h_{k-1}+\bar B_k v_k$ é uma composição associativa, que pode ser agrupada em árvore, com profundidade
-$O(\log L)$, e com um \emph{kernel} que mantém os estados na memória rápida da GPU, sem gravar na memória principal
-os $L\times N$ estados de cada canal.
+$O(\log L)$. O seu \emph{kernel} mantém os estados na memória rápida da GPU, sem gravar na memória principal os
+$L\times N$ estados de cada canal.
 
 No Mamba-2~\cite{dao2024ssd}, $\bar A_k$ é, em cada cabeça, um escalar $a_k$ vezes a identidade: um único fator de
 decaimento por passo. Aparece então uma quarta visão, matricial: a saída da sequência inteira é $s=M\,v$, com
@@ -476,16 +491,17 @@ diretamente qualquer passo anterior.
 \begin{table}[ht]
 \centering\footnotesize
 \caption{Ordem do custo em função do comprimento $L$ da sequência}\label{tab:custo-ssm}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}ccc Y@{}}
+\setlength{\tabcolsep}{4pt}% a citação por autor e data alargou a primeira coluna
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.8cm}ccc Y@{}}
 \toprule
  & \multicolumn{2}{c}{Treino (sequência de $L$ passos)} & \multicolumn{2}{c}{Inferência (um passo novo)} \\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
 Modelo & Operações & Em paralelo no tempo & Operações & Memória \\
 \midrule
-\emph{Transformer} (atenção)~\cite{vaswani2017} & $O(L^2)$ & sim & $O(L)$ & $O(L)$: chaves e valores de cada passo \\
-Rede recorrente (GRU)~\cite{cho2014gru} & $O(L)$ & não & $O(1)$ & $O(1)$: o estado \\
-SSM invariante no tempo (S4)~\cite{gu2022s4} & $O(L\log L)$ & sim, convolução & $O(1)$ & $O(1)$: o estado \\
-SSM seletiva (Mamba)~\cite{gu2023mamba} & $O(L)$ & sim, varredura & $O(1)$ & $O(1)$: o estado \\
+\emph{Transformer}, com atenção\newline \cite{vaswani2017} & $O(L^2)$ & sim & $O(L)$ & $O(L)$: chaves e valores de cada passo \\
+Rede recorrente, GRU\newline \cite{cho2014gru} & $O(L)$ & não & $O(1)$ & $O(1)$: o estado \\
+SSM invariante no tempo, S4\newline \cite{gu2022s4} & $O(L\log L)$ & sim, convolução & $O(1)$ & $O(1)$: o estado \\
+SSM seletiva, Mamba\newline \cite{gu2023mamba} & $O(L)$ & sim, varredura & $O(1)$ & $O(1)$: o estado \\
 \bottomrule
 \end{tabularx}
 \fonte{Elaborada pelos autores, com base nas referências citadas na tabela.}
@@ -495,7 +511,7 @@ que não cresce com $L$.}
 
 \paragraph{Nos ensaios deste trabalho.} O bloco Mamba-3 usado aqui tem duas cabeças, cada uma com um estado de
 $64\times64$: são \num{8192} números de estado, contra 106 na GRU, com quase o mesmo número de parâmetros
-(Tabela~\ref{tab:modelos}). A simulação livre da Equação~\eqref{eq:contrato} usa duas visões: o aquecimento com as
+[Tabela~\ref{tab:modelos}]. A simulação livre da Equação~\eqref{eq:contrato} usa duas visões: o aquecimento com as
 256 medições é calculado de uma vez, na forma matricial, e os 49 passos seguintes, na recorrente, realimentando as
 previsões; na nossa implementação, as duas formas coincidem a menos de um erro relativo de $6{,}5\times10^{-7}$ na
 GPU. A realimentação é sequencial em qualquer rede, porque cada entrada depende da previsão anterior; assim, com a perda de
@@ -516,8 +532,8 @@ nativa do PyTorch.
 % ---------------------------------------------------------------------------
 \chapter{Trabalhos relacionados}\label{sec:relacionados}
 
-\paragraph{Mamba como preditor em MPC.} O antecedente mais próximo que encontramos é o trabalho de Cevaal, de Jong
-e Lazar~\cite{cevaal2026}, que usa a arquitetura Mamba como preditor de vários passos num MPC, em dois sistemas
+\paragraph{Mamba como preditor em MPC.} O antecedente mais próximo que encontramos é o trabalho de Cevaal, De Jong
+e Lazar (2026), que usa a arquitetura Mamba como preditor de vários passos num MPC, em dois sistemas
 simulados e numa bancada física. Três características desse trabalho orientaram o nosso recorte: a comparação é
 feita só com outras redes (LSTM, \emph{long short-term memory}, e \emph{Transformer}), sem métodos tradicionais de identificação; o preditor
 recebe o estado físico medido, enquanto, em identificação por entrada e saída, o estado precisa ser reconstruído a
@@ -525,13 +541,13 @@ partir do histórico; e a versão usada é o Mamba original, sem as mudanças do
 % fonte: relatorio-2/relatorio-2.tex, seção 2
 
 \paragraph{Identificação tradicional.} Modelos ARX (autorregressivos com entrada exógena) e a sua versão não linear,
-NARX, com termos polinomiais~\cite{ljung1999,billings2013}, são a referência caixa-preta em identificação. Os
+NARX, com termos polinomiais~(\citesp{billings2013}; \citesp{ljung1999}), são a referência caixa-preta em identificação. Os
 coeficientes costumam ser ajustados pelo erro de um passo, que é um problema de mínimos quadrados; com saídas
 ruidosas, esse ajuste dá coeficientes enviesados, e o modelo pode ir mal na simulação livre. A seleção de termos
-pelo FROLS (\emph{forward regression orthogonal least squares})~\cite{billings2013} reduz o número de termos, e o
+pelo FROLS (\emph{forward regression orthogonal least squares}; \citesp{billings2013}) reduz o número de termos, e o
 ajuste pelo erro de simulação ataca diretamente o que se quer prever.
 
-\paragraph{SSMs no Silverbox.} O Silverbox~\cite{wigren2013,nlbenchmark} é um \emph{benchmark} de dados reais.
+\paragraph{SSMs no Silverbox.} O Silverbox~(\citesp{nlbenchmark}; \citesp{wigren2013}) é um \emph{benchmark} de dados reais.
 Há resultados publicados de métodos tradicionais e de redes recorrentes com a divisão oficial dos
 dados~\cite{champneys2024}, do SUBNET, uma rede em espaço de estados~\cite{beintema2021}, e de SSMs profundas
 lineares por camada (S4, S5 e LRU, \emph{linear recurrent unit}), com outra definição de um dos testes~\cite{bonassi2024}. Nas fontes que
@@ -542,25 +558,6 @@ limitada, e a afirmação vale só para essas fontes.
 % ---------------------------------------------------------------------------
 \chapter{Método}\label{sec:metodo}
 
-\section{Protocolo pré-registrado}\label{sec:prereg}
-
-Em identificação de sistemas, a recomendação usual é não escolher nem ajustar modelos pelo erro de
-teste~\cite{champneys2024}. Para que essa regra fosse verificável, o protocolo (hipóteses, modelos, grades,
-critérios de escolha e de decisão) foi fixado num pré-registro (\path{planejamento/pre-registro-a3.md}), que entrou
-em \emph{commit} antes de qualquer dado de cenário. Depois disso, os valores só podiam mudar por emenda, escrita
-antes de qualquer leitura de teste e com o motivo; houve três (apêndice~\ref{ap:registro}).
-% fonte: planejamento/pre-registro-a3.md, cabeçalho; git log (7370a66, 2026-11-21)
-
-\paragraph{Teste de uso único.} Os dados de cada cenário são gerados uma vez, e o teste fica numa pasta separada,
-com o seu SHA-256 no manifesto. Todo o desenvolvimento usa só treino e validação. As escolhas de cada cenário são
-gravadas numa seleção congelada (escolha e nota de validação por família, sementes e hashes dos artefatos, do
-código, da configuração e dos dados), e nenhum teste é lido antes de as seleções de todos os cenários estarem
-congeladas e em \emph{commit}. A leitura passa por um único programa, que reconstrói os modelos, confere as notas
-de validação, grava o uso num registro e só então abre o teste. Há uma leitura por cenário; uma segunda só seria
-admitida por falha técnica antes de existirem métricas. Depois da leitura, nenhum modelo é reajustado. A proteção é
-de procedimento: o registro de uso, os hashes e os \emph{commits} tornam o uso verificável.
-% fonte: planejamento/pre-registro-a3.md, seção 9, decisão 5 e Emenda 2, item 14; experimentos/avaliar_teste_final.py
-
 \section{Cenários}\label{sec:cenarios}
 
 Os cinco cenários estão na Tabela~\ref{tab:cenarios}. Nos simulados, cada cenário tem 45 trajetórias
@@ -570,7 +567,7 @@ nenhum modelo recebe o estado físico.
 % fonte: planejamento/pre-registro-a3.md, seções 1, 2 e 3
 
 O E005 e o E006 usam um oscilador de Duffing, $m\ddot p+c\dot p+kp+k_3p^3=u$, com $m=\SI{1}{kg}$,
-$c=\SI{0,4}{N.s/m}$, $k=\SI{4}{N/m}$ e $k_3=\SI{20}{N/m^3}$, excitada por patamares aleatórios (APRBS) de 5 a 40
+$c=\SI{0,4}{N.s/m}$, $k=\SI{4}{N/m}$ e $k_3=\SI{20}{N/m^3}$, excitado por patamares aleatórios (APRBS) de 5 a 40
 amostras, com amplitude uniforme em $\pm\SI{2}{N}$. As trajetórias são as mesmas nos dois; só o ruído muda. O E008
 troca a mola cúbica por uma saturação da força e um atrito de Coulomb suavizado,
 $m\ddot p=\mathrm{sat}(u)-c\dot p-kp-F_c\tanh(\dot p/v_\varepsilon)$, com saturação em $\pm\SI{1,5}{N}$,
@@ -585,7 +582,7 @@ treino.
 \begin{table}[ht]
 \centering\footnotesize
 \caption{Cenários e papel de cada um nas hipóteses}\label{tab:cenarios}
-\begin{tabularx}{\linewidth}{@{}lYYlY@{}}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.3cm}lY@{}}
 \toprule
 Ensaio & Sistema & Excitação & Ruído & Papel \\
 \midrule
@@ -600,7 +597,7 @@ E008b & saturação e atrito, simulado & multisseno & \SI{0,011}{m} & descritivo
 \end{table}
 % fonte: planejamento/pre-registro-a3.md, seções 3.1 a 3.3 e 8 e Emenda 3, item 1; Emenda 1, item 3 (ruído do E008)
 
-O Silverbox~\cite{wigren2013,nlbenchmark} é um circuito eletrônico que implementa um oscilador do tipo
+O Silverbox~(\citesp{nlbenchmark}; \citesp{wigren2013}) é um circuito eletrônico que implementa um oscilador do tipo
 Duffing~\cite{pintelon2001}, com entrada e saída em volts, amostradas a cerca de \SI{610}{Hz}. O treino usa as
 realizações 1 a 6 do multisseno do registro, e a validação, a realização 7, cortadas em segmentos de \num{2048}
 amostras; os testes são os oficiais. Há duas camadas. A camada B, do protocolo do grupo e confirmatória em H3,
@@ -609,8 +606,8 @@ A, descritiva, simula livremente cada teste oficial inteiro a partir de 50 medi�
 % fonte: planejamento/registro-silverbox-2026-11-21.md, seções 1 a 5; planejamento/pre-registro-a3.md, seção 3.3 e
 % fonte: Emenda 2, itens 6 e 7; Emenda 1, item 2
 
-Um bloco previsto, o E009 (varreduras de ruído e de quantidade de dados), foi cortado por uma regra de corte por data,
-depois de um atraso de execução sem relação com os dados (apêndice~\ref{ap:registro}).
+Um bloco previsto, o E009 (varreduras de ruído e de quantidade de dados), foi cortado por uma regra de prazo do
+pré-registro, depois de um atraso de execução sem relação com os dados [apêndice~\ref{ap:registro}].
 
 \section{Avaliação}\label{sec:avaliacao}
 
@@ -639,8 +636,9 @@ fica infinito, e ela perde as comparações.
 
 \section{Modelos}\label{sec:modelos}
 
-Competem quatro famílias tradicionais e duas redes (Tabela~\ref{tab:modelos}), todas com grades fixadas antes de
-rodar e escolhidas pelo mesmo critério: o RMSE de 50 passos na validação, contra a medição. A persistência
+Competem quatro famílias tradicionais e duas redes [Tabela~\ref{tab:modelos}], todas com grades fixadas antes dos
+ensaios. Em cada família, o candidato é escolhido pelo mesmo critério: o RMSE de 50 passos na validação, contra a
+medição. A persistência
 ($\hat y_{t+j}=y_t$) é relatada como referência trivial e não compete. O melhor tradicional, que enfrenta a rede em
 H2 e H3, é o de menor nota na validação entre as quatro famílias tradicionais.
 % fonte: planejamento/pre-registro-a3.md, seções 1, 4, 5 e 6 e decisão 2
@@ -648,7 +646,8 @@ H2 e H3, é o de menor nota na validação entre as quatro famílias tradicionai
 \begin{table}[ht]
 \centering\footnotesize
 \caption{Modelos e grades}\label{tab:modelos}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.9cm}YY>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\setlength{\tabcolsep}{5pt}%
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.7cm}YY>{\raggedright\arraybackslash}p{3.5cm}@{}}
 \toprule
 Família & Estrutura & Grade & Ajuste \\
 \midrule
@@ -656,12 +655,12 @@ ARX & linear, com intercepto & ordens de saída e de entrada em $\{1,2,4,8,16\}$
 borda & mínimos quadrados do erro de um passo \\
 NARX completo & todos os monômios de $n$ atrasos até o grau $g$ & $n\in\{1,2,3,4,6,8,10,12,16\}$,
 $g\in\{2,3,4\}$, até \num{2000} termos: 21 candidatos & mínimos quadrados do erro de um passo \\
-FROLS~\cite{billings2013} & termos escolhidos pela taxa de redução de erro & dicionários $(n,g)=(16,2)$, $(10,3)$ e
+FROLS & termos escolhidos pela taxa de redução de erro & dicionários $(n,g)=(16,2)$, $(10,3)$ e
 $(6,4)$; de 1 a 50 termos & mínimos quadrados nos termos escolhidos \\
 NARX-SE & os termos do FROLS escolhido & -- & Levenberg--Marquardt no erro de simulação de 50 passos \\
 \midrule
-GRU~\cite{cho2014gru} & uma camada de 106 unidades e saída linear; \num{35087} parâmetros & 3 taxas de
-aprendizado $\times$ 2 perdas & AdamW~\cite{loshchilov2019adamw} \\
+GRU & uma camada de 106 unidades e saída linear; \num{35087} parâmetros & 3 taxas de
+aprendizado $\times$ 2 perdas & AdamW \\
 Mamba-3 & projeção linear, um bloco Mamba-3 SISO (\texttt{d\_state} 64, \texttt{expand} 2, duas cabeças) com RMSNorm
 e conexão residual, saída linear; \num{34949} parâmetros & 3 taxas de aprendizado $\times$ 2 perdas & AdamW \\
 \bottomrule
@@ -675,17 +674,18 @@ redes foram conferidos pela soma dos elementos dos tensores.}
 
 \paragraph{Tradicionais.} Cada candidato é avaliado em duas variantes de estado inicial, que fazem parte da grade.
 Na \texttt{medido}, os atrasos de saída na origem são as próprias medições. Na \texttt{janela}, eles são estimados
-por mínimos quadrados do erro de simulação nas 256 medições da janela, por Levenberg--Marquardt~\cite{levenberg1944,marquardt1963}
+por mínimos quadrados do erro de simulação nas 256 medições da janela, por Levenberg--Marquardt~(\citesp{levenberg1944}; \citesp{marquardt1963})
 nos NARX. Assim, a rede e os tradicionais recebem a mesma informação. O teto de termos do NARX completo,
 $P\le\min(2000,\lfloor N/20\rfloor)$ para $N$ linhas de ajuste, vem da memória do PC e de um mínimo de 20 amostras
-por parâmetro. Ele foi escolhido sabendo que o NARX de grau 3 com 10 atrasos (\num{1771} termos) tinha empatado com
-a rede num diagnóstico dos ensaios preliminares; com o teto de \num{2000}, esse candidato entra, o que favorece o tradicional.
+por parâmetro. Ele foi escolhido quando já se sabia que o NARX de grau 3 com 10 atrasos (\num{1771} termos) tinha
+empatado com a rede num diagnóstico dos ensaios preliminares; com o teto de \num{2000}, esse candidato entra, o que
+favorece o tradicional.
 % fonte: planejamento/pre-registro-a3.md, seções 4 e 5.2 e decisão 1
 
 \paragraph{Redes.} As redes recebem $(u_s,y_s)$ normalizados pelo treino e preveem $y_{s+1}$; na avaliação,
 aquecem o estado com as 256 medições e, depois, simulam livremente, realimentando as próprias previsões. O bloco
 Mamba-3 é uma reimplementação em PyTorch construída em torno das funções de referência dos
-autores~\cite{lahoti2026mamba3,mambarepo}. Com os mesmos pesos e entradas, a sua saída difere da do módulo oficial
+autores~(\citesp{lahoti2026mamba3}; \citesp{mambarepo}). Com os mesmos pesos e entradas, a sua saída difere da do módulo oficial
 em 0,2 a 0,4\,\%, diferença do tamanho da aritmética bfloat16 que os \emph{kernels} oficiais usam (ensaio E011). A
 GRU tem 106 unidades para que a contagem de parâmetros fique a mais próxima possível da do Mamba-3 (0,4\,\% a mais).
 % fonte: resultados/mamba3-kernels-oficiais-v1/resumo.md (L2 relativo de 1,9e-3 a 3,8e-3 na saída do bloco);
@@ -694,15 +694,22 @@ GRU tem 106 unidades para que a contagem de parâmetros fique a mais próxima po
 A busca de cada rede cobre seis configurações: três taxas de aprendizado ($10^{-3}$, $3\times10^{-3}$ e $10^{-2}$)
 e duas perdas. A perda de um passo é o erro quadrático de um passo em janelas de 512 amostras, com até \num{1000}
 épocas. A de vários passos é o erro da simulação livre de 50 passos a partir de origens do treino, com o gradiente
-passando pela realimentação e até 300 épocas. A otimização é por AdamW, com taxa em cosseno e parada pela validação
+passando pela realimentação e até 300 épocas. A otimização é por AdamW~\cite{loshchilov2019adamw}, com taxa em cosseno e parada pela validação
 (RMSE de 50 passos a cada 10 épocas e paciência de 100 épocas). Cada configuração treina com as sementes 1 e 2; a de
 menor nota média treina também com as sementes 3 a 5, e as cinco entram no teste. Utilizamos ferramentas de IA para
 auxiliar no desenvolvimento dos códigos de treino.
 % fonte: planejamento/pre-registro-a3.md, seções 6.3 e 6.4, decisão 4 e Emenda 2, item 4
 
+\paragraph{Ambiente.} Os ensaios rodaram num PC com processador AMD Ryzen 5 7600X, 32 GB de memória e uma GPU
+NVIDIA GeForce RTX 4060 de 8 GB, com Python 3.13 e PyTorch 2.14. Com algoritmos
+determinísticos, dois treinos com a mesma semente deram pesos iguais bit a bit, e o resultado não mudou com três
+treinos simultâneos na GPU. Na fase exploratória, parte dos treinos do Mamba-1 rodou no Google Colab.
+% fonte: planejamento/registro-ambiente-pc-2026-11-21.md, seções Ambiente e Concorrência na GPU;
+% fonte: planejamento/registro-neural-v2-2026-11-21.md, Verificações; resultados/colab-pos-teste-v1/registro.md
+
 \section{Incerteza e critérios de decisão}\label{sec:incerteza}
 
-A incerteza vem de um \emph{bootstrap}~\cite{efron1979,efron1993} pareado por trajetória, com \num{10000}
+A incerteza vem de um \emph{bootstrap}~(\citesp{efron1979}; \citesp{efron1993}) pareado por trajetória, com \num{10000}
 reamostragens. Em cada uma, sorteiam-se com reposição as trajetórias de teste (no Silverbox, os 28 segmentos), as
 mesmas para todas as famílias, e, nas redes, as cinco sementes. Os intervalos são os percentis empíricos. Uma
 diferença (rede menos competidor) só decide se o intervalo inteiro estiver de um lado do zero; se contiver o zero,
@@ -712,40 +719,50 @@ Bonferroni sobre os três cenários confirmatórios leva os intervalos a 98,33\,
 contra o da execução tradicional inteira (as quatro famílias), na CPU.
 % fonte: planejamento/pre-registro-a3.md, seção 8, decisão 3, Emenda 2, item 9, e Emenda 3, itens 4 e 6
 
-\paragraph{Ambiente.} Os ensaios rodaram num PC com processador AMD Ryzen 5 7600X, 32 GB de memória e uma GPU
-NVIDIA GeForce RTX 4060 de 8 GB, com Python 3.13 e PyTorch 2.14. Com algoritmos
-determinísticos, dois treinos com a mesma semente deram pesos iguais bit a bit, e o resultado não mudou com três
-treinos simultâneos na GPU. Na fase exploratória, parte dos treinos do Mamba-1 rodou no Google Colab.
-% fonte: planejamento/registro-ambiente-pc-2026-11-21.md, seções Ambiente e Concorrência na GPU;
-% fonte: planejamento/registro-neural-v2-2026-11-21.md, Verificações; resultados/colab-pos-teste-v1/registro.md
+\section{Protocolo pré-registrado}\label{sec:prereg}
+
+Em identificação de sistemas, a recomendação usual é não escolher nem ajustar modelos pelo erro de
+teste~\cite{champneys2024}. Para que essa regra fosse verificável, o protocolo (hipóteses, modelos, grades,
+critérios de escolha e de decisão) foi fixado num pré-registro (\path{planejamento/pre-registro-a3.md}), que entrou
+em \emph{commit} antes de qualquer dado de cenário. Depois disso, os valores só podiam mudar por emenda, escrita
+antes de qualquer leitura de teste e com o motivo; houve três [apêndice~\ref{ap:registro}].
+% fonte: planejamento/pre-registro-a3.md, cabeçalho; git log (7370a66, 2026-11-21)
+
+\paragraph{Teste de uso único.} Os dados de cada cenário são gerados uma vez, e o teste fica numa pasta separada,
+com o seu SHA-256 no manifesto. Todo o desenvolvimento usa só treino e validação. As escolhas de cada cenário são
+gravadas numa seleção congelada (escolha e nota de validação por família, sementes e hashes dos artefatos, do
+código, da configuração e dos dados), e nenhum teste é lido antes de as seleções de todos os cenários estarem
+congeladas e em \emph{commit}. A leitura passa por um único programa, que reconstrói os modelos, confere as notas
+de validação, grava o uso num registro e só então abre o teste. Há uma leitura por cenário; uma segunda só seria
+admitida por falha técnica antes de existirem métricas. Depois da leitura, nenhum modelo é reajustado. A proteção é
+de procedimento: o registro de uso, os hashes e os \emph{commits} tornam o uso verificável.
+% fonte: planejamento/pre-registro-a3.md, seção 9, decisão 5 e Emenda 2, item 14; experimentos/avaliar_teste_final.py
 
 % ---------------------------------------------------------------------------
 \chapter{Resultados}\label{sec:resultados}
 
-\section{Execução}
+\section{Erro no teste final}
 
-Os treinos e as escolhas de todos os cenários terminaram, e as seleções entraram em \emph{commit}, antes da
-leitura do teste final. O teste final de cada cenário foi lido uma única vez para decidir as hipóteses. Nenhum
-cenário precisou de segunda leitura, e nenhuma semente das redes divergiu (a leitura adicional, só do Mamba-1,
-está na seção~\ref{sec:exploratoria}). Na validação, o melhor tradicional foi o NARX completo
-no E005 e o NARX-SE nos outros quatro cenários.
+A Tabela~\ref{tab:rmse} reúne o RMSE de 50 passos no teste final. No E005, sem ruído, o NARX completo foi quase
+exato, sete ordens de grandeza abaixo do Mamba-3. Com ruído (E006) e no circuito real (E007), o NARX-SE teve o
+menor erro; no E006, a GRU ficou perto dele, e os dois, no nível do desvio do ruído, de \SI{0,02}{m}. Na planta com
+saturação e atrito, as redes ficaram à frente de todos os tradicionais [a Figura~\ref{fig:trajetorias} mostra três
+previsões do E008a]. No E008b, as três famílias NARX divergiram no teste, cada uma numa das \num{2180} simulações.
+Em todos os cenários, a GRU teve erro menor que o Mamba-3.
+
+Esses valores são da leitura única do teste final de cada cenário, feita depois de as seleções de todos os
+cenários entrarem em \emph{commit}. Nenhum cenário precisou de segunda leitura, e nenhuma semente das redes
+divergiu [a leitura adicional, só do Mamba-1, está na seção~\ref{sec:exploratoria}]. O melhor tradicional,
+escolhido na validação, foi o NARX completo no E005 e o NARX-SE nos outros quatro cenários.
 % fonte: git log (4d8c7a7, 2026-11-29 16:50); resultados/fila-a3-v4/estado.jsonl (16:51:00 a 17:02:38);
 % fonte: uso-teste-final.json das cinco leituras (uso 1); melhor_tradicional das seleções congeladas
 % fonte: resultados/e00N-selecao-v1.json
 
-\section{Erro no teste final}
-
-A Tabela~\ref{tab:rmse} reúne o RMSE de 50 passos no teste. No E005, sem ruído, o NARX completo é quase exato,
-sete ordens de grandeza abaixo do Mamba-3. Com ruído (E006) e no circuito real (E007), o NARX-SE tem o menor erro,
-e a GRU fica perto dele; no E006, os dois ficam no nível do desvio do ruído, de \SI{0,02}{m}. Na planta com
-saturação e atrito, as redes ficam à frente de todos os tradicionais (a Figura~\ref{fig:trajetorias} mostra três
-previsões do E008a). No E008b, as três famílias NARX divergem no teste, cada uma numa das \num{2180} simulações. Em
-todos os cenários, a GRU tem erro menor que o Mamba-3.
-
 \begin{table}[ht]
 \centering\footnotesize
 \caption{RMSE da trajetória de 50 passos no teste final, contra a medição}\label{tab:rmse}
-\begin{tabular}{lrrrrr}
+\setlength{\tabcolsep}{4.5pt}% com o negrito, a tabela passava 18 pt da margem
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Família & E005 [m] & E006 [m] & E007 [mV] & E008a [m] & E008b [m] \\
 \midrule
@@ -764,7 +781,7 @@ Mamba-1 (leitura adicional) & \num{1,26e-2} & \num{2,22e-2} & \num{2,02} & \num{
 \nota{E007: camada B, em mV. Redes: média das cinco sementes. Em negrito, o menor erro entre os modelos que
 competem nas hipóteses. ``Diverge'': a simulação explodiu no teste (RMSE infinito). As sete primeiras linhas são
 da leitura única do teste final. O Mamba-1 entrou na fase exploratória e foi avaliado numa leitura adicional do
-teste, declarada como desvio do protocolo (seção~\ref{sec:exploratoria}); não compete nas hipóteses.}
+teste, declarada como desvio do protocolo [seção~\ref{sec:exploratoria}]; não compete nas hipóteses.}
 \end{table}
 % fonte: relatorio-3/tabelas/tabela-rmse-teste-E00N.tex (geradas de resultados/e00N-teste-final-v1/
 % fonte: intervalos-bootstrap.json); vault/01 Projeto/Resultados e vereditos.md
@@ -785,14 +802,16 @@ entre a menor e a maior semente.}
 
 \section{Veredito das hipóteses}
 
-A Tabela~\ref{tab:veredito} e a Figura~\ref{fig:h3} trazem os valores que decidem. H1 é sustentada: o NRMSE médio do
-Mamba-3 fica entre 4,14 e 7,06\,\% nos quatro cenários em que decide, sem valor não finito. No E005, uma semente
-passa do limiar (11,40\,\%), mas o critério é a média; no E008b, só relatado, o NRMSE médio é de 10,49\,\%. H2 é
-sustentada. H3 não é sustentada em nenhum dos três cenários confirmatórios: nos três, a GRU tem RMSE menor que o
-Mamba-3, com intervalo inteiro acima de zero, e, no E006 e no E007, o NARX-SE também. Só no E008a o Mamba-3 fica à
-frente do melhor tradicional, e mesmo ali fica atrás da GRU. Pela regra pré-registrada, a hipótese principal é
-refutada.
-% fonte: resultados/e00N-teste-final-v1/h1.json (nrmse_medio e nrmse_por_semente; E005 semente 5: 0,11400)
+A Tabela~\ref{tab:veredito} e a Figura~\ref{fig:h3} trazem os valores que decidem. H1 foi sustentada: o NRMSE médio
+do Mamba-3 ficou entre 4,14 e 7,06\,\% nos quatro cenários em que a hipótese é decidida, sem valor não finito. No
+E005, uma semente passou do limiar (11,40\,\%), mas o critério é a média; no E008b, só relatado, o NRMSE médio foi
+de 10,49\,\%. H2 foi sustentada: no E005, o NARX completo teve RMSE menor que o Mamba-3, com intervalo inteiro acima
+de zero, e custo de escolha 163 vezes menor. H3 não foi sustentada em nenhum dos três cenários confirmatórios: nos
+três, a GRU teve RMSE menor que o Mamba-3, com intervalo inteiro acima de zero, e, no E006 e no E007, o NARX-SE
+também. Só no E008a o Mamba-3 ficou à frente do melhor tradicional, e mesmo ali ficou atrás da GRU. Pela regra
+pré-registrada, a hipótese principal foi refutada.
+% fonte: resultados/e00N-teste-final-v1/h1.json (nrmse_medio e nrmse_por_semente; E005 semente 5: 0,11400);
+% fonte: H2: os valores da Tabela tab:veredito (intervalo do E005 e razão de custo de 163,03)
 
 \begin{table}[ht]
 \centering\footnotesize
@@ -836,12 +855,12 @@ No E008b, o NARX-SE divergiu, e a diferença não tem intervalo.}
 
 \section{Silverbox e a literatura}
 
-Na camada A (Tabela~\ref{tab:camada-a}), o NARX-SE do grupo fica abaixo do NARX polinomial publicado e perto do
-GP-NARX e do SUBNET, e a GRU do grupo fica abaixo da GRU publicada. O Mamba-3 fica acima das redes recorrentes
-publicadas nos três testes. Ele fica na mesma ordem de grandeza das SSMs lineares por camada de Bonassi et
-al.~\cite{bonassi2024}, que, num teste de flecha definido de outro modo e por isso fora da tabela, erraram de 3,56 a
-4,73\,mV no trecho completo, contra 6,92\,mV do Mamba-3 na flecha completa; na mesma tabela, um NARX caixa-cinza
-fica em 0,3\,mV. O ARX do grupo fica a menos de 5\,\% do ARX publicado, o que confere o carregador dos
+Na camada A [Tabela~\ref{tab:camada-a}], o NARX-SE do grupo ficou abaixo do NARX polinomial publicado e perto do
+GP-NARX e do SUBNET, e a GRU do grupo ficou abaixo da GRU publicada. O Mamba-3 ficou acima das redes recorrentes
+publicadas nos três testes. Ele ficou na mesma ordem de grandeza das SSMs lineares por camada de Bonassi
+\emph{et al.} (2024), que, num teste de flecha definido de outro modo e por isso fora da tabela, erraram de 3,56 a
+4,73\,mV no trecho completo, contra 6,92\,mV do Mamba-3 na flecha completa; na tabela desses autores, um NARX
+caixa-cinza fica em 0,3\,mV. O ARX do grupo ficou a menos de 5\,\% do ARX publicado, o que confere o carregador dos
 dados. A comparação é aproximada: o RMSE do grupo começa na amostra 51, e não na 50; os valores publicados mudam
 entre versões; e as grades e o ajuste dos modelos publicados são outros.
 % fonte: resultados/e007-teste-final-v1/camada-a.json; planejamento/levantamento-silverbox-2026-11-21.md, seções 4.1,
@@ -868,8 +887,8 @@ Publicado & ARX & 6,95 & 14,2 & 6,59 \\
  & SUBNET & 0,36 & 1,4 & 0,32 \\
 \bottomrule
 \end{tabular}
-\fonte{Elaborada pelos autores; resultados publicados de Champneys et al.~\cite{champneys2024} (versão 2, Tabelas 3
-e 4).}
+\fonte{Elaborada pelos autores; resultados publicados de Champneys \emph{et al.} (2024, versão 2, Tabelas
+3 e 4).}
 \nota{Simulação a partir de 50 medições. Os resultados do grupo são da leitura única do teste final (redes: média
 das cinco sementes). GP-NARX: NARX com processo gaussiano.}
 \end{table}
@@ -887,17 +906,17 @@ levou, por membro, de 4,09 a 5,60~s no Mamba-3, de 0,18 a 0,28~s na GRU e no má
 
 \section{Fase exploratória depois do teste}\label{sec:exploratoria}
 
-Os resultados do teste final deixaram quatro perguntas: se eles se repetiriam em dados novos; se valeriam para a família
-Mamba ou só para o Mamba-3; se a taxa de aprendizado na borda da grade, que ocorreu em cinco das dez escolhas das
-redes, prejudicou alguma delas; e se 300 épocas bastavam na perda de vários passos, em que 68 dos 69 treinos foram
-até o fim. Um adendo (\path{planejamento/adendo-pos-teste-2026-12-02.md}), que entrou em \emph{commit} antes
-de qualquer dado ou treino da fase, fixou o que seria feito: um teste novo de 20 trajetórias para
-cada cenário simulado, com semente nova, lido uma única vez com todas as famílias; o Mamba-1~\cite{gu2023mamba}, com
-o protocolo das outras redes; uma taxa a mais na borda em que cada escolha caiu; e treinos de 600 épocas no E006 e
-no E007. O Silverbox não tem dado novo e ficou só com a validação. Nada disso muda os vereditos: até a leitura dos
-testes novos, nenhum teste final foi reaberto, nenhuma seleção congelada mudou, e as análises, escolhidas depois dos resultados, são descritivas. A
-leitura dos testes novos foi feita antes da data prevista no adendo, com as seleções já congeladas e em
-\emph{commit}; a antecipação está registrada numa nota no adendo.
+Os resultados do teste final deixaram quatro perguntas: se eles se repetiriam em dados novos; se valeriam para a
+família Mamba ou só para o Mamba-3; se a borda da grade de taxas de aprendizado, em que caíram cinco das dez
+escolhas das redes, tinha prejudicado alguma delas; e se 300 épocas bastavam na perda de vários passos, em que 68
+dos 69 treinos foram até o fim. Para respondê-las, a fase exploratória teve quatro partes: um teste novo de 20
+trajetórias para cada cenário simulado, com semente nova, lido uma única vez com todas as famílias; o
+Mamba-1~\cite{gu2023mamba}, com o protocolo das outras redes; uma taxa a mais na borda em que cada escolha caiu; e
+treinos de 600 épocas no E006 e no E007. O Silverbox não tem dado novo e ficou só com a validação. O plano foi
+fixado num adendo (\path{planejamento/adendo-pos-teste-2026-12-02.md}), que entrou em \emph{commit} antes de
+qualquer dado ou treino da fase; o que se afastou dele está no apêndice~\ref{ap:registro}. Nada disso muda os
+vereditos: as análises foram escolhidas depois dos resultados e são descritivas, e, até a leitura dos testes
+novos, nenhum teste final foi reaberto e nenhuma seleção congelada mudou.
 % fonte: planejamento/adendo-pos-teste-2026-12-02.md, Motivo, seções 1 a 4 e notas de 05/12/2026; git log (91fdd06,
 % fonte: 2026-12-02 17:46; c29f2b0, 2026-12-03 22:16; 2ea5c64, 2026-12-04 12:22)
 
@@ -910,9 +929,9 @@ os do caminho de referência do módulo oficial, com os mesmos pesos.
 deram o mesmo resultado do teste final. O NRMSE médio do Mamba-3 ficou em 6,17, 4,12 e 6,86\,\% no E005, no E006 e no
 E008a (11,33\,\% no E008b, só relatado), o NARX completo continuou à frente do Mamba-3 no E005, e a GRU teve RMSE
 menor que o Mamba-3 nos quatro cenários. Os NARX divergiram de novo no E006 e no E008b. Entre as redes, a ordem foi a
-mesma nos quatro cenários: GRU, Mamba-1 e Mamba-3 (Figura~\ref{fig:teste-novo}). A GRU ficou à frente do Mamba-1
+mesma nos quatro cenários: GRU, Mamba-1 e Mamba-3 [Figura~\ref{fig:teste-novo}]. A GRU ficou à frente do Mamba-1
 nos quatro, com intervalo de 95\,\% inteiro abaixo de zero, e o Mamba-1 ficou à frente do Mamba-3 em três; no E005,
-os dois são equivalentes, por causa de uma semente do Mamba-1 com erro 17 vezes maior que o das outras. Na
+os dois foram equivalentes, por causa de uma semente do Mamba-1 com erro 17 vezes maior que o das outras. Na
 validação dos cinco cenários, a ordem foi a mesma.
 % fonte: resultados/e00N-teste-novo-leitura-v1/replicacao.json (h1, h2 e h3) e intervalos-bootstrap.json
 % fonte: (comparisons gru − mamba1 e mamba3 − mamba1; membros do mamba1 no E005: 5,0187e-2 contra no máximo
@@ -922,12 +941,12 @@ validação dos cinco cenários, a ordem foi a mesma.
 grupo reabriu o teste final só para ele. É um desvio do pré-registro (uma leitura por cenário) e do adendo (nenhum modelo
 novo em teste já lido), escrito numa nota do adendo antes da leitura e gravado no registro de uso de cada teste;
 com ele, o teste final deixa de ter leitura única. Só os membros congelados do Mamba-1 foram simulados, sem escolha
-nem ajuste, e os números das outras famílias são os da leitura única. Na última linha da Tabela~\ref{tab:rmse}, a ordem
-entre as redes é a dos testes novos nos cinco cenários: GRU, Mamba-1 e Mamba-3. A GRU ficou à frente do Mamba-1 em
-todos (intervalo de 95\,\% abaixo de zero), e o Mamba-1, à frente do Mamba-3 em quatro; no E005, os dois são
-equivalentes, de novo por uma semente do Mamba-1 com erro muito maior que o das outras. Contra o melhor
-tradicional, o Mamba-1 repete o Mamba-3: perde no E005, no E006 e no E007 e ganha no E008a. Nada disso muda H1, H2
-nem H3.
+nem ajuste, e os números das outras famílias são os da leitura única. Na última linha da Tabela~\ref{tab:rmse}, a
+ordem entre as redes é, nos cinco cenários, a dos testes novos: GRU, Mamba-1 e Mamba-3. A GRU ficou à frente do
+Mamba-1 em todos (intervalo de 95\,\% abaixo de zero), e o Mamba-1, à frente do Mamba-3 em quatro; no E005, os dois
+foram equivalentes, de novo por uma semente do Mamba-1 com erro muito maior que o das outras. Contra o melhor
+tradicional, o Mamba-1 repetiu o Mamba-3: perdeu no E005, no E006 e no E007 e ganhou no E008a. Nada disso muda H1,
+H2 nem H3.
 % fonte: planejamento/adendo-pos-teste-2026-12-02.md (nota de 06/12/2026, 18h10); uso 2 em
 % fonte: teste-final/uso-teste-final.jsonl de cada cenário (18:14:10 a 18:15:08); comparacoes e
 % fonte: familia.rmse_por_semente de resultados/e00N-teste-final-mamba1-v1/avaliacao-teste-final-mamba1.json;
@@ -953,14 +972,15 @@ validação do E007, quatro sementes melhoraram, mas ficaram acima de \SI{1,1}{m
 % fonte: resultados/e006-teste-novo-leitura-v1/intervalos-bootstrap.json (mamba3 e mamba3_600ep);
 % fonte: resultados/e007-selecao-pos-teste-v1.json (mamba3_600ep por semente: 1,1195 a 1,1811 mV; gru: 0,3607 mV)
 
-\paragraph{Registros de treino.} Uma última análise, que o adendo não previa e que foi feita depois da leitura dos
-testes novos, usou só os registros de treino das buscas, sem treino nem leitura novos; ela também está registrada
-numa nota no adendo. Com a perda de vários passos, as mesmas taxas, as mesmas sementes e 300 épocas, o erro
-com que o Mamba-3 reproduz os próprios dados de treino é maior que o do Mamba-1 e que o da GRU nas 13 combinações
-comparáveis de cenário e taxa, e a nota de validação fica perto desse erro (de 0,95 a 1,2 vez, fora do E005;
-Figura~\ref{fig:registros}). A diferença entre as redes já está no ajuste, e não na generalização. Com 600 épocas,
-o erro de treino do Mamba-3 cai (no E006, de \num{2,335e-2} para \SI{2,188e-2}{m}), mas não chega ao da GRU com 300
-épocas (\SI{2,043e-2}{m}): parte da diferença é de velocidade de otimização, e parte não.
+\paragraph{Registros de treino.} Os registros de treino das buscas mostram onde a diferença entre as redes
+aparece. Com a perda de vários passos, as mesmas taxas, as mesmas sementes e 300 épocas, o erro com que o Mamba-3
+reproduziu os próprios dados de treino foi maior que o do Mamba-1 e que o da GRU nas 13 combinações comparáveis de
+cenário e taxa, e a nota de validação ficou perto desse erro (de 0,95 a 1,2 vez, fora do E005)
+[Figura~\ref{fig:registros}]. A diferença entre as redes já estava no ajuste, e não na generalização. Com 600
+épocas, o erro de treino do Mamba-3 caiu (no E006, de \num{2,335e-2} para \SI{2,188e-2}{m}), mas não chegou ao da
+GRU com 300 épocas (\SI{2,043e-2}{m}): parte da diferença é de velocidade de otimização, e parte não. Essa análise
+não estava prevista no adendo: foi feita depois da leitura dos testes novos, só com registros já gravados, sem
+treino nem leitura novos, e está registrada numa nota no adendo.
 % fonte: epocas[].perda_treino e melhor_rmse_validacao_m dos treino.json de resultados/e00N-{mamba3,mamba1,gru}-v*/
 % fonte: (perda de vários passos, sementes 1 e 2); resultados/e006-mamba3-600ep-v1 (sementes 1 e 2)
 
@@ -988,12 +1008,12 @@ referência em PyTorch.
 \section{A tese diante dos resultados}
 
 Das três partes da tese, duas valem. Treinado só com entrada e saída, o Mamba-3 identificou os quatro cenários de
-H1 sem divergir, com NRMSE abaixo de 10\,\%: é uma estratégia viável. Quando a classe polinomial representa bem o
-sistema e não há ruído, o NARX completo é muito mais preciso e barato. A terceira parte, que tornaria a rede
+H1 sem divergir, com NRMSE abaixo de 10\,\%: é uma estratégia viável. No cenário em que a classe polinomial
+representa bem o sistema e não há ruído, o NARX completo foi muito mais preciso e barato. A terceira parte, que tornaria a rede
 interessante, não vale. Uma rede recorrente comum, a GRU, com o mesmo protocolo e 0,4\,\% mais parâmetros, teve erro
 menor que o Mamba-3 nos cinco cenários, e em todos eles a melhor semente do Mamba-3 errou mais que a pior semente da
-GRU. Vale, portanto, a conclusão prevista para o caso de refutação (seção~\ref{sec:introducao}): para sistemas pequenos com uma
-entrada e uma saída, nestes ensaios, a SSM seletiva não trouxe vantagem que justifique o seu custo, que foi de 5,8 a
+GRU. Vale, portanto, a conclusão prevista para o caso de refutação [seção~\ref{sec:introducao}]: para sistemas pequenos com uma
+entrada e uma saída, nestes ensaios, a SSM seletiva não trouxe vantagem que justificasse o seu custo, que foi de 5,8 a
 9,5 vezes o da GRU para escolher e cerca de 8 vezes por passo de simulação.
 % fonte: rmse_trajectory_m de metricas-teste-final.csv das cinco leituras (menor Mamba-3 contra maior GRU);
 % fonte: relogio_s de resultados/e010-registros-e00N-v1/custo-registros.json (Mamba-3/GRU de 5,80 a 9,53); latência
@@ -1010,14 +1030,14 @@ Mamba-3, enquanto o FROLS, com os coeficientes do erro de equação, errou mais 
 no teste final e de novo nos testes novos. Essa vantagem, porém, foi das redes recorrentes em geral, com a GRU à
 frente, e não das SSMs. No Silverbox, nas 64 janelas que saem da faixa de amplitude do treino, os polinômios erraram
 menos que as redes (NARX-SE \SI{2,05}{mV}, contra \SI{6,78}{mV} da GRU e \SI{15,35}{mV} do Mamba-3); a extrapolação
-em amplitude é a principal fonte de erro apontada pelos autores do SUBNET nesse \emph{benchmark}~\cite{beintema2021}.
+em amplitude é a principal fonte de erro apontada pelos autores do SUBNET~\cite{beintema2021}.
 % fonte: E006 contra a saída sem ruído: NARX-SE 2,132e-3 m, Mamba-3 1,147e-2 m (razão 5,38), FROLS 1,573e-2 m
 % fonte: (relatorio-3/tabelas/tabela-rmse-teste-E006.tex); grupos de amplitude: resultados/e007-teste-final-v1/
 % fonte: grupos-amplitude.json; planejamento/levantamento-silverbox-2026-11-21.md, seção 5, armadilha 1
 
 \section{Por que o Mamba-3 ficou atrás}
 
-O protocolo não permite dizer por quê, mas a fase exploratória restringiu as explicações. A taxa na borda da grade
+Os ensaios não permitem dizer por quê, mas a fase exploratória restringiu as explicações. A taxa na borda da grade
 e o limite de 300 épocas não explicam a diferença: a extensão da taxa não mudou nenhuma escolha, e o treino longo não
 aproximou o Mamba-3 da GRU. Um erro na reimplementação também é improvável como causa principal: o Mamba-1, cuja
 implementação coincide com a de referência dos autores, também ficou atrás da GRU, e as três redes passam pelo
@@ -1063,20 +1083,22 @@ resultado vale para esta configuração do Mamba-3, com uma camada e duas cabeç
 % ---------------------------------------------------------------------------
 \chapter{Conclusão}\label{sec:conclusao}
 
-\paragraph{Respostas.} H1 (viabilidade) e H2 (limite) foram sustentadas, e H3 (interesse), a hipótese principal, foi
-refutada nos termos pré-registrados. Treinado só com entrada e saída, o Mamba-3 identificou os sistemas com NRMSE de 4 a 7\,\%. Quando a
-classe polinomial representa bem o sistema, um NARX foi muito mais preciso e barato. Em nenhum cenário confirmatório
-o Mamba-3 superou ao mesmo tempo o melhor tradicional e a GRU: a GRU teve erro menor nos cinco cenários, e as redes
-só passaram os polinômios na planta com saturação e atrito. A fase exploratória confirmou esse quadro em testes
-novos, mostrou que o Mamba-1 também fica atrás da GRU e localizou a desvantagem do Mamba-3 no ajuste aos dados de
-treino, sem identificar a causa. O resultado vale para este recorte e este protocolo, e não para sistemas com várias
+\paragraph{Respostas.} Nos sistemas ensaiados, a SSM seletiva foi uma estratégia viável de identificação, mas não
+uma alternativa vantajosa: H1 (viabilidade) e H2 (limite) foram sustentadas, e H3 (interesse), a hipótese
+principal, foi refutada. Treinado só com entrada e saída, o Mamba-3 identificou os sistemas com NRMSE de 4 a
+7\,\%. Nos cenários em que a classe polinomial representa bem o sistema, um NARX foi muito mais preciso e barato.
+Em nenhum cenário confirmatório o Mamba-3 superou ao mesmo tempo o melhor tradicional e a GRU: a GRU teve erro
+menor nos cinco cenários, e as redes só passaram os polinômios na planta com saturação e atrito. A fase
+exploratória confirmou esse quadro em testes novos, mostrou que o Mamba-1 também ficou atrás da GRU e localizou a
+desvantagem do Mamba-3 no ajuste aos dados de treino, sem identificar a causa. O resultado vale para este recorte e este protocolo, e não para sistemas com várias
 entradas e saídas, outras SSMs ou redes de outro tamanho.
 
-\paragraph{Contribuições.} O trabalho entrega um protocolo de comparação pré-registrado, com teste de uso único, entre uma SSM seletiva, uma
-GRU de tamanho próximo e quatro famílias tradicionais com estimação do estado inicial, e um resultado negativo
-obtido com ele. Entrega também reimplementações em PyTorch dos blocos Mamba-3 e Mamba-1, conferidas com os módulos
-oficiais; uma avaliação de um Mamba-3 no Silverbox, a primeira nas fontes que consultamos; e o código, as
-configurações e os registros de execução, públicos no repositório do
+\paragraph{Contribuições.} A contribuição principal é a comparação, no mesmo protocolo, entre uma SSM seletiva, uma
+GRU de tamanho próximo e quatro famílias tradicionais com estimação do estado inicial, e o seu resultado, negativo
+para a SSM. O trabalho entrega também o protocolo pré-registrado, com teste de uso único; reimplementações em
+PyTorch dos blocos Mamba-3 e Mamba-1, conferidas com os módulos oficiais; uma avaliação de um Mamba-3 no Silverbox,
+a primeira nas fontes que consultamos; e o código, as configurações e os registros de execução, públicos no
+repositório do
 grupo\footnote{\url{https://github.com/vinikenji10/tcc-ssm}}.
 % fonte: relatorio-2/relatorio-2.tex, seção 3 (endereço do repositório)
 
@@ -1092,103 +1114,105 @@ identificado como preditor num MPC, também em sistemas com várias entradas e s
 % Elementos pós-textuais
 \postextual
 
-% NBR 6023: referências alinhadas à esquerda, em espaço simples, separadas por uma linha em branco; numeradas na
-% ordem da primeira citação no texto (sistema numérico da NBR 10520).
-\begin{thebibliography}{99}
+% NBR 6023: referências alinhadas à esquerda, em espaço simples, separadas por uma linha em branco. No sistema
+% autor-data da NBR 10520:2023, a lista vem em ordem alfabética e sem número; a chamada de cada referência é o
+% rótulo opcional do \bibitem. Ao acrescentar uma referência, pôr na ordem alfabética e escrever o rótulo.
+{\setlength{\labelsep}{0pt}% sem número, cada referência começa na margem esquerda
+\begin{thebibliography}{}
 \SingleSpacing\raggedright
 \setlength{\itemsep}{\baselineskip}
 
-\bibitem{gu2022s4} GU, A.; GOEL, K.; RÉ, C. Efficiently Modeling Long Sequences with Structured State Spaces.
-In: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS (ICLR), 10., 2022, on-line. \emph{Proceedings}
-[\ldots]. 2022. Disponível em: \url{https://arxiv.org/abs/2111.00396}.
+\bibitem[Beintema; Tóth; Schoukens, 2021]{beintema2021} BEINTEMA, G.; TÓTH, R.; SCHOUKENS, M. Nonlinear state-space identification using deep
+encoder networks. In: CONFERENCE ON LEARNING FOR DYNAMICS AND CONTROL (L4DC), 3., 2021, on-line.
+\emph{Proceedings of Machine Learning Research}, v.~144, p.~241--250, 2021. Disponível em:
+\url{https://proceedings.mlr.press/v144/beintema21a.html}.
 
-\bibitem{gu2020hippo} GU, A.; DAO, T.; ERMON, S.; RUDRA, A.; RÉ, C. HiPPO: Recurrent Memory with Optimal
-Polynomial Projections. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS (NeurIPS), 34., 2020, on-line.
-\emph{Advances in Neural Information Processing Systems}, v.~33, 2020. Disponível em:
-\url{https://arxiv.org/abs/2008.07669}.
+\bibitem[Billings, 2013]{billings2013} BILLINGS, S. A. \emph{Nonlinear System Identification}: NARMAX Methods in the Time,
+Frequency, and Spatio-Temporal Domains. Chichester: Wiley, 2013.
 
-\bibitem{gu2023mamba} GU, A.; DAO, T. \emph{Mamba}: Linear-Time Sequence Modeling with Selective State Spaces.
-arXiv:2312.00752, 2023; versão revisada em 2024. Disponível em: \url{https://arxiv.org/abs/2312.00752}.
-
-\bibitem{lahoti2026mamba3} LAHOTI, A.; LI, K. Y.; CHEN, B.; WANG, C.; BICK, A.; KOLTER, J. Z.; DAO, T.; GU, A.
-\emph{Mamba-3}: Improved Sequence Modeling using State Space Principles. arXiv:2603.15569, 2026. Disponível em:
-\url{https://arxiv.org/abs/2603.15569}.
-
-\bibitem{cevaal2026} CEVAAL, M.; DE JONG, T. O.; LAZAR, M. \emph{Mamba Sequence Modeling meets Model Predictive
-Control}. arXiv:2604.13857, versão 2, 28 set. 2026. Disponível em: \url{https://arxiv.org/abs/2604.13857}.
-
-\bibitem{bonassi2024} BONASSI, F.; ANDERSSON, C.; MATTSSON, P.; SCHÖN, T. B. Structured state-space models are
+\bibitem[Bonassi \emph{et al.}, 2024]{bonassi2024} BONASSI, F.; ANDERSSON, C.; MATTSSON, P.; SCHÖN, T. B. Structured state-space models are
 deep Wiener models. \emph{IFAC-PapersOnLine}, v.~58, n.~15, p.~247--252, 2024. DOI: 10.1016/j.ifacol.2024.08.536.
 Versão estendida: arXiv:2312.06211. Disponível em: \url{https://arxiv.org/pdf/2312.06211}.
 
-\bibitem{cho2014gru} CHO, K.; VAN MERRIËNBOER, B.; GULCEHRE, C.; BAHDANAU, D.; BOUGARES, F.; SCHWENK, H.;
+\bibitem[Cevaal; De Jong; Lazar, 2026]{cevaal2026} CEVAAL, M.; DE JONG, T. O.; LAZAR, M. \emph{Mamba Sequence Modeling meets Model Predictive
+Control}. arXiv:2604.13857, versão 2, 28 set. 2026. Disponível em: \url{https://arxiv.org/abs/2604.13857}.
+
+\bibitem[Champneys \emph{et al.}, 2024]{champneys2024} CHAMPNEYS, M. D.; BEINTEMA, G. I.; TÓTH, R.; SCHOUKENS, M.; ROGERS, T. J. \emph{Baseline
+Results for Selected Nonlinear System Identification Benchmarks}. arXiv:2405.10779, versão 2, 27 ago. 2024.
+Disponível em: \url{https://arxiv.org/pdf/2405.10779}. Versão em anais:
+\emph{IFAC-PapersOnLine}, v.~58, n.~15, p.~474--479, 2024. DOI: 10.1016/j.ifacol.2024.08.574.
+
+\bibitem[Cho \emph{et al.}, 2014]{cho2014gru} CHO, K.; VAN MERRIËNBOER, B.; GULCEHRE, C.; BAHDANAU, D.; BOUGARES, F.; SCHWENK, H.;
 BENGIO, Y. Learning phrase representations using RNN encoder--decoder for statistical machine translation. In:
 CONFERENCE ON EMPIRICAL METHODS IN NATURAL LANGUAGE PROCESSING (EMNLP), 2014, Doha. \emph{Proceedings} [\ldots].
 Doha: Association for Computational Linguistics, 2014. p.~1724--1734. DOI: 10.3115/v1/D14-1179.
 
-\bibitem{ljung1999} LJUNG, L. \emph{System Identification}: Theory for the User. 2. ed. Upper Saddle River:
-Prentice Hall, 1999.
-
-\bibitem{dao2024ssd} DAO, T.; GU, A. Transformers are SSMs: Generalized Models and Efficient Algorithms Through
+\bibitem[Dao; Gu, 2024]{dao2024ssd} DAO, T.; GU, A. Transformers are SSMs: Generalized Models and Efficient Algorithms Through
 Structured State Space Duality. In: INTERNATIONAL CONFERENCE ON MACHINE LEARNING (ICML), 41., 2024, Viena.
 \emph{Proceedings of Machine Learning Research}, v.~235, p.~10041--10071, 2024. Disponível em:
 \url{https://arxiv.org/abs/2405.21060}.
 
-\bibitem{vaswani2017} VASWANI, A.; SHAZEER, N.; PARMAR, N.; USZKOREIT, J.; JONES, L.; GOMEZ, A. N.; KAISER, \L.;
+\bibitem[Efron, 1979]{efron1979} EFRON, B. Bootstrap methods: another look at the jackknife. \emph{The Annals of Statistics},
+v.~7, n.~1, p.~1--26, 1979. DOI: 10.1214/aos/1176344552.
+
+\bibitem[Efron; Tibshirani, 1993]{efron1993} EFRON, B.; TIBSHIRANI, R. J. \emph{An Introduction to the Bootstrap}. Nova York: Chapman \&
+Hall, 1993. (Monographs on Statistics and Applied Probability).
+
+\bibitem[Gu; Dao, 2023]{gu2023mamba} GU, A.; DAO, T. \emph{Mamba}: Linear-Time Sequence Modeling with Selective State Spaces.
+arXiv:2312.00752, 2023; versão revisada em 2024. Disponível em: \url{https://arxiv.org/abs/2312.00752}.
+
+\bibitem[Gu \emph{et al.}, 2020]{gu2020hippo} GU, A.; DAO, T.; ERMON, S.; RUDRA, A.; RÉ, C. HiPPO: Recurrent Memory with Optimal
+Polynomial Projections. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS (NeurIPS), 34., 2020, on-line.
+\emph{Advances in Neural Information Processing Systems}, v.~33, 2020. Disponível em:
+\url{https://arxiv.org/abs/2008.07669}.
+
+\bibitem[Gu; Goel; Ré, 2022]{gu2022s4} GU, A.; GOEL, K.; RÉ, C. Efficiently Modeling Long Sequences with Structured State Spaces.
+In: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS (ICLR), 10., 2022, on-line. \emph{Proceedings}
+[\ldots]. 2022. Disponível em: \url{https://arxiv.org/abs/2111.00396}.
+
+\bibitem[Lahoti \emph{et al.}, 2026]{lahoti2026mamba3} LAHOTI, A.; LI, K. Y.; CHEN, B.; WANG, C.; BICK, A.; KOLTER, J. Z.; DAO, T.; GU, A.
+\emph{Mamba-3}: Improved Sequence Modeling using State Space Principles. arXiv:2603.15569, 2026. Disponível em:
+\url{https://arxiv.org/abs/2603.15569}.
+
+\bibitem[Levenberg, 1944]{levenberg1944} LEVENBERG, K. A method for the solution of certain non-linear problems in least squares.
+\emph{Quarterly of Applied Mathematics}, v.~2, n.~2, p.~164--168, 1944. DOI: 10.1090/qam/10666.
+
+\bibitem[Ljung, 1999]{ljung1999} LJUNG, L. \emph{System Identification}: Theory for the User. 2. ed. Upper Saddle River:
+Prentice Hall, 1999.
+
+\bibitem[Loshchilov; Hutter, 2019]{loshchilov2019adamw} LOSHCHILOV, I.; HUTTER, F. Decoupled Weight Decay Regularization. In:
+INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS (ICLR), 7., 2019, Nova Orleans. \emph{Proceedings} [\ldots].
+2019. Disponível em: \url{https://arxiv.org/abs/1711.05101}.
+
+\bibitem[Marquardt, 1963]{marquardt1963} MARQUARDT, D. W. An algorithm for least-squares estimation of nonlinear parameters.
+\emph{Journal of the Society for Industrial and Applied Mathematics}, v.~11, n.~2, p.~431--441, 1963.
+DOI: 10.1137/0111030.
+
+\bibitem[{Nonlinear Benchmark, [20-{}-]}]{nlbenchmark} NONLINEAR BENCHMARK. \emph{Silverbox}: página do \emph{benchmark}, com dados, nota técnica e
+planilha de resultados. [\emph{S.~l.}], [20-{}-]. Disponível em: \url{https://sites.google.com/view/nonlinear-benchmark/benchmarks/silverbox}.
+
+\bibitem[Pintelon; Schoukens, 2001]{pintelon2001} PINTELON, R.; SCHOUKENS, J. \emph{System Identification}: A Frequency Domain Approach.
+[\emph{S.~l.}]: IEEE Press, 2001.
+
+\bibitem[State-Spaces, 2026]{mambarepo} STATE-SPACES. \emph{mamba}: repositório de código, licença Apache-2.0. \emph{Commit}
+\texttt{e9594ce1c732d97440f0332fdc43170a2294dbfa}, 22 jul. 2026. Disponível em:
+\url{https://github.com/state-spaces/mamba}.
+
+\bibitem[Vaswani \emph{et al.}, 2017]{vaswani2017} VASWANI, A.; SHAZEER, N.; PARMAR, N.; USZKOREIT, J.; JONES, L.; GOMEZ, A. N.; KAISER, \L.;
 POLOSUKHIN, I. Attention Is All You Need. In: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS (NIPS), 31.,
 2017, Long Beach. \emph{Advances in Neural Information Processing Systems}, v.~30, 2017. Disponível em:
 \url{https://arxiv.org/abs/1706.03762}.
+
+\bibitem[Wigren; Schoukens, 2013]{wigren2013} WIGREN, T.; SCHOUKENS, J. Three free data sets for development and benchmarking in nonlinear
+system identification. In: EUROPEAN CONTROL CONFERENCE (ECC), 2013, Zurique. \emph{Proceedings} [\ldots]. Zurique,
+2013. p.~2933--2938. DOI: 10.23919/ECC.2013.6669201.
+
+\end{thebibliography}}
 % conferido em 05/12/2026: proceedings.mlr.press/v235/dao24a.html (PMLR 235:10041-10071); arXiv 1706.03762
 % Edição e local dos eventos (formato de evento da NBR 6023), incluídos em 05/12/2026 na conversão para a ABNT,
 % a partir dos dados públicos de cada evento: NIPS 2017 (31.ª, Long Beach, Advances v. 30); NeurIPS 2020 (34.ª,
 % virtual, Advances v. 33); ICML 2024 (41.ª, Viena, PMLR 235); ICLR 2022 (10.ª, virtual); ICLR 2019 (7.ª, Nova
 % Orleans); L4DC 2021 (3.ª, virtual, PMLR 144). Os demais dados das entradas não mudaram.
-
-\bibitem{billings2013} BILLINGS, S. A. \emph{Nonlinear System Identification}: NARMAX Methods in the Time,
-Frequency, and Spatio-Temporal Domains. Chichester: Wiley, 2013.
-
-\bibitem{wigren2013} WIGREN, T.; SCHOUKENS, J. Three free data sets for development and benchmarking in nonlinear
-system identification. In: EUROPEAN CONTROL CONFERENCE (ECC), 2013, Zurique. \emph{Proceedings} [\ldots]. Zurique,
-2013. p.~2933--2938. DOI: 10.23919/ECC.2013.6669201.
-
-\bibitem{nlbenchmark} NONLINEAR BENCHMARK. \emph{Silverbox}: página do \emph{benchmark}, com dados, nota técnica e
-planilha de resultados. Disponível em: \url{https://sites.google.com/view/nonlinear-benchmark/benchmarks/silverbox}.
-
-\bibitem{champneys2024} CHAMPNEYS, M. D.; BEINTEMA, G. I.; TÓTH, R.; SCHOUKENS, M.; ROGERS, T. J. \emph{Baseline
-Results for Selected Nonlinear System Identification Benchmarks}. arXiv:2405.10779, versão 2, 27 ago. 2024.
-Disponível em: \url{https://arxiv.org/pdf/2405.10779}. Versão em anais:
-\emph{IFAC-PapersOnLine}, v.~58, n.~15, p.~474--479, 2024. DOI: 10.1016/j.ifacol.2024.08.574.
-
-\bibitem{beintema2021} BEINTEMA, G.; TÓTH, R.; SCHOUKENS, M. Nonlinear state-space identification using deep
-encoder networks. In: CONFERENCE ON LEARNING FOR DYNAMICS AND CONTROL (L4DC), 3., 2021, on-line.
-\emph{Proceedings of Machine Learning Research}, v.~144, p.~241--250, 2021. Disponível em:
-\url{https://proceedings.mlr.press/v144/beintema21a.html}.
-
-\bibitem{pintelon2001} PINTELON, R.; SCHOUKENS, J. \emph{System Identification}: A Frequency Domain Approach.
-[\emph{S.~l.}]: IEEE Press, 2001.
-
-\bibitem{loshchilov2019adamw} LOSHCHILOV, I.; HUTTER, F. Decoupled Weight Decay Regularization. In:
-INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS (ICLR), 7., 2019, Nova Orleans. \emph{Proceedings} [\ldots].
-2019. Disponível em: \url{https://arxiv.org/abs/1711.05101}.
-
-\bibitem{levenberg1944} LEVENBERG, K. A method for the solution of certain non-linear problems in least squares.
-\emph{Quarterly of Applied Mathematics}, v.~2, n.~2, p.~164--168, 1944. DOI: 10.1090/qam/10666.
-
-\bibitem{marquardt1963} MARQUARDT, D. W. An algorithm for least-squares estimation of nonlinear parameters.
-\emph{Journal of the Society for Industrial and Applied Mathematics}, v.~11, n.~2, p.~431--441, 1963.
-DOI: 10.1137/0111030.
-
-\bibitem{mambarepo} STATE-SPACES. \emph{mamba}: repositório de código, licença Apache-2.0. \emph{Commit}
-\texttt{e9594ce1c732d97440f0332fdc43170a2294dbfa}, 22 jul. 2026. Disponível em:
-\url{https://github.com/state-spaces/mamba}.
-
-\bibitem{efron1979} EFRON, B. Bootstrap methods: another look at the jackknife. \emph{The Annals of Statistics},
-v.~7, n.~1, p.~1--26, 1979. DOI: 10.1214/aos/1176344552.
-
-\bibitem{efron1993} EFRON, B.; TIBSHIRANI, R. J. \emph{An Introduction to the Bootstrap}. Nova York: Chapman \&
-Hall, 1993. (Monographs on Statistics and Applied Probability).
-
-\end{thebibliography}
 % fonte: as entradas são as da versão longa (commit 988457b e correções de 05/12/2026), conferidas na web em
 % fonte: 05/12/2026 (Crossref, ACL Anthology, arXiv, PMLR e Open Library); propostas iniciais em
 % fonte: relatorio-3/referencias-a-conferir.md
