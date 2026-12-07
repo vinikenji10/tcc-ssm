@@ -84,6 +84,7 @@
   #dica div { display: flex; justify-content: space-between; gap: 1.2rem; }
   #dica div i { display: inline-block; width: .6rem; height: .6rem; border-radius: .15rem; margin-right: .35rem; }
   .origem { cursor: pointer; }
+  html.sem-cursor, html.sem-cursor * { cursor: none !important; }
   @media (max-width: 760px) {
     body { height: auto; min-height: 100vh; overflow: auto; }
     header { order: -2; }
@@ -787,6 +788,14 @@ else {
       if (!m || m.destino !== "animacao") return;
       if (m.tipo === "ato") { trocarAto(m.ato); atualizarBotoes(); }
       else if (m.tipo === "naTela") E.naTela = !!m.v;
+      else if (m.tipo === "cursor") document.documentElement.classList.toggle("sem-cursor", !m.v);
+    });
+    // O deck mostra os seus controles quando o mouse se mexe; o movimento sobre o iframe não chega lá, então é avisado.
+    // Em troca, o deck diz quando esconder o cursor (classe sem-cursor).
+    let ultimoMouse = -1e9;
+    window.addEventListener("pointermove", ev => {
+      if (ev.pointerType !== "mouse" || ev.timeStamp - ultimoMouse < 150) return;
+      ultimoMouse = ev.timeStamp; avisar({ tipo: "mouse" });
     });
     avisar({ tipo: "pronta", ato: E.ato });
   }
