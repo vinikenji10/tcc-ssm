@@ -97,13 +97,13 @@ PYTHONUTF8=1 TCC_DEVICE=cuda OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 .venv/Scri
 Slides para a fala de 10 minutos, publicados como artifacts:
 
 - versão atual, com um slide por ensaio (07/12): https://claude.ai/artifact/X87xrEMnnmBGm2txSfXpTY
-  (slug `f3f0a840-9806-4222-ac95-68c2c085c18f`), privado até alguém compartilhar pela página;
+  (slug `f3f0a840-9806-4222-ac95-68c2c085c18f`), com link público;
 - versão anterior (06/12), com link público e sem os slides por ensaio: https://claude.ai/artifact/RLbRbDedgAKrS4KsvHP8Wj
   (slug `c517ac8a-bbbb-4faf-bee5-ef761e39b3c8`).
 
 O Beamer de 15 minutos (`apresentacao.tex`) continua como está.
 
-- `deck/index.html`: o deck. 19 slides principais, na ordem dos capítulos do relatório (o custo depois de H3 e um slide final de agradecimento), e 10 de reserva. Cada número tem a fonte num comentário `fonte:` ao lado.
+- `deck/index.html`: o deck. 22 slides principais, na ordem dos capítulos do relatório (com um slide final de agradecimento), e 15 de reserva. Cada número tem a fonte num comentário `fonte:` ao lado.
   Desde 06/12 à noite, o deck passa por cada ensaio, como o Beamer de 04/12: um slide por sistema (Duffing sem e com
   ruído, Silverbox, saturação e atrito com patamares e com multisseno), cada um com a planta, a entrada, o ruído e o
   papel nas hipóteses; e, antes dos testes novos, um slide com as quatro perguntas do adendo, o que rodou para cada uma e a resposta (mais a análise dos
@@ -127,10 +127,141 @@ O Beamer de 15 minutos (`apresentacao.tex`) continua como está.
   do ato atual, repassa as setas e pausa fora do slide) e, desde 06/12, com as cores de papel e as fontes do deck.
   A animação original não foi alterada.
 - `deck/dados-e008a-demo.js`: cópia sem alteração de `animacao/dados-e008a-demo.js`.
-- `roteiro-10min.md`: fala por slide e tabela de tempos (soma 10:35, desde a entrada do slide de custo e do de agradecimento, em 07/12). É gerado das notas do deck:
+- `deck/fontes/`: Source Serif 4 e Source Sans 3 (SIL Open Font License 1.1), baixadas do Google Fonts em 07/12, só os
+  subconjuntos latin e latin-ext (cerca de 600 KB), com `fontes.css`. O deck e `deck/animacao.html` carregam as fontes daqui, e não
+  da internet: a pasta `deck` inteira funciona offline. Para apresentar, abrir `deck/index.html` no Chrome ou no Edge e apertar F
+  (tela cheia). Conferido com o Edge sem acesso à rede.
+- `roteiro-10min.md`: fala por slide e tabela de tempos (soma 13:45, com a divisão da fala em três partes, desde 07/12). É gerado das notas do deck:
   `python deck/gera-roteiro.py deck/index.html roteiro-10min.md`.
 
-Teclas: → ou espaço avança, ← volta, N abre as notas de fala, F tela cheia, End vai para a conclusão. No slide da animação (o 11), a
+### Métodos e o porquê de cada um (07/12, depois do retorno do professor)
+
+O professor apontou que a apresentação não explicava os métodos comparados nem dizia, qualitativamente, por que cada um
+se comporta como se comporta, e que a tabela do teste final trazia valores próximos, que pouco dizem sozinhos. Mudanças:
+
+- **Um slide por método, antes da SSM**: `narx` (o polinômio das últimas saídas e entradas, o ajuste por mínimos
+  quadrados e as quatro variantes) e `gru` (a célula, as três equações e a leitura como espaço de estados não linear).
+  O Mamba-3 já tinha os slides `ssm`, `s4` e `mamba`.
+- **Três slides sobre o porquê, antes dos vereditos**: `por-que-narx` (a realimentação num polinômio sem limite; o
+  ajuste de um passo nunca roda a simulação; o que divergiu e em quantas simulações), `por-que-gru` (a forma da planta,
+  problema pequeno e de memória curta) e `limite-mamba` (não diverge porque o fator de decaimento fica entre 0 e 1 e a
+  saída é normalizada; o preço é não extrapolar; a hipótese para o ajuste pior, escrita como hipótese).
+- **A tabela do teste final** saiu do fluxo principal e passou pela reserva, mas voltou no mesmo dia: vem logo depois
+  da animação e antes dos três slides do porquê, que ela motiva (as células "diverge" e a ordem entre a GRU e o
+  Mamba-3). O slide de H3 ganhou a coluna do erro
+  contra a saída sem ruído, que mostra que os valores só parecem próximos por causa do piso do ruído.
+- **Número novo, calculado para estes slides**: a maior saída que cada rede congelada consegue produzir, pela estrutura
+  (GRU: estado em (−1, 1) e saída linear; Mamba: RMSNorm antes da saída). `deck/scripts/limite_saida_redes.py` lê só os
+  pesos e os JSON das seleções e grava `deck/scripts/limite-saida-redes.json`: de 1,9 a 2,7 vezes a maior saída do
+  treino na GRU e de 1,1 a 1,5 vezes no Mamba-3, nos cinco cenários, contra o limiar de divergência de 10 vezes. É um
+  limite superior; não está no relatório. Para refazer, a partir de `tcc-ssm`:
+  `.venv/Scripts/python.exe apresentacao/deck/scripts/limite_saida_redes.py resultados apresentacao/deck/scripts/limite-saida-redes.json`
+- **O que é medido e o que é hipótese**: as contagens de divergência, os erros dentro e fora da amplitude do treino no
+  Silverbox e a faixa entre sementes vêm dos resultados já gravados. Que a GRU vá bem por ter a forma da planta, e que
+  o Mamba-3 se ajuste pior por ter memória linear com coeficientes calculados só da amostra atual, são leituras da
+  estrutura dos modelos, não testadas; o slide do Mamba diz isso.
+- **Conclusão**: a coluna "Continuidade" virou "Trabalho futuro" e abre com a pergunta que fica: as duas redes não
+  divergiram em nenhum cenário; falta verificar se, em problemas maiores e mais complexos, as SSMs passam a GRU.
+- **Qual método usar** (`decisao`, antes da conclusão): os resultados lidos como duas decisões. Primeira: a não
+  linearidade cabe num polinômio? Se sim, NARX ajustado pelo erro de simulação; se não, uma rede, e hoje a GRU. Segunda,
+  em aberto: se há problemas (memória longa, muitas entradas e saídas) em que a SSM passa a rede recorrente; o indício
+  citado é o artigo de Cevaal, de Jong e Lazar (2026), resumido no relatório 2. Não tem número novo.
+- **Para a reserva, por causa do tempo**: `custo`, `pos-teste` e `exploratoria` (e a animação do Mamba-1, ainda
+  oculta) saíram do fluxo principal e são as reservas 2 a 4, logo depois dos vereditos. O custo ficou numa frase da
+  conclusão (a GRU custou de 6 a 9 vezes menos para escolher).
+- **Fala em três partes**: 1ª pessoa, slides 1 a 9 (introdução e modelos, 5:00); 2ª pessoa, 10 a 16 (cenários, tarefa,
+  animação, tabela e o slide do NARX, 4:40); 3ª pessoa, 17 a 22 (as redes, H3, a decisão e a conclusão, 4:05).
+  A parte de cada slide está no `data-quem` da fala; os nomes, na constante `QUEM` do script do deck. As notas (tecla N)
+  e o roteiro mostram quem fala.
+- **Vereditos e H3 num slide só**: o slide dos vereditos (`hipoteses`) foi para a reserva, porque a conclusão já os
+  traz; a fala de H3 diz o critério e o veredito. O slide `h3` foi refeito para responder à crítica dos valores
+  próximos numa única figura: três painéis (Duffing com ruído, Silverbox, saturação e atrito com patamares), cada um
+  com o erro do NARX-SE, da GRU e do Mamba-3 no mesmo eixo, cada qual com o seu intervalo de 95 % (os das tabelas
+  `relatorio-3/tabelas/tabela-rmse-teste-*.tex`), e o ruído de medição tracejado. Sob cada painel fica só o erro contra a saída sem ruído. A diferença
+  pareada entre o Mamba-3 e a GRU saiu dos painéis (repetia o que as barras mostram em dois dos três cenários e trazia
+  um segundo nível de confiança); ficou só a do Silverbox, no texto (+1,86 mV, de 1,13 a 2,66), e as três estão na
+  reserva `reserva-intervalos`. Nos dois cenários simulados os intervalos da GRU e
+  do Mamba-3 não se tocam; no Silverbox tocam-se por pouco (1,67 contra 1,64 mV), e quem decide é a diferença
+  pareada, que não inclui o zero (não é incerteza). A linha tracejada mostra por que os valores parecem próximos
+  (não é ruído). Uma primeira versão tinha só uma barra, a do intervalo da diferença, na linha do Mamba-3, e parecia
+  ser o intervalo dele. As duas versões anteriores ficaram na reserva: `reserva-h3-pirulitos` (medição e saída sem ruído
+  lado a lado) e `reserva-h3-figura` (a figura do relatório, com os dois pares). Os números de H1 (4,1 a 7,1 %) e de
+  H2 (custo 163 vezes menor) ficaram só na reserva.
+- **Ponto forte e ponto fraco** (`por-que-narx`, `por-que-gru` e `limite-mamba`, refeitos para ficarem menos densos): cada um tem uma figura ou tabela
+  à esquerda e três blocos à direita, com o ponto fraco em vermelho. NARX: preciso e barato; fraco, a divergência.
+  GRU: tem a forma da planta; fraco, memória longa e treino sequencial, que vêm da literatura e não apareceram aqui
+  (a perda do gradiente em dependências longas não está no relatório: é resultado clássico, a conferir antes de
+  citar). Mamba-3: não diverge; fraco, custo e desempenho. Saíram dos slides, e continuam nos resultados: as 545
+  simulações da validação, a comparação FROLS contra NARX-SE sem ruído, a tabela do Silverbox dentro e fora da
+  amplitude e o limite de saída das redes (este, só em `deck/scripts/limite-saida-redes.json`).
+- **Tabela de resultados em cm, com a significância numa frase** (`tabela`): as colunas simuladas passaram de m para
+  cm (o Silverbox continua em mV), o que tira os expoentes de quase todas as células; os valores são os mesmos da
+  tabela geral do relatório 3. O subtítulo diz que a diferença entre o melhor e cada um dos outros tem intervalo de
+  95 % que não inclui o zero, e a fala diz o mesmo da GRU contra o Mamba-3 nas cinco colunas; as duas afirmações vêm
+  da lista `comparisons` (chave `medida/trajectory/50`) de `intervalos-bootstrap.json` de cada teste final. Uma versão
+  com o intervalo entre colchetes em cada célula foi testada e ficou carregada.
+- **Piso do erro na tabela**: a primeira linha da tabela é o ruído de medição de cada cenário (desvio-padrão, da
+  tabela de cenários do relatório 3: 0; 2,00 cm; o do registro, no Silverbox; 2,50 cm; 1,10 cm). Como o erro é medido
+  contra a medição, ele não fica abaixo do ruído (RMSE² = ruído² + erro sem ruído²), e por isso os melhores do Duffing
+  com ruído estão em 2 cm. A nota do Mamba-1 encurtou para uma linha, para a linha nova caber.
+- **GRU na saturação com patamares, 2,68 e não 2,69**: o valor é 0,026846 m (`intervalos-bootstrap.json` do teste
+  final). O relatório 3 traz 2,69e-2 na tabela geral (arredondado do 2,685e-2 do `resumo.md`) e 0,0268 na tabela do
+  cenário. O deck passou a usar 2,68 na tabela de resultados, no slide da GRU e em H3. O relatório não foi alterado.
+- **O bloco Mamba-3 por dentro** (`bloco-mamba3`, o slide 9, novo): depois do slide do preditor (`mamba`, o 8; a
+  linhagem, `s4`, continua o 7), uma figura do bloco com as dimensões deste TCC: a entrada de 64 números passa por uma norma e por uma
+  projeção linear, que a cada passo gera 406 números (a porta, o que escrever, onde escrever e onde ler, quanto
+  esquecer por cabeça e quanto girar o estado); esses números comandam a SSM, que guarda o estado (2 cabeças de
+  64 × 64) e só faz contas lineares; a leitura passa pela porta, por outra projeção e pela soma residual. Vem das
+  seções "A rede inteira" e "A memória" do artifact "Do código ao gradiente: o treino do Mamba-3" (pasta
+  `explicacao-treino`, fora do repositório). **Animação (escolhida depois de quatro rodadas):** nada se mexe até a conta
+  chegar. Os blocos acendem na ordem (norma, projeção, as três linhas da SSM, porta, projeção de saída, soma),
+  cerca de 1 s cada, e cada seta só começa a correr quando é ativada, com um ponto pequeno que anda só sobre a
+  seta e nunca atravessa um bloco. O ciclo dura 12,5 s, recomeça ao chegar no slide e some com
+  `prefers-reduced-motion`. É SMIL dentro do SVG (grupo `.onda`), gerado por um script; os tempos estão em
+  `keyTimes`, como fração do ciclo. O diagrama foi redesenhado na mesma rodada: a caixa de desenho passou de
+  1.180 para 1.250 de largura, as setas pretas ganharam cerca de 40 de comprimento e a cabeça delas diminuiu,
+  porque estavam esmagadas entre os blocos. As versões descartadas (pontos que atravessavam os blocos, traço
+  correndo o tempo todo, trechos acendendo um por vez, sozinhos ou na seta) saíram do arquivo. Uma primeira
+  tentativa, que trocava o slide da linhagem por um passo em três atos, foi desfeita a pedido.
+- **A mesma animação nos slides 4, 5, 6 e 8** (`narx`, `gru`, `ssm` e `mamba`, a pedido): os blocos acendem na
+  ordem da conta, cerca de 1 s cada, cada seta só começa a correr quando é ativada, e a linha tracejada de
+  realimentação corre por último, com um ponto que leva a previsão de volta à entrada. Ciclos de 10 a 12 s, que
+  recomeçam ao chegar no slide (`ir()` zera o relógio do SVG que tiver um grupo `.onda`). No NARX, as filas
+  acendem, as setas levam aos monômios e à soma, e a previsão volta para a fila de posições. Na GRU, o estado
+  anterior e a entrada chegam à célula, e o novo estado vai à camada linear e ao atraso. Na SSM, anima primeiro
+  o sistema, em cima, e depois a SSM: o estado anterior passa por A, a entrada por B, a soma forma o estado, que
+  vai a C e ao atraso. No preditor, o desenho foi refeito com mais espaço entre os blocos (setas de 60 no lugar
+  de 40), porque as setas estavam esmagadas como as do slide 9. Nos quatro, a cabeça das setas diminuiu um
+  pouco. As setas muito curtas (menos de 35) não têm falhas correndo. Tudo gerado por
+  script, em SMIL, e some com `prefers-reduced-motion`.
+- **Animações simples nos slides 2, 7 e 10 a 13** (a pedido; em CSS, exceto onde dito, e paradas com
+  `prefers-reduced-motion`):
+  - `problema` (2): a força rola para a direita, entrando no sistema, e a posição medida rola para a esquerda, com
+    os pontos novos aparecendo à direita (classe `.rola`, dentro de um recorte; a posição rolava para a direita e
+    foi invertida a pedido). As setas correm o tempo todo. Os dois sinais foram redesenhados como esboços periódicos, para a emenda sumir.
+  - `s4` (7): a curva da visão contínua rola; na recorrente, os estados acendem um por vez; na convolucional, a
+    sequência inteira acende de uma vez (as duas em SMIL, com o mesmo ciclo de 6,5 s, para o contraste aparecer).
+  - `cenario-duffing` (10): a massa oscila ±12 e a mola acompanha (`.vai` e `.mola`).
+  - `cenario-silverbox` (11): falhas correm pela entrada, pelo circuito e pela saída, e a realimentação tracejada
+    anda (`.marcha`).
+  - `cenario-saturacao` (12): a massa anda e para nas pontas (`.atrito`), e um ponto percorre a curva de saturação.
+  - `tarefa` (13): o tempo anda. A curva, as medições e a força rolam para a esquerda; à direita do "agora", a
+    mesma curva aparece tracejada, como previsão, e vira medição ao cruzar a linha. A curva é um esboço periódico
+    novo (880 de largura, ciclo de 24 s), e os rótulos "posição futura" e "medições, com ruído" mudaram de altura
+    para a curva não passar por cima deles.
+  - Esboços da força nos slides 10 a 12 (pedido seguinte): os de patamares rolam para a esquerda, com a emenda
+    virando mais um degrau; o multisseno rola emendado com a própria cópia espelhada, para não dar salto; o da
+    flecha, no Silverbox, é desenhado da esquerda para a direita (`.revela`), para a amplitude crescer na tela.
+  Os movimentos das plantas e os sinais são ilustração, não a resposta simulada nem os dados.
+- **Os dois fatores de esquecimento no slide do Mamba-3** (`limite-mamba`): a tabela ganhou a linha do tamanho do
+  estado (106 números na GRU, 8.192 no Mamba-3) e os dois fatores medidos no modelo treinado no Duffing com ruído
+  (uma semente, 10 s de validação): 0,9996 a 1,0000 numa cabeça e 0,88 a 0,92 na outra. Entram como ilustração da
+  hipótese, que continua sem teste.
+- **Tempo**: a fala soma 13:45 (chegou a 14:00 antes de os slides irem para a reserva; era 10:35 em 06/12). A versão
+  publicada (artifact) foi atualizada em 07/12, antes de os três slides do porquê serem refeitos, de a tabela voltar
+  (agora em cm) e de H3 virar um slide só.
+
+Teclas: → ou espaço avança, ← volta, N abre as notas de fala, F tela cheia, End vai para a conclusão. No slide da animação (o 14), a
 seta passa pelos três atos da animação antes de mudar de slide.
 
 Para ver no computador, sem o claude.ai: servir a pasta `deck/` (por exemplo `python -m http.server 8767` dentro
